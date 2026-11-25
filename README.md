@@ -3,3 +3,4 @@ Petits jeux perso pour iPhone, installables depuis Safari (Partager → « Sur l
 
 - [Héros de poche](https://jojojolyporc.github.io/petits-jeux/heros-de-poche/)
 - [Brèche](https://jojojolyporc.github.io/petits-jeux/breche/)
+- [Camemberts](https://jojojolyporc.github.io/petits-jeux/camemberts/)
