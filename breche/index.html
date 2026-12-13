@@ -192,7 +192,7 @@ textarea { width:100%; height:110px; font-size:13px; background:#140c0c; color:v
 
 <script>
 'use strict';
-const APP_VERSION = '2';
+const APP_VERSION = '3';
 const SLUG = 'breche';
 const SAVE_KEY = SLUG + ':save';
 
@@ -1218,7 +1218,7 @@ window.addEventListener('pagehide', () => snapshotRun());
 $('ver1').textContent = 'Version ' + APP_VERSION; $('ver2').textContent = 'Version ' + APP_VERSION;
 
 /* ================= Boucle ================= */
-let last = performance.now(), saveTimer = 0;
+let last = performance.now(), saveTimer = 0, winWait = 0;
 function frame(now) {
   let dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (MODE === 'play' && S) {
@@ -1226,7 +1226,8 @@ function frame(now) {
     if (BOT) [ix, iy] = botInput();
     const n = dt > 0.034 ? 2 : 1;
     for (let i = 0; i < n; i++) step(dt / n, ix, iy);
-    if (S.over) { if (S.over === 'lose' || S.t - S.wonAt > 1.5) { if (BOT) setMode('over'); else endRun(); } }
+    // victoire : 1,5 s de temps réel pour voir le boss tomber (le temps de partie est figé une fois la partie finie)
+    if (S.over) { if (S.over === 'win') winWait += dt; if (S.over === 'lose' || winWait > 1.5) { winWait = 0; if (BOT) setMode('over'); else endRun(); } }
     else if (S.pending > 0) { if (BOT) { while (S.pending > 0) applyChoice(botPick(buildChoices())); } else openLevel(); }
     saveTimer += dt; if (saveTimer > 15 && !S.over) { saveTimer = 0; snapshotRun(); }
     // HUD

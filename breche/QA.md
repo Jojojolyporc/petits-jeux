@@ -1,5 +1,11 @@
 # Brèche — rapports de test
 
+## 13/12/2026 — version 3 (correctif)
+Bug signalé sur iPhone : après la mort du boss, la partie restait figée ; seule « Abandonner » permettait d'en sortir.
+Cause : le délai d'1,5 s avant l'écran de fin se comptait en temps de partie, qui cesse d'avancer dès que la partie est finie. Le délai ne s'écoulait jamais. Les tests v1 et v2 ne l'ont pas vu : les victoires y étaient simulées hors de la boucle d'affichage.
+Correctif : délai compté en temps réel. Test de régression ajouté : `outils/qa/breche_victoire.py` (boss achevé en jeu réel → écran de fin affiché en moins de 3 s). Parcours complet `breche_flow.py` repassé : 0 erreur.
+
+
 ## 13/12/2026 — version 2
 Verdict : livrable avec réserves (équilibrage mesuré au robot, rien de vérifié sur iPhone).
 

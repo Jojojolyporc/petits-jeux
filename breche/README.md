@@ -22,5 +22,6 @@ La partie en cours s'enregistre quand tu mets en pause, quand l'appli passe en a
 Univers, personnages, dessins (tracés en code), sons (synthétisés) et code : originaux, GPL v3 ou ultérieure. Aucune ressource externe.
 
 ## Versions
+- **3** (13/12/2026) : correctif — après la mort du boss, l'écran de fin ne s'affichait jamais (il fallait abandonner pour sortir). Bug présent depuis la v1.
 - **2** (13/12/2026) : trois niveaux, six personnages à débloquer, sixième arme (Lames orbitales), armes ultimes, progression permanente jusqu'au niveau 100. Colosse renforcé (10000 PV).
 - **1** (16/11/2026) : première version jouable — une carte, 5 armes, 7 bonus, 3 types d'ennemis, le colosse, records et code de sauvegarde.
