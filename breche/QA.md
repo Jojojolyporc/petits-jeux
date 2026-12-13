@@ -1,5 +1,30 @@
 # Brèche — rapports de test
 
+## 13/12/2026 — version 4
+Verdict : livrable avec réserves (équilibrage au robot, rien de vérifié sur iPhone, fluidité en baisse sur processeur lent).
+
+Scripts : `breche_quetes.py` (nouveau : tableau, activation, journal, quête accomplie en jeu réel, plafond relevé, arme / ultime alternative / terrain / perso débloqués, migration v2 → v3), `breche_balance.js` (avec plafonds), `breche_flow.py`, `breche_victoire.py`, `breche_qa.py`.
+
+| Sévérité | Constat | Mesure | Piste |
+|---|---|---|---|
+| gênant | La Fonderie bloque tant que les plafonds sont à 5 | 25 % de victoires avec 40 points | voulu (progression par quêtes) ; à juger en vrai |
+| gênant | Fluidité sur processeur ralenti ×4 | 28 → 14 i/s (normal : médiane 60, pire seconde 57) | surveiller sur iPhone, scène pleine sur La Faille |
+| mineur | La ligne de quête en jeu passe parfois sur deux lignes | capture `8_faille.png` | raccourcir les textes si gênant |
+| — | Quêtes : tableau de 3, activation et désactivation, journal (97 lignes), quête accomplie en jeu (alerte, ligne verte, écran de fin), plafond 5 → 10, arme et ultime alternative proposées, Faille jouable, Sapeuse jouable | OK |  |
+| — | Quête de victoire sur la mauvaise carte : non accomplie | OK |  |
+| — | Migration v2 → v3 : rangs ramenés à 5, tableau rempli, victoires conservées ; v1 → v3 aussi | OK |  |
+| — | Victoire → écran de fin ; export / import ; hors ligne ; paysage ; cibles ≥ 44 px ; 0 erreur, 0 requête externe | OK |  |
+
+Équilibrage : voir DESIGN.md, « v4 — mesures du 13/12/2026 ».
+
+### À vérifier sur l'iPhone
+1. Fluidité sur La Faille et L'Abîme en fin de partie.
+2. Lisibilité des nouveaux ennemis (mèche du boutefeu, élan du chargeur, aura du porte-bouclier).
+3. Tableau et journal des quêtes : défilement et lisibilité.
+4. Tes rangs au-delà de 5 ont bien été rendus en points libres.
+5. Fermer puis relancer l'appli pour passer en version 4.
+
+
 ## 13/12/2026 — version 3 (correctif)
 Bug signalé sur iPhone : après la mort du boss, la partie restait figée ; seule « Abandonner » permettait d'en sortir.
 Cause : le délai d'1,5 s avant l'écran de fin se comptait en temps de partie, qui cesse d'avancer dès que la partie est finie. Le délai ne s'écoulait jamais. Les tests v1 et v2 ne l'ont pas vu : les victoires y étaient simulées hors de la boucle d'affichage.

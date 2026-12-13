@@ -109,7 +109,73 @@ Les armes plafonnent au niveau 5. Dès qu'une arme est au 5, son niveau 6 « ult
 | Régénération | +0,05 PV/s | +0,75 PV/s |
 | Savoir | +3 % d'XP en partie | +45 % |
 
+## Ennemis par carte (v4)
+Huit nouveaux ennemis, chacun avec un comportement propre. Ils s'ajoutent aux diablotins, brutes et bourreaux. Leur part monte de 0 % à 30 s jusqu'à 25 % des apparitions à 4:00, tirés parmi le bestiaire de la carte. PV × (1 + t/240) × multiplicateur de la carte, comme les autres.
+| Ennemi | Comportement | Rayon | PV | Vitesse | Dégâts | XP | Cartes |
+|---|---|---|---|---|---|---|---|
+| Feu-follet | très rapide, fragile, zigzague | 7 | 4 | 140 | 2 | 1 | Brèche, Faille |
+| Scindeur | se divise en 3 diablotins à sa mort | 14 | 30 | 55 | 6 | 3 | Brèche, Abîme, Faille |
+| Chargeur | s'arrête 0,8 s (trait rouge) puis fonce en ligne droite à 300 pendant 0,5 s, toutes les 4 s à moins de 260 | 16 | 45 | 50 | 8 | 5 | Brèche, Abîme, Faille |
+| Boutefeu | arrivé près de toi, s'arrête et allume sa mèche (cercle clignotant) : explose 0,7 s plus tard, 10 dégâts dans un rayon de 50. Tué avant, il n'explose pas | 11 | 14 | 85 | 10 (explosion) | 2 | Fonderie, Faille |
+| Cuirassé | lent, blindage : chaque coup reçu perd 6 dégâts (1 au minimum) | 22 | 160 | 30 | 10 | 10 | Fonderie, Faille |
+| Cracheur | reste à 200–260 de distance, crache un projectile (8 dégâts, vitesse 170) toutes les 2,5 s | 12 | 22 | 60 | 4 | 4 | Fonderie, Abîme, Faille |
+| Invocateur | reste à 280 de distance, appelle 5 diablotins toutes les 5 s | 16 | 60 | 40 | 4 | 8 | Abîme, Faille |
+| Porte-bouclier | les alliés à moins de 90 ne prennent que 50 % des dégâts | 18 | 80 | 45 | 8 | 8 | Abîme, Faille |
+
+## Terrain caché (v4)
+**La Faille** — Légendaire. PV ennemis ×3,2, dégâts ×2,4, apparitions ×1,5, XP de perso ×3. Bestiaire complet. Boss **Le Gardien** (PV ×3,2) : toutes les attaques — coup au sol toutes les 5 s, salves doubles de 24 orbes toutes les 3,5 s, appels alternés (30 diablotins puis 6 brutes) toutes les 8 s. Débloquée par une quête légendaire ; invisible avant (« ??? » sur l'écran des niveaux).
+
+## Nouvelles armes et ultimes alternatives (v4)
+Débloquées par quête ; elles entrent alors dans le tirage des choix de niveau.
+| Arme | Effet (niveau 1 → 5) | Ultime |
+|---|---|---|
+| Mines | pose 1 → 3 mines (rayon 45 → 70, dégâts 24 → 50) toutes les 1,4 → 1,0 s ; 25 au plus, 12 s de durée | Champ de mines : 6 mines par pose, rayon 90, 80 dégâts, toutes les 0,8 s |
+| Drones | 1 → 3 drones autour de toi, tirent sur l'ennemi le plus proche (portée 260, dégâts 8 → 16, toutes les 0,8 → 0,6 s) | Essaim : 6 drones, 22 dégâts, toutes les 0,35 s, balles qui traversent 2 ennemis |
+
+Ultimes alternatives : une fois débloquée, elle peut sortir au tirage à la place de l'ultime habituelle (toujours une seule ultime par partie).
+| Arme | Ultime alternative |
+|---|---|
+| Grande lame | Onde tranchante : chaque coup lance une onde qui traverse tout (portée 400, 60 dégâts) |
+| Fusil à rafale | Canon de siège : un obus toutes les 1,2 s, 200 dégâts, traverse tout et explose en fin de course (rayon 70, 100 dégâts) |
+| Brasier | Nova : garde l'aura du niveau 5 et déclenche toutes les 2,5 s une explosion de rayon 220 (120 dégâts) |
+
+## Nouveaux personnages (v4)
+| Personnage | Arme de départ | Trait | Déblocage |
+|---|---|---|---|
+| Sapeuse | Mines | +10 % de dégâts | quête légendaire |
+| Opérateur | Drones | +20 % de rayon de ramassage, +10 % de vitesse | quête légendaire |
+
+## Quêtes (v4)
+- **Tableau** : 3 quêtes tirées au sort parmi celles disponibles. Avant une partie, tu en actives une (ou aucune). Seule la quête active avance. Réussie : récompense permanente, et une nouvelle quête est tirée à sa place. Au plus une quête grande ou légendaire à la fois sur le tableau.
+- **Progression** : les quêtes à cumuler (ex. abattre 300 brutes) gardent leur avancement d'une partie à l'autre, mais n'avancent que pendant les parties où elles sont actives.
+- **Journal** : la liste de toutes les quêtes, avec leur état (accomplie, au tableau, verrouillée, à venir), leur avancement et leur récompense.
+- **Récompenses** : la plupart petites ; quelques quêtes très difficiles donnent les gros déblocages. Toutes valent pour tous les personnages, sauf les paquets d'XP (perso joué).
+| Rang | Nombre | Exemples de quête | Récompense |
+|---|---|---|---|
+| Petite | 38 | abattre 300 brutes ; tenir 3:00 sur La Fonderie ; monter les Grenades au niveau 5 ; vaincre La Brèche avec la Tireuse | +1 % de dégâts, +3 PV, +1 % de vitesse, +2 % d'XP de perso, paquet d'XP… |
+| Moyenne | 33 | vaincre La Brèche sans bonus passif ; vaincre La Fonderie avec Vitalité au rang 10 ; vaincre La Fonderie avec le Brûleur | plafond relevé à 10 ou 15, bonus ×2, gros paquet d'XP |
+| Grande | 23 | vaincre La Fonderie avec 4 armes au niveau 5 ; vaincre L'Abîme avec Puissance au rang 15 | nouvelle arme, ultime alternative, plafond 20 ou 25, bonus ×3 |
+| Légendaire | 3 | vaincre La Fonderie en perdant moins de 30 PV ; vaincre L'Abîme 3 fois ; vaincre L'Abîme en moins de 5:00 | Sapeuse, Opérateur, La Faille |
+Total : 97 quêtes. Les gros déblocages tiennent en 8 quêtes : 2 armes, 3 ultimes alternatives, 2 persos, 1 terrain. Les grandes quêtes de plafond (20 et 25) sont difficiles mais ne rapportent qu'un plafond.
+Tirage du tableau : poids 6 (petite), 3 (moyenne), 1,5 (grande), 1 (légendaire). Une quête n'est tirée que si ses prérequis sont remplis : perso, arme ou terrain débloqué, palier de plafond précédent.
+
+### Plafonds des caractéristiques
+Chaque caractéristique permanente démarre plafonnée à 5 rangs (et non plus 15). Chaque plafond se relève par quête : 5 → 10 → 15 → 20 → 25. La quête de chaque palier demande de vaincre une carte avec cette caractéristique déjà au plafond actuel : 10 = La Brèche avec le rang 5, 15 = La Fonderie avec le rang 10, 20 = L'Abîme avec le rang 15, 25 = La Faille avec le rang 20. Cela fait 32 quêtes. Plafond total 8 × 25 = 200 rangs, pour 99 points.
+Migration : les rangs déjà répartis au-delà de 5 sont rendus en points libres.
+
 ## Équilibrage
+### v4 — mesures du 13/12/2026
+24 parties simulées par ligne, même robot qu'en v2, Veilleur, armes de base seulement, sans bonus de quête. Marge ±20 points.
+| Niveau | Points / plafond | Victoires | Morts avant 4:00 | Combat de boss |
+|---|---|---|---|---|
+| La Brèche | 0 / 5 | 71 % | 13 % | 38 s |
+| La Brèche | 40 / 5 | 100 % | 0 % | 32 s |
+| La Fonderie | 40 / 5 | 25 % | 25 % | 72 s |
+| La Fonderie | 60 / 10 | 58 % | 13 % | 66 s |
+| L'Abîme | 99 / 15 | 88 % | 13 % | 57 s |
+| La Faille | 99 / 15 | 38 % | 33 % | 62 s |
+Avec les plafonds, La Fonderie ne devient confortable qu'après une ou deux quêtes de plafond : c'est voulu. Réglages faits sur mesure : boutefeu (explosait au contact et à sa mort, 14 dégâts → mèche de 0,7 s, 10 dégâts, pas d'explosion s'il est tué ; La Fonderie tombait à 0 % de victoires), chargeur (12 → 8 dégâts, élan 0,6 → 0,8 s, vitesse 380 → 300 ; 38 % sur La Brèche au lieu de 67 %), cuirassé (14 → 10 dégâts au contact).
+
 ### v2 — mesures du 13/12/2026
 30 parties simulées par configuration, robot simple (esquive de près, tourne autour de la horde ; choix : ultime > arme > bonus ; points répartis à parts égales). Marge ±18 points.
 | Niveau | Points de perso | Victoires | Morts avant 4:00 | Durée d'une victoire | Combat de boss | Cible |
@@ -142,10 +208,14 @@ Mesures du 16/11/2026 : 50 parties simulées, robot simple (esquive de près, to
 Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur le téléphone.
 
 ## Décisions
+- 13/12/2026 — v4 : 8 nouveaux ennemis, chaque carte a son bestiaire. Quêtes : 3 tirées au sort sur un tableau, une seule active choisie avant la partie, et seule elle avance. Une centaine de quêtes, suivies dans un journal ; la plupart donnent de petits bonus, quelques très difficiles donnent de gros déblocages (persos, armes, ultimes, terrain caché). Caractéristiques plafonnées (5, puis 10, 15… par quête).
+- 13/12/2026 — v3 : correctif de l'écran de fin après la victoire.
 - 13/12/2026 — v2 : 3 niveaux au choix libre (même durée, difficulté affichée) ; 6 personnages, chacun avec une arme de départ et un trait, débloqués par objectifs ; une seule arme ultime (niveau 6) par partie, la première qui y arrive ; expérience permanente par personnage jusqu'au niveau 100, avec des choix sur l'usage des gains.
 - 16/11/2026 — Survivors-like, univers original (pas de Warhammer 40K). Portrait, joystick, parties de 5 minutes pour commencer. Hordes très denses de petits démons, ennemis plus imposants, méga-boss au centre de la carte. Progression entre parties voulue, mais pas dans ce MVP.
 
 ## Questions ouvertes
+- v4 — propositions de Claude, à valider : les 8 ennemis et leur répartition, La Faille et son boss, Mines et Drones, les 3 ultimes alternatives, Sapeuse et Opérateur, le catalogue des quêtes et les montants des récompenses.
+- v4 — pas de bouton pour remplacer une quête du tableau qui ne te plaît pas : à ajouter si besoin.
 - v2 — propositions de Claude, à valider : liste et traits des personnages, objectifs de déblocage, effets des ultimes, la sixième arme (Lames orbitales), les 8 caractéristiques permanentes, les boss des niveaux 2 et 3, réinitialisation gratuite des points.
 - v2 — nouveaux ennemis propres à chaque carte : non inclus (même bestiaire partout).
 - v2 — l'ultime est tirée au sort parmi les choix ; option : la proposer à coup sûr dès qu'une arme est au niveau 5.
