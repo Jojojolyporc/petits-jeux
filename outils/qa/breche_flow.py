@@ -19,8 +19,17 @@ try:
         pg = ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
         pg.goto(URL); pg.wait_for_timeout(1200)
         log["titre"] = pg.evaluate(MEASURE); pg.screenshot(path=f"{OUT}/a_titre.png")
-        pg.click("text=Règles"); pg.wait_for_timeout(200); log["regles"] = pg.evaluate(MEASURE); pg.screenshot(path=f"{OUT}/b_regles.png"); pg.click("text=Retour")
-        pg.click("text=Nouvelle partie"); pg.wait_for_timeout(300)
+        pg.click("text=Règles"); pg.wait_for_timeout(200); log["regles"] = pg.evaluate(MEASURE); pg.screenshot(path=f"{OUT}/b_regles.png"); pg.click("#sRules [data-act=title]")
+        # v2 : personnages → fiche → niveau
+        pg.click("#sTitle [data-act=play]"); pg.wait_for_timeout(200); log["persos"] = pg.evaluate(MEASURE); pg.screenshot(path=f"{OUT}/b2_persos.png")
+        pg.evaluate("__game.save.chars.veilleur.lvl = 6")
+        pg.click("[data-char=veilleur]"); pg.wait_for_timeout(200)
+        pg.click("[data-br=puissance]"); pg.click("[data-br=puissance]"); pg.click("[data-br=vitalite]"); pg.wait_for_timeout(100)
+        log["points_repartis"] = pg.evaluate("__game.save.chars.veilleur.pts")
+        log["fiche"] = pg.evaluate(MEASURE); pg.screenshot(path=f"{OUT}/b3_fiche.png", full_page=True)
+        pg.click("text=Choisir ce personnage"); pg.wait_for_timeout(200); log["niveaux"] = pg.evaluate(MEASURE); pg.screenshot(path=f"{OUT}/b4_niveaux.png")
+        pg.click("[data-map='1']"); pg.wait_for_timeout(300)
+        log["partie_niveau_perso_mods"] = pg.evaluate("[__game.state.level, __game.state.char, __game.state.mods.dmg, __game.state.mods.hp, __game.state.player.hp]")
         # joystick : glisser vers la droite pendant 1 s
         x0 = pg.evaluate("__game.state.player.x")
         cdp = ctx.new_cdp_session(pg)
@@ -59,8 +68,25 @@ try:
         log["mode_apres_arriere_plan"] = pg.evaluate("__game.mode()")
         # hors ligne
         ctx.set_offline(True); pg.reload(); pg.wait_for_timeout(1000)
-        log["hors_ligne_titre"] = pg.is_visible("text=Nouvelle partie"); pg.screenshot(path=f"{OUT}/g_hors_ligne.png")
+        log["hors_ligne_titre"] = pg.is_visible("#sTitle [data-act=play]"); pg.screenshot(path=f"{OUT}/g_hors_ligne.png")
         ctx.set_offline(False)
+        # fin de partie et XP permanente
+        pg.click("#sTitle [data-act=quick]"); pg.wait_for_timeout(300)
+        pg.evaluate("__game.state.player.kills = 800; __game.state.t = 200")
+        pg.click("#pauseBtn"); pg.click("#sPause [data-act=quit]"); pg.click("#sQuit [data-act=quitYes]"); pg.wait_for_timeout(300)
+        log["fin_meta"] = pg.inner_text("#overMeta"); pg.screenshot(path=f"{OUT}/i_fin.png")
+        log["fin"] = pg.evaluate(MEASURE)
+        # migration d'une sauvegarde v1 avec partie en cours
+        v1 = pg.evaluate("""() => { const G = __game; G.newRun(5); G.fastForward(60); const r = JSON.parse(JSON.stringify(G.state));
+            r.v = 1; delete r.level; delete r.char; delete r.mods; delete r.ult; delete r.boss.max; delete r.boss.vq; r.boss.hp = 7000; r.enemies.forEach(e => { delete e.dm; delete e.ot; }); r.weapons.forEach(w => delete w.ang); r.rngS = 123;
+            return { v: 1, sound: true, rec: { runs: 4, wins: 1, bestWin: 290, bestTime: 290, bestKills: 2600 }, run: r }; }""")
+        pg2 = ctx.new_page(); pg2.on("pageerror", lambda e: errs.append("migration: " + str(e)))
+        pg.close(); pg = pg2
+        pg.goto(URL + "manifest.webmanifest"); pg.evaluate("s => { localStorage.setItem('breche:save', JSON.stringify(s)); }", v1)
+        pg.goto(URL); pg.wait_for_timeout(800)
+        log["migration"] = pg.evaluate("[__game.save.v, __game.save.unlocked, __game.save.prog.wins, !!__game.save.run]")
+        pg.click("#resumeBtn"); pg.wait_for_timeout(200); pg.click("#sPause [data-act=unpause]"); pg.wait_for_timeout(1500)
+        log["migration_partie"] = pg.evaluate("[__game.mode(), Math.round(__game.state.t), __game.state.char, __game.state.boss.max]")
         # paysage
         pg.set_viewport_size({"width": 844, "height": 390}); pg.wait_for_timeout(300)
         log["paysage_message"] = pg.is_visible("#rotate"); pg.screenshot(path=f"{OUT}/h_paysage.png")

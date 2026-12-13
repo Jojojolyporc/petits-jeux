@@ -1,5 +1,39 @@
 # Brèche — rapports de test
 
+## 13/12/2026 — version 2
+Verdict : livrable avec réserves (équilibrage mesuré au robot, rien de vérifié sur iPhone).
+
+Scripts : `outils/qa/breche_balance.js` (via `breche_eval.py`), `breche_qa.py` (fps), `breche_flow.py` (parcours, ergonomie, migration v1), `breche_captures.py` (captures des 3 niveaux et d'un choix d'ultime). Graines 1 à 30 (niveaux) et 101 à 130 (personnages).
+
+### Équilibrage (30 parties par ligne, marge ±18 points)
+| Configuration | Victoires | Combat de boss (médiane) |
+|---|---|---|
+| La Brèche, perso niveau 1 | 67 % | 48 s |
+| La Fonderie, 0 / 30 / 60 points | 10 % / 57 % / 90 % | 119 / 83 / 62 s |
+| L'Abîme, 30 / 60 / 99 points | 20 % / 60 % / 77 % | 122 / 81 / 67 s |
+| Personnages, La Brèche sans points | de 40 % (Tireuse) à 80 % (Veilleur) | — |
+XP de personnage par partie (médiane) : ~700 sur La Brèche, ~1 200 sur La Fonderie, ~2 000 sur L'Abîme. Niveau 100 : ~33 700 XP.
+
+### Constats
+| Sévérité | Constat | Mesure | Piste |
+|---|---|---|---|
+| gênant | Combats de boss longs quand on n'a pas assez de points (Fonderie sans points, Abîme à 30 points) | 119 et 122 s | voulu par la progression ; à revoir si c'est pénible en vrai |
+| mineur | Écart entre personnages au robot | 40 à 80 % | le robot favorise la mêlée ; à juger en jeu réel |
+| — | Parcours titre → Personnages → fiche (répartition de points) → niveau → partie → abandon → écran de fin (XP, niveau, déblocage) | OK |  |
+| — | Migration d'une sauvegarde v1 avec partie en cours | records repris, Tireuse et Brûleur débloqués d'après les records v1, partie reprise à 1:02 |  |
+| — | Export / purge / import, arrière-plan, hors ligne, paysage | OK |  |
+| — | Fluidité, ~500 ennemis | médiane 60 i/s, pire seconde 60 ; processeur ×4 : 28 i/s |  |
+| — | Erreurs console, échecs réseau, requêtes externes, cibles < 44 px | 0, 0, 0, 0 |  |
+| mineur | Textes secondaires à 14–15 px (fiche perso, niveaux) | 14 px |  |
+
+### À vérifier sur l'iPhone
+1. Défilement de la fiche personnage (8 lignes + boutons) au doigt.
+2. Fluidité sur L'Abîme quand le boss lâche ses salves de 28 orbes.
+3. La sauvegarde v1 déjà installée est bien reprise (records, déblocages).
+4. Lisibilité des boss du Fondeur et du Dévoreur.
+5. Fermer puis relancer l'appli pour passer en version 2.
+
+
 ## 16/11/2026 — version 1
 Verdict : livrable avec réserves (équilibrage mesuré avec un robot seulement, rien de vérifié sur iPhone).
 
