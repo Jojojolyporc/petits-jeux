@@ -1,5 +1,16 @@
 # Brèche — rapports de test
 
+## 18/12/2026 — version 8 (campagne, niveau 4)
+Verdict : livrable avec réserves (robot uniquement, rien de vérifié sur iPhone).
+Script : `breche_campagne4.py` (reprise au niveau 4, chrono, vague du nord, niche et Bottes du col, approche du mage → légions, victoire au chrono → cinématique → écran de fin) ; non-régression du mode classique (`breche_qa.py`) : 0 erreur, 60 i/s.
+| Sévérité | Constat | Mesure | Piste |
+|---|---|---|---|
+| gênant (corrigé) | Élite à 1:00 : 4 défaites sur 8 | simulations | élites à 1:30 et 2:10 → 79 % à 15 points |
+| mineur (corrigé) | Neige tachetée de couleurs | capture `02_vague.png` | texture du sol en gris-bleu uni |
+| — | « trop près du mage » s'affiche et 30 ennemis surgissent en 2,5 s ; pas de flèche (pas de cible) ; victoire à 2:30 | OK | |
+À vérifier sur l'iPhone : lisibilité de la neige et des ennemis dessus ; pression de l'armée ressentie ; on comprend qu'il ne faut pas monter vers le mage.
+
+
 ## 18/12/2026 — version 7 (campagne, lot 3)
 Verdict : livrable avec réserves (équilibrage au robot, propositions du niveau 3 à valider en jeu, rien de vérifié sur iPhone).
 

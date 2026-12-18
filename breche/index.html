@@ -253,7 +253,7 @@ textarea { width:100%; height:110px; font-size:13px; background:#140c0c; color:v
 
 <script>
 'use strict';
-const APP_VERSION = '7';
+const APP_VERSION = '8';
 const SLUG = 'breche';
 const SAVE_KEY = SLUG + ':save';
 
@@ -511,6 +511,77 @@ const CONFIG = {
       pal: { base: '#1c1614', blot: [40, 30, 26, 14, 10, 8], crack: 'rgba(0,0,0,.25)', grid: 'rgba(0,0,0,.25)', wall: '#4a3a30', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#0a0606',
         path: '#3a3430', pathDark: '#2a2420', roof: '#3a3634', roofDark: '#2a2624', roofEdge: '#16120f', tree: '#2e4a24', treeLight: '#4a6a34', rubble: '#5a4a3a', well: '#7a7468',
         lava: '#e85a10', lavaLight: '#ffb030', lavaDark: '#8a2a08' } },
+    { id: 'c4', camp: { num: 4, chapter: 'L\'armée', type: 'Couloir', objective: 'hold', cine: { after: 'after4' },
+        hold: 150, north: 0.75, flux: { rate0: 2, rate1: 6, ramp: 150 }, bestP: 0.08, bruteP: 0.1, elites: [90, 130], xpRun: 1.5,
+        mage: { r: 560, every: 0.8, n: 8 },
+        waves: [{ t: 20, kind: 'brute', n: 5 }, { t: 45, kind: 'chargeur', n: 4 }, { t: 70, kind: 'scindeur', n: 7 }, { t: 95, kind: 'cuirasse', n: 3 }, { t: 120, kind: 'brute', n: 8 }],
+        triggers: [], items: { R: 'bottes' },
+        map: [
+          '##########################',
+          '####........,,,.........##',
+          '####.........,,,.........#',
+          '#####.........,M,........#',
+          '######.........,,,.......#',
+          '#######........,,,.......#',
+          '########........,,,......#',
+          '##########.......,,,.....#',
+          '##########.......,,,.....#',
+          '###########......,,,..#..#',
+          '############....#,,,.....#',
+          '##############...,,,..#..#',
+          '#############....,,,.....#',
+          '##############...,,,....##',
+          '###############..,,,..####',
+          '###############..,,,.#####',
+          '#############...,,,T..####',
+          '############...,,,....####',
+          '###########c...,,,...#####',
+          '##########..T.,,,....#####',
+          '#########....,,,....######',
+          '########T..#,,,.....######',
+          '######.....,,,......######',
+          '####.......,,,......######',
+          '###....#..,,,.......######',
+          '#..T.....,,,........######',
+          '#c......,,,........#######',
+          '#...T...,,,........#######',
+          '#......,,,.........#######',
+          '#.....,,,.........########',
+          '####..,,,.T###############',
+          '####..,,,.################',
+          '#.....,,,.......##########',
+          '#.....,,,...#....#########',
+          '#.....,,,....T..##########',
+          '#.....,,,.......##########',
+          '#T....,,,.T....#....######',
+          '#.....,,,......D...R######',
+          '##.....,,,T....###########',
+          '###.....,,,....###########',
+          '#####...,,,....###########',
+          '######...,,,...###########',
+          '#######...,,,...##########',
+          '########T..,,,TT.#########',
+          '##########..,,,.##########',
+          '###########.,,,..#########',
+          '#########c...,,,....######',
+          '##########....,,,....#####',
+          '##########.....,,,.....###',
+          '##########.....,,,......##',
+          '##########......,,,......#',
+          '##########.......,,,.....#',
+          '#########........,,,.....#',
+          '#########........S,,.....#',
+          '#########........,,,.....#',
+          '#########........,,,.....#',
+          '########.........,,,.....#',
+          '########.........,,,.....#',
+          '########.........,,,.....#',
+          '##########################'
+        ] },
+      name: 'Le col', diff: 'Campagne', hp: 1, dmg: 1, spawn: 1, xp: 1.5, best: ['chargeur', 'scindeur', 'cracheur'], bossSprite: 4,
+      boss: { name: 'Le mage noir', hpMul: 0.1 },
+      pal: { base: '#c4cad4', blot: [200, 206, 216, 10, 10, 10], crack: 'rgba(60,70,90,.15)', grid: 'rgba(0,0,0,.08)', wall: '#6a6e78', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#4a4e58',
+        path: '#adb4c0', pathDark: '#9ea6b2', roof: '#5a5e68', roofDark: '#4e525c', roofEdge: '#e8eef4', tree: '#1e3a2a', treeLight: '#eef2f8', rubble: '#7a7e88', well: '#7a7468' } },
   ],
   weapons: {
     lame:    { name: 'Grande lame', ult: 'Couperet', alt: { name: 'Onde tranchante', desc: 'Chaque coup lance une onde qui traverse tout (portée 400, 60 dégâts).', dmg: 60, sp: 500, life: 0.8, w: 20 }, dmg: [16,21,26,31,36,80], cd: [1.0,0.92,0.85,0.77,0.7,0.6], range: [75,84,92,101,110,150], arc: 150,
@@ -571,6 +642,7 @@ const ITEMS = {
   egide: { name: 'Égide fêlée', rare: 'rare', desc: 'Annule un coup toutes les 20 s.', every: 20 },
   aimant: { name: 'Aimant de fer-noir', rare: 'rare', desc: 'Aspire toutes les gemmes de l\'écran toutes les 30 s.', every: 30 },
   gantelet: { name: 'Gantelet de forge', rare: 'rare', desc: '+2 d\'armure : chaque coup reçu perd 2 dégâts (1 au minimum).', armor: 2 },
+  bottes: { name: 'Bottes du col', rare: 'rare', desc: '+10 % de vitesse, insensible aux ralentissements (il n\'y en a pas encore : ils arrivent avec les élites à traits).', speed: 0.1 },
   charbon: { name: 'Charbon ardent', rare: 'rare', desc: 'La brûlure dure deux fois plus longtemps. Sans effet pour l\'instant : la brûlure arrive avec le lot des armes.' },
   oeil: { name: 'Œil du chasseur', rare: 'legendaire', desc: 'La marque double les dégâts reçus. Sans effet pour l\'instant : la marque arrive avec le lot des armes.' },
   medaille: { name: 'Médaille du lieutenant', rare: 'rare', desc: '+25 % de dégâts contre les élites et les lieutenants.', mul: 1.25 },
@@ -688,6 +760,7 @@ function initCampLevel(opts = {}) {
   S.boss.awake = false;
   S.churches = m.mk.E.map((c, i) => Object.assign({}, c, { hp: (K.church ? K.church.hp : 1), mhp: (K.church ? K.church.hp : 1), hitT: -9, i }));
   S.lieutTotal = m.mk.L.length; S.chAlertT = -99; S.lavaT = 0; S.faille = m.mk.F ? m.mk.F.slice() : null; S.secretShut = !!(K.secretRoom && !SAVE.secrets[K.secret]);
+  S.mage = m.mk.M ? { x: m.mk.M[0], y: m.mk.M[1], t: 0, warned: false } : null; S.wavesDone = 0;
   S.chests = m.mk.c.map(([x, y]) => ({ x, y, k: 'o', open: false })).concat(m.mk.R.map(([x, y]) => { const it = K.items.R; return { x, y, k: 'r', item: it, open: !!SAVE.items[it] }; }));
   S.portalsTotal = m.mk.P.length;
   buildRuntimeMap();
@@ -719,7 +792,7 @@ function pStats() {
   return {
     dmg: 1 + 0.1 * pl('puissance') + m.dmg,
     cd: (1 - 0.08 * pl('cadence')) * (1 - m.cd),
-    speed: CONFIG.player.speed * (1 + 0.08 * pl('servos') + m.speed),
+    speed: CONFIG.player.speed * (1 + 0.08 * pl('servos') + m.speed + (S.items && S.items.includes('bottes') ? ITEMS.bottes.speed : 0)),
     maxhp: CONFIG.player.hp + 20 * pl('blindage') + m.hp,
     regen: 0.4 * pl('regen') + m.regen,
     magnet: CONFIG.player.magnet * (1 + 0.35 * pl('aimant') + m.magnet),
@@ -765,11 +838,12 @@ function nearestEnemy(x, y, maxR) {
 const TILE = 40, RUBBLE_HP = 80;
 let MAP = null;   // carte d'exécution, reconstruite depuis le niveau et S.broken (pas sauvegardée)
 function parseMap(lv) {
-  const rows = lv.camp.map, R = rows.length, C = rows[0].length, t = new Uint8Array(R * C), mk = { P: [], B: null, S: null, c: [], R: [], L: [], E: [], F: null };
+  const rows = lv.camp.map, R = rows.length, C = rows[0].length, t = new Uint8Array(R * C), mk = { P: [], B: null, S: null, c: [], R: [], L: [], E: [], F: null, M: null };
   for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) {
     const ch = rows[y][x], i = y * C + x, cx = (x + 0.5) * TILE, cy = (y + 0.5) * TILE;
     t[i] = ch === '#' ? 2 : ch === 'T' ? 3 : ch === 'D' ? 4 : ch === 'W' ? 5 : ch === 'E' ? 6 : ch === '~' ? 8 : ch === 'X' ? 9 : ch === ',' ? 1 : 0;
     if (ch === 'F') mk.F = [cx, cy];
+    if (ch === 'M') mk.M = [cx, cy];
     if (ch === 'L') mk.L.push([cx, cy]);
     if (ch === 'P') mk.P.push([cx, cy]); else if (ch === 'B') mk.B = [cx, cy]; else if (ch === 'S') mk.S = [cx, cy];
     else if (ch === 'c') mk.c.push([cx, cy]); else if (ch === 'R') mk.R.push([cx, cy]);
@@ -907,7 +981,8 @@ function campSpawning(dt) {
   const best = LV().best || [];
   while (S.spawnAcc >= 1) {
     S.spawnAcc -= 1;
-    for (let k = 0; k < 6; k++) { const [x, y] = edgePoint(); if (x < 20 || y < 20 || x > MAP.w - 20 || y > MAP.h - 20 || pathBlockedAt(x, y)) continue;
+    for (let k = 0; k < 8; k++) { const [x, y] = edgePoint(); if (x < 20 || y < 20 || x > MAP.w - 20 || y > MAP.h - 20 || pathBlockedAt(x, y)) continue;
+      if (K.north && y > p.y - 40 && rnd() < K.north) continue;   // l'armée descend du nord
       const r = rnd(), n0 = S.enemies.length; spawnEnemy(r < K.bestP ? best[(rnd() * best.length) | 0] : r < K.bestP + (t > 60 ? K.bruteP : 0) ? 'brute' : 'imp', x, y);
       if (K.churchP && S.enemies.length > n0 && rnd() < K.churchP) { const e = S.enemies[S.enemies.length - 1], c = nearestChurch(x, y); if (c) e.tg = c.i; }
       break; }
@@ -923,6 +998,24 @@ function campSpawning(dt) {
     for (let k = 0; k < tr.n; k++) { const a = k / tr.n * 6.2832, d = 240 + rnd() * 60; spawnEnemy(tr.kind, p.x + Math.cos(a) * d, p.y + Math.sin(a) * d); }
     showAlert('Embuscade !');
   });
+  if (K.objective === 'hold') {
+    // vagues écrites : elles arrivent par le nord, au bord de l'écran
+    while (K.waves && S.wavesDone < K.waves.length && t >= K.waves[S.wavesDone].t) {
+      const w = K.waves[S.wavesDone++], h = viewHalf(); let n = 0;
+      for (let k = 0; k < w.n * 6 && n < w.n; k++) { const x = p.x + (rnd() - 0.5) * h.w * 2, y = p.y - h.h - 30 - rnd() * 80; if (x < 20 || y < 20 || x > MAP.w - 20 || pathBlockedAt(x, y)) continue; spawnEnemy(w.kind, x, y); n++; }
+      showAlert('L\'armée avance !');
+    }
+    // le mage noir : intouchable ; trop près, il fait déferler ses légions entre lui et le joueur
+    const M = S.mage;
+    if (M) { const dx = M.x - p.x, dy = M.y - p.y, d = Math.hypot(dx, dy) || 1;
+      if (d < K.mage.r) { M.t -= dt; if (!M.warned) { M.warned = true; showAlert('Le mage noir appelle ses légions !'); sfx('roar'); }
+        if (M.t <= 0) { M.t = K.mage.every; const ux = dx / d, uy = dy / d;
+          for (let k = 0; k < K.mage.n; k++) { const r = 150 + rnd() * 120, j = (rnd() - 0.5) * 220, x = p.x + ux * r - uy * j, y = p.y + uy * r + ux * j; if (!pathBlockedAt(x, y)) spawnEnemy(k === 0 ? 'brute' : 'imp', x, y); }
+          if (RENDER) FX.booms.push({ x: M.x, y: M.y, R: 60, t: 0.3, T: 0.3, sum: 1 }); } }
+      else M.warned = false; }
+    if (t >= K.hold) { S.over = 'win'; S.wonAt = t; sfx('boom'); }
+    return;
+  }
   if (K.objective === 'boss') {
     // objectif : abattre le boss ; il s'éveille quand le joueur met le pied sur son îlot
     const R = K.bossRect, tx = Math.floor(p.x / TILE), ty = Math.floor(p.y / TILE);
@@ -1907,12 +2000,14 @@ function objTarget() {
   const b = S.boss, p = S.player;
   if (!LV().camp) return b.hp > 0 ? { x: b.x, y: b.y, hot: b.awake } : null;
   if (LV().camp.objective === 'boss') return b.hp > 0 ? { x: b.x, y: b.y, hot: b.awake } : null;
+  if (LV().camp.objective === 'hold') return null;
   if (LV().camp.objective === 'lieutenants') { let best = null, bd = Infinity; for (const e of S.enemies) if (e.k === 'lieutenant' && e.hp > 0) { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; best = e; } } return best ? { x: best.x, y: best.y, hot: true } : null; }
   if (S.phase === 1) { let best = null, bd = Infinity; for (const e of S.enemies) if (e.k === 'portail' && e.hp > 0) { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; best = e; } } return best ? { x: best.x, y: best.y, hot: true } : null; }
   return b.hp > 0 ? { x: b.x, y: b.y, hot: true } : null;
 }
 function objText() {
   if (!LV().camp) return '';
+  if (LV().camp.objective === 'hold') { const left = Math.max(0, LV().camp.hold - S.t); return 'Tiens le col : ' + fmtT(left) + (S.mage && S.mage.warned ? ' · trop près du mage !' : ''); }
   if (LV().camp.objective === 'boss') return S.boss.awake ? 'Abats le maître des forges' : 'Rejoins l\'îlot du maître des forges';
   if (LV().camp.objective === 'lieutenants') { const n = S.enemies.filter(e => e.k === 'lieutenant' && e.hp > 0).length, c = S.churches.filter(o => o.hp > 0).length; return `Lieutenants ${n}/${S.lieutTotal} · Églises ${c}/${S.churches.length}`; }
   if (S.phase === 1) { const n = S.enemies.filter(e => e.k === 'portail' && e.hp > 0).length; return `Portails à détruire : ${n} / ${S.portalsTotal}`; }
@@ -2047,6 +2142,7 @@ function drawMini() {
   for (const e of S.enemies) if (e.k === 'portail') dot(e.x, e.y, 2.6, '#ff3a2a'); else if (e.k === 'elite') dot(e.x, e.y, 2, '#c880ff'); else if (e.k === 'lieutenant') dot(e.x, e.y, 3, '#ffb21f');
   for (const c of S.chests) if (c.k === 'r' && c.seen && !c.open) dot(c.x, c.y, 2.2, '#7ac0ff');
   if ((S.phase === 2 || LV().camp.objective === 'boss') && S.boss.hp > 0) dot(S.boss.x, S.boss.y, 3.4, '#ffb21f');
+  if (S.mage) dot(S.mage.x, S.mage.y, 3.4, '#b070ff');
   dot(S.player.x, S.player.y, 2.4, '#ffffff');
   g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1; g.strokeRect(0.5, 0.5, W - 1, H - 1);
 }
@@ -2119,6 +2215,10 @@ function draw(dtReal) {
     const s = SPR[(b.awake ? 'boss' : 'bossDorm') + (LV().bossSprite ?? (S.level || 0))], shake = (!b.awake && S.warned) ? (Math.random() - .5) * 4 : 0;
     ctx.drawImage(b.fl > 0 ? s.flash : s.img, b.x - s.half + shake, b.y - s.half - 10, s.half * 2, s.half * 2);
   }
+  // mage noir intouchable (niveau 4)
+  if (S.mage) { const s = SPR['boss4'], k = 0.8, bob = Math.sin(S.t * 2) * 3;
+    ctx.fillStyle = `rgba(150,60,220,${0.18 + 0.1 * Math.sin(S.t * 3)})`; ctx.beginPath(); ctx.arc(S.mage.x, S.mage.y, 70, 0, 7); ctx.fill();
+    ctx.drawImage(s.img, S.mage.x - s.half * k, S.mage.y - s.half * k - 10 + bob, s.half * 2 * k, s.half * 2 * k); }
   // drones
   const dr = S.weapons.find(w => w.id === 'drone');
   if (dr) { const n = CONFIG.weapons.drone.n[dr.lvl - 1]; ctx.fillStyle = dr.lvl >= CONFIG.ultLvl ? '#ffe68a' : '#9affd8';
@@ -2529,6 +2629,23 @@ const CINES = {
         for (let k = 0; k < 5; k++) { const x = 150 + k * 75; box(x, 210); g.beginPath(); g.moveTo(x, 180); g.lineTo(x, 196); g.moveTo(x, 236); g.lineTo(x, 270); g.stroke(); for (let j = 0; j < 4; j++) box(x, 300 + j * 55); }
         g.fillStyle = '#a03020'; g.beginPath(); g.arc(150, 228, 26, 0, 7); g.lineWidth = 5; g.strokeStyle = '#a03020'; g.stroke(); },
       txt: 'Les légions démoniaques sont dirigées par des mages noirs. Ils ont un organigramme. Il est long.' },
+  ],
+  after4: [
+    { d(g) { CG.sky(g, '#8a98b0', '#d8dce4'); g.fillStyle = '#eef2f8'; g.beginPath(); g.moveTo(0, 600); g.lineTo(0, 300); g.lineTo(180, 160); g.lineTo(300, 260); g.lineTo(420, 140); g.lineTo(600, 320); g.lineTo(600, 600); g.fill();
+        g.fillStyle = '#c8d0dc'; g.beginPath(); g.moveTo(200, 600); g.lineTo(300, 330); g.lineTo(400, 600); g.fill();
+        g.save(); g.translate(300, 300); g.scale(0.5, 0.5); g.fillStyle = '#16101c'; g.beginPath(); g.moveTo(-50, 40); g.quadraticCurveTo(-40, -10, -22, -34); g.lineTo(22, -34); g.quadraticCurveTo(40, -10, 50, 40); g.fill();
+        g.beginPath(); g.moveTo(-26, -24); g.quadraticCurveTo(0, -70, 26, -24); g.fill(); g.restore();
+        g.fillStyle = '#ffffff'; for (let k = 0; k < 60; k++) g.fillRect((k * 97) % 600, (k * 53) % 600, 3, 3); },
+      txt: 'Le col tient. Le mage noir, lui, n\'a rien eu à tenir. Il repart, vexé.' },
+    { d(g) { CG.sky(g, '#c8b890', '#a89870'); g.fillStyle = '#e8dcb8'; g.fillRect(50, 50, 500, 500); g.strokeStyle = '#8a7a58'; g.lineWidth = 2; for (let k = 0; k < 6; k++) { g.beginPath(); g.moveTo(60, 120 + k * 70); g.bezierCurveTo(200, 90 + k * 70, 360, 150 + k * 70, 540, 110 + k * 70); g.stroke(); }
+        g.fillStyle = '#5a8a3a'; g.beginPath(); g.ellipse(390, 380, 90, 50, 0, 0, 7); g.fill();
+        g.strokeStyle = '#b02010'; g.fillStyle = '#b02010'; g.lineWidth = 8; for (const [x, y] of [[120, 120], [200, 470], [520, 160]]) { g.beginPath(); g.moveTo(x, y); g.lineTo(390 + (x - 390) * 0.25, 380 + (y - 380) * 0.25); g.stroke(); }
+        g.fillStyle = '#3a3a3a'; g.fillRect(150, 230, 40, 40); g.strokeStyle = '#3a3a3a'; g.lineWidth = 4; g.beginPath(); g.moveTo(120, 120); g.lineTo(170, 250); g.stroke(); },
+      txt: 'Une partie de l\'armée est bloquée. L\'autre se regroupe dans la plaine du Morgoroth. Le chasseur aussi, du coup.' },
+    { d(g) { CG.sky(g, '#7aa0c8', '#c8d8a0'); CG.hills(g, '#5a8a3a', 420, 8);
+        for (let k = 0; k < 5; k++) { const x = 90 + k * 105, y = 430 + (k % 2) * 14; g.fillStyle = '#6a5a4a'; g.fillRect(x - 3, y - 190, 5, 200); g.fillStyle = '#c8ccd4'; g.beginPath(); g.moveTo(x - 9, y - 190); g.lineTo(x + 1, y - 214); g.lineTo(x + 10, y - 190); g.fill();
+          g.fillStyle = '#8a9aa8'; g.beginPath(); g.ellipse(x - 20, y - 40, 20, 34, 0, 0, 7); g.fill(); g.fillStyle = '#e8c8a0'; g.beginPath(); g.arc(x - 20, y - 86, 13, 0, 7); g.fill(); g.fillStyle = '#7a8a98'; g.beginPath(); g.arc(x - 20, y - 92, 13, 3.1, 6.3); g.fill(); } },
+      txt: 'Cette fois, il a des alliés. Ils ont des piques et beaucoup d\'enthousiasme.' },
   ],
   faille_in: [
     { d(g) { CG.sky(g, '#1a1418', '#0c0a0c'); g.fillStyle = '#3a3438'; g.fillRect(100, 40, 400, 520);
