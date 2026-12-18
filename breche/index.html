@@ -253,7 +253,7 @@ textarea { width:100%; height:110px; font-size:13px; background:#140c0c; color:v
 
 <script>
 'use strict';
-const APP_VERSION = '6';
+const APP_VERSION = '7';
 const SLUG = 'breche';
 const SAVE_KEY = SLUG + ':save';
 
@@ -438,6 +438,79 @@ const CONFIG = {
       pal: { base: '#34322c', blot: [52, 50, 44, 14, 12, 10], crack: 'rgba(0,0,0,.2)', grid: 'rgba(0,0,0,.25)', wall: '#6a6a60', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#0e0f0c',
         path: '#5a5850', pathDark: '#4a4842', roof: '#4a4f5c', roofDark: '#3e434e', roofEdge: '#2a2e36', tree: '#2e4a24', treeLight: '#4a6a34', rubble: '#6a645a', well: '#7a7468',
         churchWall: '#b8ae98', churchRoof: '#5a3a32', churchTower: '#8a8070', ruin: '#3a3430' } },
+    { id: 'c3', camp: { num: 3, chapter: 'Les Faubourgs', type: 'Îlots', objective: 'boss', cine: { after: 'after3' },
+        flux: { rate0: 1.2, rate1: 4.5, ramp: 300 }, bestP: 0.08, bruteP: 0.08, elites: [120, 260, 400], xpRun: 1.5,
+        bossRect: [26, 2, 45, 21], lava: { every: 0.5, dmg: 5, edps: 25 },
+        triggers: [{ rect: [28, 31, 45, 40], kind: 'cuirasse', n: 3 }, { rect: [3, 30, 17, 40], kind: 'boutefeu', n: 6 }, { rect: [3, 13, 20, 21], kind: 'cracheur', n: 4 }],
+        items: { R: 'gantelet', boss: 'charbon' }, secret: 'faille', secretRoom: [3, 30, 7, 34],
+        map: [
+          '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+          '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+          '~~~~~~~~~~~~~~~~~~~~~~~~~~....................~~',
+          '~~~~~~~~~~~~~~~~~~~~~~~~~~.,,,,,,,,,,,,,,,,,,.~~',
+          '~~~~~~~~~~~~~~~~~~~~~~~~~~.,,,,,,,,,,,,,,,,,,.~~',
+          '~~~~~~~~~~~~~~~~~~~~~~~~~~.,,,,,,,,,,,,,,,,,,.~~',
+          '~~~~~~~~~~~~~~~~~~~~~~~~~~.,,,###,,,,,,,###,,.~~',
+          '~~~~~~~~~~~~~~~~~~~~~~~~~~.,,,###,,,,,,,###,,.~~',
+          '~~~~~~~~~~~~~~~~~~~~~~~~~~.,,,###,,,B,,,###,,.~~',
+          '~~~~~~~~~~~~~~~~~~~~~~~~~~.,,,,,,,,,,,,,,,,,,.~~',
+          '~~~~~~~~~~~~~~~~~~~~~~~~~~.,,,,,,,,,,,,,,,,,,.~~',
+          '~~~~~~~~~~~~~~~~~~~~~~~~~~.,,,,,,,,~~,,,,,,,,.~~',
+          '~~~~~~~~~~~~~~~~~~~~~~~~~~.,,,,,,,,~~,,,,,,,,.~~',
+          '~~~..................~~~~~.,,,,,,,,,,,,,,,,,,.~~',
+          '~~~.,,,,,,,,~~,,,,,c.~~~~~.,,,,,,,,,,,,,,,,,,.~~',
+          '~~~.,,###,,,~~,,,,,,.~~~~~.,,,###,,,,,,,###,,.~~',
+          '~~~.,,###,,,,,,,,,,,.,,,,,.,,,###,,,,,,,###,,.~~',
+          '~~~.,,###,,,,,,,,,,,.,,,,,.,,,###,,,,,,,###,,.~~',
+          '~~~.,,,,,,,,,,,##,,,.~~~~~.,,,,,,,,,,,,,,,,,,.~~',
+          '~~~.,,,,,,,,,,,##,,,.~~~~~.,,,,,,,,,,,,,,,,,,.~~',
+          '~~~.c,,,,,,,,,,,,,,,.~~~~~.,,,,,,,,,,,,,,,,,,.~~',
+          '~~~..................~~~~~....................~~',
+          '~~~~~~~~,,~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+          '~~~~~~~~,,~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+          '~~~~~~~~,,~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+          '~~~~~~~~,,~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+          '~~~~~~~~,,~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+          '~~~~~~~~,,~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+          '~~~~~~~~,,~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+          '~~~~~~~~,,~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+          '~~~#####..........~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+          '~~~#.F.#,,,,,,,,,.~~~~~~~~~~..................~~',
+          '~~~#...#,,,,###,,.~~~~~~~~~~.,,,,,,,,,,,,,,,,.~~',
+          '~~~#...#,,,,###,,.~~~~~~~~~~.,,,,,,,,,,,,##,,.~~',
+          '~~~##X##,,,,###,,.~~~~~~~~~~.,,,###,,,,,,##,,.~~',
+          '~~~.,,,,,,,,,,,,,.,,,,,,,,,,.,,,###,,,,,,##,,.~~',
+          '~~~.,,,,,,,,,,,,,.,,,,,,,,,,.,,,###,,,,,,,,,,.~~',
+          '~~~.,,###,,,,,,,,.~~~~~~~~~~.,,,,,,,,,,,,,,,,.~~',
+          '~~~.,,###,,,,,~~,.~~~~~~~~~~.,,,,,,,~~,,,,,,,.~~',
+          '~~~.c,,,,,,,,,~~,.~~~######~.,,,,,,,~~,,,,,,c.~~',
+          '~~~...............~~~#,,,,#~..................~~',
+          '~~~~~~~~~~~~~~~~~~~~~#,R,,#~~~~~~~~~~~,,~~~~~~~~',
+          '~~~~~~~~~~~~~~~~~~~~~#,,,,#~~~~~~~~~~~,,~~~~~~~~',
+          '~~~~~~~~~~~~~~~~~~~~~#,,,,#~~~~~~~~~~~,,~~~~~~~~',
+          '~~~~~~~~~~~~~~~~~~~~~#,,,,#~~~~~~~~~~~,,~~~~~~~~',
+          '~~~~~~~~~~~~~~~~~~~~~###D##~~~~~~~~~~~,,~~~~~~~~',
+          '~~~~~~~~~~~~~~~~~~~~~~~~,~~~~~~~~~~~~~,,~~~~~~~~',
+          '~~~~~~~~~~~~~~~~~~~~~~~~,~~~~~~~~~~~~~,,~~~~~~~~',
+          '~~~~~~~~~~~~~~~~~~~~~~.......................~~~',
+          '~~~~~~~~~~~~~~~~~~~~~~.,,,,,,,,,,,,,,,,,,,,,.~~~',
+          '~~~.............~~~~~~.,,,,,,,,,,,,,,,,,##,,.~~~',
+          '~~~.,,,,,,,,,,,.~~~~~~.,,,###,,,,,,,,,,,##,,.~~~',
+          '~~~.,,,,,,,,,,,.~~~~~~.,,,###,,,,,,,,,,,##,,.~~~',
+          '~~~.,,##,,,,,,,.,,,,,,.,,,###,,,,,,,,,,,,,,,.~~~',
+          '~~~.,,##S,,,,,,.,,,,,,.,,,,,,,,,,,###,,,,,,,.~~~',
+          '~~~.,,##,,,,,,,.~~~~~~.,,,,,,,,,,,###,,,,,,,.~~~',
+          '~~~.,,,,,,,,,,,.~~~~~~.,,,,,,,~~,,###,,,,,,,.~~~',
+          '~~~.,,,,,,,,,,,.~~~~~~.,,,,,,,~~,,,,,,,,,,,c.~~~',
+          '~~~.............~~~~~~.......................~~~',
+          '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~'
+        ] },
+      name: 'La Fonderie', diff: 'Campagne', hp: 1, dmg: 1, spawn: 1, xp: 1.4, best: ['boutefeu', 'cuirasse', 'cracheur'], bossSprite: 4,
+      boss: { name: 'Le maître des forges', hpMul: 0.11, sp: 30, dmg: 15, slamEvery: 999, volleyEvery: 4.5, volleyN: 8, summonEvery: 9, summonN: 3, summon: 'boutefeu',
+        ph2: { at: 0.5, volleyWaves: 2, summon: 'cuirasse', summonN: 3, name: 'Le maître des forges' } },
+      pal: { base: '#1c1614', blot: [40, 30, 26, 14, 10, 8], crack: 'rgba(0,0,0,.25)', grid: 'rgba(0,0,0,.25)', wall: '#4a3a30', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#0a0606',
+        path: '#3a3430', pathDark: '#2a2420', roof: '#3a3634', roofDark: '#2a2624', roofEdge: '#16120f', tree: '#2e4a24', treeLight: '#4a6a34', rubble: '#5a4a3a', well: '#7a7468',
+        lava: '#e85a10', lavaLight: '#ffb030', lavaDark: '#8a2a08' } },
   ],
   weapons: {
     lame:    { name: 'Grande lame', ult: 'Couperet', alt: { name: 'Onde tranchante', desc: 'Chaque coup lance une onde qui traverse tout (portée 400, 60 dégâts).', dmg: 60, sp: 500, life: 0.8, w: 20 }, dmg: [16,21,26,31,36,80], cd: [1.0,0.92,0.85,0.77,0.7,0.6], range: [75,84,92,101,110,150], arc: 150,
@@ -497,6 +570,9 @@ const CHAR = (id) => CONFIG.chars.find(c => c.id === id) || CONFIG.chars[0];
 const ITEMS = {
   egide: { name: 'Égide fêlée', rare: 'rare', desc: 'Annule un coup toutes les 20 s.', every: 20 },
   aimant: { name: 'Aimant de fer-noir', rare: 'rare', desc: 'Aspire toutes les gemmes de l\'écran toutes les 30 s.', every: 30 },
+  gantelet: { name: 'Gantelet de forge', rare: 'rare', desc: '+2 d\'armure : chaque coup reçu perd 2 dégâts (1 au minimum).', armor: 2 },
+  charbon: { name: 'Charbon ardent', rare: 'rare', desc: 'La brûlure dure deux fois plus longtemps. Sans effet pour l\'instant : la brûlure arrive avec le lot des armes.' },
+  oeil: { name: 'Œil du chasseur', rare: 'legendaire', desc: 'La marque double les dégâts reçus. Sans effet pour l\'instant : la marque arrive avec le lot des armes.' },
   medaille: { name: 'Médaille du lieutenant', rare: 'rare', desc: '+25 % de dégâts contre les élites et les lieutenants.', mul: 1.25 },
 };
 const CAMP = () => CONFIG.levels.map((l, i) => ({ l, i })).filter(o => o.l.camp).sort((a, b) => a.l.camp.num - b.l.camp.num);
@@ -611,7 +687,7 @@ function initCampLevel(opts = {}) {
   if (m.mk.B) { S.boss.x = m.mk.B[0]; S.boss.y = m.mk.B[1]; S.bigP = m.mk.B.slice(); } else { S.boss.x = S.boss.y = -9999; S.bigP = null; }
   S.boss.awake = false;
   S.churches = m.mk.E.map((c, i) => Object.assign({}, c, { hp: (K.church ? K.church.hp : 1), mhp: (K.church ? K.church.hp : 1), hitT: -9, i }));
-  S.lieutTotal = m.mk.L.length; S.chAlertT = -99;
+  S.lieutTotal = m.mk.L.length; S.chAlertT = -99; S.lavaT = 0; S.faille = m.mk.F ? m.mk.F.slice() : null; S.secretShut = !!(K.secretRoom && !SAVE.secrets[K.secret]);
   S.chests = m.mk.c.map(([x, y]) => ({ x, y, k: 'o', open: false })).concat(m.mk.R.map(([x, y]) => { const it = K.items.R; return { x, y, k: 'r', item: it, open: !!SAVE.items[it] }; }));
   S.portalsTotal = m.mk.P.length;
   buildRuntimeMap();
@@ -634,7 +710,7 @@ function grantItem(id, x, y) {
   if (RENDER) FX.booms.push({ x, y, R: 80, t: 0.8, T: 0.8, nova: 1 });
 }
 const LV = () => CONFIG.levels[S.level || 0];
-function bossCfg() { return Object.assign({}, CONFIG.boss, LV().boss); }
+function bossCfg() { const B = LV().boss; return Object.assign({}, CONFIG.boss, B, (S && S.boss && S.boss.ph2 && B.ph2) || {}); }
 
 /* ================= Statistiques du joueur ================= */
 const pl = (id) => (S.passives[id] || 0);
@@ -689,10 +765,11 @@ function nearestEnemy(x, y, maxR) {
 const TILE = 40, RUBBLE_HP = 80;
 let MAP = null;   // carte d'exécution, reconstruite depuis le niveau et S.broken (pas sauvegardée)
 function parseMap(lv) {
-  const rows = lv.camp.map, R = rows.length, C = rows[0].length, t = new Uint8Array(R * C), mk = { P: [], B: null, S: null, c: [], R: [], L: [], E: [] };
+  const rows = lv.camp.map, R = rows.length, C = rows[0].length, t = new Uint8Array(R * C), mk = { P: [], B: null, S: null, c: [], R: [], L: [], E: [], F: null };
   for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) {
     const ch = rows[y][x], i = y * C + x, cx = (x + 0.5) * TILE, cy = (y + 0.5) * TILE;
-    t[i] = ch === '#' ? 2 : ch === 'T' ? 3 : ch === 'D' ? 4 : ch === 'W' ? 5 : ch === 'E' ? 6 : ch === ',' ? 1 : 0;
+    t[i] = ch === '#' ? 2 : ch === 'T' ? 3 : ch === 'D' ? 4 : ch === 'W' ? 5 : ch === 'E' ? 6 : ch === '~' ? 8 : ch === 'X' ? 9 : ch === ',' ? 1 : 0;
+    if (ch === 'F') mk.F = [cx, cy];
     if (ch === 'L') mk.L.push([cx, cy]);
     if (ch === 'P') mk.P.push([cx, cy]); else if (ch === 'B') mk.B = [cx, cy]; else if (ch === 'S') mk.S = [cx, cy];
     else if (ch === 'c') mk.c.push([cx, cy]); else if (ch === 'R') mk.R.push([cx, cy]);
@@ -714,12 +791,16 @@ function buildRuntimeMap() {
     gdist: new Int16Array(n), gfx: new Float32Array(n), gfy: new Float32Array(n), flowT: 0, goalT: 0, goalKey: '', mini: null, miniDirty: true };
   computeField(tileOf(S.player.x, S.player.y), MAP.dist, MAP.fx, MAP.fy);
   MAP.cf = (S.churches || []).map(c => { const src = [], f = { dist: new Int16Array(n), fx: new Float32Array(n), fy: new Float32Array(n) };
-    for (let y = c.y0 - 1; y <= c.y1 + 1; y++) for (let x = c.x0 - 1; x <= c.x1 + 1; x++) if (x >= 0 && y >= 0 && x < m.C && y < m.R && m.t[y * m.C + x] < 2) src.push(y * m.C + x);
+    for (let y = c.y0 - 1; y <= c.y1 + 1; y++) for (let x = c.x0 - 1; x <= c.x1 + 1; x++) if (x >= 0 && y >= 0 && x < m.C && y < m.R && !PB[m.t[y * m.C + x]]) src.push(y * m.C + x);
     computeField(src, f.dist, f.fx, f.fy); return f; });
 }
 const tileOf = (x, y) => { const tx = Math.floor(x / TILE), ty = Math.floor(y / TILE); return (tx < 0 || ty < 0 || tx >= MAP.C || ty >= MAP.R) ? -1 : ty * MAP.C + tx; };
-const blockedT = (i) => i < 0 || MAP.t[i] >= 2;
+// MB : bloque le passage (murs, arbres, décombres…) ; PB : évité par les chemins (en plus : métal en fusion)
+const MB = Uint8Array.from([0, 0, 1, 1, 1, 1, 1, 1, 0, 1]), PB = Uint8Array.from([0, 0, 1, 1, 1, 1, 1, 1, 1, 1]);
+const blockedT = (i) => i < 0 || MB[MAP.t[i]] === 1;
 const blockedAt = (x, y) => MAP ? blockedT(tileOf(x, y)) : false;
+const pathBlockedAt = (x, y) => { if (!MAP) return false; const i = tileOf(x, y); return i < 0 || PB[MAP.t[i]] === 1; };
+const lavaAt = (x, y) => { if (!MAP) return false; const i = tileOf(x, y); return i >= 0 && MAP.t[i] === 8; };
 // pousse un cercle hors des tuiles bloquantes et dans les limites de la carte
 function resolveCircle(o, r) {
   if (!MAP) return;
@@ -727,7 +808,7 @@ function resolveCircle(o, r) {
     const x0 = Math.floor((o.x - r) / TILE), x1 = Math.floor((o.x + r) / TILE), y0 = Math.floor((o.y - r) / TILE), y1 = Math.floor((o.y + r) / TILE);
     for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
       const out = tx < 0 || ty < 0 || tx >= MAP.C || ty >= MAP.R;
-      if (!out && MAP.t[ty * MAP.C + tx] < 2) continue;
+      if (!out && !MB[MAP.t[ty * MAP.C + tx]]) continue;
       const nx = Math.max(tx * TILE, Math.min(o.x, (tx + 1) * TILE)), ny = Math.max(ty * TILE, Math.min(o.y, (ty + 1) * TILE));
       let dx = o.x - nx, dy = o.y - ny, d = Math.hypot(dx, dy);
       if (d >= r) continue;
@@ -746,13 +827,14 @@ const QBUF = new Int32Array(8192);
 function computeField(src, dist, fx, fy) {
   dist.fill(-1); const C = MAP.C, R = MAP.R; let h = 0, tl = 0;
   for (const s0 of (Array.isArray(src) ? src : [src])) if (s0 >= 0 && !blockedT(s0) && dist[s0] < 0) { QBUF[tl++] = s0; dist[s0] = 0; }
+  const T = MAP.t;
   if (!tl) return;
   while (h < tl) {
     const i = QBUF[h++], x = i % C, y = (i / C) | 0;
     for (let k = 0; k < 8; k++) {
       const nx = x + NB[k][0], ny = y + NB[k][1]; if (nx < 0 || ny < 0 || nx >= C || ny >= R) continue;
-      const j = ny * C + nx; if (dist[j] >= 0 || MAP.t[j] >= 2) continue;
-      if (k >= 4 && (MAP.t[y * C + nx] >= 2 || MAP.t[ny * C + x] >= 2)) continue;
+      const j = ny * C + nx; if (dist[j] >= 0 || PB[T[j]]) continue;
+      if (k >= 4 && (PB[T[y * C + nx]] || PB[T[ny * C + x]])) continue;
       dist[j] = dist[i] + 1; QBUF[tl++] = j;
     }
   }
@@ -762,7 +844,7 @@ function computeField(src, dist, fx, fy) {
     for (let k = 0; k < 8; k++) {
       const nx = x + NB[k][0], ny = y + NB[k][1]; if (nx < 0 || ny < 0 || nx >= C || ny >= R) continue;
       const j = ny * C + nx; if (dist[j] < 0 || dist[j] >= best) continue;
-      if (k >= 4 && (MAP.t[y * C + nx] >= 2 || MAP.t[ny * C + x] >= 2)) continue;
+      if (k >= 4 && (MB[T[y * C + nx]] || MB[T[ny * C + x]])) continue;
       best = dist[j]; bx = NB[k][0]; by = NB[k][1];
     }
     const n = Math.hypot(bx, by) || 1; fx[i] = bx / n; fy[i] = by / n;
@@ -782,10 +864,10 @@ function damageRubbleNear(x, y, R, dmg) {
   const x0 = Math.floor((x - R) / TILE), x1 = Math.floor((x + R) / TILE), y0 = Math.floor((y - R) / TILE), y1 = Math.floor((y + R) / TILE);
   for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
     if (tx < 0 || ty < 0 || tx >= MAP.C || ty >= MAP.R) continue;
-    const i = ty * MAP.C + tx; if (MAP.t[i] !== 4) continue;
+    const i = ty * MAP.C + tx; if (MAP.t[i] !== 4 && MAP.t[i] !== 9) continue;
     if (Math.hypot((tx + 0.5) * TILE - x, (ty + 0.5) * TILE - y) > R + TILE * 0.7) continue;
     S.rub[i] = (S.rub[i] ?? RUBBLE_HP) - dmg;
-    if (S.rub[i] <= 0) { MAP.t[i] = 0; S.broken.push(i); MAP.flowT = 0; MAP.goalT = 0; MAP.miniDirty = true; sfx('boom');
+    if (S.rub[i] <= 0) { if (MAP.t[i] === 9) S.secretShut = false; MAP.t[i] = 0; S.broken.push(i); MAP.flowT = 0; MAP.goalT = 0; MAP.miniDirty = true; sfx('boom');
       if (RENDER) { FX.booms.push({ x: (tx + 0.5) * TILE, y: (ty + 0.5) * TILE, R: 30, t: 0.3, T: 0.3 }); for (let k = 0; k < 14; k++) FX.parts.push({ x: (tx + 0.5) * TILE, y: (ty + 0.5) * TILE, vx: (rnd() - .5) * 200, vy: (rnd() - .5) * 200, t: 0.5, c: '#8a8278' }); } }
   }
 }
@@ -797,7 +879,7 @@ function spawnEnemy(kind, x, y) {
   if (S.enemies.length >= CONFIG.spawn.cap && kind !== 'elite') return;
   const d = CONFIG.enemies[kind], f = Math.min(1, S.t / CONFIG.spawn.rampT), L = LV();
   const hp = d.hp * (1 + S.t / CONFIG.hpScale) * L.hp;
-  if (MAP && blockedAt(x, y)) return;
+  if (MAP && pathBlockedAt(x, y)) return;
   const e = { k: kind, x: clampX(x, d.r), y: clampY(y, d.r), hp, mhp: hp, r: d.r, sp: d.sp + (d.sp1 - d.sp) * f, dm: d.dmg * L.dmg, kx: 0, ky: 0, fl: 0, ot: 0, ph: rnd() * 6.28 };
   if (d.charge) { e.ct = rnd() * d.charge.every; e.cs = 0; }
   if (d.ranged || d.summon) e.ft = 1 + rnd() * 2;
@@ -806,7 +888,7 @@ function spawnEnemy(kind, x, y) {
 const clampA = (v, r) => Math.max(r + 4, Math.min(A - r - 4, v));
 const clampX = (v, r) => Math.max(r + 4, Math.min((MAP ? MAP.w : A) - r - 4, v));
 const clampY = (v, r) => Math.max(r + 4, Math.min((MAP ? MAP.h : A) - r - 4, v));
-const bossSolid = () => S.boss.hp > 0 && (!LV().camp || S.boss.awake);
+const bossSolid = () => S.boss.hp > 0 && (!LV().camp || S.boss.awake || LV().camp.objective === 'boss');
 function edgePoint() {
   const h = viewHalf(), p = S.player, m = 40;
   const W = h.w + m, H = h.h + m, per = 4 * (W + H);
@@ -820,18 +902,18 @@ function edgePoint() {
 function campSpawning(dt) {
   const t = S.t, K = LV().camp, bc = bossCfg(), p = S.player;
   let rate = K.flux.rate0 + (K.flux.rate1 - K.flux.rate0) * Math.min(1, t / K.flux.ramp);
-  if (S.phase === 2) rate *= 0.6;
+  if (S.phase === 2 || S.boss.awake) rate *= 0.6;
   S.spawnAcc += rate * dt;
   const best = LV().best || [];
   while (S.spawnAcc >= 1) {
     S.spawnAcc -= 1;
-    for (let k = 0; k < 6; k++) { const [x, y] = edgePoint(); if (x < 20 || y < 20 || x > MAP.w - 20 || y > MAP.h - 20 || blockedAt(x, y)) continue;
+    for (let k = 0; k < 6; k++) { const [x, y] = edgePoint(); if (x < 20 || y < 20 || x > MAP.w - 20 || y > MAP.h - 20 || pathBlockedAt(x, y)) continue;
       const r = rnd(), n0 = S.enemies.length; spawnEnemy(r < K.bestP ? best[(rnd() * best.length) | 0] : r < K.bestP + (t > 60 ? K.bruteP : 0) ? 'brute' : 'imp', x, y);
       if (K.churchP && S.enemies.length > n0 && rnd() < K.churchP) { const e = S.enemies[S.enemies.length - 1], c = nearestChurch(x, y); if (c) e.tg = c.i; }
       break; }
   }
   while (S.elitesDone < K.elites.length && t >= K.elites[S.elitesDone]) {
-    S.elitesDone++; for (let k = 0; k < 8; k++) { const [x, y] = edgePoint(); if (!blockedAt(x, y) && x > 20 && y > 20 && x < MAP.w - 20 && y < MAP.h - 20) { spawnEnemy('elite', x, y); break; } }
+    S.elitesDone++; for (let k = 0; k < 8; k++) { const [x, y] = edgePoint(); if (!pathBlockedAt(x, y) && x > 20 && y > 20 && x < MAP.w - 20 && y < MAP.h - 20) { spawnEnemy('elite', x, y); break; } }
   }
   // passages qui déclenchent une vague
   const row = Math.floor(p.y / TILE), col = Math.floor(p.x / TILE);
@@ -841,6 +923,12 @@ function campSpawning(dt) {
     for (let k = 0; k < tr.n; k++) { const a = k / tr.n * 6.2832, d = 240 + rnd() * 60; spawnEnemy(tr.kind, p.x + Math.cos(a) * d, p.y + Math.sin(a) * d); }
     showAlert('Embuscade !');
   });
+  if (K.objective === 'boss') {
+    // objectif : abattre le boss ; il s'éveille quand le joueur met le pied sur son îlot
+    const R = K.bossRect, tx = Math.floor(p.x / TILE), ty = Math.floor(p.y / TILE);
+    if (!S.boss.awake && tx >= R[0] && ty >= R[1] && tx <= R[2] && ty <= R[3]) { S.boss.awake = true; S.boss.awokeAt = t; S.stats.levelAt240 = S.player.lvl; showAlert(bossCfg().name.toUpperCase() + ' !'); sfx('roar'); }
+    return;
+  }
   if (K.objective === 'lieutenants') {
     // objectif : abattre tous les lieutenants ; défaite si toutes les églises tombent
     if (!S.enemies.some(e => e.k === 'lieutenant' && e.hp > 0)) { S.over = 'win'; S.wonAt = t; sfx('boom'); return; }
@@ -854,6 +942,7 @@ function campSpawning(dt) {
   }
   if (S.phase === 2 && !S.boss.awake && t - S.phaseT > 2.5) { S.boss.awake = true; S.boss.awokeAt = t; S.stats.levelAt240 = S.player.lvl; showAlert(bc.name.toUpperCase() + ' !'); }
 }
+const inSecret = (x, y) => { const r = LV().camp && LV().camp.secretRoom; return !!r && x > r[0] && y > r[1] && x < r[2] && y < r[3]; };
 function nearestChurch(x, y) { let best = null, bd = Infinity; for (const c of (S.churches || [])) if (c.hp > 0) { const d = Math.hypot(c.cx - x, c.cy - y); if (d < bd) { bd = d; best = c; } } return best; }
 const churchName = (c) => { const dx = c.cx - MAP.w / 2, dy = c.cy - MAP.h / 2; return Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'ouest' : 'est') : (dy < 0 ? 'nord' : 'sud'); };
 function hitChurch(c, dmg) {
@@ -919,6 +1008,7 @@ function moveEnemies(dt) {
       }
     }
     if (MAP && d > 70) { const f = flowDir(e, MAP.dist, MAP.fx, MAP.fy); if (f) { mx = f[0]; my = f[1]; } }
+    if (MAP && LV().camp.lava && lavaAt(e.x, e.y) && !D.static) damageEnemy(e, LV().camp.lava.edps * dt);
     if (D.lieut) { // lieutenant : garde son quartier, salves en éventail et renforts
       const Q = D.lieut, hd = Math.hypot(e.x - e.post[0], e.y - e.post[1]);
       if (d > Q.leash || hd > Q.leash * 1.3) { if (hd > 20) { mx = (e.post[0] - e.x) / hd; my = (e.post[1] - e.y) / hd; } else sp = 0; }
@@ -998,10 +1088,17 @@ function damageEnemy(e, dmg, kx, ky) {
     sfx('kill');
   }
 }
-function bossHittable() { return S.boss.awake && S.boss.hp > 0; }
+function bossHittable() { return S.boss.awake && S.boss.hp > 0 && !(S.boss.invU > S.t); }
 function damageBoss(dmg) {
   const b = S.boss; if (!bossHittable()) return;
   b.hp -= dmg; b.fl = 0.06;
+  const P2 = LV().boss.ph2;
+  if (P2 && !b.ph2 && b.hp > 0 && b.hp < b.max * P2.at) { // deuxième phase : 2 s d'invulnérabilité, onde qui repousse, nouvelle attaque
+    b.ph2 = true; b.invU = S.t + 2; b.tVolley = 1.5; b.tSummon = 2; showAlert(LV().boss.name.toUpperCase() + ' S\'ÉNERVE !'); sfx('roar');
+    for (const e of S.enemies) { if (CONFIG.enemies[e.k].static) continue; const ex = e.x - b.x, ey = e.y - b.y, ed = Math.hypot(ex, ey) || 1; if (ed < 320) { e.kx += ex / ed * 520; e.ky += ey / ed * 520; } }
+    if (RENDER) FX.booms.push({ x: b.x, y: b.y, R: 320, t: 0.6, T: 0.6, nova: 1 });
+  }
+  if (b.hp <= 0) { const K = LV().camp; if (K && K.items && K.items.boss) grantItem(K.items.boss, b.x, b.y); }
   if (b.hp <= 0) { b.hp = 0; S.over = 'win'; S.wonAt = S.t; if (RENDER) { for (let i = 0; i < 120; i++) FX.parts.push({ x: b.x, y: b.y, vx: (rnd() - .5) * 500, vy: (rnd() - .5) * 500, t: 0.6 + rnd(), c: rnd() < .5 ? '#ffb21f' : '#ff4a1a' }); } sfx('boom'); }
 }
 
@@ -1187,7 +1284,8 @@ function updateBoss(dt) {
   if (b.fl > 0) b.fl -= dt;
   if (!b.awake || b.hp <= 0) return;
   const dx = p.x - b.x, dy = p.y - b.y, d = Math.hypot(dx, dy) || 1;
-  if (b.slam < 0 && d > C.r + CONFIG.player.r + 4) { b.x += dx / d * C.sp * dt; b.y += dy / d * C.sp * dt; }
+  if (C.keep) { const k = d < C.keep ? -1 : d > C.keep + 90 ? 1 : 0; b.x += dx / d * C.sp * k * dt; b.y += dy / d * C.sp * k * dt; }
+  else if (b.slam < 0 && d > C.r + CONFIG.player.r + 4) { b.x += dx / d * C.sp * dt; b.y += dy / d * C.sp * dt; }
   if (MAP) resolveCircle(b, C.r * 0.7);
   b.x = clampX(b.x, C.r); b.y = clampY(b.y, C.r);
   if (b.slam >= 0) {
@@ -1223,11 +1321,12 @@ function openChest(c) {
   }
   grantItem(c.item, c.x, c.y);
 }
-function hurtPlayer(dmg, ignoreInv, src) {
+function hurtPlayer(dmg, ignoreInv, src, noInv) {
   const p = S.player; if (S.over || S.god) return;
   if (p.inv > 0 && !ignoreInv) return;
-  if (S.egide && S.egideT <= 0) { S.egideT = ITEMS.egide.every; p.inv = 0.3; if (RENDER) FX.booms.push({ x: p.x, y: p.y, R: 30, t: 0.3, T: 0.3, nova: 1 }); return; }
-  p.hp -= dmg; p.dmgTaken += dmg; if (src) { p.dmgBy = p.dmgBy || {}; p.dmgBy[src] = (p.dmgBy[src] || 0) + dmg; } p.inv = CONFIG.player.invuln; HURT_FLASH = 0.25; sfx('hurt');
+  if (S.egide && S.egideT <= 0 && !noInv) { S.egideT = ITEMS.egide.every; p.inv = 0.3; if (RENDER) FX.booms.push({ x: p.x, y: p.y, R: 30, t: 0.3, T: 0.3, nova: 1 }); return; }
+  const arm = S.items && S.items.includes('gantelet') ? ITEMS.gantelet.armor : 0; if (arm) dmg = Math.max(1, dmg - arm);
+  p.hp -= dmg; p.dmgTaken += dmg; if (src) { p.dmgBy = p.dmgBy || {}; p.dmgBy[src] = (p.dmgBy[src] || 0) + dmg; } if (!noInv) p.inv = CONFIG.player.invuln; HURT_FLASH = 0.25; sfx('hurt');
   if (p.hp <= 0) { p.hp = 0; S.over = 'lose'; }
 }
 function updatePlayer(dt, ix, iy) {
@@ -1243,6 +1342,13 @@ function updatePlayer(dt, ix, iy) {
   if (S.egide && S.egideT > 0) S.egideT -= dt;
   if (S.items && S.items.includes('aimant')) { S.aimT -= dt; if (S.aimT <= 0) { S.aimT = ITEMS.aimant.every; let n = 0; for (const g of S.gems) if (Math.abs(g.x - p.x) < 260 && Math.abs(g.y - p.y) < 480) { g.m = 1; n++; } if (RENDER && n) FX.booms.push({ x: p.x, y: p.y, R: 120, t: 0.5, T: 0.5, nova: 1 }); } }
   if (S.chests) for (const c of S.chests) if (!c.open && Math.hypot(c.x - p.x, c.y - p.y) < 26) openChest(c);
+  const KL = LV().camp && LV().camp.lava;
+  if (KL && lavaAt(p.x, p.y)) { S.lavaT -= dt; if (S.lavaT <= 0) { S.lavaT = KL.every; hurtPlayer(KL.dmg, true, 'métal en fusion', true); } } else S.lavaT = 0;
+  if (S.faille && Math.hypot(S.faille[0] - p.x, S.faille[1] - p.y) < 30) {
+    const id = LV().camp.secret; S.faille = null;
+    if (!SAVE.secrets[id]) { SAVE.secrets[id] = 1; writeSave(); }
+    showAlert('La Faille ! Jouable depuis l\'écran Campagne.'); sfx('roar'); if (RENDER) FX.booms.push({ x: p.x, y: p.y, R: 90, t: 0.7, T: 0.7, nova: 1 });
+  }
   if (bossSolid()) { const bx = p.x - b.x, by = p.y - b.y, bd = Math.hypot(bx, by) || 1, br = BR + CONFIG.player.r; if (bd < br) { p.x = b.x + bx / bd * br; p.y = b.y + by / bd * br; } }
   if (p.inv > 0) p.inv -= dt;
   p.hp = Math.min(st.maxhp, p.hp + st.regen * dt);
@@ -1250,7 +1356,7 @@ function updatePlayer(dt, ix, iy) {
   if (p.inv <= 0) {
     let worst = 0, src = '';
     query(p.x, p.y, CONFIG.player.r, (e) => { const dm = e.dm ?? CONFIG.enemies[e.k].dmg; if (dm > worst) { worst = dm; src = e.k; } });
-    const bd = CONFIG.boss.dmg * LV().dmg;
+    const bd = bossCfg().dmg * LV().dmg;
     if (bossHittable() && Math.hypot(b.x - p.x, b.y - p.y) < BR + CONFIG.player.r + 2 && bd > worst) { worst = bd; src = 'boss'; }
     if (worst) hurtPlayer(worst, false, src);
   }
@@ -1339,12 +1445,12 @@ function botInputMap() {
     return s; };
   const d0 = danger(p.x, p.y); let best = null, bs = -1e9;
   for (const [dx, dy] of BOTDIRS) {
-    let ok = true; for (const k of [14, 28, 42]) if (blockedAt(p.x + dx * k, p.y + dy * k)) { ok = false; break; } if (!ok) continue;
-    const x = p.x + dx * 42, y = p.y + dy * 42; let sc = -danger(x, y) * 40;
+    let ok = true; const onLava = lavaAt(p.x, p.y); for (const k of [14, 28, 42]) if (onLava ? blockedAt(p.x + dx * k, p.y + dy * k) : pathBlockedAt(p.x + dx * k, p.y + dy * k)) { ok = false; break; } if (!ok) continue;
+    const x = p.x + dx * 42, y = p.y + dy * 42; let sc = -danger(x, y) * 40 + (onLava && !lavaAt(x, y) ? 1.5 : 0);
     if (f && tgd > 120) sc += (dx * f[0] + dy * f[1]) * BOTOBJ * (d0 > 0.15 ? 0.3 : 1);
     if (g) { const gl = Math.sqrt(gd) || 1; sc += ((g.x - p.x) * dx + (g.y - p.y) * dy) / gl * 0.5; }
     // garder un peu de place autour de soi (éviter les culs-de-sac)
-    let free = 0; for (const [ex, ey] of BOTDIRS) if (!blockedAt(x + ex * 50, y + ey * 50)) free++; sc += free * 0.03;
+    let free = 0; for (const [ex, ey] of BOTDIRS) if (!pathBlockedAt(x + ex * 50, y + ey * 50)) free++; sc += free * 0.03;
     if (sc > bs) { bs = sc; best = [dx, dy]; }
   }
   if (!best) return [0, 0];
@@ -1425,7 +1531,7 @@ function blankSave() {
     prog: { kills: 0, bestTime: 0, wins: [0, 0, 0, 0], bestWin: [0, 0, 0, 0], ults: 0 },
     chars: { veilleur: { lvl: 1, xp: 0, pts: {} } }, unlocked: ['veilleur'], last: null, run: null,
     quests: { done: [], prog: {}, board: [], active: null },
-    items: {}, camp: null, campDone: [] };
+    items: {}, camp: null, campDone: [], secrets: {} };
 }
 // v1 → v2 : records conservés, la partie en cours devient une partie du Veilleur sur La Brèche
 function migrate(s) {
@@ -1554,7 +1660,8 @@ function finishRun() {
   r.runs++; r.bestTime = Math.max(r.bestTime, t); r.bestKills = Math.max(r.bestKills, S.player.kills);
   if (win) { r.wins++; r.bestWin = r.bestWin ? Math.min(r.bestWin, t) : t; }
   P.kills += S.player.kills; P.bestTime = Math.max(P.bestTime, t); if (S.ult) P.ults++;
-  if (win && !LV().camp) { P.wins[S.level]++; P.bestWin[S.level] = P.bestWin[S.level] ? Math.min(P.bestWin[S.level], t) : t; }
+  if (win && S.hidden === 'faille') grantItem('oeil', S.player.x, S.player.y);
+  if (win && !LV().camp && !S.hidden) { P.wins[S.level]++; P.bestWin[S.level] = P.bestWin[S.level] ? Math.min(P.bestWin[S.level], t) : t; }
   let campNext = false;
   if (LV().camp && win) { const n = LV().camp.num; if (!SAVE.campDone.includes(n)) SAVE.campDone.push(n); if (S.campRun && SAVE.camp) { SAVE.camp.lvl = n + 1; campNext = true; } }
   const c = SAVE.chars[S.char] || (SAVE.chars[S.char] = { lvl: 1, xp: 0, pts: {} });
@@ -1675,6 +1782,17 @@ const BOSS_DRAW = [
     g.strokeStyle = edge; g.lineWidth = 2; g.beginPath(); g.moveTo(0, -34); g.lineTo(0, 34); g.moveTo(-20, 0); g.lineTo(20, 0); g.stroke();
     g.fillStyle = f ? '#fff' : '#ffffff'; g.beginPath(); g.arc(0, 0, 6, 0, 7); g.fill();
   },
+  (dorm) => (g, f) => {   // Le maître des forges : mage noir, capuche, mains de braise
+    const robe = f ? '#fff' : dorm ? '#2a2430' : '#16101c', trim = f ? '#eee' : dorm ? '#5a4a3a' : '#c8902a', glow = f ? '#fff' : dorm ? '#6a3a14' : '#ff7a1a';
+    g.fillStyle = 'rgba(0,0,0,.45)'; g.beginPath(); g.ellipse(0, 30, 56, 22, 0, 0, 7); g.fill();
+    g.fillStyle = robe; g.beginPath(); g.moveTo(-50, 40); g.quadraticCurveTo(-40, -10, -22, -34); g.lineTo(22, -34); g.quadraticCurveTo(40, -10, 50, 40); g.closePath(); g.fill();
+    g.strokeStyle = trim; g.lineWidth = 3; g.beginPath(); g.moveTo(-50, 40); g.lineTo(50, 40); g.moveTo(0, -20); g.lineTo(0, 40); g.stroke();
+    g.fillStyle = robe; g.beginPath(); g.moveTo(-26, -24); g.quadraticCurveTo(0, -70, 26, -24); g.quadraticCurveTo(0, -14, -26, -24); g.fill();   // capuche
+    g.fillStyle = f ? '#ccc' : '#050308'; g.beginPath(); g.ellipse(0, -30, 14, 11, 0, 0, 7); g.fill();
+    g.fillStyle = glow; g.beginPath(); g.ellipse(-5, -31, 2.6, 1.6, 0, 0, 7); g.ellipse(5, -31, 2.6, 1.6, 0, 0, 7); g.fill();
+    for (const sx of [-1, 1]) { const gr = g.createRadialGradient(sx * 46, 6, 1, sx * 46, 6, 16); gr.addColorStop(0, glow); gr.addColorStop(1, 'rgba(255,90,10,0)'); g.fillStyle = gr; g.beginPath(); g.arc(sx * 46, 6, 16, 0, 7); g.fill();
+      g.fillStyle = robe; g.beginPath(); g.ellipse(sx * 40, 4, 10, 16, sx * 0.4, 0, 7); g.fill(); }
+  }
 ];
 function buildSprites() {
   sprite('imp', 9, (g, f) => {
@@ -1788,37 +1906,60 @@ function buildSprites() {
 function objTarget() {
   const b = S.boss, p = S.player;
   if (!LV().camp) return b.hp > 0 ? { x: b.x, y: b.y, hot: b.awake } : null;
+  if (LV().camp.objective === 'boss') return b.hp > 0 ? { x: b.x, y: b.y, hot: b.awake } : null;
   if (LV().camp.objective === 'lieutenants') { let best = null, bd = Infinity; for (const e of S.enemies) if (e.k === 'lieutenant' && e.hp > 0) { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; best = e; } } return best ? { x: best.x, y: best.y, hot: true } : null; }
   if (S.phase === 1) { let best = null, bd = Infinity; for (const e of S.enemies) if (e.k === 'portail' && e.hp > 0) { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; best = e; } } return best ? { x: best.x, y: best.y, hot: true } : null; }
   return b.hp > 0 ? { x: b.x, y: b.y, hot: true } : null;
 }
 function objText() {
   if (!LV().camp) return '';
+  if (LV().camp.objective === 'boss') return S.boss.awake ? 'Abats le maître des forges' : 'Rejoins l\'îlot du maître des forges';
   if (LV().camp.objective === 'lieutenants') { const n = S.enemies.filter(e => e.k === 'lieutenant' && e.hp > 0).length, c = S.churches.filter(o => o.hp > 0).length; return `Lieutenants ${n}/${S.lieutTotal} · Églises ${c}/${S.churches.length}`; }
   if (S.phase === 1) { const n = S.enemies.filter(e => e.k === 'portail' && e.hp > 0).length; return `Portails à détruire : ${n} / ${S.portalsTotal}`; }
   return S.boss.awake ? `Abats ${bossCfg().name.replace(/^Le /, 'le ')}` : 'Le grand portail s\'ouvre…';
 }
 function drawCampMap(vx0, vy0, vx1, vy1, pal) {
   const C = MAP.C, t = MAP.t, tx0 = Math.max(0, Math.floor(vx0 / TILE)), tx1 = Math.min(C - 1, Math.floor(vx1 / TILE)), ty0 = Math.max(0, Math.floor(vy0 / TILE)), ty1 = Math.min(MAP.R - 1, Math.floor(vy1 / TILE));
-  const at = (x, y) => (x < 0 || y < 0 || x >= C || y >= MAP.R) ? 3 : t[y * C + x];
+  const at = (x, y) => (x < 0 || y < 0 || x >= C || y >= MAP.R) ? 3 : (S.secretShut && inSecret(x, y)) ? -2 : t[y * C + x];
   // chemins
   ctx.fillStyle = pal.path;
   for (let y = ty0; y <= ty1; y++) for (let x = tx0; x <= tx1; x++) if (t[y * C + x] === 1) ctx.fillRect(x * TILE - 0.5, y * TILE - 0.5, TILE + 1, TILE + 1);
   ctx.fillStyle = pal.pathDark;
   for (let y = ty0; y <= ty1; y++) for (let x = tx0; x <= tx1; x++) if (t[y * C + x] === 1) { const h = (x * 7 + y * 13) % 5; ctx.fillRect(x * TILE + 6 + h * 4, y * TILE + 8 + h * 3, 5, 3); ctx.fillRect(x * TILE + 24 - h, y * TILE + 26 - h * 2, 4, 3); }
+  // métal en fusion : nappe animée, bords sombres
+  if (pal.lava) {
+    const ph = S.t * 1.6;
+    for (let y = ty0; y <= ty1; y++) for (let x = tx0; x <= tx1; x++) if (t[y * C + x] === 8) {
+      const X = x * TILE, Y = y * TILE;
+      ctx.fillStyle = pal.lava; ctx.fillRect(X - 0.5, Y - 0.5, TILE + 1, TILE + 1);
+      const a = 0.3 + 0.3 * Math.sin(ph + x * 0.9 + y * 1.3), h = (x * 7 + y * 13) % 9;
+      ctx.fillStyle = `rgba(255,200,70,${a})`; ctx.beginPath(); ctx.ellipse(X + 8 + h * 3, Y + 10 + (h * 5) % 20, 9, 4, 0.3, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(120,30,6,.35)'; ctx.beginPath(); ctx.ellipse(X + 30 - h * 2, Y + 30 - (h * 3) % 14, 7, 3, -0.2, 0, 7); ctx.fill();
+      ctx.fillStyle = pal.lavaDark;   // croûte au bord des îlots
+      if (at(x, y - 1) !== 8) ctx.fillRect(X, Y, TILE, 6); if (at(x, y + 1) !== 8) ctx.fillRect(X, Y + TILE - 3, TILE, 3);
+      if (at(x - 1, y) !== 8) ctx.fillRect(X, Y, 3, TILE); if (at(x + 1, y) !== 8) ctx.fillRect(X + TILE - 3, Y, 3, TILE);
+    }
+  }
   // ombres portées des maisons, puis toits
   ctx.fillStyle = 'rgba(0,0,0,.28)';
-  for (let y = ty0; y <= ty1; y++) for (let x = tx0; x <= tx1; x++) if (t[y * C + x] === 2 && at(x, y + 1) !== 2) ctx.fillRect(x * TILE + 4, (y + 1) * TILE, TILE, 10);
+  for (let y = ty0; y <= ty1; y++) for (let x = tx0; x <= tx1; x++) if ((t[y * C + x] === 2 || t[y * C + x] === 9) && at(x, y + 1) !== 2 && at(x, y + 1) !== 9) ctx.fillRect(x * TILE + 4, (y + 1) * TILE, TILE, 10);
   for (let y = ty0; y <= ty1; y++) for (let x = tx0; x <= tx1; x++) {
-    const c = t[y * C + x], X = x * TILE, Y = y * TILE;
-    if (c === 2) {
+    let c = t[y * C + x]; const X = x * TILE, Y = y * TILE;
+    if (S.secretShut && c < 2 && inSecret(x, y)) c = 2;
+    if (c === 2 || c === 9) {
       ctx.fillStyle = pal.roof; ctx.fillRect(X - 0.5, Y - 0.5, TILE + 1, TILE + 1);
       ctx.fillStyle = pal.roofDark; for (let k = 6; k < TILE; k += 10) ctx.fillRect(X, Y + k, TILE, 2);
       ctx.fillStyle = pal.roofEdge;
-      if (at(x, y - 1) !== 2) ctx.fillRect(X, Y, TILE, 4);
-      if (at(x, y + 1) !== 2) ctx.fillRect(X, Y + TILE - 6, TILE, 6);
-      if (at(x - 1, y) !== 2) ctx.fillRect(X, Y, 4, TILE);
-      if (at(x + 1, y) !== 2) ctx.fillRect(X + TILE - 4, Y, 4, TILE);
+      const W2 = (v) => v === 2 || v === 9 || v === -2;
+      if (!W2(at(x, y - 1))) ctx.fillRect(X, Y, TILE, 4);
+      if (!W2(at(x, y + 1))) ctx.fillRect(X, Y + TILE - 6, TILE, 6);
+      if (!W2(at(x - 1, y))) ctx.fillRect(X, Y, 4, TILE);
+      if (!W2(at(x + 1, y))) ctx.fillRect(X + TILE - 4, Y, 4, TILE);
+      if (c === 9) { // mur fissuré : fêlures discrètes, plus marquées quand on le frappe
+        const hp = (S.rub[y * C + x] ?? RUBBLE_HP) / RUBBLE_HP;
+        ctx.strokeStyle = hp < 1 ? '#e8c090' : 'rgba(0,0,0,.55)'; ctx.lineWidth = hp < 1 ? 2 : 1.4;
+        ctx.beginPath(); ctx.moveTo(X + 6, Y + 8); ctx.lineTo(X + 16, Y + 18); ctx.lineTo(X + 12, Y + 30); ctx.moveTo(X + 16, Y + 18); ctx.lineTo(X + 30, Y + 22); ctx.lineTo(X + 34, Y + 34); ctx.stroke();
+      }
     } else if (c === 3) {
       ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(X + 22, Y + 28, 18, 10, 0, 0, 7); ctx.fill();
       ctx.fillStyle = pal.tree; ctx.beginPath(); ctx.arc(X + 20, Y + 18, 19, 0, 7); ctx.fill();
@@ -1834,6 +1975,10 @@ function drawCampMap(vx0, vy0, vx1, vy1, pal) {
       ctx.strokeStyle = '#4a3a2a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(X + 4, Y + 4); ctx.lineTo(X + 36, Y + 4); ctx.stroke();
     }
   }
+  // la faille (visible une fois le mur fissuré cassé)
+  if (S.faille && !S.secretShut) { const [fx, fy] = S.faille;
+    ctx.fillStyle = `rgba(150,60,220,${0.25 + 0.15 * Math.sin(S.t * 3)})`; ctx.beginPath(); ctx.ellipse(fx, fy, 26, 18, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#050208'; ctx.beginPath(); ctx.moveTo(fx - 4, fy - 18); ctx.lineTo(fx + 5, fy - 6); ctx.lineTo(fx - 2, fy + 2); ctx.lineTo(fx + 4, fy + 18); ctx.lineTo(fx - 6, fy + 4); ctx.lineTo(fx + 1, fy - 5); ctx.closePath(); ctx.fill(); }
   // églises
   for (const c of (S.churches || [])) {
     const X0 = c.x0 * TILE, Y0 = c.y0 * TILE, X1 = (c.x1 + 1) * TILE, Y1 = (c.y1 + 1) * TILE, w = X1 - X0, h = Y1 - Y0;
@@ -1892,7 +2037,7 @@ function drawMini() {
   if (MAP.miniDirty || !MAP.mini) {
     const m = MAP.mini = MAP.mini || document.createElement('canvas'); m.width = MAP.C; m.height = MAP.R; const g = m.getContext('2d');
     const im = g.createImageData(MAP.C, MAP.R);
-    for (let i = 0; i < MAP.C * MAP.R; i++) { const c = MAP.t[i], o = i * 4, col = c >= 2 ? (c === 3 ? [20, 50, 20] : c === 4 ? [110, 100, 90] : c === 6 ? [200, 190, 160] : [120, 70, 50]) : c === 1 ? [90, 76, 52] : [36, 46, 28]; im.data[o] = col[0]; im.data[o + 1] = col[1]; im.data[o + 2] = col[2]; im.data[o + 3] = 230; }
+    for (let i = 0; i < MAP.C * MAP.R; i++) { const c = (S.secretShut && inSecret(i % MAP.C, (i / MAP.C) | 0)) ? 2 : MAP.t[i], o = i * 4, col = c === 8 ? [150, 50, 10] : c >= 2 ? (c === 3 ? [20, 50, 20] : c === 4 ? [110, 100, 90] : c === 6 ? [200, 190, 160] : [120, 70, 50]) : c === 1 ? [90, 76, 52] : [36, 46, 28]; im.data[o] = col[0]; im.data[o + 1] = col[1]; im.data[o + 2] = col[2]; im.data[o + 3] = 230; }
     g.putImageData(im, 0, 0); MAP.miniDirty = false;
   }
   const g = cvm.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingEnabled = false;
@@ -1901,7 +2046,7 @@ function drawMini() {
   for (const c of (S.churches || [])) { g.fillStyle = c.hp <= 0 ? '#3a2a24' : (S.t - c.hitT < 1 && Math.floor(S.t * 4) % 2) ? '#ff3a2a' : '#f0e6c8'; g.fillRect(c.x0 * sc, c.y0 * sc, (c.x1 - c.x0 + 1) * sc, (c.y1 - c.y0 + 1) * sc); }
   for (const e of S.enemies) if (e.k === 'portail') dot(e.x, e.y, 2.6, '#ff3a2a'); else if (e.k === 'elite') dot(e.x, e.y, 2, '#c880ff'); else if (e.k === 'lieutenant') dot(e.x, e.y, 3, '#ffb21f');
   for (const c of S.chests) if (c.k === 'r' && c.seen && !c.open) dot(c.x, c.y, 2.2, '#7ac0ff');
-  if (S.phase === 2 && S.boss.hp > 0) dot(S.boss.x, S.boss.y, 3.4, '#ffb21f');
+  if ((S.phase === 2 || LV().camp.objective === 'boss') && S.boss.hp > 0) dot(S.boss.x, S.boss.y, 3.4, '#ffb21f');
   dot(S.player.x, S.player.y, 2.4, '#ffffff');
   g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1; g.strokeRect(0.5, 0.5, W - 1, H - 1);
 }
@@ -2098,7 +2243,7 @@ function titleScreen() {
   soundLabel();
 }
 function charsScreen() {
-  show('sChars'); document.querySelector('#sChars h2').textContent = CHAR_MODE === 'camp' ? 'Qui mène la campagne ?' : 'Personnages';
+  show('sChars'); document.querySelector('#sChars h2').textContent = CHAR_MODE === 'camp' ? 'Qui mène la campagne ?' : CHAR_MODE === 'faille' ? 'Qui entre dans la Faille ?' : 'Personnages';
   $('charList').innerHTML = CONFIG.chars.map(c => {
     const w = CONFIG.weapons[c.weapon].name;
     if (!SAVE.unlocked.includes(c.id)) {
@@ -2134,7 +2279,7 @@ function charDetail(id) {
   $('cdName').textContent = c.name;
   const its = Object.entries(SAVE.items).filter(([k, o]) => o.owner === id).map(([k]) => ITEMS[k].name);
   $('cdInfo').innerHTML = `<span>Niveau</span><b>${s.lvl} / ${CONFIG.meta.maxLvl}</b><span>Arme de départ</span><b>${CONFIG.weapons[c.weapon].name}</b><span>Trait</span><b>${c.traitTxt}</b><span>Objets</span><b>${its.length ? its.join(', ') : '—'} (${its.length}/3)</b>`;
-  document.querySelector('#sCharD [data-act=toMaps]').textContent = CHAR_MODE === 'camp' ? 'Commencer la campagne' : 'Choisir ce personnage';
+  document.querySelector('#sCharD [data-act=toMaps]').textContent = CHAR_MODE === 'camp' ? 'Commencer la campagne' : CHAR_MODE === 'faille' ? 'Entrer dans la Faille' : 'Choisir ce personnage';
   $('cdItemsBtn').textContent = `Objets (${its.length} / 3)`;
   const need = CONFIG.meta.xpNext(s.lvl);
   $('cdXp').style.width = (maxed ? 100 : s.xp / need * 100) + '%';
@@ -2183,11 +2328,12 @@ function mapsScreen() {
   }).join('') + (SAVE.campDone.length ? '<div class="jhead">Campagne, mode libre</div>' + SAVE.campDone.slice().sort((a, b) => a - b).map(n => { const i = campIdx(n), l = CONFIG.levels[i]; return i < 0 ? '' : `<button class="card" data-map="${i}"><span class="t">${n}. ${l.name}</span><span class="diff d0">${l.camp.type}</span><div class="d">${l.camp.chapter}</div></button>`; }).join('') : '');
 }
 function startRun(level, charId, opts = {}) {
-  if (!CONFIG.levels[level].camp) SAVE.last = { char: charId, level };
+  if (!CONFIG.levels[level].camp && !opts.hidden) SAVE.last = { char: charId, level };
   SAVE.run = null; writeSave();
   const wpool = Object.keys(CONFIG.weapons).filter(weaponOK); if (!wpool.includes(CHAR(charId).weapon)) wpool.push(CHAR(charId).weapon);
-  S = newState(null, { level, char: charId, pts: SAVE.chars[charId].pts, wpool, alts: Object.keys(CONFIG.weapons).filter(altOK), bonus: qBonus(), quest: CONFIG.levels[level].camp ? null : SAVE.quests.active });
-  initCampLevel(opts);
+  S = newState(null, { level, char: charId, pts: SAVE.chars[charId].pts, wpool, alts: Object.keys(CONFIG.weapons).filter(altOK), bonus: qBonus(), quest: (CONFIG.levels[level].camp || opts.hidden) ? null : SAVE.quests.active });
+  initCampLevel(opts); S.hidden = opts.hidden || null;
+  { S.items = Object.keys(SAVE.items).filter(k => ITEMS[k] && SAVE.items[k].owner === S.char); S.egide = S.items.includes('egide'); S.aimT = ITEMS.aimant.every; }
   questTick = 0; hudTick = 0;
   $('bossname').textContent = CONFIG.levels[level].boss.name;
   setMode('play');
@@ -2218,6 +2364,7 @@ function pauseInfo() { $('inv2').innerHTML = invHtml(); $('pauseWho').textConten
 function endRun() {
   const sum = finishRun(), win = S.over === 'win', K = LV().camp;
   if (K && win && S.campRun && K.cine && K.cine.after) { playCine(K.cine.after, () => showOver(sum)); return; }
+  if (win && S.hidden === 'faille') { playCine('faille_out', () => showOver(sum)); return; }
   showOver(sum);
 }
 function showOver(sum) {
@@ -2248,20 +2395,22 @@ document.addEventListener('click', async (e) => {
   else if (a === 'again') {
     const K = LV().camp;
     if (K && S.campRun) { if (S.over === 'win') { const n = campIdx(K.num + 1); if (n >= 0) startRun(n, SAVE.camp.char, { campaign: true }); } else startRun(S.level, S.char, { campaign: true }); }
-    else startRun(S.level, S.char);
+    else startRun(S.level, S.char, S.hidden ? { hidden: S.hidden } : {});
   }
   else if (a === 'camp') campScreen();
+  else if (a === 'hiddenFaille') { CHAR_MODE = 'faille'; charsScreen(); }
   else if (a === 'charsBack') charsScreen();
   else if (a === 'items') itemsScreen();
   else if (a === 'itemsBack') charDetail(SEL_CHAR);
-  else if (a === 'charsRet') { if (CHAR_MODE === 'camp') { CHAR_MODE = null; campScreen(); } else titleScreen(); }
+  else if (a === 'charsRet') { if (CHAR_MODE === 'camp' || CHAR_MODE === 'faille') { CHAR_MODE = null; campScreen(); } else titleScreen(); }
   else if (a === 'campNew') { CHAR_MODE = 'camp'; charsScreen(); }
   else if (a === 'campGo') { const n = campIdx(SAVE.camp.lvl); if (n >= 0) startRun(n, SAVE.camp.char, { campaign: true }); }
   else if (a === 'campQuit') { if (b.dataset.sure) { SAVE.camp = null; writeSave(); campScreen(); } else { b.dataset.sure = '1'; b.textContent = 'Confirmer : abandonner la campagne'; } }
   else if (a === 'cineSkip') { if (CINE) cineEnd(); }
   else if (a === 'toCharCur') { const id = S.char; titleScreen(); charDetail(id); }
   else if (a === 'toMaps') {
-    if (CHAR_MODE === 'camp') { CHAR_MODE = null; SAVE.camp = { char: SEL_CHAR, lvl: 1 }; writeSave(); const n = campIdx(1); playCine(CONFIG.levels[n].camp.cine.before, () => startRun(n, SEL_CHAR, { campaign: true })); }
+    if (CHAR_MODE === 'faille') { CHAR_MODE = null; const n = CONFIG.levels.findIndex(l => l.id === 'faille'); playCine('faille_in', () => startRun(n, SEL_CHAR, { hidden: 'faille' })); }
+    else if (CHAR_MODE === 'camp') { CHAR_MODE = null; SAVE.camp = { char: SEL_CHAR, lvl: 1 }; writeSave(); const n = campIdx(1); playCine(CONFIG.levels[n].camp.cine.before, () => startRun(n, SEL_CHAR, { campaign: true })); }
     else mapsScreen();
   }
   else if (a === 'backChar') charDetail(SEL_CHAR);
@@ -2365,6 +2514,38 @@ const CINES = {
     { d(g) { CG.sky(g, '#3a2a3a', '#b0704a'); CG.hills(g, '#2a2418', 420, 4); [[90, 420, 260], [230, 425, 200], [380, 420, 300], [520, 424, 180]].forEach(([x, y, h]) => { CG.smoke(g, x, y, h); CG.fire(g, x, y, 0.6); }); CG.hunter(g, 300, 520, 0.6); },
       txt: 'Au loin, d\'autres villes brûlent. Le chasseur soupire et resserre ses sangles.' },
   ],
+  after3: [
+    { d(g) { CG.sky(g, '#1a0c08', '#4a1a0a'); g.fillStyle = '#2a201a'; g.fillRect(0, 440, 600, 160);
+        g.fillStyle = '#16101c'; g.beginPath(); g.ellipse(300, 470, 150, 36, 0, 0, 7); g.fill();        // robe à terre
+        g.beginPath(); g.moveTo(130, 450); g.quadraticCurveTo(160, 380, 200, 400); g.quadraticCurveTo(190, 450, 130, 450); g.fill();   // capuche à côté
+        g.fillStyle = '#d8c0a0'; g.beginPath(); g.arc(420, 450, 22, 0, 7); g.fill();                      // tête
+        g.fillStyle = '#e8e0d0'; g.fillRect(250, 300, 130, 70); g.fillStyle = '#c8902a'; g.fillRect(250, 300, 130, 12);
+        g.strokeStyle = '#c8902a'; g.lineWidth = 3; g.beginPath(); g.moveTo(315, 370); g.lineTo(315, 440); g.stroke();
+        g.fillStyle = '#1a1410'; g.font = 'bold 20px sans-serif'; g.textAlign = 'center'; g.fillText('MAGE NOIR', 315, 338); g.fillText('N° 1', 315, 362); g.textAlign = 'left'; },
+      txt: 'Le maître des forges tombe. Sous la capuche, un mage noir. Avec un badge : « Mage noir n° 1 ».' },
+    { d(g) { CG.sky(g, '#3a2e24', '#2a2018'); g.fillStyle = '#6a5a44'; g.fillRect(60, 60, 480, 480); g.fillStyle = '#e8dcc0'; g.fillRect(80, 80, 440, 440);
+        const box = (x, y) => { g.fillStyle = '#16101c'; g.beginPath(); g.moveTo(x - 14, y + 22); g.quadraticCurveTo(x, y - 24, x + 14, y + 22); g.fill(); };
+        g.strokeStyle = '#3a3028'; g.lineWidth = 2; box(300, 130); g.beginPath(); g.moveTo(300, 156); g.lineTo(300, 180); g.moveTo(150, 180); g.lineTo(450, 180); g.stroke();
+        for (let k = 0; k < 5; k++) { const x = 150 + k * 75; box(x, 210); g.beginPath(); g.moveTo(x, 180); g.lineTo(x, 196); g.moveTo(x, 236); g.lineTo(x, 270); g.stroke(); for (let j = 0; j < 4; j++) box(x, 300 + j * 55); }
+        g.fillStyle = '#a03020'; g.beginPath(); g.arc(150, 228, 26, 0, 7); g.lineWidth = 5; g.strokeStyle = '#a03020'; g.stroke(); },
+      txt: 'Les légions démoniaques sont dirigées par des mages noirs. Ils ont un organigramme. Il est long.' },
+  ],
+  faille_in: [
+    { d(g) { CG.sky(g, '#1a1418', '#0c0a0c'); g.fillStyle = '#3a3438'; g.fillRect(100, 40, 400, 520);
+        g.strokeStyle = '#1a161a'; g.lineWidth = 3; for (let y = 80; y < 560; y += 60) { g.beginPath(); g.moveTo(100, y); g.lineTo(500, y); g.stroke(); }
+        const gr = g.createRadialGradient(300, 300, 4, 300, 300, 140); gr.addColorStop(0, 'rgba(160,60,230,.5)'); gr.addColorStop(1, 'rgba(160,60,230,0)'); g.fillStyle = gr; g.fillRect(0, 0, 600, 600);
+        g.fillStyle = '#030104'; g.beginPath(); g.moveTo(290, 120); g.lineTo(325, 220); g.lineTo(300, 290); g.lineTo(335, 400); g.lineTo(295, 480); g.lineTo(270, 380); g.lineTo(298, 300); g.lineTo(268, 210); g.closePath(); g.fill(); },
+      txt: 'Derrière le mur fissuré, une faille. Même les démons l\'évitent. Ce n\'est jamais bon signe.' },
+  ],
+  faille_out: [
+    { d(g) { CG.sky(g, '#120c16', '#0a060c'); g.fillStyle = '#5a3a20'; g.fillRect(180, 330, 240, 130); g.fillStyle = '#3a2410'; g.fillRect(180, 330, 240, 18);
+        g.fillStyle = '#6a4a2a'; g.save(); g.translate(180, 330); g.rotate(-0.5); g.fillRect(0, -110, 240, 110); g.restore();
+        g.fillStyle = '#c8a050'; g.fillRect(286, 360, 28, 20);
+        g.fillStyle = '#f4efe4'; g.beginPath(); g.ellipse(300, 318, 46, 30, 0, 0, 7); g.fill();
+        g.fillStyle = '#6a2a9a'; g.beginPath(); g.arc(300, 318, 20, 0, 7); g.fill(); g.fillStyle = '#050308'; g.beginPath(); g.arc(304, 318, 9, 0, 7); g.fill();
+        g.fillStyle = '#fff'; g.beginPath(); g.arc(296, 312, 4, 0, 7); g.fill(); },
+      txt: 'Au fond de la Faille, un coffre. Dedans, un œil. Il vous regarde. On s\'habitue.' },
+  ],
   after2: [
     { d(g) { CG.room(g); CG.chair(g, 300, 400); CG.imp(g, 300, 380, 1.1, -1); CG.rope(g, 300, 428); },
       txt: 'Le chasseur capture un rejeton. Il comptait le faire parler. Ce ne sera pas nécessaire.' },
@@ -2399,6 +2580,7 @@ function campScreen() {
   } else {
     h += '<p class="mut">Un chasseur de démons, une campagne. Choisis le personnage qui la mènera de bout en bout.</p><button class="btn main" data-act="campNew">Nouvelle campagne</button>';
   }
+  if (SAVE.secrets.faille) h += `<button class="btn" data-act="hiddenFaille">Niveau caché : La Faille${SAVE.items.oeil ? ' (réussi)' : ''}</button>`;
   const done = SAVE.campDone.slice().sort((a, b) => a - b);
   h += `<p class="mut small" style="margin-top:14px">Mode libre : ${done.length ? 'les niveaux réussis (' + done.map(n => n + '. ' + CONFIG.levels[campIdx(n)].name).join(', ') + ') se jouent avec n\'importe quel personnage depuis « Mode classique ».' : 'chaque niveau réussi en campagne devient jouable librement depuis « Mode classique ».'}</p>`;
   $('campBody').innerHTML = h;

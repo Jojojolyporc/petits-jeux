@@ -1,5 +1,31 @@
 # Brèche — rapports de test
 
+## 18/12/2026 — version 7 (campagne, lot 3)
+Verdict : livrable avec réserves (équilibrage au robot, propositions du niveau 3 à valider en jeu, rien de vérifié sur iPhone).
+
+Scripts : `breche_campagne3.py` (nouveau : reprise au niveau 3, métal en fusion, mur fissuré, faille, coffre à objet, éveil du boss, phase 2, victoire en jeu réel, cinématique, niveau caché La Faille de bout en bout, écran des objets), `breche_campagne2.py`, `breche_campagne.py`, `breche_qa.py`, `breche_victoire.py`, `breche_flow.py`.
+
+| Sévérité | Constat | Mesure | Piste |
+|---|---|---|---|
+| bloquant (corrigé) | Première carte : boss atteint en 15 s, niveau 3 du joueur | 0 victoire sur 8 | îlots en enfilade (132 cases), boss à 11 % du colosse → 79 % à 10 points |
+| gênant (corrigé) | Le mage qui garde ses distances fuit l'épée du Veilleur | 1 victoire sur 8, combats de 90 s | il avance sur le joueur |
+| gênant (corrigé) | Le métal en fusion rendait invulnérable aux démons (chaque brûlure relançait l'invulnérabilité) et consommait l'Égide | lecture du code | brûlure sans invulnérabilité, ignorée par l'Égide |
+| gênant (corrigé) | La chambre secrète et la faille se voyaient du dehors | capture `03_mur.png` | chambre couverte (carte et mini-carte) tant que le mur tient |
+| mineur | Le robot meurt parfois dans le métal (2 défaites sur 48) | causes de défaite | défaut du robot ; à surveiller en jeu réel |
+| mineur | Processeur ralenti ×4 : 20 à 30 i/s sur les îlots | normal : 60 i/s | — |
+| — | Métal : 20 PV perdus en 2 s ; mur fissuré cassé ; faille découverte ; Gantelet donné ; boss éveillé sur son îlot ; phase 2 à 50 % ; victoire → cinématique → Charbon ; niveau caché : écran Campagne → perso → cinématique → La Faille → victoire → cinématique → Œil du chasseur | OK | |
+| — | Non-régression : niveaux 1 et 2 (« Continuer la campagne » mène au niveau suivant), mode classique, export/import, hors ligne ; 0 erreur | OK | |
+
+Équilibrage : voir DESIGN.md, « v5, lot 3 ».
+
+### À vérifier sur l'iPhone
+1. Le métal en fusion se distingue bien du sol, et on sent qu'il brûle (barre de PV, flash).
+2. On repère le mur fissuré sans qu'il saute aux yeux.
+3. Combat contre le maître des forges : durée et lisibilité des salves.
+4. Le bouton « Niveau caché : La Faille » apparaît sur l'écran Campagne après la découverte.
+5. Fermer puis relancer l'appli pour passer en version 7.
+
+
 ## 18/12/2026 — version 6 (campagne, lot 2)
 Verdict : livrable avec réserves (équilibrage au robot, comportement des lieutenants à valider en jeu, rien de vérifié sur iPhone).
 

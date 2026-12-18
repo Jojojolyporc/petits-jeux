@@ -163,7 +163,7 @@ Tirage du tableau : poids 6 (petite), 3 (moyenne), 1,5 (grande), 1 (légendaire)
 Chaque caractéristique permanente démarre plafonnée à 5 rangs (et non plus 15). Chaque plafond se relève par quête : 5 → 10 → 15 → 20 → 25. La quête de chaque palier demande de vaincre une carte avec cette caractéristique déjà au plafond actuel : 10 = La Brèche avec le rang 5, 15 = La Fonderie avec le rang 10, 20 = L'Abîme avec le rang 15, 25 = La Faille avec le rang 20. Cela fait 32 quêtes. Plafond total 8 × 25 = 200 rangs, pour 99 points.
 Migration : les rangs déjà répartis au-delà de 5 sont rendus en points libres.
 
-## v5 — cahier de conception (en cours ; codé : lot 1 en version 5 — moteur de niveaux et niveau 1 ; lot 2 en version 6 — niveau 2 et écran des objets)
+## v5 — cahier de conception (en cours ; codé : lot 1 en version 5 — moteur de niveaux et niveau 1 ; lot 2 en version 6 — niveau 2 et écran des objets ; lot 3 en version 7 — niveau 3, métal en fusion, porte secrète et La Faille en niveau caché)
 Arrêté le 18/12/2026 après itération. La campagne (15 niveaux, récit, répartition des objets, refonte des quêtes) fera l'objet d'une conversation dédiée ; le tableau de campagne ci-dessous n'est qu'une base de travail.
 
 ### Niveaux
@@ -343,6 +343,24 @@ Pas de capacité active.
 - Écarté : deux allures, capacité active, relance et bannissement des choix de niveau, conversion des doublons.
 
 ## Équilibrage
+### v5, lot 3 — niveau 3 « La Fonderie », mesures du 18/12/2026
+Carte de 48 × 60 cases (1920 × 2400) : six îlots en enfilade sur une mer de métal en fusion, reliés par des passerelles de 2 cases ; chemin départ → boss de 132 cases par les passerelles (on peut couper par le métal, en le payant). Îlot complémentaire fermé par des décombres (Gantelet de forge). Chambre secrète dans l'îlot ouest, derrière un mur fissuré (La Faille). Le maître des forges donne le Charbon ardent.
+Robot de campagne (il évite le métal), Veilleur, 24 parties par ligne, marge ±20 points.
+| Points de perso | Victoires | Durée d'une victoire | Combat de boss | Niveau du joueur |
+|---|---|---|---|---|
+| 10 (après les niveaux 1 et 2) | 79 % (19/24) | médiane 1:25 (1:04 à 2:34) | médiane 58 s | 5 |
+| 25 | 71 % (17/24) | médiane 1:14 (0:55 à 1:56) | médiane 43 s | 4 à 5 |
+Valeurs retenues (hypothèses, réglées sur mesure) :
+| Valeur | Réglage | Raison |
+|---|---|---|
+| PV du maître des forges | 11 % du colosse (1 100) | le joueur l'atteint vers 0:25, niveau 3 à 5 ; à 35 % : 0 victoire sur 8 ; à 14 % : combats de 60 à 100 s |
+| Recul du mage | aucun (il avance) | en gardant 230 px, il fuyait l'épée : 1 victoire sur 8, combats de 90 s |
+| Dégâts de contact du mage | 15 (colosse : 25) | |
+| Flux | comme les niveaux 1 et 2, ×0,6 pendant le combat | |
+| Embuscades | entrer sur l'îlot est (3 cuirassés), ouest (6 boutefeux), nord-ouest (4 cracheurs) | |
+| Carte | îlots en enfilade | première version avec deux chemins courts : boss atteint en 15 s |
+Écart : comme les niveaux 1 et 2, le niveau se gagne en 1 à 2 minutes ; le combat de boss en fait la moitié.
+
 ### v5, lot 2 — niveau 2 « Grande ville », mesures du 18/12/2026
 Carte de 56 × 56 cases (2240 × 2240) : rues pavées en grille, trois places (ouest, est, nord) avec chacune une église et un lieutenant, place centrale, départ au sud, cour fermée par des décombres au sud-est (coffre bleu : Aimant de fer-noir). Le dernier lieutenant abattu donne la Médaille du lieutenant. Victoire : tous les lieutenants abattus. Défaite : les trois églises détruites, ou la mort.
 Robot de campagne (il ignore les églises : il fonce sur le lieutenant le plus proche), Veilleur, 24 parties par ligne, marge ±20 points.
@@ -422,6 +440,7 @@ Mesures du 16/11/2026 : 50 parties simulées, robot simple (esquive de près, to
 Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur le téléphone.
 
 ## Décisions
+- 18/12/2026 — v5 : les objets permanents équipés agissent dans tous les modes (campagne, mode libre, mode classique, niveau caché), conformément au cahier (« communs à la campagne et au mode libre »).
 - 18/12/2026 — v5 : le niveau 1 reste tel quel, court (2 à 4 minutes).
 - 18/12/2026 — v5 (conception) : 12 caractéristiques (ajout d'Armure, Maîtrise des états, Précision, Ténacité), plafond 15, 20 avec la Couronne déchue.
 - 18/12/2026 — v5 (conception) : Armure devient une caractéristique permanente ; on cherche deux caractéristiques de plus plutôt que des plafonds à 20.
@@ -438,6 +457,11 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
 - 16/11/2026 — Survivors-like, univers original (pas de Warhammer 40K). Portrait, joystick, parties de 5 minutes pour commencer. Hordes très denses de petits démons, ennemis plus imposants, méga-boss au centre de la carte. Progression entre parties voulue, mais pas dans ce MVP.
 
 ## Questions ouvertes
+- Niveau 3 (propositions codées, à valider en jeu) :
+  - Métal en fusion : on peut le traverser, il retire 5 PV toutes les 0,5 s au joueur (sans le rendre invulnérable, l'Égide ne l'arrête pas) et 25 PV/s aux démons ; les démons le contournent par les passerelles.
+  - Maître des forges : endormi sur son îlot, il s'éveille quand le joueur y pose le pied ; il avance sur le joueur, salves de 8 orbes toutes les 4,5 s, appelle 3 boutefeux toutes les 9 s. Deuxième phase à 50 % : 2 s d'invulnérabilité, onde qui repousse les démons, salves doublées, appelle 3 cuirassés.
+  - Mur fissuré : 80 PV comme les décombres, dessiné comme un mur avec de fines fêlures ; la chambre derrière reste couverte tant qu'il tient (sur la carte et la mini-carte). Entrer dans la faille la découvre : La Faille devient jouable depuis l'écran Campagne, avec n'importe quel perso, sans interrompre le niveau 3. C'est l'arène « La Faille » du mode classique ; la gagner donne l'Œil du chasseur.
+  - Charbon ardent et Œil du chasseur sont donnés mais sans effet tant que la brûlure et la marque n'existent pas (lot des armes) ; leur description le dit.
 - Lieutenants du niveau 2 (proposition codée, à valider en jeu) : chacun garde son quartier (rayon de 520 px), tire une salve de 3 orbes en éventail toutes les 4,5 s, appelle 3 diablotins toutes les 7 s.
 - v5 — campagne : cinématiques écrites dans CINEMATIQUES.md, à relire ; bonus des trois fins proposés, à valider.
 - Quêtes : mises de côté, à refondre entièrement avec les nouveaux niveaux.
