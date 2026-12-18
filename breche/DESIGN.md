@@ -373,6 +373,7 @@ Mesures du 16/11/2026 : 50 parties simulées, robot simple (esquive de près, to
 Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur le téléphone.
 
 ## Décisions
+- 18/12/2026 — v5 (conception) : Armure devient une caractéristique permanente ; on cherche deux caractéristiques de plus plutôt que des plafonds à 20.
 - 18/12/2026 — v5 (conception) : la Couronne déchue devient la récompense obligatoire de fin de campagne (une par personnage, emplacement à part, apparence selon la fin) : niveau 200 et plafonds de rang à 25.
 - 18/12/2026 — v5 (conception) : caractéristiques montables jusqu'au rang 20 dès le début ; niveau de personnage plafonné à 100 ; un objet légendaire permet d'aller au niveau 200.
 - 18/12/2026 — v5 (conception) : ton des textes validé ; liste des 21 objets permanents validée.
@@ -387,7 +388,7 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
 
 ## Questions ouvertes
 - v5 — campagne : cinématiques écrites dans CINEMATIQUES.md, à relire ; bonus des trois fins proposés, à valider.
-- v5 — progression : 8 caractéristiques aujourd'hui (Vitalité, Puissance, Cadence, Mobilité, Amplitude, Magnétisme, Régénération, Savoir) ; ajout proposé d'une 9e, Armure.
+- v5 — progression : Armure ajoutée comme 9e caractéristique ; deux autres à choisir, et plafonds de rang à revoir (plutôt que 20 dès le début).
 - Quêtes : mises de côté, à refondre entièrement avec les nouveaux niveaux.
 - v5 — valeurs chiffrées (armure, épines, variantes, objets) : hypothèses à fixer puis mesurer.
 - v4 — propositions de Claude, à valider : les 8 ennemis et leur répartition, La Faille et son boss, Mines et Drones, les 3 ultimes alternatives, Sapeuse et Opérateur, le catalogue des quêtes et les montants des récompenses.
