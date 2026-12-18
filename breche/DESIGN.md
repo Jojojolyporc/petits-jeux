@@ -189,6 +189,12 @@ Arrêté le 18/12/2026 après itération. La campagne (15 niveaux, récit, répa
 - Cinématiques : succession d'images fixes simples (dessinées en code), quelques lignes de texte, passables d'un toucher.
 - Ton des textes : pince-sans-rire, voire franchement débile (validé sur échantillon : « La chèvre a l'air soulagée. » ; « Il demande aussi un avocat. » ; « Le triangle non plus, visiblement. »).
 - Fins : retourner chez les hommes, comme démon ou comme ange. Chaque personnage qui finit la campagne choisit la sienne, une seule fois ; elle lui donne un bonus et un skin.
+  Bonus et skin proposés (à valider) :
+  | Fin | Bonus permanent du personnage | Skin |
+  |---|---|---|
+  | Chez les hommes | +20 PV max et +2 d'armure | armure d'origine, cape de chasseur |
+  | Comme démon | +15 % de dégâts | cornes, teinte rouge sombre |
+  | Comme ange | +0,8 PV par seconde et +10 % de vitesse | ailes, teinte blanche et bleue |
 
 | # | Lieu | Type | Objectif (défaite particulière) | Boss | Cinématique de fin |
 |---|---|---|---|---|---|
@@ -250,6 +256,12 @@ Mécaniques ajoutées par la campagne :
 - Variantes : seulement certaines armes ; au niveau 3 ou 4, la variante entre dans le tirage comme une option de plus, sans garantie ; la prendre est facultatif.
 - Ultime : accessible quand l'arme est au niveau 5 et son passif associé au niveau 3 ou plus (évolution) ; toujours une seule ultime par partie. Ultimes alternatives (v4) gardées, même condition.
 - Écran de fin : dégâts infligés par arme.
+
+### Progression permanente (révisée le 18/12/2026)
+- Les quêtes étant mises de côté, les plafonds de caractéristiques ne se relèvent plus par quête : chaque caractéristique peut monter dès le début jusqu'au rang 20.
+- Le niveau de personnage reste plafonné à 100 au total (99 points pour 8 × 20 = 160 rangs : il faut choisir).
+- Un objet légendaire permet de passer au niveau 200 (choix de l'objet et effet sur les plafonds de rang : à trancher).
+- XP pour passer du niveau L au L+1 : 40 + 6 × L (inchangé). Niveau 100 ≈ 33 700 XP ; niveau 200 ≈ 127 400 XP.
 
 ### Armure (nouvel effet)
 - Réduction fixe des dégâts de chaque coup reçu, 1 dégât au minimum par coup. Valeurs à chiffrer à l'équilibrage (hypothèse : Veilleur 3 ; passif Blindage +1 par niveau en plus de ses PV).
@@ -359,6 +371,7 @@ Mesures du 16/11/2026 : 50 parties simulées, robot simple (esquive de près, to
 Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur le téléphone.
 
 ## Décisions
+- 18/12/2026 — v5 (conception) : caractéristiques montables jusqu'au rang 20 dès le début ; niveau de personnage plafonné à 100 ; un objet légendaire permet d'aller au niveau 200.
 - 18/12/2026 — v5 (conception) : ton des textes validé ; liste des 21 objets permanents validée.
 - 18/12/2026 — v5 (conception) : arme angélique gardée pour les niveaux 14-15 ; mage du niveau 4 intouchable (s'en approcher déclenche un afflux de démons) ; niveau caché « La Brèche céleste » ; quêtes mises de côté pour refonte complète.
 - 18/12/2026 — v5 (conception) : campagne de 15 niveaux arrêtée (histoire, objectifs, boss, cinématiques en images fixes, alliés, structures à défendre, phase sans arme courte, fins par personnage, hardcore après une première victoire, mode libre par niveau réussi, perso commun à la campagne et au mode libre, chaque niveau repart de zéro).
@@ -370,7 +383,7 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
 - 16/11/2026 — Survivors-like, univers original (pas de Warhammer 40K). Portrait, joystick, parties de 5 minutes pour commencer. Hordes très denses de petits démons, ennemis plus imposants, méga-boss au centre de la carte. Progression entre parties voulue, mais pas dans ce MVP.
 
 ## Questions ouvertes
-- v5 — campagne : cinématiques écrites dans CINEMATIQUES.md, à relire ; bonus des trois fins à chiffrer.
+- v5 — campagne : cinématiques écrites dans CINEMATIQUES.md, à relire ; bonus des trois fins proposés, à valider ; objet légendaire du niveau 200 (lequel, et plafonds de rang au-delà de 100).
 - Quêtes : mises de côté, à refondre entièrement avec les nouveaux niveaux.
 - v5 — valeurs chiffrées (armure, épines, variantes, objets) : hypothèses à fixer puis mesurer.
 - v4 — propositions de Claude, à valider : les 8 ennemis et leur répartition, La Faille et son boss, Mines et Drones, les 3 ultimes alternatives, Sapeuse et Opérateur, le catalogue des quêtes et les montants des récompenses.
