@@ -163,6 +163,113 @@ Tirage du tableau : poids 6 (petite), 3 (moyenne), 1,5 (grande), 1 (légendaire)
 Chaque caractéristique permanente démarre plafonnée à 5 rangs (et non plus 15). Chaque plafond se relève par quête : 5 → 10 → 15 → 20 → 25. La quête de chaque palier demande de vaincre une carte avec cette caractéristique déjà au plafond actuel : 10 = La Brèche avec le rang 5, 15 = La Fonderie avec le rang 10, 20 = L'Abîme avec le rang 15, 25 = La Faille avec le rang 20. Cela fait 32 quêtes. Plafond total 8 × 25 = 200 rangs, pour 99 points.
 Migration : les rangs déjà répartis au-delà de 5 sont rendus en points libres.
 
+## v5 — cahier de conception (en cours, rien n'est codé)
+Arrêté le 18/12/2026 après itération. La campagne (15 niveaux, récit, répartition des objets, refonte des quêtes) fera l'objet d'une conversation dédiée ; le tableau de campagne ci-dessous n'est qu'une base de travail.
+
+### Niveaux
+- 5 types de carte, 3 niveaux par type, 15 niveaux en campagne, rejouables.
+| Type | Forme | Ce qu'il fait jouer |
+|---|---|---|
+| Arène | ouverte, quelques piliers | le jeu actuel, propre |
+| Couloir | très haut, étroit, à remonter | avancer sous pression, goulets |
+| Labyrinthe | murs, impasses, plusieurs chemins | orientation, se faire coincer |
+| Quartier | bâtiments pleins, ruelles, places | contourner, utiliser les coins |
+| Îlots | zones reliées par des passages étroits | choisir ses combats |
+- Obstacles : murs et bâtiments infranchissables (joueur et ennemis), décombres destructibles, zones de lave ou de vide qui blessent sans bloquer.
+- Un seul objectif par niveau, parmi : tuer le boss, boss chronométré, atteindre la sortie, détruire tous les portails, tenir un temps donné, trouver la porte secrète. Pas de zone à tenir, pas d'escorte.
+- Portails : font apparaître des ennemis tant qu'ils existent ; ils ont des PV et se détruisent avec les armes.
+- Zones complémentaires : en dehors du chemin de l'objectif, elles mènent aux coffres à objets.
+- Porte secrète : mur fissuré à détruire, signalé discrètement. Niveaux cachés : La Faille (porte secrète d'un niveau de la Fonderie) ; un dernier niveau caché derrière une porte secrète de l'avant-dernière mission, avec un objet légendaire puissant à la clé.
+- Prérequis technique : collisions avec les obstacles, calcul de chemin des ennemis (carte des distances recalculée quelques fois par seconde), niveaux décrits en données (carte, apparitions, objectif, coffres, portails, déclencheurs).
+- Campagne : un chasseur de démons doit tuer le diable ; à la fin, le diable est un ange qui l'attend dans une arène. Textes courts en début et fin de chapitre, rien d'obligatoire à lire.
+
+Base de travail pour la campagne (à revoir en conversation dédiée) :
+| # | Chapitre | Type | Objectif | Boss (phases) |
+|---|---|---|---|---|
+| 1 | Les Faubourgs | Arène (La Brèche) | tuer le boss | Le Colosse (1) |
+| 2 | Les Faubourgs | Quartier | atteindre la sortie | — |
+| 3 | Les Faubourgs | Couloir | tuer le boss | boss colossal n° 1 |
+| 4 | La Fonderie | Arène (La Fonderie) | boss chronométré | Le Fondeur (2) |
+| 5 | La Fonderie | Îlots | détruire les portails | — |
+| 6 | La Fonderie | Labyrinthe | atteindre la sortie (porte secrète vers La Faille) | — |
+| 7 | Les Catacombes | Labyrinthe | trouver la porte secrète | — |
+| 8 | Les Catacombes | Couloir | tenir 5 min | — |
+| 9 | Les Catacombes | Quartier | détruire les portails | — |
+| 10 | L'Abîme | Îlots (L'Abîme) | tuer le boss | Le Dévoreur (3) |
+| 11 | L'Abîme | Îlots | tenir 6 min | — |
+| 12 | L'Abîme | Couloir | tuer le boss | boss colossal n° 2 |
+| 13 | Le Seuil | Quartier | détruire les portails | — |
+| 14 | Le Seuil | Labyrinthe | atteindre la sortie (porte secrète vers le dernier niveau caché) | — |
+| 15 | Le Trône | Arène | tuer le boss | l'ange (4) |
+
+### Vagues et ennemis
+- Vagues écrites par niveau, plus un léger flux aléatoire continu, plus des déclencheurs sur la carte (franchir une ligne, ouvrir un coffre, casser un portail).
+- Comportements : poursuivant ; patrouilleur (trajet fixe, prend en chasse dans un rayon, abandonne au-delà d'une limite) ; embuscade (surgit au passage, poursuite limitée) ; sentinelle (fixe, frappe ou tire à portée) ; formation (ligne, colonne, tenaille, coin, charge groupée). Les ennemis peuvent garder leurs distances. Pas de fuite, pas de moral.
+- Élites à traits : 1 trait sur les premiers niveaux, 2 à 3 ensuite ; couronne colorée et nom du trait affichés. Traits : rapide, blindé, bouclier, explosif à la mort, régénérant, invocateur, enragé sous 50 % de PV, aura de gel, vampirique.
+
+### Boss
+- Phases de plus en plus nombreuses au fil de la campagne (1 → 4). Changement de phase : 2 s d'invulnérabilité, onde qui repousse, nouvelle attaque, l'arène change (piliers qui tombent, lave, portails).
+- Boss colossaux (en haut d'un couloir, sur toute la largeur, bloquent le passage) : plusieurs membres à détruire séparément, chacun avec ses attaques (ex. bras : coups au sol en ligne, balayages ; tête : salves, rayon ; cœur : invocations). Détruire un membre supprime ses attaques. Le cœur est protégé tant que les bras vivent. Le couloir continue de déverser des ennemis pendant le combat.
+
+### Armes : 4 familles, 12 armes
+- Directionnelle : frappe devant ou autour de soi ; plus elle couvre large, moins elle frappe fort ; puissante mais oblige à aller au contact.
+- Visée au plus proche : sûre, peu puissante, demande de la mobilité.
+- Zone : vise les paquets d'ennemis ; contrôle de masse, puissante mais imprécise.
+- Sniper : vise l'ennemi qui a le plus de PV ; efficace contre les gros, faible contre la foule.
+| Famille | Arme | Comportement | État | Passif associé | Variante (si elle sort) |
+|---|---|---|---|---|---|
+| Directionnelle | Grande lame | arc large devant | — | Puissance | Lame lourde : arc de 90°, dégâts ×1,6, gros recul |
+| | Lance | coup étroit et long, perce | étourdit | Blindage | — |
+| | Brasier | aura autour de soi | brûle | Régénération | Brasier condensé : rayon −30 %, dégâts ×2 |
+| | Lames orbitales | lames qui tournent autour | — | Servomoteurs | Lames lourdes : 2 lames, dégâts ×3 |
+| Visée proche | Boule de givre | tir sur le plus proche, petite zone | gèle | Cadence | Éclats : se divise en 3 à l'impact |
+| | Drones | tirs automatiques | — | Aimant | — |
+| | Arc électrique | rebondit de cible en cible | étourdit | Amplitude | — |
+| Zone | Grenades | en cloche, vers le plus gros paquet | — | Amplitude | Fragmentation : éclats en étoile |
+| | Mines | posées sous tes pas | — | Cadence | — |
+| | Boule de feu | tir direct vers le paquet le plus proche | brûle | Puissance | — |
+| Sniper | Fusil | vise le plus de PV, perce | — | Puissance | Balles marquantes : applique la marque |
+| | Rayon | faisceau continu sur le plus de PV | marque | Amplitude | — |
+- États : brûlure (dégâts dans le temps), gel (ralentit, immobilise s'il s'accumule), étourdissement (bref arrêt), marque (dégâts reçus augmentés de toutes les sources).
+- Variantes : seulement certaines armes ; au niveau 3 ou 4, la variante entre dans le tirage comme une option de plus, sans garantie ; la prendre est facultatif.
+- Ultime : accessible quand l'arme est au niveau 5 et son passif associé au niveau 3 ou plus (évolution) ; toujours une seule ultime par partie. Ultimes alternatives (v4) gardées, même condition.
+- Écran de fin : dégâts infligés par arme.
+
+### Armure (nouvel effet)
+- Réduction fixe des dégâts de chaque coup reçu, 1 dégât au minimum par coup. Valeurs à chiffrer à l'équilibrage (hypothèse : Veilleur 3 ; passif Blindage +1 par niveau en plus de ses PV).
+
+### Personnages : affinité et trait renforcé
+Affinité : +15 % de dégâts sur la famille, et ses armes reviennent un peu plus souvent dans les choix (sans être imposées).
+| Perso | Affinité | Arme de départ | Trait |
+|---|---|---|---|
+| Veilleur | directionnelle | Grande lame | armure renforcée (encaisse) |
+| Tireuse | sniper | Fusil | plus de dégâts en mouvement |
+| Grenadier | zone | Grenades | explosions en chaîne : un ennemi tué par une explosion explose à son tour, en plus petit |
+| Brûleur | directionnelle | Brasier | les ennemis qui meurent en brûlant lui rendent des PV |
+| Foudroyeuse | visée proche | Arc électrique | ses éclairs étourdissent toujours |
+| Danseur de lames | directionnelle | Lames orbitales | fragile mais mortel : PV max réduits, +2 % de dégâts par ennemi au contact (jusqu'à +30 %), épines (renvoie des dégâts aux ennemis qui le touchent) |
+| Sapeuse | zone | Mines | ses mines se rechargent deux fois plus vite à l'arrêt |
+| Opérateur | visée proche | Drones | un drone de plus |
+Pas de capacité active.
+
+### Objets permanents
+- Trouvés dans les coffres à objets (zones complémentaires, portes secrètes, certains boss). Chacun n'existe qu'à un endroit : pas de doublons.
+- Raretés : rare ou légendaire uniquement. Environ vingt objets, dont 5 ou 6 légendaires ; répartition par niveau à décider avec la campagne.
+- 3 emplacements par perso ; un objet se déplace librement d'un perso à l'autre (équipé sur un seul à la fois).
+- Effets : ils changent une règle (ex. Égide fêlée : annule un coup toutes les 20 s ; Seconde peau, légendaire : une fois par partie, revient à 50 % de PV au lieu de mourir).
+- Coffres ordinaires : bonus de partie seulement (niveau d'arme, soin). Distinction visuelle nette :
+| Coffre | Apparence | Minimap |
+|---|---|---|
+| ordinaire | petit coffre en bois brun | non affiché |
+| rare | métal bleu, halo pulsant | affiché une fois aperçu |
+| légendaire | doré, colonne de lumière visible de loin | affiché une fois aperçu |
+
+### Contrôle et interface
+- Joystick seul. À l'arrêt, les armes directionnelles s'orientent vers le plus gros paquet proche.
+- Flèche vers l'objectif du niveau.
+- Minimap d'environ 80 × 80 px : murs en schéma, joueur, objectif, portails, boss, élites et mini-boss ; pas les ennemis ordinaires.
+- Écarté : deux allures, capacité active, relance et bannissement des choix de niveau, conversion des doublons.
+
 ## Équilibrage
 ### v4 — mesures du 13/12/2026
 24 parties simulées par ligne, même robot qu'en v2, Veilleur, armes de base seulement, sans bonus de quête. Marge ±20 points.
@@ -208,12 +315,15 @@ Mesures du 16/11/2026 : 50 parties simulées, robot simple (esquive de près, to
 Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur le téléphone.
 
 ## Décisions
+- 18/12/2026 — v5 (conception) : campagne de 15 niveaux (5 types × 3) avec niveaux cachés ; un objectif par niveau ; portails à détruire ; vagues écrites + flux + déclencheurs ; comportements d'ennemis variés et élites à traits ; boss à phases croissantes et boss colossaux à membres ; 4 familles d'armes, 12 armes, 4 états, variantes facultatives, ultime conditionnée par l'évolution ; armure ; affinités et traits renforcés ; objets permanents rares et légendaires, 3 emplacements déplaçables ; orientation automatique, flèche d'objectif et minimap.
 - 13/12/2026 — v4 : 8 nouveaux ennemis, chaque carte a son bestiaire. Quêtes : 3 tirées au sort sur un tableau, une seule active choisie avant la partie, et seule elle avance. Une centaine de quêtes, suivies dans un journal ; la plupart donnent de petits bonus, quelques très difficiles donnent de gros déblocages (persos, armes, ultimes, terrain caché). Caractéristiques plafonnées (5, puis 10, 15… par quête).
 - 13/12/2026 — v3 : correctif de l'écran de fin après la victoire.
 - 13/12/2026 — v2 : 3 niveaux au choix libre (même durée, difficulté affichée) ; 6 personnages, chacun avec une arme de départ et un trait, débloqués par objectifs ; une seule arme ultime (niveau 6) par partie, la première qui y arrive ; expérience permanente par personnage jusqu'au niveau 100, avec des choix sur l'usage des gains.
 - 16/11/2026 — Survivors-like, univers original (pas de Warhammer 40K). Portrait, joystick, parties de 5 minutes pour commencer. Hordes très denses de petits démons, ennemis plus imposants, méga-boss au centre de la carte. Progression entre parties voulue, mais pas dans ce MVP.
 
 ## Questions ouvertes
+- v5 — campagne à traiter en conversation dédiée : histoire, liste et ordre des niveaux, objectifs, boss, répartition des objets, refonte des quêtes (la plupart visent les trois cartes actuelles).
+- v5 — valeurs chiffrées (armure, épines, variantes, objets) : hypothèses à fixer puis mesurer.
 - v4 — propositions de Claude, à valider : les 8 ennemis et leur répartition, La Faille et son boss, Mines et Drones, les 3 ultimes alternatives, Sapeuse et Opérateur, le catalogue des quêtes et les montants des récompenses.
 - v4 — pas de bouton pour remplacer une quête du tableau qui ne te plaît pas : à ajouter si besoin.
 - v2 — propositions de Claude, à valider : liste et traits des personnages, objectifs de déblocage, effets des ultimes, la sixième arme (Lames orbitales), les 8 caractéristiques permanentes, les boss des niveaux 2 et 3, réinitialisation gratuite des points.
