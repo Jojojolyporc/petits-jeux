@@ -187,7 +187,7 @@ Arrêté le 18/12/2026 après itération. La campagne (15 niveaux, récit, répa
 - Échec d'un niveau : on le recommence. Mode hardcore, ouvert après une première campagne réussie : mort définitive, la campagne entière est à recommencer ; le personnage garde quand même son avancée.
 - Mode libre : chaque niveau devient jouable librement une fois réussi en campagne.
 - Cinématiques : succession d'images fixes simples (dessinées en code), quelques lignes de texte, passables d'un toucher.
-- Ton des textes : pince-sans-rire, voire franchement débile.
+- Ton des textes : pince-sans-rire, voire franchement débile (validé sur échantillon : « La chèvre a l'air soulagée. » ; « Il demande aussi un avocat. » ; « Le triangle non plus, visiblement. »).
 - Fins : retourner chez les hommes, comme démon ou comme ange. Chaque personnage qui finit la campagne choisit la sienne, une seule fois ; elle lui donne un bonus et un skin.
 
 | # | Lieu | Type | Objectif (défaite particulière) | Boss | Cinématique de fin |
@@ -277,6 +277,30 @@ Pas de capacité active.
 - Raretés : rare ou légendaire uniquement. Environ vingt objets, dont 5 ou 6 légendaires ; répartition par niveau à décider avec la campagne.
 - 3 emplacements par perso ; un objet se déplace librement d'un perso à l'autre (équipé sur un seul à la fois).
 - Effets : ils changent une règle (ex. Égide fêlée : annule un coup toutes les 20 s ; Seconde peau, légendaire : une fois par partie, revient à 50 % de PV au lieu de mourir).
+- Liste arrêtée le 18/12/2026 (21 objets : 15 rares, 6 légendaires), un emplacement chacun :
+| Niveau | Où | Objet | Rareté | Effet |
+|---|---|---|---|---|
+| 1 Village | zone complémentaire | Égide fêlée | rare | annule un coup toutes les 20 s |
+| 2 Grande ville | zone complémentaire | Aimant de fer-noir | rare | aspire toutes les gemmes de l'écran toutes les 30 s |
+| 2 Grande ville | dernier lieutenant | Médaille du lieutenant | rare | +25 % de dégâts contre élites et mini-boss |
+| 3 Fonderie | zone complémentaire | Gantelet de forge | rare | +2 d'armure |
+| 3 Fonderie | boss (mage noir) | Charbon ardent | rare | la brûlure dure deux fois plus longtemps |
+| La Faille | niveau caché | Œil du chasseur | légendaire | la marque double les dégâts reçus |
+| 4 Col | zone complémentaire | Bottes du col | rare | +10 % de vitesse, insensible aux ralentissements |
+| 5 Morgoroth | zone complémentaire | Étendard du Morgoroth | rare | un soldat allié t'accompagne dans chaque niveau |
+| 6 Cathédrale | boss (démon monstrueux) | Seconde peau | légendaire | une fois par partie, revient à 50 % de PV au lieu de mourir |
+| 7 Labyrinthe | zone complémentaire | Boussole tordue | rare | la minimap montre dès le départ coffres et portes secrètes du niveau |
+| 8 Église noire | zone complémentaire | Chapelet noir | rare | tuer une élite rend 10 PV |
+| 9 Église assiégée | fin du siège | Cloche d'alarme | rare | toutes les 45 s, une onde repousse les ennemis proches |
+| 10 Capitale | zone complémentaire | Carquois sans fond | rare | +1 projectile pour les armes de visée et sniper |
+| 11 Vers le cœur | zone complémentaire | Sceau du bûcher | légendaire | les ennemis qui meurent en brûlant propagent la brûlure |
+| 11 Vers le cœur | zone complémentaire | Cœur de givre | rare | les ennemis gelés se brisent en éclats |
+| 12 Cœur de la terre | boss (diable) | Pacte infernal | légendaire | +40 % de dégâts, −25 % de PV max |
+| 13 Prison | zone complémentaire | Poings de pierre | rare | les armes directionnelles étourdissent brièvement |
+| 14 Château | zone complémentaire | Plume d'ange | rare | les gemmes valent 20 % de plus |
+| 14 Château | zone complémentaire | Miroir d'épines | rare | renvoie 5 dégâts à chaque ennemi qui te touche |
+| La Brèche céleste | niveau caché | Auréole brisée | légendaire | l'arme de départ garde l'effet de l'arme angélique (dégâts ×1,5, halo) dans tous les niveaux |
+| 15 Trône | boss (Ange Suprême) | Couronne déchue | légendaire | une fois par partie, l'ultime peut être prise sans son passif associé |
 - Coffres ordinaires : bonus de partie seulement (niveau d'arme, soin). Distinction visuelle nette :
 | Coffre | Apparence | Minimap |
 |---|---|---|
@@ -335,6 +359,7 @@ Mesures du 16/11/2026 : 50 parties simulées, robot simple (esquive de près, to
 Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur le téléphone.
 
 ## Décisions
+- 18/12/2026 — v5 (conception) : ton des textes validé ; liste des 21 objets permanents validée.
 - 18/12/2026 — v5 (conception) : arme angélique gardée pour les niveaux 14-15 ; mage du niveau 4 intouchable (s'en approcher déclenche un afflux de démons) ; niveau caché « La Brèche céleste » ; quêtes mises de côté pour refonte complète.
 - 18/12/2026 — v5 (conception) : campagne de 15 niveaux arrêtée (histoire, objectifs, boss, cinématiques en images fixes, alliés, structures à défendre, phase sans arme courte, fins par personnage, hardcore après une première victoire, mode libre par niveau réussi, perso commun à la campagne et au mode libre, chaque niveau repart de zéro).
 - 18/12/2026 — v5 (conception) : Opérateur — à chaque niveau de Drones, choix entre +1 drone et améliorer un drone ; 6 drones au plus, 3 niveaux d'amélioration (dégâts, type d'arme, cadence, effet d'état) ; l'Essaim débloque un niveau d'amélioration de plus pour tous les drones.
@@ -345,7 +370,7 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
 - 16/11/2026 — Survivors-like, univers original (pas de Warhammer 40K). Portrait, joystick, parties de 5 minutes pour commencer. Hordes très denses de petits démons, ennemis plus imposants, méga-boss au centre de la carte. Progression entre parties voulue, mais pas dans ce MVP.
 
 ## Questions ouvertes
-- v5 — campagne : répartition des objets par niveau (liste proposée le 18/12, à valider) ; textes (ton à valider sur échantillon).
+- v5 — campagne : écrire toutes les cinématiques sur le ton validé.
 - Quêtes : mises de côté, à refondre entièrement avec les nouveaux niveaux.
 - v5 — valeurs chiffrées (armure, épines, variantes, objets) : hypothèses à fixer puis mesurer.
 - v4 — propositions de Claude, à valider : les 8 ennemis et leur répartition, La Faille et son boss, Mines et Drones, les 3 ultimes alternatives, Sapeuse et Opérateur, le catalogue des quêtes et les montants des récompenses.
