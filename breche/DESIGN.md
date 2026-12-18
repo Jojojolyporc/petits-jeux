@@ -258,9 +258,23 @@ Mécaniques ajoutées par la campagne :
 - Écran de fin : dégâts infligés par arme.
 
 ### Progression permanente (révisée le 18/12/2026)
-- Les quêtes étant mises de côté, les plafonds de caractéristiques ne se relèvent plus par quête : chaque caractéristique peut monter dès le début jusqu'au rang 20.
-- Le niveau de personnage reste plafonné à 100 au total (99 points pour 8 × 20 = 160 rangs : il faut choisir).
-- La Couronne déchue permet de passer au niveau 200 et monte le plafond de chaque caractéristique de 20 à 25.
+- Les quêtes étant mises de côté, les plafonds ne se relèvent plus par quête. 12 caractéristiques, chacune plafonnée au rang 15 (20 avec la Couronne déchue).
+- Le niveau de personnage reste plafonné à 100 (99 points pour 12 × 15 = 180 rangs) ; 200 avec la Couronne (199 points pour 240 rangs). Il faut toujours choisir.
+| Caractéristique | Par rang |
+|---|---|
+| Vitalité | +4 PV max |
+| Puissance | +2 % de dégâts |
+| Cadence | −1,5 % de recharge |
+| Mobilité | +1,5 % de vitesse |
+| Amplitude | +2 % de zone |
+| Magnétisme | +6 % de rayon de ramassage |
+| Régénération | +0,05 PV par seconde |
+| Savoir | +3 % d'XP en partie |
+| Armure | +0,2 d'armure |
+| Maîtrise des états | +5 % de durée et de force des états infligés |
+| Précision | +1,5 % de chances de coup critique (dégâts ×2) |
+| Ténacité | −4 % de durée des effets subis (gel, ralentissement) |
+- La Couronne déchue permet de passer au niveau 200 et monte le plafond de chaque caractéristique de 15 à 20.
   - Elle est donnée obligatoirement à la fin de la campagne, avec le choix de fin, à chaque personnage qui la termine : une couronne par personnage, liée à lui, dans un emplacement à part (en plus des 3), toujours équipée.
   - Son apparence suit la fin choisie (homme, démon, ange) : soignée, très visible sur le personnage.
 - XP pour passer du niveau L au L+1 : 40 + 6 × L (inchangé). Niveau 100 ≈ 33 700 XP ; niveau 200 ≈ 127 400 XP.
@@ -314,7 +328,7 @@ Pas de capacité active.
 | 14 Château | zone complémentaire | Plume d'ange | rare | les gemmes valent 20 % de plus |
 | 14 Château | zone complémentaire | Miroir d'épines | rare | renvoie 5 dégâts à chaque ennemi qui te touche |
 | La Brèche céleste | niveau caché | Auréole brisée | légendaire | l'arme de départ garde l'effet de l'arme angélique (dégâts ×1,5, halo) dans tous les niveaux |
-| 15 Trône | récompense de fin de campagne | Couronne déchue | légendaire | niveau de personnage plafonné à 200 au lieu de 100, plafond de chaque caractéristique 20 → 25 (voir Progression permanente) |
+| 15 Trône | récompense de fin de campagne | Couronne déchue | légendaire | niveau de personnage plafonné à 200 au lieu de 100, plafond de chaque caractéristique 15 → 20 (voir Progression permanente) |
 - Coffres ordinaires : bonus de partie seulement (niveau d'arme, soin). Distinction visuelle nette :
 | Coffre | Apparence | Minimap |
 |---|---|---|
@@ -373,6 +387,7 @@ Mesures du 16/11/2026 : 50 parties simulées, robot simple (esquive de près, to
 Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur le téléphone.
 
 ## Décisions
+- 18/12/2026 — v5 (conception) : 12 caractéristiques (ajout d'Armure, Maîtrise des états, Précision, Ténacité), plafond 15, 20 avec la Couronne déchue.
 - 18/12/2026 — v5 (conception) : Armure devient une caractéristique permanente ; on cherche deux caractéristiques de plus plutôt que des plafonds à 20.
 - 18/12/2026 — v5 (conception) : la Couronne déchue devient la récompense obligatoire de fin de campagne (une par personnage, emplacement à part, apparence selon la fin) : niveau 200 et plafonds de rang à 25.
 - 18/12/2026 — v5 (conception) : caractéristiques montables jusqu'au rang 20 dès le début ; niveau de personnage plafonné à 100 ; un objet légendaire permet d'aller au niveau 200.
@@ -388,7 +403,6 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
 
 ## Questions ouvertes
 - v5 — campagne : cinématiques écrites dans CINEMATIQUES.md, à relire ; bonus des trois fins proposés, à valider.
-- v5 — progression : Armure ajoutée comme 9e caractéristique ; deux autres à choisir, et plafonds de rang à revoir (plutôt que 20 dès le début).
 - Quêtes : mises de côté, à refondre entièrement avec les nouveaux niveaux.
 - v5 — valeurs chiffrées (armure, épines, variantes, objets) : hypothèses à fixer puis mesurer.
 - v4 — propositions de Claude, à valider : les 8 ennemis et leur répartition, La Faille et son boss, Mines et Drones, les 3 ultimes alternatives, Sapeuse et Opérateur, le catalogue des quêtes et les montants des récompenses.
