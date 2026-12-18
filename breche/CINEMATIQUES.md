@@ -2,7 +2,7 @@
 
 Format : une succession d'images fixes simples, dessinées en code ; au plus 3 lignes de texte par image ; un toucher pour passer à l'image suivante, un bouton pour tout passer.
 Ton : pince-sans-rire, voire franchement débile.
-Les ajouts de Claude à valider sont marqués « (proposition) ».
+Une cinématique après chaque niveau, niveaux cachés compris.
 
 ---
 
@@ -36,6 +36,14 @@ Les ajouts de Claude à valider sont marqués « (proposition) ».
 2. *Un organigramme cloué au mur : une rangée de silhouettes encapuchonnées.*
    « Les légions démoniaques sont dirigées par des mages noirs. Ils ont un organigramme. Il est long. »
 
+## Après le niveau 4 — Le col
+1. *Le col sous la neige, au loin le mage noir qui tourne les talons.*
+   « Le col tient. Le mage noir, lui, n'a rien eu à tenir. Il repart, vexé. »
+2. *Une carte d'état-major, des flèches rouges qui convergent vers une plaine.*
+   « Une partie de l'armée est bloquée. L'autre se regroupe dans la plaine du Morgoroth. Le chasseur aussi, du coup. »
+3. *Une poignée de soldats avec des piques, très motivés.*
+   « Cette fois, il a des alliés. Ils ont des piques et beaucoup d'enthousiasme. »
+
 ## Après le niveau 5 — Champs du Morgoroth
 1. *Le champ de bataille, les alliés qui lèvent les bras.*
    « Les Champs du Morgoroth sont nettoyés. Les alliés crient victoire. Ils crient toujours trop tôt. »
@@ -51,6 +59,14 @@ Les ajouts de Claude à valider sont marqués « (proposition) ».
    « Le chasseur pourrait le refermer. Il pourrait aussi entrer et régler le problème à la source. »
 3. *Le portail, vide.*
    « Il entre. Évidemment qu'il entre. »
+
+## Après le niveau 7 — Labyrinthe démoniaque
+1. *Un pan de mur qui pivote sur une sortie cachée.*
+   « La sortie était derrière un mur. Évidemment. Les démons n'aiment pas les panneaux. »
+2. *Une église noire au loin, au clocher tordu.*
+   « Au bout du chemin, une église noire. Ses cloches sonnent faux. Exprès, apparemment. »
+3. *Des silhouettes en robe, alignées comme dans une salle de classe.*
+   « On y forme des prêtres démoniaques. Le chasseur décide de fermer l'établissement. »
 
 ## Après le niveau 8 — L'église noire
 1. *Un pupitre noir, des notes de sermon qui s'envolent.*
@@ -122,8 +138,12 @@ Les ajouts de Claude à valider sont marqués « (proposition) ».
 - **Comme ange** — *Le chasseur avec des ailes, l'air dubitatif.*
   « Le chasseur reçoit des ailes. Elles grattent un peu. Il s'y fera. »
 
-## Niveaux cachés (proposition : une image d'entrée)
+## Niveaux cachés (une image d'entrée, une image de sortie)
 - **La Faille** — *Un mur fissuré qui s'ouvre sur une fente noire.*
   « Derrière le mur fissuré, une faille. Même les démons l'évitent. Ce n'est jamais bon signe. »
+  Sortie — *Un coffre ouvert ; dedans, un œil.*
+  « Au fond de la Faille, un coffre. Dedans, un œil. Il vous regarde. On s'habitue. »
 - **La Brèche céleste** — *Une brèche, mais blanche et impeccable.*
   « Derrière la salle secrète, une brèche. Propre, blanche, et qui sent la lessive. »
+  Sortie — *Une auréole brisée posée de travers sur la tête du chasseur.*
+  « Au centre de la Brèche céleste, une auréole brisée. Elle va très bien au chasseur. Un peu de travers. »
