@@ -179,28 +179,44 @@ Arrêté le 18/12/2026 après itération. La campagne (15 niveaux, récit, répa
 - Un seul objectif par niveau, parmi : tuer le boss, boss chronométré, atteindre la sortie, détruire tous les portails, tenir un temps donné, trouver la porte secrète. Pas de zone à tenir, pas d'escorte.
 - Portails : font apparaître des ennemis tant qu'ils existent ; ils ont des PV et se détruisent avec les armes.
 - Zones complémentaires : en dehors du chemin de l'objectif, elles mènent aux coffres à objets.
-- Porte secrète : mur fissuré à détruire, signalé discrètement. Niveaux cachés : La Faille (porte secrète d'un niveau de la Fonderie) ; un dernier niveau caché derrière une porte secrète de l'avant-dernière mission, avec un objet légendaire puissant à la clé.
+- Porte secrète : mur fissuré à détruire, signalé discrètement. Niveaux cachés : voir la campagne.
 - Prérequis technique : collisions avec les obstacles, calcul de chemin des ennemis (carte des distances recalculée quelques fois par seconde), niveaux décrits en données (carte, apparitions, objectif, coffres, portails, déclencheurs).
-- Campagne : un chasseur de démons doit tuer le diable ; à la fin, le diable est un ange qui l'attend dans une arène. Textes courts en début et fin de chapitre, rien d'obligatoire à lire.
 
-Base de travail pour la campagne (à revoir en conversation dédiée) :
-| # | Chapitre | Type | Objectif | Boss (phases) |
-|---|---|---|---|---|
-| 1 | Les Faubourgs | Arène (La Brèche) | tuer le boss | Le Colosse (1) |
-| 2 | Les Faubourgs | Quartier | atteindre la sortie | — |
-| 3 | Les Faubourgs | Couloir | tuer le boss | boss colossal n° 1 |
-| 4 | La Fonderie | Arène (La Fonderie) | boss chronométré | Le Fondeur (2) |
-| 5 | La Fonderie | Îlots | détruire les portails | — |
-| 6 | La Fonderie | Labyrinthe | atteindre la sortie (porte secrète vers La Faille) | — |
-| 7 | Les Catacombes | Labyrinthe | trouver la porte secrète | — |
-| 8 | Les Catacombes | Couloir | tenir 5 min | — |
-| 9 | Les Catacombes | Quartier | détruire les portails | — |
-| 10 | L'Abîme | Îlots (L'Abîme) | tuer le boss | Le Dévoreur (3) |
-| 11 | L'Abîme | Îlots | tenir 6 min | — |
-| 12 | L'Abîme | Couloir | tuer le boss | boss colossal n° 2 |
-| 13 | Le Seuil | Quartier | détruire les portails | — |
-| 14 | Le Seuil | Labyrinthe | atteindre la sortie (porte secrète vers le dernier niveau caché) | — |
-| 15 | Le Trône | Arène | tuer le boss | l'ange (4) |
+### Campagne (arrêtée le 18/12/2026)
+- Jouée avec un seul personnage, choisi au départ. Chaque niveau repart de zéro dans la partie (armes et bonus) ; le personnage garde son XP, ses points et ses objets permanents, communs à la campagne et au mode libre.
+- Échec d'un niveau : on le recommence. Mode hardcore, ouvert après une première campagne réussie : mort définitive, la campagne entière est à recommencer ; le personnage garde quand même son avancée.
+- Mode libre : chaque niveau devient jouable librement une fois réussi en campagne.
+- Cinématiques : succession d'images fixes simples (dessinées en code), quelques lignes de texte, passables d'un toucher.
+- Ton des textes : pince-sans-rire, voire franchement débile.
+- Fins : retourner chez les hommes, comme démon ou comme ange. Chaque personnage qui finit la campagne choisit la sienne, une seule fois ; elle lui donne un bonus et un skin.
+
+| # | Lieu | Type | Objectif (défaite particulière) | Boss | Cinématique de fin |
+|---|---|---|---|---|---|
+| 1 | Village attaqué | Quartier | détruire les portails et les hordes ; un dernier grand portail apparaît avec son boss | démon du grand portail | le portail est détruit ; d'autres villes sont attaquées |
+| 2 | Grande ville (plusieurs quartiers, des églises) | Quartier | tuer tous les lieutenants ; défaite si toutes les églises sont détruites | lieutenants (mini-boss) | un rejeton capturé révèle qu'une grande armée attaquera la capitale dans moins d'un mois |
+| 3 | La Fonderie | Îlots | tuer le boss ; porte secrète vers La Faille | 1er mage noir | les légions sont dirigées par des mages noirs |
+| 4 | Le col | Couloir | tenir un temps donné face à l'armée | mage noir très puissant | — |
+| 5 | Champs du Morgoroth | Îlots | tuer tous les démons et fermer les portails, avec des alliés | — | la capitale a été attaquée : des mages noirs ont ouvert des portails dans la cathédrale |
+| 6 | La cathédrale | Couloir | tuer le boss qui garde le portail | démon monstrueux (colossal à membres) | on entre dans le portail |
+| 7 | Labyrinthe démoniaque | Labyrinthe | trouver la sortie (cachée) | — | — |
+| 8 | L'église noire | Labyrinthe | tuer tous les prêtres démoniaques | — | c'est le diable, chef suprême des enfers, qui a décidé de détruire la terre |
+| 9 | L'église noire, assiégée | Arène | survivre à une horde sans fin jusqu'à l'arrivée des secours angéliques | — | retour sur terre |
+| 10 | La capitale | Quartier | niveau court : peu de démons, tous très puissants (élites) ; finir le travail | — | les anges : c'est bientôt la fin des temps, il faut protéger le cœur de la terre |
+| 11 | Vers le cœur de la terre | Couloir | atteindre le cœur au bout d'un long chemin périlleux | — | trop tard : le diable est sur place et attend |
+| 12 | Le cœur de la terre | Arène | tuer le diable ; des hordes arrivent par moments | le diable (colossal à membres) | le diable : « vous êtes fous », il protégeait le cœur contre les anges qui veulent s'emparer de l'univers ; le héros est emprisonné par les anges |
+| 13 | Prison angélique | Labyrinthe | courte phase sans arme (poings, anges à éviter) ; trouver une brèche puis l'arme angélique ; libérer démons majeurs et humains (cage cassée = libéré) ; tuer des anges | — | une salle monumentale |
+| 14 | Le château | Îlots | traverser jusqu'à la salle du trône ; beaucoup d'espace, d'ennemis (anges et humains) et d'objets ; salle secrète = dernier niveau caché | — | face à l'Ange Suprême |
+| 15 | Salle du trône | Arène | tuer l'Ange Suprême, combat très difficile | Ange Suprême (colossal à membres, phases) | l'ange tient encore ; le diable paraît derrière lui (« tu pensais vraiment avoir détruit Lucifer ? ») ; Dieu, sous la forme d'un triangle, détruit l'ange ; choix de fin |
+
+Niveaux cachés : **La Faille** (porte secrète du niveau 3) ; **la salle secrète du niveau 14**, un niveau à part entière, sur le modèle de La Brèche en version « anges », avec l'objet légendaire puissant.
+
+Mécaniques ajoutées par la campagne :
+- Structures à défendre (églises du niveau 2) : PV, visées par les démons, défaite quand toutes sont détruites.
+- Alliés (niveaux 5 et 13) : ils attaquent tout ce qui bouge jusqu'à l'objectif, tant qu'ils vivent ; pas de tir ami. Les prisonniers du niveau 13 sont libérés dès que leur cage est cassée, puis se battent.
+- Arme angélique (niveau 13) : l'arme habituelle du perso, dégâts augmentés, halo léger, couleur blanche ou bleue selon la famille.
+- Objectifs en étapes (niveaux 1 et 13).
+- Ennemis nouveaux : mages noirs, lieutenants, prêtres démoniaques, anges, humains au service des anges.
+- Boss colossaux à membres : démon monstrueux (6), diable (12), Ange Suprême (15).
 
 ### Vagues et ennemis
 - Vagues écrites par niveau, plus un léger flux aléatoire continu, plus des déclencheurs sur la carte (franchir une ligne, ouvrir un coffre, casser un portail).
@@ -209,7 +225,7 @@ Base de travail pour la campagne (à revoir en conversation dédiée) :
 
 ### Boss
 - Phases de plus en plus nombreuses au fil de la campagne (1 → 4). Changement de phase : 2 s d'invulnérabilité, onde qui repousse, nouvelle attaque, l'arène change (piliers qui tombent, lave, portails).
-- Boss colossaux (en haut d'un couloir, sur toute la largeur, bloquent le passage) : plusieurs membres à détruire séparément, chacun avec ses attaques (ex. bras : coups au sol en ligne, balayages ; tête : salves, rayon ; cœur : invocations). Détruire un membre supprime ses attaques. Le cœur est protégé tant que les bras vivent. Le couloir continue de déverser des ennemis pendant le combat.
+- Boss colossaux (démon monstrueux, diable, Ange Suprême ; en haut de la carte, sur toute la largeur, ils bloquent le passage) : plusieurs membres à détruire séparément, chacun avec ses attaques (ex. bras : coups au sol en ligne, balayages ; tête : salves, rayon ; cœur : invocations). Détruire un membre supprime ses attaques. Le cœur est protégé tant que les bras vivent. Le couloir continue de déverser des ennemis pendant le combat.
 
 ### Armes : 4 familles, 12 armes
 - Directionnelle : frappe devant ou autour de soi ; plus elle couvre large, moins elle frappe fort ; puissante mais oblige à aller au contact.
@@ -319,6 +335,7 @@ Mesures du 16/11/2026 : 50 parties simulées, robot simple (esquive de près, to
 Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur le téléphone.
 
 ## Décisions
+- 18/12/2026 — v5 (conception) : campagne de 15 niveaux arrêtée (histoire, objectifs, boss, cinématiques en images fixes, alliés, structures à défendre, phase sans arme courte, fins par personnage, hardcore après une première victoire, mode libre par niveau réussi, perso commun à la campagne et au mode libre, chaque niveau repart de zéro).
 - 18/12/2026 — v5 (conception) : Opérateur — à chaque niveau de Drones, choix entre +1 drone et améliorer un drone ; 6 drones au plus, 3 niveaux d'amélioration (dégâts, type d'arme, cadence, effet d'état) ; l'Essaim débloque un niveau d'amélioration de plus pour tous les drones.
 - 18/12/2026 — v5 (conception) : campagne de 15 niveaux (5 types × 3) avec niveaux cachés ; un objectif par niveau ; portails à détruire ; vagues écrites + flux + déclencheurs ; comportements d'ennemis variés et élites à traits ; boss à phases croissantes et boss colossaux à membres ; 4 familles d'armes, 12 armes, 4 états, variantes facultatives, ultime conditionnée par l'évolution ; armure ; affinités et traits renforcés ; objets permanents rares et légendaires, 3 emplacements déplaçables ; orientation automatique, flèche d'objectif et minimap.
 - 13/12/2026 — v4 : 8 nouveaux ennemis, chaque carte a son bestiaire. Quêtes : 3 tirées au sort sur un tableau, une seule active choisie avant la partie, et seule elle avance. Une centaine de quêtes, suivies dans un journal ; la plupart donnent de petits bonus, quelques très difficiles donnent de gros déblocages (persos, armes, ultimes, terrain caché). Caractéristiques plafonnées (5, puis 10, 15… par quête).
@@ -327,7 +344,7 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
 - 16/11/2026 — Survivors-like, univers original (pas de Warhammer 40K). Portrait, joystick, parties de 5 minutes pour commencer. Hordes très denses de petits démons, ennemis plus imposants, méga-boss au centre de la carte. Progression entre parties voulue, mais pas dans ce MVP.
 
 ## Questions ouvertes
-- v5 — campagne à traiter en conversation dédiée : histoire, liste et ordre des niveaux, objectifs, boss, répartition des objets, refonte des quêtes (la plupart visent les trois cartes actuelles).
+- v5 — campagne : arme angélique gardée ou non pour les niveaux 14-15 ; mage noir du niveau 4 tuable ou non ; répartition des objets par niveau ; refonte des quêtes (la plupart visent les trois cartes actuelles) ; textes (ton à valider sur échantillon).
 - v5 — valeurs chiffrées (armure, épines, variantes, objets) : hypothèses à fixer puis mesurer.
 - v4 — propositions de Claude, à valider : les 8 ennemis et leur répartition, La Faille et son boss, Mines et Drones, les 3 ultimes alternatives, Sapeuse et Opérateur, le catalogue des quêtes et les montants des récompenses.
 - v4 — pas de bouton pour remplacer une quête du tableau qui ne te plaît pas : à ajouter si besoin.
