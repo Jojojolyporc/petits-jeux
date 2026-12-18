@@ -251,7 +251,10 @@ Affinité : +15 % de dégâts sur la famille, et ses armes reviennent un peu plu
 | Sapeuse | zone | Mines | ses mines se rechargent deux fois plus vite à l'arrêt |
 | Opérateur | visée proche | Drones | flotte à composer : à chaque niveau de Drones, il choisit entre +1 drone et améliorer un de ses drones (3 niveaux d'amélioration par drone) |
 Pas de capacité active.
-- Opérateur, détail à chiffrer : quand la carte « Drones » sort au tirage, il choisit « +1 drone » ou « Améliorer un drone », puis le drone à améliorer. Chaque drone a 3 niveaux d'amélioration ; ce que chaque niveau apporte (dégâts, cadence, perçage, effet d'état…), le nombre maximal de drones et l'articulation avec l'ultime Essaim restent à fixer.
+- Opérateur : quand la carte « Drones » sort au tirage, il choisit « +1 drone » ou « Améliorer un drone », puis le drone à améliorer.
+  - 6 drones au maximum ; 3 niveaux d'amélioration par drone.
+  - Les améliorations portent sur : dégâts, type d'arme, cadence, effet d'état. Valeurs et liste des types d'arme à chiffrer.
+  - Ultime Essaim chez l'Opérateur : débloque un niveau d'amélioration supplémentaire pour tous les drones (plafond 3 → 4) ; il ne porte pas les drones au maximum, pour ne pas avantager ceux qui ont surtout ajouté des drones.
 
 ### Objets permanents
 - Trouvés dans les coffres à objets (zones complémentaires, portes secrètes, certains boss). Chacun n'existe qu'à un endroit : pas de doublons.
@@ -316,7 +319,7 @@ Mesures du 16/11/2026 : 50 parties simulées, robot simple (esquive de près, to
 Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur le téléphone.
 
 ## Décisions
-- 18/12/2026 — v5 (conception) : Opérateur — à chaque niveau de Drones, choix entre +1 drone et améliorer un drone (3 niveaux d'amélioration par drone).
+- 18/12/2026 — v5 (conception) : Opérateur — à chaque niveau de Drones, choix entre +1 drone et améliorer un drone ; 6 drones au plus, 3 niveaux d'amélioration (dégâts, type d'arme, cadence, effet d'état) ; l'Essaim débloque un niveau d'amélioration de plus pour tous les drones.
 - 18/12/2026 — v5 (conception) : campagne de 15 niveaux (5 types × 3) avec niveaux cachés ; un objectif par niveau ; portails à détruire ; vagues écrites + flux + déclencheurs ; comportements d'ennemis variés et élites à traits ; boss à phases croissantes et boss colossaux à membres ; 4 familles d'armes, 12 armes, 4 états, variantes facultatives, ultime conditionnée par l'évolution ; armure ; affinités et traits renforcés ; objets permanents rares et légendaires, 3 emplacements déplaçables ; orientation automatique, flèche d'objectif et minimap.
 - 13/12/2026 — v4 : 8 nouveaux ennemis, chaque carte a son bestiaire. Quêtes : 3 tirées au sort sur un tableau, une seule active choisie avant la partie, et seule elle avance. Une centaine de quêtes, suivies dans un journal ; la plupart donnent de petits bonus, quelques très difficiles donnent de gros déblocages (persos, armes, ultimes, terrain caché). Caractéristiques plafonnées (5, puis 10, 15… par quête).
 - 13/12/2026 — v3 : correctif de l'écran de fin après la victoire.
