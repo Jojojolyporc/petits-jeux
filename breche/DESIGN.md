@@ -370,7 +370,7 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
 - 16/11/2026 — Survivors-like, univers original (pas de Warhammer 40K). Portrait, joystick, parties de 5 minutes pour commencer. Hordes très denses de petits démons, ennemis plus imposants, méga-boss au centre de la carte. Progression entre parties voulue, mais pas dans ce MVP.
 
 ## Questions ouvertes
-- v5 — campagne : écrire toutes les cinématiques sur le ton validé.
+- v5 — campagne : cinématiques écrites dans CINEMATIQUES.md, à relire ; bonus des trois fins à chiffrer.
 - Quêtes : mises de côté, à refondre entièrement avec les nouveaux niveaux.
 - v5 — valeurs chiffrées (armure, épines, variantes, objets) : hypothèses à fixer puis mesurer.
 - v4 — propositions de Claude, à valider : les 8 ennemis et leur répartition, La Faille et son boss, Mines et Drones, les 3 ultimes alternatives, Sapeuse et Opérateur, le catalogue des quêtes et les montants des récompenses.
