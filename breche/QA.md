@@ -1,5 +1,17 @@
 # Brèche — rapports de test
 
+## 18/12/2026 — version 10 (campagne, niveau 6)
+Verdict : livrable avec réserves (robot uniquement, combat de boss peut-être trop facile, rien de vérifié sur iPhone).
+Scripts : `breche_campagne6.py` (reprise au niveau 6, éveil du colosse, bande rouge du coup en ligne, cœur intouchable tant qu'un bras vit, puis frappable, victoire → Seconde peau → cinématique → écran de fin ; Seconde peau en mode classique : le joueur revient à 60 PV au lieu de mourir). Non-régression complète : campagnes 1 à 5, niveau caché, mode classique (60 i/s, ×4 : 26 i/s), écran de fin, export/import, paysage, hors ligne : 0 erreur.
+| Sévérité | Constat | Mesure | Piste |
+|---|---|---|---|
+| bloquant (corrigé) | Colosse intenable à la première version | 0 victoire sur 8 | PV des membres divisés par 3, éveil plus près, flux réduit pendant le combat |
+| gênant | Combat contre le colosse long | 1:05 de médiane | PV encore réductibles si le ressenti est le même |
+| mineur (corrigé) | Case de départ dessinée comme un trou dans le tapis | capture `01_depart.png` | une case de repère prend le sol de ses voisines |
+| mineur (corrigé) | Ligne d'objectif sur deux lignes | capture | textes raccourcis |
+À vérifier sur l'iPhone : les bandes rouges se voient assez tôt pour esquiver ; on comprend qu'il faut d'abord les bras (bouclier bleu sur le cœur) ; durée du combat.
+
+
 ## 18/12/2026 — version 9 (campagne, niveau 5)
 Verdict : livrable avec réserves (robot uniquement, IA des alliés à juger en jeu, rien de vérifié sur iPhone).
 Script : `breche_campagne5.py` (reprise au niveau 5 : 8 alliés, 185 démons au départ, Étendard ramassé → allié porte-drapeau tout de suite, portails détruits → flux arrêté, victoire quand tout est nettoyé → cinématique → écran de fin ; l'Étendard donne un allié en mode classique) : OK, 0 erreur.

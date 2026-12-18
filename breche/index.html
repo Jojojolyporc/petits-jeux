@@ -253,7 +253,7 @@ textarea { width:100%; height:110px; font-size:13px; background:#140c0c; color:v
 
 <script>
 'use strict';
-const APP_VERSION = '9';
+const APP_VERSION = '10';
 const SLUG = 'breche';
 const SAVE_KEY = SLUG + ':save';
 
@@ -282,6 +282,9 @@ const CONFIG = {
     cracheur:   { name: 'Cracheur', pl: 'cracheurs', r: 12, hp: 22, sp: 60, sp1: 60, dmg: 4, xp: 4, mass: 1.5, ranged: { min: 200, max: 260, every: 2.5, sp: 170, dmg: 8 } },
     invocateur: { name: 'Invocateur', pl: 'invocateurs', r: 16, hp: 60, sp: 40, sp1: 40, dmg: 4, xp: 8, mass: 2, keep: 280, summon: { every: 5, n: 5 } },
     portail:    { name: 'Portail', pl: 'portails', r: 26, hp: 500, sp: 0, sp1: 0, dmg: 0, xp: 25, mass: 9999, static: 1 },
+    bras: { name: 'Bras', pl: 'bras', r: 40, hp: 700, sp: 0, sp1: 0, dmg: 0, xp: 40, mass: 9999, static: 1, limb: 1 },
+    tete: { name: 'Tête', pl: 'têtes', r: 44, hp: 900, sp: 0, sp1: 0, dmg: 0, xp: 50, mass: 9999, static: 1, limb: 1 },
+    coeur: { name: 'Cœur', pl: 'cœurs', r: 34, hp: 1100, sp: 0, sp1: 0, dmg: 0, xp: 80, mass: 9999, static: 1, limb: 1 },
     lieutenant: { name: 'Lieutenant', pl: 'lieutenants', r: 24, hp: 900, sp: 52, sp1: 52, dmg: 12, xp: 60, mass: 30, lieut: { leash: 520, volleyEvery: 4.5, volleyN: 3, spread: 0.6, orbSp: 130, orbDmg: 4, summonEvery: 7, summonN: 3 } },
     bouclier:   { name: 'Porte-bouclier', pl: 'porte-boucliers', r: 18, hp: 80, sp: 45, sp1: 45, dmg: 8, xp: 8, mass: 3, aura: { r: 90, mul: 0.5 } },
   },
@@ -649,6 +652,75 @@ const CONFIG = {
       pal: { base: '#3a4a26', blot: [62, 82, 40, 16, 18, 10], crack: 'rgba(0,0,0,.12)', grid: 'rgba(0,0,0,.12)', wall: '#5a5a4a', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#1a2410',
         path: '#8a7a52', pathDark: '#7a6a44', roof: '#6a665a', roofDark: '#5a564c', roofEdge: '#3a382e', tree: '#24401c', treeLight: '#3e6a2c', rubble: '#7a6e5a', well: '#7a7468',
         water: '#2a5a7a', waterLight: '#5a9ac0' } },
+    { id: 'c6', camp: { num: 6, chapter: 'L\'armée', type: 'Couloir', objective: 'colossus', cine: { after: 'after6' },
+        north: 0.7, flux: { rate0: 1.4, rate1: 4.2, ramp: 200 }, bestP: 0.08, bruteP: 0.1, elites: [70, 150], xpRun: 1.5,
+        portal: { hp: 500, every: 4, n: 2, bruteP: 0.2 }, wakeRow: 12,
+        parts: { bras: 220, tete: 300, coeur: 400 },
+        triggers: [], items: { colossus: 'peau' },
+        map: [
+          '##############################',
+          '##############################',
+          '##############################',
+          '##############################',
+          '##############################',
+          '#.............,,.............#',
+          '#.............,h.............#',
+          '#.............,,.............#',
+          '#......a......,,......a......#',
+          '#.............,,.............#',
+          '#.............,,.............#',
+          '#.............,o.............#',
+          '#.............,,.............#',
+          '#.............,,.............#',
+          '#....##.......,,.......##....#',
+          '#....##.......,,.......##....#',
+          '#.............,,.............#',
+          '#.............,,.............#',
+          '#.............,,.............#',
+          '#.............,,.............#',
+          '#.............,,.............#',
+          '#....##.......,,.......##....#',
+          '#....##.......,,.......##....#',
+          '#.............,,.............#',
+          '#.......DDDDD.,,.DDDDD.......#',
+          '#.............,,.............#',
+          '#.............,,.............#',
+          '#.......DDDDD.,,.DDDDD.......#',
+          '#....##.......,,...P...##....#',
+          '#....##.......,,.......##....#',
+          '###.....DDDDD.,,.DDDDD.....###',
+          '###...........,,...........###',
+          '#.............,,.............#',
+          '#c......DDDDD.,,.DDDDD......c#',
+          '#.............,,.............#',
+          '###..##.......,,.......##..###',
+          '###..##.......,,.......##..###',
+          '#.............,,.............#',
+          '#.........P...,,.............#',
+          '#.......DDDDD.,,.DDDDD.......#',
+          '#.............,,.............#',
+          '#.............,,.............#',
+          '#....##.......,,.......##....#',
+          '#....##.......,,.......##....#',
+          '#.............,,.............#',
+          '#.......DDDDD.,,.DDDDD.......#',
+          '#.............,,.............#',
+          '#.............,,.............#',
+          '#.......DDDDD.,,.DDDDD.......#',
+          '#....##.......,,.......##....#',
+          '#....##.......,,.......##....#',
+          '#.............,,.............#',
+          '#.............,,.............#',
+          '#.............,,.............#',
+          '#.............S,.............#',
+          '#.............,,.............#',
+          '#.............,,.............#',
+          '##############################'
+        ] },
+      name: 'La cathédrale', diff: 'Campagne', hp: 1.1, dmg: 1.3, spawn: 1, xp: 1.6, best: ['chargeur', 'cracheur', 'cuirasse'], bossSprite: 0,
+      boss: { name: 'Le démon monstrueux', hpMul: 0.1 },
+      pal: { base: '#3a3634', blot: [62, 58, 54, 10, 10, 10], crack: 'rgba(0,0,0,.2)', grid: 'rgba(0,0,0,.18)', wall: '#4a4440', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#140e0c',
+        path: '#7a2420', pathDark: '#6a1c18', roof: '#5a524c', roofDark: '#4e4640', roofEdge: '#2a2420', tree: '#2e4a24', treeLight: '#4a6a34', rubble: '#6a4a2a', well: '#7a7468', pew: true } },
   ],
   weapons: {
     lame:    { name: 'Grande lame', ult: 'Couperet', alt: { name: 'Onde tranchante', desc: 'Chaque coup lance une onde qui traverse tout (portée 400, 60 dégâts).', dmg: 60, sp: 500, life: 0.8, w: 20 }, dmg: [16,21,26,31,36,80], cd: [1.0,0.92,0.85,0.77,0.7,0.6], range: [75,84,92,101,110,150], arc: 150,
@@ -709,6 +781,7 @@ const ITEMS = {
   egide: { name: 'Égide fêlée', rare: 'rare', desc: 'Annule un coup toutes les 20 s.', every: 20 },
   aimant: { name: 'Aimant de fer-noir', rare: 'rare', desc: 'Aspire toutes les gemmes de l\'écran toutes les 30 s.', every: 30 },
   gantelet: { name: 'Gantelet de forge', rare: 'rare', desc: '+2 d\'armure : chaque coup reçu perd 2 dégâts (1 au minimum).', armor: 2 },
+  peau: { name: 'Seconde peau', rare: 'legendaire', desc: 'Une fois par partie, au lieu de mourir, tu reviens à 50 % de tes PV.' },
   etendard: { name: 'Étendard du Morgoroth', rare: 'rare', desc: 'Un soldat allié t\'accompagne dans chaque niveau.' },
   bottes: { name: 'Bottes du col', rare: 'rare', desc: '+10 % de vitesse, insensible aux ralentissements (il n\'y en a pas encore : ils arrivent avec les élites à traits).', speed: 0.1 },
   charbon: { name: 'Charbon ardent', rare: 'rare', desc: 'La brûlure dure deux fois plus longtemps. Sans effet pour l\'instant : la brûlure arrive avec le lot des armes.' },
@@ -831,6 +904,8 @@ function initCampLevel(opts = {}) {
   S.mage = m.mk.M ? { x: m.mk.M[0], y: m.mk.M[1], t: 0, warned: false } : null; S.wavesDone = 0;
   if (K.groups) for (const [gx, gy] of m.mk.g) { const G = K.groups, n = G.imp + G.brute + G.best, best = lv.best || [];
     for (let k = 0; k < n; k++) { const a = k / n * 6.2832, r = 30 + (k % 3) * 22; spawnEnemy(k < G.brute ? 'brute' : k < G.brute + G.best ? best[(k * 7) % best.length] : 'imp', gx + Math.cos(a) * r, gy + Math.sin(a) * r); } }
+  if (K.parts) { S.colossus = { awake: false, armT: 2, side: 0, headT: 3, heartT: 4 }; S.lines = [];
+    for (const [k2, x, y] of m.mk.parts) { const D = CONFIG.enemies[k2], hp = K.parts[k2] * lv.hp; S.enemies.push({ k: k2, x, y, hp, mhp: hp, r: D.r, sp: 0, dm: 0, kx: 0, ky: 0, fl: 0, ot: 0, ph: rnd() * 6.28, ft: 9e9 }); } }
   if (K.allies) for (let k = 0; k < K.allies.n; k++) { const a = k / K.allies.n * 6.2832; addAlly(S.player.x + Math.cos(a) * 50, S.player.y + Math.sin(a) * 50); }
   S.chests = m.mk.c.map(([x, y]) => ({ x, y, k: 'o', open: false })).concat(m.mk.R.map(([x, y]) => { const it = K.items.R; return { x, y, k: 'r', item: it, open: !!SAVE.items[it] }; }));
   S.portalsTotal = m.mk.P.length;
@@ -909,17 +984,22 @@ function nearestEnemy(x, y, maxR) {
 const TILE = 40, RUBBLE_HP = 80;
 let MAP = null;   // carte d'exécution, reconstruite depuis le niveau et S.broken (pas sauvegardée)
 function parseMap(lv) {
-  const rows = lv.camp.map, R = rows.length, C = rows[0].length, t = new Uint8Array(R * C), mk = { P: [], B: null, S: null, c: [], R: [], L: [], E: [], F: null, M: null, g: [] };
+  const rows = lv.camp.map, R = rows.length, C = rows[0].length, t = new Uint8Array(R * C), mk = { P: [], B: null, S: null, c: [], R: [], L: [], E: [], F: null, M: null, g: [], parts: [] };
   for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) {
     const ch = rows[y][x], i = y * C + x, cx = (x + 0.5) * TILE, cy = (y + 0.5) * TILE;
     t[i] = ch === '#' ? 2 : ch === 'T' ? 3 : ch === 'D' ? 4 : ch === 'W' ? 5 : ch === 'E' ? 6 : ch === 'w' ? 7 : ch === '~' ? 8 : ch === 'X' ? 9 : ch === ',' ? 1 : 0;
     if (ch === 'g') mk.g.push([cx, cy]);
+    if (ch === 'a' || ch === 'h' || ch === 'o') mk.parts.push([ch === 'a' ? 'bras' : ch === 'h' ? 'tete' : 'coeur', cx, cy]);
     if (ch === 'F') mk.F = [cx, cy];
     if (ch === 'M') mk.M = [cx, cy];
     if (ch === 'L') mk.L.push([cx, cy]);
     if (ch === 'P') mk.P.push([cx, cy]); else if (ch === 'B') mk.B = [cx, cy]; else if (ch === 'S') mk.S = [cx, cy];
     else if (ch === 'c') mk.c.push([cx, cy]); else if (ch === 'R') mk.R.push([cx, cy]);
   }
+  // une case de repère (départ, coffre, portail…) prend le sol de ses voisines : pas de trou dans un chemin
+  for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) { const ch = rows[y][x]; if (!'SPcRLgahoMFB'.includes(ch)) continue;
+    const nb = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b2]) => rows[y + b2] && rows[y + b2][x + a]).filter(Boolean);
+    if (nb.filter(c => c === ',').length >= 2) t[y * C + x] = 1; }
   // églises : blocs de cases E (rectangles)
   const seen = new Uint8Array(R * C);
   for (let i = 0; i < R * C; i++) { if (t[i] !== 6 || seen[i]) continue;
@@ -1074,6 +1154,7 @@ function campSpawning(dt) {
     for (let k = 0; k < tr.n; k++) { const a = k / tr.n * 6.2832, d = 240 + rnd() * 60; spawnEnemy(tr.kind, p.x + Math.cos(a) * d, p.y + Math.sin(a) * d); }
     showAlert('Embuscade !');
   });
+  if (K.objective === 'colossus') return;
   if (K.objective === 'clear') {
     // un démon coincé hors d'atteinte (enclos fermé) ne bloque pas la victoire
     if (!S.enemies.some(e => e.k === 'portail')) for (const e of S.enemies) { const i = tileOf(e.x, e.y); if (i >= 0 && MAP.dist[i] < 0 && MAP.t[i] < 2) e.hp = 0; }
@@ -1143,6 +1224,30 @@ function updateAllies(dt) {
   const before = S.allies.length; S.allies = S.allies.filter(a => a.hp > 0);
   if (S.allies.length < before && RENDER) showAlert('Un allié est tombé');
 }
+/* ================= Démon colossal à membres (niveau 6) ================= */
+// bras : coups au sol en ligne (alternés) ; tête : salves d'orbes ; cœur : invocations, protégé tant qu'un bras vit
+const COLO = { armEvery: 4.2, lineWarn: 1.0, lineLen: 560, lineW: 70, lineDmg: 22, headEvery: 4, headN: 9, orbDmg: 7, heartEvery: 6, heartN: 6 };
+function updateColossus(dt) {
+  const C = S.colossus; if (!C) return; const p = S.player, K = LV().camp;
+  if (!C.awake) { if (Math.floor(p.y / TILE) <= K.wakeRow) { C.awake = true; S.boss.awokeAt = S.t; showAlert('LE DÉMON MONSTRUEUX !'); sfx('roar'); } else return; }
+  const part = (k) => S.enemies.filter(e => e.k === k && e.hp > 0);
+  const arms = part('bras'), head = part('tete')[0], heart = part('coeur')[0];
+  if (arms.length) { C.armT -= dt; if (C.armT <= 0) { C.armT = COLO.armEvery / (arms.length === 1 ? 1.3 : 1); const a = arms[C.side++ % arms.length];
+      const dx = p.x - a.x, dy = p.y - a.y, d = Math.hypot(dx, dy) || 1; S.lines.push({ x: a.x, y: a.y, ux: dx / d, uy: dy / d, t: 0 }); } }
+  for (const L of S.lines) { L.t += dt; if (L.t >= COLO.lineWarn && !L.done) { L.done = true; sfx('boom');
+      const qx = p.x - L.x, qy = p.y - L.y, along = qx * L.ux + qy * L.uy, side = Math.abs(qx * L.uy - qy * L.ux);
+      if (along > 0 && along < COLO.lineLen && side < COLO.lineW / 2 + CONFIG.player.r) hurtPlayer(COLO.lineDmg * LV().dmg, true, 'coup du colosse');
+      if (RENDER) for (let k = 1; k <= 6; k++) FX.booms.push({ x: L.x + L.ux * COLO.lineLen * k / 6, y: L.y + L.uy * COLO.lineLen * k / 6, R: 40, t: 0.3, T: 0.3, big: 1 }); } }
+  S.lines = S.lines.filter(L => L.t < COLO.lineWarn + 0.3);
+  if (head) { C.headT -= dt; if (C.headT <= 0) { C.headT = COLO.headEvery; const a0 = Math.atan2(p.y - head.y, p.x - head.x);
+      for (let k = 0; k < COLO.headN; k++) { const a = a0 + (k - (COLO.headN - 1) / 2) * 0.16; S.orbs.push({ x: head.x, y: head.y + 20, vx: Math.cos(a) * 150, vy: Math.sin(a) * 150, life: 5, d: COLO.orbDmg * LV().dmg, r: 7, c: 0 }); } } }
+  if (heart) { C.heartT -= dt; if (C.heartT <= 0) { C.heartT = COLO.heartEvery; for (let k = 0; k < COLO.heartN; k++) { const a = Math.PI / 2 + (k - COLO.heartN / 2) * 0.35; spawnEnemy(k === 0 ? 'brute' : 'imp', heart.x + Math.cos(a) * 70, heart.y + Math.sin(a) * 70); } } }
+  else if (!S.over) { // cœur détruit : le colosse s'effondre
+    for (const e of S.enemies) if (CONFIG.enemies[e.k].limb) e.hp = 0;
+    const it = K.items && K.items.colossus; if (it) grantItem(it, p.x, p.y);
+    S.over = 'win'; S.wonAt = S.t; sfx('boom'); if (RENDER) FX.booms.push({ x: MAP.w / 2, y: 6 * TILE, R: 400, t: 0.9, T: 0.9, big: 1 });
+  }
+}
 function nearestChurch(x, y) { let best = null, bd = Infinity; for (const c of (S.churches || [])) if (c.hp > 0) { const d = Math.hypot(c.cx - x, c.cy - y); if (d < bd) { bd = d; best = c; } } return best; }
 const churchName = (c) => { const dx = c.cx - MAP.w / 2, dy = c.cy - MAP.h / 2; return Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'ouest' : 'est') : (dy < 0 ? 'nord' : 'sud'); };
 function hitChurch(c, dmg) {
@@ -1186,6 +1291,7 @@ function moveEnemies(dt) {
   for (let i = 0; i < E.length; i++) {
     const e = E[i], D = CONFIG.enemies[e.k];
     let dx = p.x - e.x, dy = p.y - e.y; const d2 = dx * dx + dy * dy, d = Math.sqrt(d2) || 1;
+    if (D.limb) { if (e.fl > 0) e.fl -= dt; continue; }   // les membres attaquent via updateColossus
     if (D.static) { // portail : immobile, fait apparaître des ennemis quand le joueur est à portée
       if (e.fl > 0) e.fl -= dt;
       const K = LV().camp; e.ft -= dt;
@@ -1275,6 +1381,7 @@ function damageEnemy(e, dmg, kx, ky) {
   if (D.armor) dmg = Math.max(1, dmg - D.armor);
   if (e.shT > S.t) dmg *= CONFIG.enemies.bouclier.aura.mul;
   if ((e.k === 'elite' || e.k === 'lieutenant') && S.items && S.items.includes('medaille')) dmg *= ITEMS.medaille.mul;
+  if (D.limb && (!S.colossus || !S.colossus.awake || (e.k === 'coeur' && S.enemies.some(o => o.k === 'bras' && o.hp > 0)))) return;
   e.hp -= dmg; e.fl = 0.08;
   if (kx || ky) { const m = D.mass; e.kx += kx / m; e.ky += ky / m; }
   if (e.hp <= 0) {
@@ -1527,6 +1634,7 @@ function hurtPlayer(dmg, ignoreInv, src, noInv) {
   if (S.egide && S.egideT <= 0 && !noInv) { S.egideT = ITEMS.egide.every; p.inv = 0.3; if (RENDER) FX.booms.push({ x: p.x, y: p.y, R: 30, t: 0.3, T: 0.3, nova: 1 }); return; }
   const arm = S.items && S.items.includes('gantelet') ? ITEMS.gantelet.armor : 0; if (arm) dmg = Math.max(1, dmg - arm);
   p.hp -= dmg; p.dmgTaken += dmg; if (src) { p.dmgBy = p.dmgBy || {}; p.dmgBy[src] = (p.dmgBy[src] || 0) + dmg; } if (!noInv) p.inv = CONFIG.player.invuln; HURT_FLASH = 0.25; sfx('hurt');
+  if (p.hp <= 0 && S.items && S.items.includes('peau') && !S.peauUsed) { S.peauUsed = true; p.hp = pStats().maxhp * 0.5; p.inv = 1.5; showAlert('Seconde peau !'); if (RENDER) FX.booms.push({ x: p.x, y: p.y, R: 120, t: 0.6, T: 0.6, nova: 1 }); }
   if (p.hp <= 0) { p.hp = 0; S.over = 'lose'; }
 }
 function updatePlayer(dt, ix, iy) {
@@ -1623,6 +1731,7 @@ function step(dt, ix, iy) {
   updateProjectiles(dt);
   updateBoss(dt);
   updateAllies(dt);
+  updateColossus(dt);
   if (S.enemies.some(e => e.hp <= 0)) S.enemies = S.enemies.filter(e => e.hp > 0);
   buildGrid();
   updateGems(dt);
@@ -1642,6 +1751,7 @@ function botInputMap() {
   const orbsNear = S.orbs.filter(o => Math.abs(o.x - p.x) < 220 && Math.abs(o.y - p.y) < 220);
   const danger = (x, y) => { let s = 0; for (const e of near) { const D = CONFIG.enemies[e.k]; if (D.static) continue; const d = Math.hypot(e.x - x, e.y - y) - e.r; s += D.mass / Math.max(16, d) ** 1.5; }
     if (bossSolid() && b.awake) { const d = Math.hypot(b.x - x, b.y - y); const want = b.slam >= 0 ? C.slamR + 30 : C.r + 45; if (d < want) s += (want - d) * 0.05; }
+    if (S.lines) for (const L of S.lines) if (!L.done) { const qx = x - L.x, qy = y - L.y, al = qx * L.ux + qy * L.uy, sd = Math.abs(qx * L.uy - qy * L.ux); if (al > 0 && al < COLO.lineLen && sd < COLO.lineW / 2 + 14) s += 0.6; }
     for (const o of orbsNear) for (const tt of [0.15, 0.3, 0.45]) { const d = Math.hypot(o.x + o.vx * tt - x, o.y + o.vy * tt - y); if (d < 26) s += (26 - d) * 0.02; }
     return s; };
   const d0 = danger(p.x, p.y); let best = null, bs = -1e9;
@@ -2023,6 +2133,18 @@ function buildSprites() {
     g.fillStyle = f ? '#fff' : '#d48cff'; g.beginPath(); g.arc(-7, -4, 3, 0, 7); g.arc(7, -4, 3, 0, 7); g.fill();
     g.fillStyle = f ? '#ccc' : '#0a0410'; g.beginPath(); g.ellipse(0, 8, 9, 4, 0, 0, 7); g.fill();
   });
+  sprite('bras', 40, (g, f) => { const c = f ? '#fff' : '#6a1410', d = f ? '#ddd' : '#3a0806', cl = f ? '#fff' : '#e8d8b0';
+    g.fillStyle = d; g.beginPath(); g.ellipse(0, -6, 30, 34, 0, 0, 7); g.fill(); g.fillStyle = c; g.beginPath(); g.ellipse(0, -4, 26, 30, 0, 0, 7); g.fill();
+    g.fillStyle = cl; for (let k = -2; k <= 2; k++) { g.beginPath(); g.moveTo(k * 10 - 4, 20); g.lineTo(k * 10, 38); g.lineTo(k * 10 + 4, 20); g.fill(); } });
+  sprite('tete', 44, (g, f) => { const c = f ? '#fff' : '#5a0e0a', cl = f ? '#fff' : '#e8d8b0';
+    horn(g, -22, -24, -36, -40, 7, cl); horn(g, 22, -24, 36, -40, 7, cl);
+    g.fillStyle = c; g.beginPath(); g.ellipse(0, 0, 40, 36, 0, 0, 7); g.fill();
+    g.fillStyle = f ? '#fff' : '#ffd24a'; g.beginPath(); g.ellipse(-14, -6, 7, 4, -0.3, 0, 7); g.ellipse(14, -6, 7, 4, 0.3, 0, 7); g.fill();
+    g.fillStyle = f ? '#ddd' : '#1a0404'; g.beginPath(); g.ellipse(0, 18, 20, 9, 0, 0, 7); g.fill(); g.fillStyle = cl; for (let k = -3; k <= 3; k++) g.fillRect(k * 5 - 1.5, 10, 3, 6); });
+  sprite('coeur', 34, (g, f) => { const c = f ? '#fff' : '#b01a20', l = f ? '#fff' : '#ff6a5a';
+    g.fillStyle = f ? '#ddd' : '#3a0806'; g.beginPath(); g.arc(0, 0, 32, 0, 7); g.fill();
+    g.fillStyle = c; g.beginPath(); g.moveTo(0, 22); g.bezierCurveTo(-34, -2, -18, -28, 0, -12); g.bezierCurveTo(18, -28, 34, -2, 0, 22); g.fill();
+    g.fillStyle = l; g.beginPath(); g.ellipse(-8, -8, 5, 3, -0.6, 0, 7); g.fill(); });
   sprite('lieutenant', 24, (g, f) => {
     horn(g, -11, -12, -14, -15, 4, f ? '#fff' : '#e8c070'); horn(g, 11, -12, 14, -15, 4, f ? '#fff' : '#e8c070');
     g.fillStyle = f ? '#ddd' : '#2a0806'; g.beginPath(); g.ellipse(0, 4, 22, 18, 0, 0, 7); g.fill();
@@ -2109,6 +2231,7 @@ function objTarget() {
   if (!LV().camp) return b.hp > 0 ? { x: b.x, y: b.y, hot: b.awake } : null;
   if (LV().camp.objective === 'boss') return b.hp > 0 ? { x: b.x, y: b.y, hot: b.awake } : null;
   if (LV().camp.objective === 'hold') return null;
+  if (LV().camp.objective === 'colossus') { const arms = S.enemies.filter(e => e.k === 'bras' && e.hp > 0); let t2 = arms.length ? arms.reduce((a, e) => Math.hypot(e.x - p.x, e.y - p.y) < Math.hypot(a.x - p.x, a.y - p.y) ? e : a) : S.enemies.find(e => e.k === 'coeur'); return t2 ? { x: t2.x, y: t2.y, hot: S.colossus.awake } : null; }
   if (LV().camp.objective === 'clear') { let best = null, bd = Infinity, portal = S.enemies.some(e => e.k === 'portail');
     for (const e of S.enemies) if (!portal || e.k === 'portail') { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; best = e; } }
     return best ? { x: best.x, y: best.y, hot: !portal } : null; }
@@ -2118,6 +2241,9 @@ function objTarget() {
 }
 function objText() {
   if (!LV().camp) return '';
+  if (LV().camp.objective === 'colossus') { if (!S.colossus.awake) return 'Remonte la nef';
+    const a = S.enemies.filter(e => e.k === 'bras' && e.hp > 0).length;
+    return a ? `Bras ${a}/2 · cœur protégé` : 'Frappe le cœur !'; }
   if (LV().camp.objective === 'clear') { const P = S.enemies.filter(e => e.k === 'portail').length, n = S.enemies.length - P;
     return `Portails ${P}/${S.portalsTotal} · Démons ${n} · Alliés ${(S.allies || []).filter(a => !a.banner).length}`; }
   if (LV().camp.objective === 'hold') { const left = Math.max(0, LV().camp.hold - S.t); return 'Tiens le col : ' + fmtT(left) + (S.mage && S.mage.warned ? ' · trop près du mage !' : ''); }
@@ -2181,6 +2307,9 @@ function drawCampMap(vx0, vy0, vx1, vy1, pal) {
       ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(X + 22, Y + 28, 18, 10, 0, 0, 7); ctx.fill();
       ctx.fillStyle = pal.tree; ctx.beginPath(); ctx.arc(X + 20, Y + 18, 19, 0, 7); ctx.fill();
       ctx.fillStyle = pal.treeLight; ctx.beginPath(); ctx.arc(X + 15, Y + 13, 9, 0, 7); ctx.fill();
+    } else if (c === 4 && pal.pew) { // bancs d'église (cassables)
+      const hp = (S.rub[y * C + x] ?? RUBBLE_HP) / RUBBLE_HP;
+      ctx.fillStyle = '#3a2412'; ctx.fillRect(X, Y + 8, TILE, 26); ctx.fillStyle = hp < 1 ? '#8a5a30' : '#6a4422'; ctx.fillRect(X, Y + 10, TILE, 14); ctx.fillStyle = '#4a2e16'; ctx.fillRect(X, Y + 26, TILE, 5);
     } else if (c === 4) {
       const hp = (S.rub[y * C + x] ?? RUBBLE_HP) / RUBBLE_HP;
       ctx.fillStyle = '#3e3a34'; ctx.fillRect(X + 2, Y + 4, TILE - 4, TILE - 6);
@@ -2192,6 +2321,13 @@ function drawCampMap(vx0, vy0, vx1, vy1, pal) {
       ctx.strokeStyle = '#4a3a2a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(X + 4, Y + 4); ctx.lineTo(X + 36, Y + 4); ctx.stroke();
     }
   }
+  // corps du démon colossal : il bouche le haut de la nef
+  if (S.colossus) { const W = MAP.w, Y = 5 * TILE, aw = S.colossus.awake, br = Math.sin(S.t * 1.5) * 4;
+    ctx.fillStyle = aw ? '#3a0c0a' : '#2a1412'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(W, 0); ctx.lineTo(W, Y + 30); ctx.quadraticCurveTo(W * 0.75, Y + 140 + br, W / 2, Y + 150 + br); ctx.quadraticCurveTo(W * 0.25, Y + 140 + br, 0, Y + 30); ctx.fill();
+    ctx.fillStyle = aw ? '#5a1410' : '#3a1c18'; for (const sx of [0.25, 0.75]) { ctx.beginPath(); ctx.ellipse(W * sx, Y + 40, 150, 70 + br, 0, 0, 7); ctx.fill(); }
+    ctx.strokeStyle = aw ? '#ff5a1a' : '#5a2a14'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(W * 0.3, Y + 60); ctx.lineTo(W * 0.45, Y + 110); ctx.moveTo(W * 0.7, Y + 60); ctx.lineTo(W * 0.55, Y + 110); ctx.stroke();
+    for (const L of S.lines) { const a = Math.min(1, L.t / COLO.lineWarn); ctx.save(); ctx.translate(L.x, L.y); ctx.rotate(Math.atan2(L.uy, L.ux));
+      ctx.fillStyle = L.done ? 'rgba(255,140,40,.6)' : `rgba(255,40,20,${0.15 + 0.3 * a})`; ctx.fillRect(0, -COLO.lineW / 2, COLO.lineLen, COLO.lineW); ctx.restore(); } }
   // la faille (visible une fois le mur fissuré cassé)
   if (S.faille && !S.secretShut) { const [fx, fy] = S.faille;
     ctx.fillStyle = `rgba(150,60,220,${0.25 + 0.15 * Math.sin(S.t * 3)})`; ctx.beginPath(); ctx.ellipse(fx, fy, 26, 18, 0, 0, 7); ctx.fill();
@@ -2265,6 +2401,7 @@ function drawMini() {
   for (const c of S.chests) if (c.k === 'r' && c.seen && !c.open) dot(c.x, c.y, 2.2, '#7ac0ff');
   if ((S.phase === 2 || LV().camp.objective === 'boss') && S.boss.hp > 0) dot(S.boss.x, S.boss.y, 3.4, '#ffb21f');
   if (S.mage) dot(S.mage.x, S.mage.y, 3.4, '#b070ff');
+  for (const e of S.enemies) if (CONFIG.enemies[e.k].limb) dot(e.x, e.y, 3, e.k === 'coeur' ? '#ff3a6a' : '#ffb21f');
   if (LV().camp.objective === 'clear' && S.enemies.length <= 25) for (const e of S.enemies) if (e.k !== 'portail') dot(e.x, e.y, 1.6, '#ff8a6a');
   if (S.allies) for (const a of S.allies) dot(a.x, a.y, 1.4, '#7ac0ff');
   dot(S.player.x, S.player.y, 2.4, '#ffffff');
@@ -2332,6 +2469,9 @@ function draw(dtReal) {
     }
     const bob = Math.sin(tt * 12 + e.ph) * (e.k === 'imp' ? 1 : 0.6);
     ctx.drawImage(img, e.x - s.half, e.y - s.half + bob, s.half * 2, s.half * 2);
+    if (CONFIG.enemies[e.k].limb) { const prot = e.k === 'coeur' && S.enemies.some(o => o.k === 'bras' && o.hp > 0);
+      if (prot) { ctx.strokeStyle = `rgba(140,190,255,${0.5 + 0.3 * Math.sin(tt * 4)})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 8, 0, 7); ctx.stroke(); }
+      if (S.colossus && S.colossus.awake) { ctx.fillStyle = '#300'; ctx.fillRect(e.x - 34, e.y - e.r - 14, 68, 6); ctx.fillStyle = prot ? '#7a8aa8' : '#ff5a3a'; ctx.fillRect(e.x - 34, e.y - e.r - 14, 68 * Math.max(0, e.hp) / e.mhp, 6); } }
     if (e.k === 'lieutenant') { ctx.fillStyle = '#300'; ctx.fillRect(e.x - 26, e.y - 40, 52, 5); ctx.fillStyle = '#ffb21f'; ctx.fillRect(e.x - 26, e.y - 40, 52 * Math.max(0, e.hp) / e.mhp, 5); }
   }
   // boss
@@ -2795,6 +2935,16 @@ const CINES = {
         g.fillStyle = '#5a3a24'; for (let r = 0; r < 4; r++) for (const x of [60, 360]) g.fillRect(x, 340 + r * 60, 180, 18);
         for (const [x, y] of [[300, 260], [160, 200], [450, 210]]) CG.portal(g, x, y, 70, 0.9); },
       txt: 'Ils ont ouvert des portails au cœur de la cathédrale. Le curé est furieux.' },
+  ],
+  after6: [
+    { d(g) { CG.sky(g, '#1a1214', '#3a2a28'); CG.portal(g, 300, 220, 160, 0.9);
+        g.fillStyle = '#3a0c0a'; g.beginPath(); g.ellipse(300, 470, 240, 70, 0, 0, 7); g.fill(); g.fillStyle = '#5a1410'; g.beginPath(); g.ellipse(180, 440, 90, 40, 0.3, 0, 7); g.ellipse(420, 440, 90, 40, -0.3, 0, 7); g.fill();
+        horn(g, 260, 420, 230, 380, 10, '#e8d8b0'); horn(g, 340, 420, 370, 380, 10, '#e8d8b0'); },
+      txt: 'Le gardien s\'effondre. Le portail, lui, reste ouvert. Il attend quelqu\'un.' },
+    { d(g) { CG.sky(g, '#1a1214', '#2a1e1c'); CG.portal(g, 300, 260, 200, 1); CG.hunter(g, 300, 520, 1); },
+      txt: 'Le chasseur pourrait le refermer. Il pourrait aussi entrer et régler le problème à la source.' },
+    { d(g) { CG.sky(g, '#1a1214', '#2a1e1c'); CG.portal(g, 300, 260, 200, 1); g.fillStyle = '#2a1e1c'; g.fillRect(0, 500, 600, 100); },
+      txt: 'Il entre. Évidemment qu\'il entre.' },
   ],
   faille_in: [
     { d(g) { CG.sky(g, '#1a1418', '#0c0a0c'); g.fillStyle = '#3a3438'; g.fillRect(100, 40, 400, 520);

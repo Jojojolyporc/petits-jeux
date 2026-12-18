@@ -163,7 +163,7 @@ Tirage du tableau : poids 6 (petite), 3 (moyenne), 1,5 (grande), 1 (légendaire)
 Chaque caractéristique permanente démarre plafonnée à 5 rangs (et non plus 15). Chaque plafond se relève par quête : 5 → 10 → 15 → 20 → 25. La quête de chaque palier demande de vaincre une carte avec cette caractéristique déjà au plafond actuel : 10 = La Brèche avec le rang 5, 15 = La Fonderie avec le rang 10, 20 = L'Abîme avec le rang 15, 25 = La Faille avec le rang 20. Cela fait 32 quêtes. Plafond total 8 × 25 = 200 rangs, pour 99 points.
 Migration : les rangs déjà répartis au-delà de 5 sont rendus en points libres.
 
-## v5 — cahier de conception (en cours ; codé : lot 1 en version 5 — moteur de niveaux et niveau 1 ; lot 2 en version 6 — niveau 2 et écran des objets ; lot 3 en version 7 — niveau 3, métal en fusion, porte secrète et La Faille en niveau caché ; niveau 4 en version 8 ; niveau 5 et alliés en version 9)
+## v5 — cahier de conception (en cours ; codé : lot 1 en version 5 — moteur de niveaux et niveau 1 ; lot 2 en version 6 — niveau 2 et écran des objets ; lot 3 en version 7 — niveau 3, métal en fusion, porte secrète et La Faille en niveau caché ; niveau 4 en version 8 ; niveau 5 et alliés en version 9 ; niveau 6 et premier boss colossal en version 10)
 Arrêté le 18/12/2026 après itération. La campagne (15 niveaux, récit, répartition des objets, refonte des quêtes) fera l'objet d'une conversation dédiée ; le tableau de campagne ci-dessous n'est qu'une base de travail.
 
 ### Niveaux
@@ -343,6 +343,19 @@ Pas de capacité active.
 - Écarté : deux allures, capacité active, relance et bannissement des choix de niveau, conversion des doublons.
 
 ## Équilibrage
+### v5, niveau 6 « La cathédrale », mesures du 18/12/2026
+Nef de 30 × 58 cases (1200 × 2320) : allée centrale, piliers, rangées de bancs cassables, deux chapelles (coffres ordinaires), deux portails ; le démon colossal occupe le haut. Robot de campagne (il évite les bandes rouges), Veilleur.
+| Points de perso | Victoires | Durée d'une victoire | Combat contre le colosse |
+|---|---|---|---|
+| 25 (après les niveaux 1 à 5) | 92 % (11/12) | médiane 1:17 | médiane 1:05 |
+| Valeur | Réglage | Raison |
+|---|---|---|
+| PV des membres | bras 220, tête 300, cœur 400 (×1,1) | à 700/900/1 100 : 0 victoire sur 8 ; à 450/600/700 : combats de 1:50 |
+| Éveil | à 12 cases du colosse | à 20 cases, le combat commençait au niveau 5 du joueur |
+| Flux | 1,4 → 4,2 ennemis/s, ×0,7 venant du nord, ×0,6 pendant le combat | à 1,5 → 4,5 sans réduction : 1 victoire sur 8 |
+| Dégâts | ennemis ×1,3 ; coup en ligne 22 ; orbes de la tête 7 | à ×1,1 et 18/6 : 100 % de victoires |
+Écart : le robot gagne encore souvent (92 %) ; à rendre plus dur si le ressenti en jeu va dans le même sens.
+
 ### v5, niveau 5 « Champs du Morgoroth », mesures du 18/12/2026
 Champs de 56 × 56 cases (2240 × 2240) : neuf îlots séparés par des rivières (l'eau bloque le passage mais pas les tirs), reliés par des gués de 3 cases. Enclos de haies au nord-est, entrée par des décombres (Étendard du Morgoroth). Robot de campagne, Veilleur, 24 parties par ligne, marge ±20 points.
 | Points de perso | Victoires | Durée d'une victoire | Causes de défaite |
@@ -482,6 +495,8 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
 - 16/11/2026 — Survivors-like, univers original (pas de Warhammer 40K). Portrait, joystick, parties de 5 minutes pour commencer. Hordes très denses de petits démons, ennemis plus imposants, méga-boss au centre de la carte. Progression entre parties voulue, mais pas dans ce MVP.
 
 ## Questions ouvertes
+- Niveau 6 (propositions codées, à valider en jeu) : le démon colossal bouche le haut de la nef et s'éveille quand on arrive à 12 cases de lui. Bras (220 PV ×1,1 chacun) : coup en ligne vers le joueur, prévenu 1 s à l'avance par une bande rouge, 22 dégâts, en alternance toutes les 4,2 s (plus vite quand il ne reste qu'un bras). Tête (300 PV) : salve de 9 orbes toutes les 4 s. Cœur (400 PV) : appelle 1 brute et 5 diablotins toutes les 6 s ; protégé (bouclier bleu) tant qu'un bras vit ; le détruire fait tomber le colosse. Pas encore de balayage ni de rayon. Les bancs de la nef sont cassables ; deux portails entre les bancs alimentent la nef. Seconde peau : une fois par partie, au lieu de mourir, retour à 50 % des PV, 1,5 s d'invulnérabilité.
+- Levels 3 à 6 : le robot atteint vite l'objectif ; les combats de boss durent 45 à 90 s. Ressenti à vérifier en jeu.
 - Niveau 5 (propositions codées, à valider en jeu) : victoire quand les 6 portails et tous les démons sont détruits ; le flux s'arrête quand le dernier portail tombe ; 8 groupes de démons posés sur la carte au départ (16 diablotins, 3 brutes, 4 spéciaux chacun) ; 8 alliés au départ.
 - Alliés (proposition codée) : 70 PV, coup de pique de 16 dégâts toutes les 0,7 s, portée de détection 380 px ; ils vont sur le démon le plus proche, sinon sur le portail le plus proche (niveau 5), sinon suivent le joueur ; les démons au contact les blessent ; ils ne touchent jamais le joueur, et le joueur ne les touche pas. Étendard du Morgoroth : un allié porte-drapeau dans chaque partie, tous modes confondus (et tout de suite quand on le ramasse).
 - Niveau 4 (propositions codées, à valider en jeu) : tenir 2:30 ; l'armée arrive surtout du nord (3 ennemis sur 4 apparaissent au-dessus du joueur) ; vagues écrites à 0:20, 0:45, 1:10, 1:35 et 2:00 ; le mage noir est posé en haut du col, intouchable : à moins de 560 px, toutes les 0,8 s il fait surgir 7 diablotins et 1 brute entre lui et le joueur. Bottes du col : +10 % de vitesse ; « insensible aux ralentissements » sans effet tant qu'aucun ennemi ne ralentit le joueur (aura de gel des élites à traits).
