@@ -195,7 +195,7 @@ Arrêté le 18/12/2026 après itération. La campagne (15 niveaux, récit, répa
 | 1 | Village attaqué | Quartier | détruire les portails et les hordes ; un dernier grand portail apparaît avec son boss | démon du grand portail | le portail est détruit ; d'autres villes sont attaquées |
 | 2 | Grande ville (plusieurs quartiers, des églises) | Quartier | tuer tous les lieutenants ; défaite si toutes les églises sont détruites | lieutenants (mini-boss) | un rejeton capturé révèle qu'une grande armée attaquera la capitale dans moins d'un mois |
 | 3 | La Fonderie | Îlots | tuer le boss ; porte secrète vers La Faille | 1er mage noir | les légions sont dirigées par des mages noirs |
-| 4 | Le col | Couloir | tenir un temps donné face à l'armée | mage noir très puissant | — |
+| 4 | Le col | Couloir | tenir un temps donné face à l'armée ; le mage ne peut pas être tué : s'approcher trop près de lui fait arriver énormément de démons qui empêchent d'avancer | mage noir très puissant (intouchable) | — |
 | 5 | Champs du Morgoroth | Îlots | tuer tous les démons et fermer les portails, avec des alliés | — | la capitale a été attaquée : des mages noirs ont ouvert des portails dans la cathédrale |
 | 6 | La cathédrale | Couloir | tuer le boss qui garde le portail | démon monstrueux (colossal à membres) | on entre dans le portail |
 | 7 | Labyrinthe démoniaque | Labyrinthe | trouver la sortie (cachée) | — | — |
@@ -208,12 +208,12 @@ Arrêté le 18/12/2026 après itération. La campagne (15 niveaux, récit, répa
 | 14 | Le château | Îlots | traverser jusqu'à la salle du trône ; beaucoup d'espace, d'ennemis (anges et humains) et d'objets ; salle secrète = dernier niveau caché | — | face à l'Ange Suprême |
 | 15 | Salle du trône | Arène | tuer l'Ange Suprême, combat très difficile | Ange Suprême (colossal à membres, phases) | l'ange tient encore ; le diable paraît derrière lui (« tu pensais vraiment avoir détruit Lucifer ? ») ; Dieu, sous la forme d'un triangle, détruit l'ange ; choix de fin |
 
-Niveaux cachés : **La Faille** (porte secrète du niveau 3) ; **la salle secrète du niveau 14**, un niveau à part entière, sur le modèle de La Brèche en version « anges », avec l'objet légendaire puissant.
+Niveaux cachés : **La Faille** (porte secrète du niveau 3) ; **La Brèche céleste**, derrière la salle secrète du niveau 14 : un niveau à part entière, La Brèche en version « anges », avec l'objet légendaire puissant.
 
 Mécaniques ajoutées par la campagne :
 - Structures à défendre (églises du niveau 2) : PV, visées par les démons, défaite quand toutes sont détruites.
 - Alliés (niveaux 5 et 13) : ils attaquent tout ce qui bouge jusqu'à l'objectif, tant qu'ils vivent ; pas de tir ami. Les prisonniers du niveau 13 sont libérés dès que leur cage est cassée, puis se battent.
-- Arme angélique (niveau 13) : l'arme habituelle du perso, dégâts augmentés, halo léger, couleur blanche ou bleue selon la famille.
+- Arme angélique (trouvée au niveau 13, gardée pour les niveaux 14 et 15) : l'arme habituelle du perso, dégâts augmentés, halo léger, couleur blanche ou bleue selon la famille. Phase sans arme courte (proposition : une trentaine de secondes).
 - Objectifs en étapes (niveaux 1 et 13).
 - Ennemis nouveaux : mages noirs, lieutenants, prêtres démoniaques, anges, humains au service des anges.
 - Boss colossaux à membres : démon monstrueux (6), diable (12), Ange Suprême (15).
@@ -335,6 +335,7 @@ Mesures du 16/11/2026 : 50 parties simulées, robot simple (esquive de près, to
 Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur le téléphone.
 
 ## Décisions
+- 18/12/2026 — v5 (conception) : arme angélique gardée pour les niveaux 14-15 ; mage du niveau 4 intouchable (s'en approcher déclenche un afflux de démons) ; niveau caché « La Brèche céleste » ; quêtes mises de côté pour refonte complète.
 - 18/12/2026 — v5 (conception) : campagne de 15 niveaux arrêtée (histoire, objectifs, boss, cinématiques en images fixes, alliés, structures à défendre, phase sans arme courte, fins par personnage, hardcore après une première victoire, mode libre par niveau réussi, perso commun à la campagne et au mode libre, chaque niveau repart de zéro).
 - 18/12/2026 — v5 (conception) : Opérateur — à chaque niveau de Drones, choix entre +1 drone et améliorer un drone ; 6 drones au plus, 3 niveaux d'amélioration (dégâts, type d'arme, cadence, effet d'état) ; l'Essaim débloque un niveau d'amélioration de plus pour tous les drones.
 - 18/12/2026 — v5 (conception) : campagne de 15 niveaux (5 types × 3) avec niveaux cachés ; un objectif par niveau ; portails à détruire ; vagues écrites + flux + déclencheurs ; comportements d'ennemis variés et élites à traits ; boss à phases croissantes et boss colossaux à membres ; 4 familles d'armes, 12 armes, 4 états, variantes facultatives, ultime conditionnée par l'évolution ; armure ; affinités et traits renforcés ; objets permanents rares et légendaires, 3 emplacements déplaçables ; orientation automatique, flèche d'objectif et minimap.
@@ -344,7 +345,8 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
 - 16/11/2026 — Survivors-like, univers original (pas de Warhammer 40K). Portrait, joystick, parties de 5 minutes pour commencer. Hordes très denses de petits démons, ennemis plus imposants, méga-boss au centre de la carte. Progression entre parties voulue, mais pas dans ce MVP.
 
 ## Questions ouvertes
-- v5 — campagne : arme angélique gardée ou non pour les niveaux 14-15 ; mage noir du niveau 4 tuable ou non ; répartition des objets par niveau ; refonte des quêtes (la plupart visent les trois cartes actuelles) ; textes (ton à valider sur échantillon).
+- v5 — campagne : répartition des objets par niveau (liste proposée le 18/12, à valider) ; textes (ton à valider sur échantillon) ; durée de la phase sans arme.
+- Quêtes : mises de côté, à refondre entièrement avec les nouveaux niveaux.
 - v5 — valeurs chiffrées (armure, épines, variantes, objets) : hypothèses à fixer puis mesurer.
 - v4 — propositions de Claude, à valider : les 8 ennemis et leur répartition, La Faille et son boss, Mines et Drones, les 3 ultimes alternatives, Sapeuse et Opérateur, le catalogue des quêtes et les montants des récompenses.
 - v4 — pas de bouton pour remplacer une quête du tableau qui ne te plaît pas : à ajouter si besoin.
