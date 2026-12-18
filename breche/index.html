@@ -85,6 +85,7 @@ textarea { width:100%; height:110px; font-size:13px; background:#140c0c; color:v
 .tier { font-size:13px; font-weight:800; padding:1px 7px; border-radius:8px; margin-left:6px; vertical-align:2px; }
 .tier.petite { background:#2a4a5a; } .tier.moyenne { background:#3a5a2a; } .tier.grande { background:#7a5a12; } .tier.legendaire { background:#7a1a4a; }
 .card.q { border-left:6px solid #ffd35a; } .card.q.on { background:linear-gradient(#4a2a10,#2c1a08); border:2px solid var(--gold); box-shadow:0 0 12px rgba(255,200,60,.3); }
+.card[data-item].on { background:linear-gradient(#1a2a4a,#101a2c); border:2px solid #7ac0ff; box-shadow:0 0 12px rgba(120,190,255,.3); }
 .card .rw { font-size:15px; color:#ffd35a; margin-top:4px; }
 .jhead { margin:14px 0 4px; font-size:17px; font-weight:800; color:#ffb070; }
 .jrow { display:flex; gap:8px; padding:7px 0; border-bottom:1px solid #3a2420; font-size:15px; line-height:1.3; }
@@ -153,10 +154,18 @@ textarea { width:100%; height:110px; font-size:13px; background:#140c0c; color:v
     <div class="lvlxp"><div id="cdXp"></div></div>
     <p class="mut small" style="text-align:center;margin:0" id="cdXpTxt"></p>
     <button class="btn main" data-act="toMaps">Choisir ce personnage</button>
+    <button class="btn" data-act="items" id="cdItemsBtn">Objets</button>
     <div class="pts" id="cdPts"></div>
     <div id="branches"></div>
     <button class="btn" data-act="respec">Réinitialiser les points</button>
     <button class="btn" data-act="charsBack">Retour</button>
+  </div></div>
+
+  <div class="screen" id="sItems"><div class="box">
+    <h2 id="itTitle">Objets</h2>
+    <p class="mut small" style="text-align:center;margin:0" id="itSub"></p>
+    <div id="itList"></div>
+    <button class="btn" data-act="itemsBack">Retour</button>
   </div></div>
 
   <div class="screen" id="sMaps"><div class="box">
@@ -244,7 +253,7 @@ textarea { width:100%; height:110px; font-size:13px; background:#140c0c; color:v
 
 <script>
 'use strict';
-const APP_VERSION = '5';
+const APP_VERSION = '6';
 const SLUG = 'breche';
 const SAVE_KEY = SLUG + ':save';
 
@@ -273,6 +282,7 @@ const CONFIG = {
     cracheur:   { name: 'Cracheur', pl: 'cracheurs', r: 12, hp: 22, sp: 60, sp1: 60, dmg: 4, xp: 4, mass: 1.5, ranged: { min: 200, max: 260, every: 2.5, sp: 170, dmg: 8 } },
     invocateur: { name: 'Invocateur', pl: 'invocateurs', r: 16, hp: 60, sp: 40, sp1: 40, dmg: 4, xp: 8, mass: 2, keep: 280, summon: { every: 5, n: 5 } },
     portail:    { name: 'Portail', pl: 'portails', r: 26, hp: 500, sp: 0, sp1: 0, dmg: 0, xp: 25, mass: 9999, static: 1 },
+    lieutenant: { name: 'Lieutenant', pl: 'lieutenants', r: 24, hp: 900, sp: 52, sp1: 52, dmg: 12, xp: 60, mass: 30, lieut: { leash: 520, volleyEvery: 4.5, volleyN: 3, spread: 0.6, orbSp: 130, orbDmg: 4, summonEvery: 7, summonN: 3 } },
     bouclier:   { name: 'Porte-bouclier', pl: 'porte-boucliers', r: 18, hp: 80, sp: 45, sp1: 45, dmg: 8, xp: 8, mass: 3, aura: { r: 90, mul: 0.5 } },
   },
   special: { from: 30, p1: 0.25 },   // part des ennemis du bestiaire de la carte : 0 à 30 s → 25 % à 4:00
@@ -360,6 +370,74 @@ const CONFIG = {
       boss: { name: 'Le Démon du portail', hpMul: 0.3, sp: 34, volleyEvery: 5, volleyN: 8, summonEvery: 9, summonN: 12 },
       pal: { base: '#2c3a22', blot: [44, 58, 30, 20, 20, 14], crack: 'rgba(0,0,0,0)', grid: 'rgba(0,0,0,.06)', wall: '#3a2e1e', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#0c1008',
         path: '#6b5a3e', pathDark: '#5a4a32', roof: '#7a3e2a', roofDark: '#4e2418', roofEdge: '#2e140c', tree: '#1f3a1c', treeLight: '#2f5428', rubble: '#6a6258', well: '#8a8478' } },
+    { id: 'c2', camp: { num: 2, chapter: 'Les Faubourgs', type: 'Quartier', objective: 'lieutenants', cine: { after: 'after2' },
+        flux: { rate0: 1.2, rate1: 4.5, ramp: 300 }, bestP: 0.06, bruteP: 0.08, elites: [120, 260, 400], xpRun: 1.5,
+        churchP: 0.2, church: { hp: 1800 }, lieut: { hp: 400, escort: 3 },
+        triggers: [{ rect: [2, 20, 13, 33], kind: 'scindeur', n: 6 }, { rect: [42, 20, 53, 33], kind: 'chargeur', n: 4 }, { rect: [20, 2, 35, 12], kind: 'brute', n: 5 }],
+        items: { R: 'aimant', lastL: 'medaille' },
+        map: [
+          '########################################################',
+          '#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#',
+          '#,##.##,,##.##,,##.#,,,,,,,,,,,,,,,,##.##,,##.##,,####,#',
+          '#,#c.##,,##.##,,##.#,,,,,,EEEE,,,,,,##.##,,##.##,,####,#',
+          '#,##.##,,##.##,,##.#,,,,,,EEEE,,,,,,##.##,,##.##,,####,#',
+          '#,##.##,,##.##,,##.#,,,,,,EEEE,,,,,,##.##,,##.##,,####,#',
+          '#,,,,,,,,,,,,,,,,,,,,,,,,,EEEE,,,,,,,,,,,,,,,,,,,,,,,,,#',
+          '#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#',
+          '#,##.##,,##.##,,####,,,,,,,,,,,L,,,,##.##,,#####,,####,#',
+          '#,##.##,,##.##,,####,,,,,,,,,,,,,,,,##.##,,#####,,####,#',
+          '#,##.##,,##.##,,.c..,,,,,,,,,,,,,,,,##.##,,#####,,####,#',
+          '#,##.##,,##.##,,####,T,,,,,,,,,,,,T,##.##,,#####,,####,#',
+          '#,##.##,,##.##,,####,,,,,,,,,,,,,,,,##.##,,#####,,####,#',
+          '#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#',
+          '#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#',
+          '#,#####,,##.##,,#####,,####,,##.##,,#####,,##.##,,####,#',
+          '#,#####,,##.##,,#c###,,####,,##.##,,#####,,##.##,,####,#',
+          '#,.....,,##.##,,.....,,....,,##.##,,#####,,##.##,,....,#',
+          '#,#####,,##.##,,#####,,####,,##.##,,#####,,##.##,,####,#',
+          '#,#####,,##.##,,#####,,####,,##.##,,#####,,##.##,,####,#',
+          '#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#',
+          '#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#',
+          '#,,,EEEE,,,,,,,,##.##,,,,,,,,,,,,,,,##.##,,,,,,,EEEE,,,#',
+          '#,,,EEEE,,,,,,,,##.##,T,,,,,,,,,,T,,##.##,,,,,,,EEEE,,,#',
+          '#,,,EEEE,,,,,,,,##.##,,,,,,,,,,,,,,,##.##,,,,,,,EEEE,,,#',
+          '#,,,EEEE,,,,,,,,##.##,,,,,,,,,,,,,,,##.##,,,,,,,EEEE,,,#',
+          '#,,,EEEE,,,,,,,,##.##,,,,,,,,,,,,,,,##.##,,,,,,,EEEE,,,#',
+          '#,,,,,,,,,,,,,,,,,,,,,,,,,,W,,,,,,,,,,,,,,,,,,,,,,,,,,,#',
+          '#,,,,,,,,L,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,L,,,,,,,,#',
+          '#,,,,,,,,,,,,,,,##.##,,,,,,,,,,,,,,,#####,,,,,,,,,,,,,,#',
+          '#,,,,,,,,,,,,,,,##.##,,,,,,,,,,,,,,,#####,,,,,,,,,,,,,,#',
+          '#,,T,,,,,,,,T,,,##.##,T,,,,,,,,,,T,,.....,,T,,,,,,,,T,,#',
+          '#,,,,,,,,,,,,,,,##.##,,,,,,,,,,,,,,,#####,,,,,,,,,,,,,,#',
+          '#,,,,,,,,,,,,,,,##.##,,####,,##.##,,#####,,,,,,,,,,,,,,#',
+          '#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#',
+          '#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#',
+          '#,##.##,,##.##,,##.##,,####,,##.##,,##.##,,##.##,,####,#',
+          '#,##.##,,##.##,,##.##,,####,,##.##,,##.##,,##.##,,####,#',
+          '#,##.##,,##.##,,#c.##,,....,,##.##,,##c##,,##.##,,####,#',
+          '#,##.##,,##.##,,##.##,,####,,##.##,,##.##,,##.##,,####,#',
+          '#,##.##,,##.##,,##.##,,####,,##.##,,##.##,,##.##,,####,#',
+          '#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#',
+          '#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#',
+          '#,##.##,,#####,,#####,,####,,#####,,#####,,###########,#',
+          '#,##.##,,#####,,#####,,,,,,,,,,,,,,,#####,,#.........#,#',
+          '#,##.##,,#####,,.....,,,,,,,,,,,,,,,.....,,#.........#,#',
+          '#,##.##,,#####,,#####,,,,,,,,,,,,,,,#####,,#...T.....#,#',
+          '#,##.##,,#####,,#####,,,,,,,,,,,,,,,#####,,D.........#,#',
+          '#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,D.........#,#',
+          '#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#.........#,#',
+          '#,##.##,,##.##,,##.##,,,,,,S,,,,,,,,##.##,,#......R..#,#',
+          '#,##.##,,##.##,,##.##,,,,,,,,,,,,,,,##.##,,#..T......#,#',
+          '#,#c.##,,##.##,,##.##,T,,,,,,,,,,T,,##.##,,#.........#,#',
+          '#,##.##,,##.##,,##.##,,,,,,,,,,,,,,,##.##,,###########,#',
+          '#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#',
+          '########################################################'
+        ] },
+      name: 'Grande ville', diff: 'Campagne', hp: 1, dmg: 1, spawn: 1, xp: 1.2, best: ['feufollet', 'scindeur', 'chargeur'], bossSprite: 0,
+      boss: { name: 'Les lieutenants', hpMul: 0.3 },
+      pal: { base: '#34322c', blot: [52, 50, 44, 14, 12, 10], crack: 'rgba(0,0,0,.2)', grid: 'rgba(0,0,0,.25)', wall: '#6a6a60', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#0e0f0c',
+        path: '#5a5850', pathDark: '#4a4842', roof: '#4a4f5c', roofDark: '#3e434e', roofEdge: '#2a2e36', tree: '#2e4a24', treeLight: '#4a6a34', rubble: '#6a645a', well: '#7a7468',
+        churchWall: '#b8ae98', churchRoof: '#5a3a32', churchTower: '#8a8070', ruin: '#3a3430' } },
   ],
   weapons: {
     lame:    { name: 'Grande lame', ult: 'Couperet', alt: { name: 'Onde tranchante', desc: 'Chaque coup lance une onde qui traverse tout (portée 400, 60 dégâts).', dmg: 60, sp: 500, life: 0.8, w: 20 }, dmg: [16,21,26,31,36,80], cd: [1.0,0.92,0.85,0.77,0.7,0.6], range: [75,84,92,101,110,150], arc: 150,
@@ -418,6 +496,8 @@ const CHAR = (id) => CONFIG.chars.find(c => c.id === id) || CONFIG.chars[0];
 // objets permanents (v5) : uniques, 3 emplacements par perso ; lot 1 : seule l'Égide fêlée est en jeu
 const ITEMS = {
   egide: { name: 'Égide fêlée', rare: 'rare', desc: 'Annule un coup toutes les 20 s.', every: 20 },
+  aimant: { name: 'Aimant de fer-noir', rare: 'rare', desc: 'Aspire toutes les gemmes de l\'écran toutes les 30 s.', every: 30 },
+  medaille: { name: 'Médaille du lieutenant', rare: 'rare', desc: '+25 % de dégâts contre les élites et les lieutenants.', mul: 1.25 },
 };
 const CAMP = () => CONFIG.levels.map((l, i) => ({ l, i })).filter(o => o.l.camp).sort((a, b) => a.l.camp.num - b.l.camp.num);
 const campIdx = (num) => { const o = CAMP().find(o => o.l.camp.num === num); return o ? o.i : -1; };
@@ -526,14 +606,32 @@ function initCampLevel(opts = {}) {
   const lv = LV(); if (!lv.camp) { MAP = null; return; }
   const m = parseMap(lv), K = lv.camp;
   S.campRun = !!opts.campaign; S.phase = 1; S.phaseT = 0; S.broken = []; S.rub = {}; S.trig = []; S.egideT = 0;
-  S.egide = (SAVE.items.egide && SAVE.items.egide.owner === S.char) || false;
+  S.items = Object.keys(SAVE.items).filter(k => ITEMS[k] && SAVE.items[k].owner === S.char); S.egide = S.items.includes('egide'); S.aimT = ITEMS.aimant.every;
   S.player.x = m.mk.S[0]; S.player.y = m.mk.S[1];
-  S.boss.x = m.mk.B[0]; S.boss.y = m.mk.B[1]; S.boss.awake = false; S.bigP = m.mk.B.slice();
+  if (m.mk.B) { S.boss.x = m.mk.B[0]; S.boss.y = m.mk.B[1]; S.bigP = m.mk.B.slice(); } else { S.boss.x = S.boss.y = -9999; S.bigP = null; }
+  S.boss.awake = false;
+  S.churches = m.mk.E.map((c, i) => Object.assign({}, c, { hp: (K.church ? K.church.hp : 1), mhp: (K.church ? K.church.hp : 1), hitT: -9, i }));
+  S.lieutTotal = m.mk.L.length; S.chAlertT = -99;
   S.chests = m.mk.c.map(([x, y]) => ({ x, y, k: 'o', open: false })).concat(m.mk.R.map(([x, y]) => { const it = K.items.R; return { x, y, k: 'r', item: it, open: !!SAVE.items[it] }; }));
   S.portalsTotal = m.mk.P.length;
   buildRuntimeMap();
   const PD = CONFIG.enemies.portail;
   for (const [x, y] of m.mk.P) S.enemies.push({ k: 'portail', x, y, hp: K.portal.hp * lv.hp, mhp: K.portal.hp * lv.hp, r: PD.r, sp: 0, dm: 0, kx: 0, ky: 0, fl: 0, ot: 0, ph: rnd() * 6.28, ft: 1 + rnd() * K.portal.every });
+  const LD = CONFIG.enemies.lieutenant;
+  for (const [x, y] of m.mk.L) {
+    S.enemies.push({ k: 'lieutenant', x, y, hp: K.lieut.hp * lv.hp, mhp: K.lieut.hp * lv.hp, r: LD.r, sp: LD.sp, dm: LD.dmg * lv.dmg, kx: 0, ky: 0, fl: 0, ot: 0, ph: rnd() * 6.28, ft: 1 + rnd() * 2, st: 2 + rnd() * 3, post: [x, y] });
+    for (let k = 0; k < K.lieut.escort; k++) { const a = k / K.lieut.escort * 6.2832; spawnEnemy('imp', x + Math.cos(a) * 60, y + Math.sin(a) * 60); }
+  }
+}
+// objet permanent : gardé pour toujours, équipé tout de suite si un des 3 emplacements est libre
+function grantItem(id, x, y) {
+  if (!id || SAVE.items[id]) return;
+  const used = Object.values(SAVE.items).filter(o => o.owner === S.char).length;
+  SAVE.items[id] = { owner: used < 3 ? S.char : null, found: S.level };
+  if (SAVE.items[id].owner === S.char) { S.items.push(id); if (id === 'egide') S.egide = true; }
+  S.itemFound = id; writeSave();
+  showAlert('Objet trouvé : ' + ITEMS[id].name);
+  if (RENDER) FX.booms.push({ x, y, R: 80, t: 0.8, T: 0.8, nova: 1 });
 }
 const LV = () => CONFIG.levels[S.level || 0];
 function bossCfg() { return Object.assign({}, CONFIG.boss, LV().boss); }
@@ -591,13 +689,20 @@ function nearestEnemy(x, y, maxR) {
 const TILE = 40, RUBBLE_HP = 80;
 let MAP = null;   // carte d'exécution, reconstruite depuis le niveau et S.broken (pas sauvegardée)
 function parseMap(lv) {
-  const rows = lv.camp.map, R = rows.length, C = rows[0].length, t = new Uint8Array(R * C), mk = { P: [], B: null, S: null, c: [], R: [] };
+  const rows = lv.camp.map, R = rows.length, C = rows[0].length, t = new Uint8Array(R * C), mk = { P: [], B: null, S: null, c: [], R: [], L: [], E: [] };
   for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) {
     const ch = rows[y][x], i = y * C + x, cx = (x + 0.5) * TILE, cy = (y + 0.5) * TILE;
-    t[i] = ch === '#' ? 2 : ch === 'T' ? 3 : ch === 'D' ? 4 : ch === 'W' ? 5 : ch === ',' ? 1 : 0;
+    t[i] = ch === '#' ? 2 : ch === 'T' ? 3 : ch === 'D' ? 4 : ch === 'W' ? 5 : ch === 'E' ? 6 : ch === ',' ? 1 : 0;
+    if (ch === 'L') mk.L.push([cx, cy]);
     if (ch === 'P') mk.P.push([cx, cy]); else if (ch === 'B') mk.B = [cx, cy]; else if (ch === 'S') mk.S = [cx, cy];
     else if (ch === 'c') mk.c.push([cx, cy]); else if (ch === 'R') mk.R.push([cx, cy]);
   }
+  // églises : blocs de cases E (rectangles)
+  const seen = new Uint8Array(R * C);
+  for (let i = 0; i < R * C; i++) { if (t[i] !== 6 || seen[i]) continue;
+    let x0 = i % C, y0 = (i / C) | 0, x1 = x0, y1 = y0; while (x1 + 1 < C && t[y0 * C + x1 + 1] === 6) x1++; while (y1 + 1 < R && t[(y1 + 1) * C + x0] === 6) y1++;
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) seen[y * C + x] = 1;
+    mk.E.push({ x0, y0, x1, y1, cx: (x0 + x1 + 1) / 2 * TILE, cy: (y0 + y1 + 1) / 2 * TILE }); }
   return { C, R, t, mk, w: C * TILE, h: R * TILE };
 }
 function buildRuntimeMap() {
@@ -608,6 +713,9 @@ function buildRuntimeMap() {
   MAP = { C: m.C, R: m.R, t: m.t, w: m.w, h: m.h, dist: new Int16Array(n), fx: new Float32Array(n), fy: new Float32Array(n),
     gdist: new Int16Array(n), gfx: new Float32Array(n), gfy: new Float32Array(n), flowT: 0, goalT: 0, goalKey: '', mini: null, miniDirty: true };
   computeField(tileOf(S.player.x, S.player.y), MAP.dist, MAP.fx, MAP.fy);
+  MAP.cf = (S.churches || []).map(c => { const src = [], f = { dist: new Int16Array(n), fx: new Float32Array(n), fy: new Float32Array(n) };
+    for (let y = c.y0 - 1; y <= c.y1 + 1; y++) for (let x = c.x0 - 1; x <= c.x1 + 1; x++) if (x >= 0 && y >= 0 && x < m.C && y < m.R && m.t[y * m.C + x] < 2) src.push(y * m.C + x);
+    computeField(src, f.dist, f.fx, f.fy); return f; });
 }
 const tileOf = (x, y) => { const tx = Math.floor(x / TILE), ty = Math.floor(y / TILE); return (tx < 0 || ty < 0 || tx >= MAP.C || ty >= MAP.R) ? -1 : ty * MAP.C + tx; };
 const blockedT = (i) => i < 0 || MAP.t[i] >= 2;
@@ -636,8 +744,9 @@ function resolveCircle(o, r) {
 const NB = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
 const QBUF = new Int32Array(8192);
 function computeField(src, dist, fx, fy) {
-  dist.fill(-1); if (src < 0 || blockedT(src)) return;
-  const C = MAP.C, R = MAP.R; let h = 0, tl = 0; QBUF[tl++] = src; dist[src] = 0;
+  dist.fill(-1); const C = MAP.C, R = MAP.R; let h = 0, tl = 0;
+  for (const s0 of (Array.isArray(src) ? src : [src])) if (s0 >= 0 && !blockedT(s0) && dist[s0] < 0) { QBUF[tl++] = s0; dist[s0] = 0; }
+  if (!tl) return;
   while (h < tl) {
     const i = QBUF[h++], x = i % C, y = (i / C) | 0;
     for (let k = 0; k < 8; k++) {
@@ -717,24 +826,41 @@ function campSpawning(dt) {
   while (S.spawnAcc >= 1) {
     S.spawnAcc -= 1;
     for (let k = 0; k < 6; k++) { const [x, y] = edgePoint(); if (x < 20 || y < 20 || x > MAP.w - 20 || y > MAP.h - 20 || blockedAt(x, y)) continue;
-      const r = rnd(); spawnEnemy(r < K.bestP ? best[(rnd() * best.length) | 0] : r < K.bestP + (t > 60 ? K.bruteP : 0) ? 'brute' : 'imp', x, y); break; }
+      const r = rnd(), n0 = S.enemies.length; spawnEnemy(r < K.bestP ? best[(rnd() * best.length) | 0] : r < K.bestP + (t > 60 ? K.bruteP : 0) ? 'brute' : 'imp', x, y);
+      if (K.churchP && S.enemies.length > n0 && rnd() < K.churchP) { const e = S.enemies[S.enemies.length - 1], c = nearestChurch(x, y); if (c) e.tg = c.i; }
+      break; }
   }
   while (S.elitesDone < K.elites.length && t >= K.elites[S.elitesDone]) {
     S.elitesDone++; for (let k = 0; k < 8; k++) { const [x, y] = edgePoint(); if (!blockedAt(x, y) && x > 20 && y > 20 && x < MAP.w - 20 && y < MAP.h - 20) { spawnEnemy('elite', x, y); break; } }
   }
   // passages qui déclenchent une vague
-  const row = Math.floor(p.y / TILE);
+  const row = Math.floor(p.y / TILE), col = Math.floor(p.x / TILE);
   K.triggers.forEach((tr, i) => {
-    if (S.trig[i] || row > tr.row) return; S.trig[i] = 1;
+    if (S.trig[i]) return;
+    if (tr.rect ? (col < tr.rect[0] || row < tr.rect[1] || col > tr.rect[2] || row > tr.rect[3]) : row > tr.row) return; S.trig[i] = 1;
     for (let k = 0; k < tr.n; k++) { const a = k / tr.n * 6.2832, d = 240 + rnd() * 60; spawnEnemy(tr.kind, p.x + Math.cos(a) * d, p.y + Math.sin(a) * d); }
     showAlert('Embuscade !');
   });
+  if (K.objective === 'lieutenants') {
+    // objectif : abattre tous les lieutenants ; défaite si toutes les églises tombent
+    if (!S.enemies.some(e => e.k === 'lieutenant' && e.hp > 0)) { S.over = 'win'; S.wonAt = t; sfx('boom'); return; }
+    if (S.churches.length && S.churches.every(c => c.hp <= 0)) { S.over = 'lose'; S.loseWhy = 'churches'; return; }
+    return;
+  }
   // objectif : détruire les portails, puis le grand portail s'ouvre et le boss en sort
   if (S.phase === 1 && !S.enemies.some(e => e.k === 'portail' && e.hp > 0)) {
     S.phase = 2; S.phaseT = t; showAlert('Le grand portail s\'ouvre…'); sfx('roar');
     if (RENDER) FX.booms.push({ x: S.boss.x, y: S.boss.y, R: 160, t: 0.8, T: 0.8, big: 1 });
   }
   if (S.phase === 2 && !S.boss.awake && t - S.phaseT > 2.5) { S.boss.awake = true; S.boss.awokeAt = t; S.stats.levelAt240 = S.player.lvl; showAlert(bc.name.toUpperCase() + ' !'); }
+}
+function nearestChurch(x, y) { let best = null, bd = Infinity; for (const c of (S.churches || [])) if (c.hp > 0) { const d = Math.hypot(c.cx - x, c.cy - y); if (d < bd) { bd = d; best = c; } } return best; }
+const churchName = (c) => { const dx = c.cx - MAP.w / 2, dy = c.cy - MAP.h / 2; return Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'ouest' : 'est') : (dy < 0 ? 'nord' : 'sud'); };
+function hitChurch(c, dmg) {
+  if (c.hp <= 0) return; c.hp -= dmg; c.hitT = S.t;
+  if (S.t - S.chAlertT > 8) { S.chAlertT = S.t; showAlert('L\'église ' + churchName(c) + ' est attaquée !'); }
+  if (c.hp <= 0) { c.hp = 0; const n = S.churches.filter(o => o.hp > 0).length; showAlert('L\'église ' + churchName(c) + ' est tombée' + (n ? ' (' + n + ' restante' + (n > 1 ? 's' : '') + ')' : '') + ' !'); sfx('roar');
+    if (RENDER) FX.booms.push({ x: c.cx, y: c.cy, R: 120, t: 0.8, T: 0.8, big: 1 }); }
 }
 function spawning(dt) {
   if (LV().camp) return campSpawning(dt);
@@ -779,7 +905,29 @@ function moveEnemies(dt) {
     }
     let sp = (slowR2 && d2 < slowR2) ? e.sp * CONFIG.weapons.brasier.slow : e.sp;
     let mx = dx / d, my = dy / d;     // direction voulue
+    if (e.tg != null) { // vise une église ; se détourne vers le joueur s'il passe près
+      let c = S.churches[e.tg];
+      if (c.hp <= 0) { c = nearestChurch(e.x, e.y); e.tg = c ? c.i : null; }
+      if (d < 160) e.tg = null;
+      if (e.tg != null) {
+        const F = MAP.cf[e.tg], ti = tileOf(e.x, e.y), near = ti >= 0 && F.dist[ti] === 0;
+        const ex = Math.max(c.x0 * TILE, Math.min(e.x, (c.x1 + 1) * TILE)), ey = Math.max(c.y0 * TILE, Math.min(e.y, (c.y1 + 1) * TILE));
+        if (near || Math.hypot(e.x - ex, e.y - ey) < e.r + 8) { hitChurch(c, e.dm * dt); sp = 0; }
+        else { const f = flowDir(e, F.dist, F.fx, F.fy); if (f) { mx = f[0]; my = f[1]; } else { const dd = Math.hypot(ex - e.x, ey - e.y) || 1; mx = (ex - e.x) / dd; my = (ey - e.y) / dd; } }
+        e.x += mx * sp * dt + e.kx * dt; e.y += my * sp * dt + e.ky * dt; const kd = Math.exp(-8 * dt); e.kx *= kd; e.ky *= kd; if (e.fl > 0) e.fl -= dt;
+        continue;
+      }
+    }
     if (MAP && d > 70) { const f = flowDir(e, MAP.dist, MAP.fx, MAP.fy); if (f) { mx = f[0]; my = f[1]; } }
+    if (D.lieut) { // lieutenant : garde son quartier, salves en éventail et renforts
+      const Q = D.lieut, hd = Math.hypot(e.x - e.post[0], e.y - e.post[1]);
+      if (d > Q.leash || hd > Q.leash * 1.3) { if (hd > 20) { mx = (e.post[0] - e.x) / hd; my = (e.post[1] - e.y) / hd; } else sp = 0; }
+      else if (d < 150) { const t2 = mx; mx = -my * 0.7; my = t2 * 0.7; }
+      if (d < Q.leash) {
+        e.ft -= dt; if (e.ft <= 0) { e.ft = Q.volleyEvery; const a0 = Math.atan2(dy, dx); for (let k = 0; k < Q.volleyN; k++) { const a = a0 + (k - (Q.volleyN - 1) / 2) * Q.spread / (Q.volleyN - 1); S.orbs.push({ x: e.x, y: e.y, vx: Math.cos(a) * Q.orbSp, vy: Math.sin(a) * Q.orbSp, life: 4, d: Q.orbDmg * L.dmg, r: 6, c: 2 }); } }
+        e.st -= dt; if (e.st <= 0) { e.st = Q.summonEvery; for (let k = 0; k < Q.summonN; k++) { const a = k / Q.summonN * 6.2832; spawnEnemy('imp', e.x + Math.cos(a) * 40, e.y + Math.sin(a) * 40); } if (RENDER) FX.booms.push({ x: e.x, y: e.y, R: 46, t: 0.3, T: 0.3, sum: 1 }); }
+      }
+    }
     if (D.zig) { const z = Math.sin(S.t * 8 + e.ph) * 0.9; mx += -dy / d * z; my += dx / d * z; }
     else if (D.charge) {
       const C = D.charge;
@@ -836,12 +984,15 @@ function damageEnemy(e, dmg, kx, ky) {
   const D = CONFIG.enemies[e.k];
   if (D.armor) dmg = Math.max(1, dmg - D.armor);
   if (e.shT > S.t) dmg *= CONFIG.enemies.bouclier.aura.mul;
+  if ((e.k === 'elite' || e.k === 'lieutenant') && S.items && S.items.includes('medaille')) dmg *= ITEMS.medaille.mul;
   e.hp -= dmg; e.fl = 0.08;
   if (kx || ky) { const m = D.mass; e.kx += kx / m; e.ky += ky / m; }
   if (e.hp <= 0) {
     S.player.kills++; S.killsBy[e.k] = (S.killsBy[e.k] || 0) + 1;
     S.gems.push({ x: e.x, y: e.y, v: D.xp * ((LV().camp && LV().camp.xpRun) || 1), m: 0 });
     if (D.static && RENDER) { FX.booms.push({ x: e.x, y: e.y, R: 70, t: 0.5, T: 0.5, big: 1 }); sfx('roar'); }
+    if (D.lieut) { const left = S.enemies.filter(o => o.k === 'lieutenant' && o.hp > 0).length; sfx('roar'); if (RENDER) FX.booms.push({ x: e.x, y: e.y, R: 90, t: 0.6, T: 0.6, big: 1 });
+      if (left) showAlert('Lieutenant abattu (' + left + ' restant' + (left > 1 ? 's' : '') + ')'); else { const K = LV().camp; if (K && K.items && K.items.lastL) grantItem(K.items.lastL, e.x, e.y); } }
     if (D.split) for (let k = 0; k < D.split; k++) { const a = k / D.split * 6.2832 + e.ph; spawnEnemy('imp', e.x + Math.cos(a) * 14, e.y + Math.sin(a) * 14); }
     if (RENDER) { const n = e.k === 'imp' ? 3 : 10; for (let i = 0; i < n && FX.parts.length < 500; i++) FX.parts.push({ x: e.x, y: e.y, vx: (rnd() - .5) * 160, vy: (rnd() - .5) * 160, t: 0.4 + rnd() * 0.3, c: e.k === 'elite' ? '#b46cff' : '#ff6a2a' }); }
     sfx('kill');
@@ -1021,7 +1172,8 @@ function updateProjectiles(dt) {
   const p = S.player, oD = CONFIG.boss.orbDmg * LV().dmg;
   for (let i = S.orbs.length - 1; i >= 0; i--) {
     const o = S.orbs[i]; o.x += o.vx * dt; o.y += o.vy * dt; o.life -= dt;
-    if (Math.hypot(o.x - p.x, o.y - p.y) < (o.r || CONFIG.boss.orbR) + CONFIG.player.r) { hurtPlayer(o.d || oD, false, o.c ? 'cracheur' : 'orbe'); o.life = 0; }
+    if (Math.hypot(o.x - p.x, o.y - p.y) < (o.r || CONFIG.boss.orbR) + CONFIG.player.r) { hurtPlayer(o.d != null ? o.d : oD, false, o.c === 2 ? 'lieutenant' : o.c ? 'cracheur' : 'orbe'); o.life = 0; }
+    if (MAP && blockedAt(o.x, o.y)) o.life = 0;
     if (o.life <= 0 || o.x < 0 || o.y < 0 || o.x > A || o.y > A) S.orbs.splice(i, 1);
   }
 }
@@ -1069,14 +1221,7 @@ function openChest(c) {
     if (RENDER) FX.booms.push({ x: c.x, y: c.y, R: 40, t: 0.4, T: 0.4, nova: 1 });
     return;
   }
-  // coffre à objet : l'objet est gardé pour toujours, équipé tout de suite si un emplacement est libre
-  const id = c.item; if (!id || SAVE.items[id]) return;
-  const used = Object.values(SAVE.items).filter(o => o.owner === S.char).length;
-  SAVE.items[id] = { owner: used < 3 ? S.char : null, found: S.level };
-  if (SAVE.items[id].owner === S.char && id === 'egide') S.egide = true;
-  S.itemFound = id; writeSave();
-  showAlert('Objet trouvé : ' + ITEMS[id].name);
-  if (RENDER) FX.booms.push({ x: c.x, y: c.y, R: 80, t: 0.8, T: 0.8, nova: 1 });
+  grantItem(c.item, c.x, c.y);
 }
 function hurtPlayer(dmg, ignoreInv, src) {
   const p = S.player; if (S.over || S.god) return;
@@ -1096,6 +1241,7 @@ function updatePlayer(dt, ix, iy) {
   if (MAP) resolveCircle(p, CONFIG.player.r);
   p.x = clampX(p.x, CONFIG.player.r); p.y = clampY(p.y, CONFIG.player.r);
   if (S.egide && S.egideT > 0) S.egideT -= dt;
+  if (S.items && S.items.includes('aimant')) { S.aimT -= dt; if (S.aimT <= 0) { S.aimT = ITEMS.aimant.every; let n = 0; for (const g of S.gems) if (Math.abs(g.x - p.x) < 260 && Math.abs(g.y - p.y) < 480) { g.m = 1; n++; } if (RENDER && n) FX.booms.push({ x: p.x, y: p.y, R: 120, t: 0.5, T: 0.5, nova: 1 }); } }
   if (S.chests) for (const c of S.chests) if (!c.open && Math.hypot(c.x - p.x, c.y - p.y) < 26) openChest(c);
   if (bossSolid()) { const bx = p.x - b.x, by = p.y - b.y, bd = Math.hypot(bx, by) || 1, br = BR + CONFIG.player.r; if (bd < br) { p.x = b.x + bx / bd * br; p.y = b.y + by / bd * br; } }
   if (p.inv > 0) p.inv -= dt;
@@ -1186,8 +1332,10 @@ function botInputMap() {
   const tg = objTarget() || (S.phase === 2 ? { x: S.bigP[0], y: S.bigP[1] } : null); let f = null, tgd = 1e9;
   if (tg) { const ti = tileOf(tg.x, tg.y); if (MAP.goalKey !== ti || MAP.goalT <= 0) { MAP.goalKey = ti; MAP.goalT = 0.5; computeField(ti, MAP.gdist, MAP.gfx, MAP.gfy); } MAP.goalT -= 1 / 30; f = flowDir(p, MAP.gdist, MAP.gfx, MAP.gfy); tgd = Math.hypot(tg.x - p.x, tg.y - p.y); }
   let g = null, gd = 220 * 220; for (const q of S.gems) { const d2 = (q.x - p.x) ** 2 + (q.y - p.y) ** 2; if (d2 < gd) { gd = d2; g = q; } }
+  const orbsNear = S.orbs.filter(o => Math.abs(o.x - p.x) < 220 && Math.abs(o.y - p.y) < 220);
   const danger = (x, y) => { let s = 0; for (const e of near) { const D = CONFIG.enemies[e.k]; if (D.static) continue; const d = Math.hypot(e.x - x, e.y - y) - e.r; s += D.mass / Math.max(16, d) ** 1.5; }
     if (bossSolid() && b.awake) { const d = Math.hypot(b.x - x, b.y - y); const want = b.slam >= 0 ? C.slamR + 30 : C.r + 45; if (d < want) s += (want - d) * 0.05; }
+    for (const o of orbsNear) for (const tt of [0.15, 0.3, 0.45]) { const d = Math.hypot(o.x + o.vx * tt - x, o.y + o.vy * tt - y); if (d < 26) s += (26 - d) * 0.02; }
     return s; };
   const d0 = danger(p.x, p.y); let best = null, bs = -1e9;
   for (const [dx, dy] of BOTDIRS) {
@@ -1556,6 +1704,14 @@ function buildSprites() {
     g.fillStyle = f ? '#fff' : '#d48cff'; g.beginPath(); g.arc(-7, -4, 3, 0, 7); g.arc(7, -4, 3, 0, 7); g.fill();
     g.fillStyle = f ? '#ccc' : '#0a0410'; g.beginPath(); g.ellipse(0, 8, 9, 4, 0, 0, 7); g.fill();
   });
+  sprite('lieutenant', 24, (g, f) => {
+    horn(g, -11, -12, -14, -15, 4, f ? '#fff' : '#e8c070'); horn(g, 11, -12, 14, -15, 4, f ? '#fff' : '#e8c070');
+    g.fillStyle = f ? '#ddd' : '#2a0806'; g.beginPath(); g.ellipse(0, 4, 22, 18, 0, 0, 7); g.fill();
+    g.fillStyle = f ? '#fff' : '#7a1a10'; g.beginPath(); g.ellipse(0, 2, 19, 16, 0, 0, 7); g.fill();
+    g.fillStyle = f ? '#eee' : '#3a3a40'; g.fillRect(-16, -6, 32, 7);   // casque
+    g.fillStyle = f ? '#fff' : '#ffd24a'; g.beginPath(); g.arc(-6, -2, 2.6, 0, 7); g.arc(6, -2, 2.6, 0, 7); g.fill();
+    g.strokeStyle = f ? '#fff' : '#ffb21f'; g.lineWidth = 2; g.beginPath(); g.arc(0, 3, 23, 0.3, 2.84); g.stroke();
+  });
   BOSS_DRAW.forEach((fn, i) => { sprite('boss' + i, 70, fn(false)); sprite('bossDorm' + i, 70, fn(true)); });
   const W = (f, c) => f ? '#fff' : c;
   sprite('portail', 26, (g, f) => {
@@ -1632,11 +1788,13 @@ function buildSprites() {
 function objTarget() {
   const b = S.boss, p = S.player;
   if (!LV().camp) return b.hp > 0 ? { x: b.x, y: b.y, hot: b.awake } : null;
+  if (LV().camp.objective === 'lieutenants') { let best = null, bd = Infinity; for (const e of S.enemies) if (e.k === 'lieutenant' && e.hp > 0) { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; best = e; } } return best ? { x: best.x, y: best.y, hot: true } : null; }
   if (S.phase === 1) { let best = null, bd = Infinity; for (const e of S.enemies) if (e.k === 'portail' && e.hp > 0) { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; best = e; } } return best ? { x: best.x, y: best.y, hot: true } : null; }
   return b.hp > 0 ? { x: b.x, y: b.y, hot: true } : null;
 }
 function objText() {
   if (!LV().camp) return '';
+  if (LV().camp.objective === 'lieutenants') { const n = S.enemies.filter(e => e.k === 'lieutenant' && e.hp > 0).length, c = S.churches.filter(o => o.hp > 0).length; return `Lieutenants ${n}/${S.lieutTotal} · Églises ${c}/${S.churches.length}`; }
   if (S.phase === 1) { const n = S.enemies.filter(e => e.k === 'portail' && e.hp > 0).length; return `Portails à détruire : ${n} / ${S.portalsTotal}`; }
   return S.boss.awake ? `Abats ${bossCfg().name.replace(/^Le /, 'le ')}` : 'Le grand portail s\'ouvre…';
 }
@@ -1676,10 +1834,32 @@ function drawCampMap(vx0, vy0, vx1, vy1, pal) {
       ctx.strokeStyle = '#4a3a2a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(X + 4, Y + 4); ctx.lineTo(X + 36, Y + 4); ctx.stroke();
     }
   }
+  // églises
+  for (const c of (S.churches || [])) {
+    const X0 = c.x0 * TILE, Y0 = c.y0 * TILE, X1 = (c.x1 + 1) * TILE, Y1 = (c.y1 + 1) * TILE, w = X1 - X0, h = Y1 - Y0;
+    if (X1 < vx0 - 20 || X0 > vx1 + 20 || Y1 < vy0 - 20 || Y0 > vy1 + 20) continue;
+    ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.fillRect(X0 + 6, Y1, w, 12);
+    if (c.hp <= 0) {
+      ctx.fillStyle = pal.ruin; ctx.fillRect(X0 + 4, Y0 + 10, w - 8, h - 14);
+      ctx.fillStyle = pal.rubble; for (let k = 0; k < 9; k++) { const hx = (k * 37 % 100) / 100, hy = (k * 61 % 100) / 100; ctx.beginPath(); ctx.arc(X0 + 10 + hx * (w - 20), Y0 + 14 + hy * (h - 24), 6 + (k % 3) * 3, 0, 7); ctx.fill(); }
+      ctx.fillStyle = `rgba(255,120,30,${0.3 + 0.2 * Math.sin(S.t * 6 + c.i)})`; ctx.beginPath(); ctx.arc(X0 + w * 0.6, Y0 + h * 0.5, 10, 0, 7); ctx.fill();
+      continue;
+    }
+    ctx.fillStyle = pal.churchWall; ctx.fillRect(X0 + 2, Y0 + 2, w - 4, h - 4);
+    // toit à deux pans (vu de dessus) et faîte
+    ctx.fillStyle = pal.churchRoof; ctx.fillRect(X0 + 6, Y0 + 30, w - 12, h - 36);
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(X0 + w / 2, Y0 + 30, w / 2 - 6, h - 36);
+    ctx.fillStyle = '#c8a050'; ctx.fillRect(X0 + w / 2 - 1.5, Y0 + 30, 3, h - 36);
+    // clocher au nord
+    ctx.fillStyle = pal.churchTower; ctx.fillRect(X0 + w / 2 - 18, Y0 + 2, 36, 34); ctx.fillStyle = '#3a3630'; ctx.fillRect(X0 + w / 2 - 12, Y0 + 8, 24, 22);
+    ctx.fillStyle = '#d8b04a'; ctx.beginPath(); ctx.arc(X0 + w / 2, Y0 + 19, 7, 0, 7); ctx.fill();
+    if (S.t - c.hitT < 0.15) { ctx.fillStyle = 'rgba(255,60,40,.35)'; ctx.fillRect(X0, Y0, w, h); }
+    if (c.hp < c.mhp) { ctx.fillStyle = '#300'; ctx.fillRect(X0 + 8, Y0 - 12, w - 16, 6); ctx.fillStyle = c.hp / c.mhp > 0.35 ? '#e8d8a0' : '#ff5a3a'; ctx.fillRect(X0 + 8, Y0 - 12, (w - 16) * c.hp / c.mhp, 6); }
+  }
   // grand portail (endormi, puis ouvert)
   const b = S.boss, R = S.phase === 2 ? 75 : 50;
   const bp = S.bigP;
-  if (bp[0] > vx0 - 120 && bp[0] < vx1 + 120 && bp[1] > vy0 - 120 && bp[1] < vy1 + 120 && (S.phase === 1 || b.hp > 0)) {
+  if (bp && bp[0] > vx0 - 120 && bp[0] < vx1 + 120 && bp[1] > vy0 - 120 && bp[1] < vy1 + 120 && (S.phase === 1 || b.hp > 0)) {
     ctx.save(); ctx.translate(S.bigP[0], S.bigP[1]);
     const gr = ctx.createRadialGradient(0, 0, 4, 0, 0, R); gr.addColorStop(0, S.phase === 2 ? 'rgba(255,90,30,.9)' : 'rgba(80,20,20,.7)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.fill();
@@ -1712,13 +1892,14 @@ function drawMini() {
   if (MAP.miniDirty || !MAP.mini) {
     const m = MAP.mini = MAP.mini || document.createElement('canvas'); m.width = MAP.C; m.height = MAP.R; const g = m.getContext('2d');
     const im = g.createImageData(MAP.C, MAP.R);
-    for (let i = 0; i < MAP.C * MAP.R; i++) { const c = MAP.t[i], o = i * 4, col = c >= 2 ? (c === 3 ? [20, 50, 20] : c === 4 ? [110, 100, 90] : [120, 70, 50]) : c === 1 ? [90, 76, 52] : [36, 46, 28]; im.data[o] = col[0]; im.data[o + 1] = col[1]; im.data[o + 2] = col[2]; im.data[o + 3] = 230; }
+    for (let i = 0; i < MAP.C * MAP.R; i++) { const c = MAP.t[i], o = i * 4, col = c >= 2 ? (c === 3 ? [20, 50, 20] : c === 4 ? [110, 100, 90] : c === 6 ? [200, 190, 160] : [120, 70, 50]) : c === 1 ? [90, 76, 52] : [36, 46, 28]; im.data[o] = col[0]; im.data[o + 1] = col[1]; im.data[o + 2] = col[2]; im.data[o + 3] = 230; }
     g.putImageData(im, 0, 0); MAP.miniDirty = false;
   }
   const g = cvm.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingEnabled = false;
   g.clearRect(0, 0, W, H); g.drawImage(MAP.mini, 0, 0, W, H);
   const k = sc / TILE, dot = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x * k, y * k, r, 0, 7); g.fill(); };
-  for (const e of S.enemies) if (e.k === 'portail') dot(e.x, e.y, 2.6, '#ff3a2a'); else if (e.k === 'elite') dot(e.x, e.y, 2, '#c880ff');
+  for (const c of (S.churches || [])) { g.fillStyle = c.hp <= 0 ? '#3a2a24' : (S.t - c.hitT < 1 && Math.floor(S.t * 4) % 2) ? '#ff3a2a' : '#f0e6c8'; g.fillRect(c.x0 * sc, c.y0 * sc, (c.x1 - c.x0 + 1) * sc, (c.y1 - c.y0 + 1) * sc); }
+  for (const e of S.enemies) if (e.k === 'portail') dot(e.x, e.y, 2.6, '#ff3a2a'); else if (e.k === 'elite') dot(e.x, e.y, 2, '#c880ff'); else if (e.k === 'lieutenant') dot(e.x, e.y, 3, '#ffb21f');
   for (const c of S.chests) if (c.k === 'r' && c.seen && !c.open) dot(c.x, c.y, 2.2, '#7ac0ff');
   if (S.phase === 2 && S.boss.hp > 0) dot(S.boss.x, S.boss.y, 3.4, '#ffb21f');
   dot(S.player.x, S.player.y, 2.4, '#ffffff');
@@ -1786,6 +1967,7 @@ function draw(dtReal) {
     }
     const bob = Math.sin(tt * 12 + e.ph) * (e.k === 'imp' ? 1 : 0.6);
     ctx.drawImage(img, e.x - s.half, e.y - s.half + bob, s.half * 2, s.half * 2);
+    if (e.k === 'lieutenant') { ctx.fillStyle = '#300'; ctx.fillRect(e.x - 26, e.y - 40, 52, 5); ctx.fillStyle = '#ffb21f'; ctx.fillRect(e.x - 26, e.y - 40, 52 * Math.max(0, e.hp) / e.mhp, 5); }
   }
   // boss
   if (bossSolid()) {
@@ -1827,7 +2009,7 @@ function draw(dtReal) {
     if (u.shell) { ctx.strokeStyle = '#ffb21f'; ctx.lineWidth = 2; ctx.stroke(); }
   }
   for (const g of S.grenades) { const k = g.t / g.T, x = g.x0 + (g.x - g.x0) * k, y = g.y0 + (g.y - g.y0) * k - Math.sin(k * Math.PI) * 40; ctx.fillStyle = '#9fb06a'; ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill(); }
-  for (const o of S.orbs) { ctx.fillStyle = o.c ? '#9adf2a' : '#ff3a6a'; ctx.beginPath(); ctx.arc(o.x, o.y, o.r || CONFIG.boss.orbR, 0, 7); ctx.fill(); ctx.fillStyle = o.c ? '#efffc0' : '#ffd0e0'; ctx.beginPath(); ctx.arc(o.x, o.y, o.c ? 2 : 3, 0, 7); ctx.fill(); }
+  for (const o of S.orbs) { ctx.fillStyle = o.c === 2 ? '#ffa21f' : o.c ? '#9adf2a' : '#ff3a6a'; ctx.beginPath(); ctx.arc(o.x, o.y, o.r || CONFIG.boss.orbR, 0, 7); ctx.fill(); ctx.fillStyle = o.c === 2 ? '#fff0c0' : o.c ? '#efffc0' : '#ffd0e0'; ctx.beginPath(); ctx.arc(o.x, o.y, o.c ? 2 : 3, 0, 7); ctx.fill(); }
   // effets
   const d = dtReal;
   for (let i = FX.slashes.length - 1; i >= 0; i--) { const f = FX.slashes[i]; f.t -= d; if (f.t <= 0) { FX.slashes.splice(i, 1); continue; }
@@ -1929,6 +2111,23 @@ function charsScreen() {
     return `<button class="card" data-char="${c.id}">${f > 0 ? `<span class="badge">${f} pt${f > 1 ? 's' : ''}</span>` : ''}<span class="t">${c.name}</span><span class="l">Niv. ${s.lvl}</span><div class="d">${w} · ${c.traitTxt}</div></button>`;
   }).join('');
 }
+// objets permanents : 3 emplacements par perso ; toucher un objet l'équipe sur ce perso (il quitte l'autre) ou le retire
+function itemsScreen(msg) {
+  show('sItems'); const id = SEL_CHAR, c = CHAR(id), mine = Object.values(SAVE.items).filter(o => o.owner === id).length;
+  $('itTitle').textContent = 'Objets — ' + c.name;
+  $('itSub').textContent = msg || `${mine} / 3 emplacements utilisés. Touche un objet pour l'équiper ou le retirer.`;
+  const found = Object.keys(SAVE.items).filter(k => ITEMS[k]);
+  $('itList').innerHTML = found.length ? found.map(k => { const o = SAVE.items[k], I = ITEMS[k], on = o.owner === id;
+    const st = on ? 'Équipé' : o.owner ? 'Équipé sur ' + CHAR(o.owner).name + ' — toucher pour le prendre' : 'Libre — toucher pour l\'équiper';
+    return `<button class="card${on ? ' on' : ''}" data-item="${k}"><span class="t">${on ? '▶ ' : ''}${I.name}</span><span class="diff ${I.rare === 'legendaire' ? 'd2' : 'd0'}">${I.rare === 'legendaire' ? 'Légendaire' : 'Rare'}</span><div class="d">${I.desc}</div><div class="d">${st}</div></button>`; }).join('')
+    : '<p class="mut">Aucun objet trouvé pour l\'instant. Les coffres bleus de la campagne en contiennent.</p>';
+}
+function toggleItem(k) {
+  const id = SEL_CHAR, o = SAVE.items[k]; if (!o) return;
+  if (o.owner === id) { o.owner = null; writeSave(); itemsScreen(); return; }
+  if (Object.values(SAVE.items).filter(x => x.owner === id).length >= 3) { itemsScreen('Les 3 emplacements sont pris : retire d\'abord un objet.'); return; }
+  o.owner = id; writeSave(); itemsScreen();
+}
 function charDetail(id) {
   SEL_CHAR = id; show('sCharD');
   const c = CHAR(id), s = SAVE.chars[id], f = ptsFree(s), maxed = s.lvl >= CONFIG.meta.maxLvl;
@@ -1936,6 +2135,7 @@ function charDetail(id) {
   const its = Object.entries(SAVE.items).filter(([k, o]) => o.owner === id).map(([k]) => ITEMS[k].name);
   $('cdInfo').innerHTML = `<span>Niveau</span><b>${s.lvl} / ${CONFIG.meta.maxLvl}</b><span>Arme de départ</span><b>${CONFIG.weapons[c.weapon].name}</b><span>Trait</span><b>${c.traitTxt}</b><span>Objets</span><b>${its.length ? its.join(', ') : '—'} (${its.length}/3)</b>`;
   document.querySelector('#sCharD [data-act=toMaps]').textContent = CHAR_MODE === 'camp' ? 'Commencer la campagne' : 'Choisir ce personnage';
+  $('cdItemsBtn').textContent = `Objets (${its.length} / 3)`;
   const need = CONFIG.meta.xpNext(s.lvl);
   $('cdXp').style.width = (maxed ? 100 : s.xp / need * 100) + '%';
   $('cdXpTxt').textContent = maxed ? 'Niveau maximum' : `${fmtN(s.xp)} / ${fmtN(need)} XP pour le niveau ${s.lvl + 1}`;
@@ -2026,7 +2226,7 @@ function showOver(sum) {
   const next = K && S.campRun && win ? campIdx(K.num + 1) : -1;
   $('againBtn').textContent = K && S.campRun ? (win ? (next >= 0 ? 'Continuer la campagne' : 'Niveau suivant : prochaine version') : 'Recommencer le niveau') : 'Rejouer';
   $('againBtn').disabled = !!(K && S.campRun && win && next < 0);
-  $('overTitle').textContent = win ? (K ? K.num + '. ' + LV().name + ' — réussi' : bossCfg().name + ' est tombé') : (S.over === 'quit' ? 'Partie abandonnée' : 'Submergé');
+  $('overTitle').textContent = win ? (K ? K.num + '. ' + LV().name + ' — réussi' : bossCfg().name + ' est tombé') : (S.over === 'quit' ? 'Partie abandonnée' : S.loseWhy === 'churches' ? 'Les églises sont tombées' : 'Submergé');
   $('overStats').innerHTML = `<span>Temps</span><b>${fmtT(win ? S.wonAt : S.t)}</b><span>Niveau</span><b>${S.player.lvl}</b><span>Ennemis abattus</span><b>${fmtN(S.player.kills)}</b>` + (S.ult ? `<span>Ultime</span><b>${ultName(S.weapons.find(w => w.id === S.ult))}</b>` : '') + (!win && S.boss.awake ? `<span>PV du boss</span><b>${Math.ceil(S.boss.hp / S.boss.max * 100)} %</b>` : '');
   const c = CHAR(S.char), up = sum.lvl1 - sum.lvl0;
   const Q = sum.quest; $('overQuest').style.display = Q ? 'block' : 'none';
@@ -2037,6 +2237,7 @@ function showOver(sum) {
 let saveReturn = 'sTitle', questsReturn = 'title', questTick = 0, hudTick = 0;
 document.addEventListener('click', async (e) => {
   const ch = e.target.closest('[data-char]'); if (ch) { charDetail(ch.dataset.char); return; }
+  const itb = e.target.closest('[data-item]'); if (itb) { toggleItem(itb.dataset.item); return; }
   const mp = e.target.closest('[data-map]'); if (mp) { startRun(+mp.dataset.map, SEL_CHAR); return; }
   const qb = e.target.closest('[data-q]'); if (qb) { const id = qb.dataset.q; SAVE.quests.active = SAVE.quests.active === id ? null : id; writeSave(); questsScreen(); return; }
   const br = e.target.closest('[data-br]'); if (br) { const s = SAVE.chars[SEL_CHAR], k = br.dataset.br; if (ptsFree(s) > 0 && (s.pts[k] || 0) < capOf(k)) { s.pts[k] = (s.pts[k] || 0) + 1; writeSave(); charDetail(SEL_CHAR); } return; }
@@ -2051,6 +2252,8 @@ document.addEventListener('click', async (e) => {
   }
   else if (a === 'camp') campScreen();
   else if (a === 'charsBack') charsScreen();
+  else if (a === 'items') itemsScreen();
+  else if (a === 'itemsBack') charDetail(SEL_CHAR);
   else if (a === 'charsRet') { if (CHAR_MODE === 'camp') { CHAR_MODE = null; campScreen(); } else titleScreen(); }
   else if (a === 'campNew') { CHAR_MODE = 'camp'; charsScreen(); }
   else if (a === 'campGo') { const n = campIdx(SAVE.camp.lvl); if (n >= 0) startRun(n, SAVE.camp.char, { campaign: true }); }
@@ -2120,6 +2323,19 @@ const CG = {   // petits outils de dessin, repère 600 × 600
   portal(g, x, y, r, a) { const gr = g.createRadialGradient(x, y, 2, x, y, r); gr.addColorStop(0, `rgba(255,230,180,${a})`); gr.addColorStop(0.4, `rgba(255,80,30,${a})`); gr.addColorStop(1, 'rgba(120,0,0,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); },
   smoke(g, x, y, h) { for (let k = 0; k < 8; k++) { g.fillStyle = `rgba(40,36,34,${0.5 - k * 0.05})`; g.beginPath(); g.arc(x + Math.sin(k) * 10 + k * 4, y - k * h / 8, 12 + k * 4, 0, 7); g.fill(); } },
   fire(g, x, y, s) { g.fillStyle = '#ff7a1a'; g.beginPath(); g.moveTo(x - 14 * s, y); g.quadraticCurveTo(x - 6 * s, y - 30 * s, x, y - 44 * s); g.quadraticCurveTo(x + 8 * s, y - 26 * s, x + 14 * s, y); g.fill(); g.fillStyle = '#ffd24a'; g.beginPath(); g.moveTo(x - 6 * s, y); g.quadraticCurveTo(x, y - 18 * s, x + 2 * s, y - 24 * s); g.quadraticCurveTo(x + 6 * s, y - 10 * s, x + 6 * s, y); g.fill(); },
+  room(g) { CG.sky(g, '#2a2420', '#4a3a2e'); g.fillStyle = '#5a4634'; g.fillRect(0, 430, 600, 170); g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 3; for (let y = 450; y < 600; y += 34) { g.beginPath(); g.moveTo(0, y); g.lineTo(600, y); g.stroke(); }
+    g.fillStyle = '#ffe0a0'; g.beginPath(); g.moveTo(290, 0); g.lineTo(310, 0); g.lineTo(306, 60); g.lineTo(294, 60); g.fill(); const gr = g.createRadialGradient(300, 80, 4, 300, 80, 260); gr.addColorStop(0, 'rgba(255,220,150,.35)'); gr.addColorStop(1, 'rgba(255,220,150,0)'); g.fillStyle = gr; g.fillRect(0, 0, 600, 600);
+    g.fillStyle = '#ffe8b0'; g.beginPath(); g.arc(300, 70, 14, 0, 7); g.fill(); },
+  imp(g, x, y, s, look) { g.save(); g.translate(x, y); g.scale(s, s);
+    horn(g, -20, -30, -18, -30, 6, '#e8d8b0'); horn(g, 20, -30, 18, -30, 6, '#e8d8b0');
+    g.fillStyle = '#b8281a'; g.beginPath(); g.ellipse(0, 0, 42, 38, 0, 0, 7); g.fill();
+    g.fillStyle = '#fff'; g.beginPath(); g.ellipse(-14, -8, 10, 12, 0, 0, 7); g.ellipse(14, -8, 10, 12, 0, 0, 7); g.fill();
+    g.fillStyle = '#1a0806'; g.beginPath(); g.arc(-14 + (look || 0) * 4, -4, 5, 0, 7); g.arc(14 + (look || 0) * 4, -4, 5, 0, 7); g.fill();
+    g.strokeStyle = '#1a0806'; g.lineWidth = 3; g.beginPath(); g.moveTo(-26, -19); g.lineTo(-6, -26); g.moveTo(26, -19); g.lineTo(6, -26); g.stroke();
+    g.beginPath(); g.arc(0, 20, 9, 3.6, 5.8); g.stroke(); g.restore(); },
+  chair(g, x, y) { g.fillStyle = '#6a4a2a'; g.fillRect(x - 60, y - 120, 14, 200); g.fillRect(x + 46, y - 120, 14, 200); g.fillRect(x - 60, y - 120, 120, 18); g.fillRect(x - 66, y + 10, 132, 18); g.fillRect(x - 60, y + 28, 12, 60); g.fillRect(x + 48, y + 28, 12, 60); },
+  rope(g, x, y) { g.strokeStyle = '#d8c090'; g.lineWidth = 6; for (const dy of [-10, 14]) { g.beginPath(); g.ellipse(x, y + dy, 56, 12, 0, 0, 7); g.stroke(); } },
+  bubble(g, x, y, w, h, tx, ty) { g.fillStyle = '#f4efe4'; g.beginPath(); g.ellipse(x, y, w, h, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(x - w * 0.15, y + h * 0.8); g.lineTo(tx, ty); g.lineTo(x + w * 0.15, y + h * 0.8); g.fill(); },
   village(g, burning) {
     CG.hills(g, burning ? '#2a1a14' : '#3a5a2e', 330, 18); CG.hills(g, burning ? '#1e140e' : '#2e4a24', 400, 10);
     [[60, 380, 90, 60], [190, 360, 110, 75], [340, 375, 95, 62], [460, 385, 90, 58]].forEach(([x, y, w, h]) => CG.house(g, x, y, w, h, burning ? '#4a3626' : '#c8b08a', burning ? '#3a1a10' : '#8a4a2a'));
@@ -2148,6 +2364,15 @@ const CINES = {
       txt: 'Le village est sauvé. Enfin, ce qu\'il en reste : un puits et une chèvre. La chèvre a l\'air soulagée.' },
     { d(g) { CG.sky(g, '#3a2a3a', '#b0704a'); CG.hills(g, '#2a2418', 420, 4); [[90, 420, 260], [230, 425, 200], [380, 420, 300], [520, 424, 180]].forEach(([x, y, h]) => { CG.smoke(g, x, y, h); CG.fire(g, x, y, 0.6); }); CG.hunter(g, 300, 520, 0.6); },
       txt: 'Au loin, d\'autres villes brûlent. Le chasseur soupire et resserre ses sangles.' },
+  ],
+  after2: [
+    { d(g) { CG.room(g); CG.chair(g, 300, 400); CG.imp(g, 300, 380, 1.1, -1); CG.rope(g, 300, 428); },
+      txt: 'Le chasseur capture un rejeton. Il comptait le faire parler. Ce ne sera pas nécessaire.' },
+    { d(g) { CG.room(g); CG.chair(g, 300, 470); CG.imp(g, 300, 450, 0.8, 1); CG.rope(g, 300, 490);
+        CG.bubble(g, 300, 170, 270, 140, 300, 390); g.fillStyle = '#3a3430'; for (let k = 0; k < 9; k++) g.fillRect(90 + (k % 2) * 20, 80 + k * 20, 400 - (k * 37 % 90), 8); },
+      txt: 'Le rejeton parle tout de suite. Il parle même trop. Résumé : une grande armée attaquera la capitale dans moins d\'un mois.' },
+    { d(g) { CG.room(g); CG.chair(g, 300, 400); CG.imp(g, 300, 380, 1.1, 0); CG.rope(g, 300, 428); CG.bubble(g, 390, 250, 34, 20, 330, 330); g.fillStyle = '#3a3430'; g.fillRect(375, 247, 30, 6); },
+      txt: 'Il demande aussi un avocat.' },
   ],
 };
 let CINE = null;

@@ -1,5 +1,31 @@
 # Brèche — rapports de test
 
+## 18/12/2026 — version 6 (campagne, lot 2)
+Verdict : livrable avec réserves (équilibrage au robot, comportement des lieutenants à valider en jeu, rien de vérifié sur iPhone).
+
+Scripts : `breche_campagne2.py` (nouveau : reprise de campagne au niveau 2, églises attaquées, lieutenants, victoire en jeu réel, cinématique, médaille, écran des objets, défaite par les églises, fluidité), `breche_campagne.py`, `breche_qa.py`, `breche_victoire.py`, `breche_flow.py`.
+
+| Sévérité | Constat | Mesure | Piste |
+|---|---|---|---|
+| gênant | Premières valeurs des lieutenants intenables | 0 victoire sur 8 (900 PV, 5 orbes de 9) | réglées : 400 PV, 3 orbes de 4 toutes les 4,5 s → 67 % à 5 points |
+| gênant | Les orbes ennemies traversaient les maisons | constaté en lisant le code | corrigé : une orbe disparaît sur un mur |
+| gênant | Le robot ne voyait pas les orbes | il mourait surtout sous les salves | danger des orbes ajouté au robot de campagne |
+| mineur | Ligne d'objectif sur deux lignes | capture `01_depart.png` | raccourcie : « Lieutenants 3/3 · Églises 3/3 » |
+| mineur | Processeur ralenti ×4 : 18 à 24 i/s dans la ville | normal : 58 à 62 i/s | — |
+| — | Reprise de campagne au niveau 2, alerte « L'église … est attaquée », église qui clignote sur la mini-carte, victoire → cinématique → « Niveau suivant : prochaine version », médaille donnée et équipée, défaite « Les églises sont tombées » → « Recommencer le niveau » | OK | |
+| — | Écran des objets : retirer puis remettre, 3 emplacements au plus | OK | |
+| — | Non-régression : niveau 1 (« Continuer la campagne » mène au niveau 2), mode libre, mode classique, export/import, hors ligne ; 0 erreur | OK | |
+
+Équilibrage : voir DESIGN.md, « v5, lot 2 ».
+
+### À vérifier sur l'iPhone
+1. On voit venir les salves des lieutenants (orbes orange) et on peut les esquiver.
+2. On remarque à temps qu'une église est attaquée (alerte, mini-carte).
+3. Lisibilité de la ville : rues, ruelles sombres, églises.
+4. Écran des objets : on comprend comment équiper et retirer.
+5. Fermer puis relancer l'appli pour passer en version 6.
+
+
 ## 18/12/2026 — version 5 (campagne, lot 1)
 Verdict : livrable avec réserves (équilibrage au robot uniquement, niveau court, rien de vérifié sur iPhone).
 

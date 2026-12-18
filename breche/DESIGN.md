@@ -163,7 +163,7 @@ Tirage du tableau : poids 6 (petite), 3 (moyenne), 1,5 (grande), 1 (légendaire)
 Chaque caractéristique permanente démarre plafonnée à 5 rangs (et non plus 15). Chaque plafond se relève par quête : 5 → 10 → 15 → 20 → 25. La quête de chaque palier demande de vaincre une carte avec cette caractéristique déjà au plafond actuel : 10 = La Brèche avec le rang 5, 15 = La Fonderie avec le rang 10, 20 = L'Abîme avec le rang 15, 25 = La Faille avec le rang 20. Cela fait 32 quêtes. Plafond total 8 × 25 = 200 rangs, pour 99 points.
 Migration : les rangs déjà répartis au-delà de 5 sont rendus en points libres.
 
-## v5 — cahier de conception (en cours ; lot 1 codé en version 5 : moteur de niveaux et niveau 1)
+## v5 — cahier de conception (en cours ; codé : lot 1 en version 5 — moteur de niveaux et niveau 1 ; lot 2 en version 6 — niveau 2 et écran des objets)
 Arrêté le 18/12/2026 après itération. La campagne (15 niveaux, récit, répartition des objets, refonte des quêtes) fera l'objet d'une conversation dédiée ; le tableau de campagne ci-dessous n'est qu'une base de travail.
 
 ### Niveaux
@@ -343,6 +343,23 @@ Pas de capacité active.
 - Écarté : deux allures, capacité active, relance et bannissement des choix de niveau, conversion des doublons.
 
 ## Équilibrage
+### v5, lot 2 — niveau 2 « Grande ville », mesures du 18/12/2026
+Carte de 56 × 56 cases (2240 × 2240) : rues pavées en grille, trois places (ouest, est, nord) avec chacune une église et un lieutenant, place centrale, départ au sud, cour fermée par des décombres au sud-est (coffre bleu : Aimant de fer-noir). Le dernier lieutenant abattu donne la Médaille du lieutenant. Victoire : tous les lieutenants abattus. Défaite : les trois églises détruites, ou la mort.
+Robot de campagne (il ignore les églises : il fonce sur le lieutenant le plus proche), Veilleur, 24 parties par ligne, marge ±20 points.
+| Points de perso | Victoires | Durée d'une victoire | Défaites par les églises |
+|---|---|---|---|
+| 5 (après le niveau 1) | 67 % (16/24) | médiane 1:50 (1:29 à 2:20) | 3 sur 8 |
+| 20 | 92 % (22/24) | médiane 1:53 (1:20 à 2:37) | 1 sur 2 |
+Valeurs retenues (hypothèses, réglées sur mesure) :
+| Valeur | Réglage | Raison |
+|---|---|---|
+| Flux | comme le niveau 1 (1,2 → 4,5 ennemis/s) ; 20 % du flux marche sur l'église la plus proche et la frappe au contact, sauf si le joueur passe à moins de 160 px | à 35 % et 600 PV, les églises tombaient avant la 2e minute |
+| Églises | 1 800 PV chacune | à 1 200 PV : 42 % de victoires à 5 points, la moitié des défaites par les églises |
+| Lieutenants | 400 PV, escorte de 3 diablotins, salve de 3 orbes (4 dégâts) toutes les 4,5 s, 3 diablotins toutes les 7 s | à 900 PV et 5 orbes de 9 dégâts : 0 victoire sur 8, le joueur meurt sur le premier lieutenant |
+| Embuscades | entrer sur une place : 6 scindeurs (ouest), 4 chargeurs (est), 5 brutes (nord) | |
+| Gemmes | ×1,5 (comme le niveau 1) | |
+Les orbes des lieutenants sont orange (vertes : cracheurs) et s'arrêtent sur les murs, comme toutes les orbes en campagne.
+
 ### v5, lot 1 — niveau 1 « Village attaqué », mesures du 18/12/2026
 Carte de 32 × 54 cases de 40 px (1280 × 2160). 4 portails, grand portail au nord, départ au sud. Robot de campagne : essaie 16 directions et garde la plus sûre (murs, ennemis), tiré vers l'objectif par le chemin le plus court. Veilleur, 24 parties par ligne, marge ±20 points.
 | Points de perso | Victoires | Durée d'une victoire | Combat de boss | Niveau du joueur au boss |
@@ -405,6 +422,7 @@ Mesures du 16/11/2026 : 50 parties simulées, robot simple (esquive de près, to
 Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur le téléphone.
 
 ## Décisions
+- 18/12/2026 — v5 : le niveau 1 reste tel quel, court (2 à 4 minutes).
 - 18/12/2026 — v5 (conception) : 12 caractéristiques (ajout d'Armure, Maîtrise des états, Précision, Ténacité), plafond 15, 20 avec la Couronne déchue.
 - 18/12/2026 — v5 (conception) : Armure devient une caractéristique permanente ; on cherche deux caractéristiques de plus plutôt que des plafonds à 20.
 - 18/12/2026 — v5 (conception) : la Couronne déchue devient la récompense obligatoire de fin de campagne (une par personnage, emplacement à part, apparence selon la fin) : niveau 200 et plafonds de rang à 25.
@@ -420,7 +438,7 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
 - 16/11/2026 — Survivors-like, univers original (pas de Warhammer 40K). Portrait, joystick, parties de 5 minutes pour commencer. Hordes très denses de petits démons, ennemis plus imposants, méga-boss au centre de la carte. Progression entre parties voulue, mais pas dans ce MVP.
 
 ## Questions ouvertes
-- Durée cible d'un niveau de campagne : le niveau 1 se gagne en 2 à 4 minutes au robot. Allonger (plus de portails, carte plus grande) ou garder court pour un premier niveau ?
+- Lieutenants du niveau 2 (proposition codée, à valider en jeu) : chacun garde son quartier (rayon de 520 px), tire une salve de 3 orbes en éventail toutes les 4,5 s, appelle 3 diablotins toutes les 7 s.
 - v5 — campagne : cinématiques écrites dans CINEMATIQUES.md, à relire ; bonus des trois fins proposés, à valider.
 - Quêtes : mises de côté, à refondre entièrement avec les nouveaux niveaux.
 - v5 — valeurs chiffrées (armure, épines, variantes, objets) : hypothèses à fixer puis mesurer.
