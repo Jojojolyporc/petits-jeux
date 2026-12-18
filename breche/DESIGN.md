@@ -163,7 +163,7 @@ Tirage du tableau : poids 6 (petite), 3 (moyenne), 1,5 (grande), 1 (légendaire)
 Chaque caractéristique permanente démarre plafonnée à 5 rangs (et non plus 15). Chaque plafond se relève par quête : 5 → 10 → 15 → 20 → 25. La quête de chaque palier demande de vaincre une carte avec cette caractéristique déjà au plafond actuel : 10 = La Brèche avec le rang 5, 15 = La Fonderie avec le rang 10, 20 = L'Abîme avec le rang 15, 25 = La Faille avec le rang 20. Cela fait 32 quêtes. Plafond total 8 × 25 = 200 rangs, pour 99 points.
 Migration : les rangs déjà répartis au-delà de 5 sont rendus en points libres.
 
-## v5 — cahier de conception (en cours ; codé : lot 1 en version 5 — moteur de niveaux et niveau 1 ; lot 2 en version 6 — niveau 2 et écran des objets ; lot 3 en version 7 — niveau 3, métal en fusion, porte secrète et La Faille en niveau caché ; niveau 4 en version 8)
+## v5 — cahier de conception (en cours ; codé : lot 1 en version 5 — moteur de niveaux et niveau 1 ; lot 2 en version 6 — niveau 2 et écran des objets ; lot 3 en version 7 — niveau 3, métal en fusion, porte secrète et La Faille en niveau caché ; niveau 4 en version 8 ; niveau 5 et alliés en version 9)
 Arrêté le 18/12/2026 après itération. La campagne (15 niveaux, récit, répartition des objets, refonte des quêtes) fera l'objet d'une conversation dédiée ; le tableau de campagne ci-dessous n'est qu'une base de travail.
 
 ### Niveaux
@@ -343,6 +343,18 @@ Pas de capacité active.
 - Écarté : deux allures, capacité active, relance et bannissement des choix de niveau, conversion des doublons.
 
 ## Équilibrage
+### v5, niveau 5 « Champs du Morgoroth », mesures du 18/12/2026
+Champs de 56 × 56 cases (2240 × 2240) : neuf îlots séparés par des rivières (l'eau bloque le passage mais pas les tirs), reliés par des gués de 3 cases. Enclos de haies au nord-est, entrée par des décombres (Étendard du Morgoroth). Robot de campagne, Veilleur, 24 parties par ligne, marge ±20 points.
+| Points de perso | Victoires | Durée d'une victoire | Causes de défaite |
+|---|---|---|---|
+| 20 (après les niveaux 1 à 4) | 67 % (16/24) | médiane 2:26 (1:56 à 3:41) | élites (3), cuirassés (3) |
+| 35 | 96 % (23/24) | médiane 2:16 | cuirassé (1) |
+| Valeur | Réglage | Raison |
+|---|---|---|
+| Ennemis | PV et dégâts ×1,3 ; élites à 0:50, 1:40, 2:30 | à ×1 avec 2 élites : 96 % de victoires, les alliés faisaient tout ; à ×1,5 : 30 % |
+| Portails | 600 PV, 3 démons toutes les 3 s (20 % de brutes) | à 300 PV et 2 démons : niveau gagné en 1 minute |
+| Flux | 1,5 → 4 ennemis/s tant qu'il reste un portail | sans flux, le niveau était vide |
+
 ### v5, niveau 4 « Le col », mesures du 18/12/2026
 Couloir enneigé de 26 × 60 cases (1040 × 2400) qui serpente vers le nord, avec trois goulets ; niche latérale fermée par des décombres (Bottes du col). Robot de campagne, Veilleur, 24 parties par ligne, marge ±20 points.
 | Points de perso | Victoires (tenir 2:30) | Niveau du joueur à la fin | Causes de défaite |
@@ -470,6 +482,8 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
 - 16/11/2026 — Survivors-like, univers original (pas de Warhammer 40K). Portrait, joystick, parties de 5 minutes pour commencer. Hordes très denses de petits démons, ennemis plus imposants, méga-boss au centre de la carte. Progression entre parties voulue, mais pas dans ce MVP.
 
 ## Questions ouvertes
+- Niveau 5 (propositions codées, à valider en jeu) : victoire quand les 6 portails et tous les démons sont détruits ; le flux s'arrête quand le dernier portail tombe ; 8 groupes de démons posés sur la carte au départ (16 diablotins, 3 brutes, 4 spéciaux chacun) ; 8 alliés au départ.
+- Alliés (proposition codée) : 70 PV, coup de pique de 16 dégâts toutes les 0,7 s, portée de détection 380 px ; ils vont sur le démon le plus proche, sinon sur le portail le plus proche (niveau 5), sinon suivent le joueur ; les démons au contact les blessent ; ils ne touchent jamais le joueur, et le joueur ne les touche pas. Étendard du Morgoroth : un allié porte-drapeau dans chaque partie, tous modes confondus (et tout de suite quand on le ramasse).
 - Niveau 4 (propositions codées, à valider en jeu) : tenir 2:30 ; l'armée arrive surtout du nord (3 ennemis sur 4 apparaissent au-dessus du joueur) ; vagues écrites à 0:20, 0:45, 1:10, 1:35 et 2:00 ; le mage noir est posé en haut du col, intouchable : à moins de 560 px, toutes les 0,8 s il fait surgir 7 diablotins et 1 brute entre lui et le joueur. Bottes du col : +10 % de vitesse ; « insensible aux ralentissements » sans effet tant qu'aucun ennemi ne ralentit le joueur (aura de gel des élites à traits).
 - Niveau 3 (propositions codées, à valider en jeu) :
   - Métal en fusion : on peut le traverser, il retire 5 PV toutes les 0,5 s au joueur (sans le rendre invulnérable, l'Égide ne l'arrête pas) et 25 PV/s aux démons ; les démons le contournent par les passerelles.

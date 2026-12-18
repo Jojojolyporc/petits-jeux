@@ -1,5 +1,16 @@
 # Brèche — rapports de test
 
+## 18/12/2026 — version 9 (campagne, niveau 5)
+Verdict : livrable avec réserves (robot uniquement, IA des alliés à juger en jeu, rien de vérifié sur iPhone).
+Script : `breche_campagne5.py` (reprise au niveau 5 : 8 alliés, 185 démons au départ, Étendard ramassé → allié porte-drapeau tout de suite, portails détruits → flux arrêté, victoire quand tout est nettoyé → cinématique → écran de fin ; l'Étendard donne un allié en mode classique) : OK, 0 erreur.
+| Sévérité | Constat | Mesure | Piste |
+|---|---|---|---|
+| bloquant (corrigé) | Le flux continuait après le dernier portail : victoire impossible | 0 victoire sur 8, partie arrêtée à 15:00 | flux coupé quand il n'y a plus de portail |
+| bloquant (corrigé) | Un démon apparu dans l'enclos fermé restait hors d'atteinte | 1 partie bloquée avec 1 démon restant | pas d'apparition sur une case coupée du joueur ; un démon coincé hors d'atteinte est retiré une fois les portails détruits |
+| gênant (corrigé) | Trop facile avec les alliés | 96 % à 20 points | ennemis ×1,3, 3 élites → 67 % |
+À vérifier sur l'iPhone : on voit où sont les alliés (mini-carte : points bleus) ; ils suivent sans gêner ; les démons restants se retrouvent (flèche, points sur la mini-carte sous 25 démons).
+
+
 ## 18/12/2026 — version 8 (campagne, niveau 4)
 Verdict : livrable avec réserves (robot uniquement, rien de vérifié sur iPhone).
 Script : `breche_campagne4.py` (reprise au niveau 4, chrono, vague du nord, niche et Bottes du col, approche du mage → légions, victoire au chrono → cinématique → écran de fin) ; non-régression du mode classique (`breche_qa.py`) : 0 erreur, 60 i/s.
