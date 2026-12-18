@@ -48,5 +48,5 @@ while q:
             seen.add((nx, ny)); dist[(nx, ny)] = dist[(x, y)] + 1; q.append((nx, ny))
 bad = [(x, y, rows[y][x]) for y in range(H) for x in range(W) if rows[y][x] in 'BcRSF' and (x, y) not in seen]
 print('injoignables :', bad, '— chemin départ → boss :', dist.get((36, 8)), 'cases', file=sys.stderr)
-open('/tmp/lvl/fonderie.txt', 'w').write('\n'.join(rows) + '\n')
+open('fonderie.txt', 'w').write('\n'.join(rows) + '\n')
 print('\n'.join(rows))
