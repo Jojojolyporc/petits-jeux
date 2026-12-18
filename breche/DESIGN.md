@@ -260,7 +260,9 @@ Mécaniques ajoutées par la campagne :
 ### Progression permanente (révisée le 18/12/2026)
 - Les quêtes étant mises de côté, les plafonds de caractéristiques ne se relèvent plus par quête : chaque caractéristique peut monter dès le début jusqu'au rang 20.
 - Le niveau de personnage reste plafonné à 100 au total (99 points pour 8 × 20 = 160 rangs : il faut choisir).
-- Un objet légendaire permet de passer au niveau 200 (choix de l'objet et effet sur les plafonds de rang : à trancher).
+- La Couronne déchue permet de passer au niveau 200 et monte le plafond de chaque caractéristique de 20 à 25.
+  - Elle est donnée obligatoirement à la fin de la campagne, avec le choix de fin, à chaque personnage qui la termine : une couronne par personnage, liée à lui, dans un emplacement à part (en plus des 3), toujours équipée.
+  - Son apparence suit la fin choisie (homme, démon, ange) : soignée, très visible sur le personnage.
 - XP pour passer du niveau L au L+1 : 40 + 6 × L (inchangé). Niveau 100 ≈ 33 700 XP ; niveau 200 ≈ 127 400 XP.
 
 ### Armure (nouvel effet)
@@ -312,7 +314,7 @@ Pas de capacité active.
 | 14 Château | zone complémentaire | Plume d'ange | rare | les gemmes valent 20 % de plus |
 | 14 Château | zone complémentaire | Miroir d'épines | rare | renvoie 5 dégâts à chaque ennemi qui te touche |
 | La Brèche céleste | niveau caché | Auréole brisée | légendaire | l'arme de départ garde l'effet de l'arme angélique (dégâts ×1,5, halo) dans tous les niveaux |
-| 15 Trône | boss (Ange Suprême) | Couronne déchue | légendaire | une fois par partie, l'ultime peut être prise sans son passif associé |
+| 15 Trône | récompense de fin de campagne | Couronne déchue | légendaire | niveau de personnage plafonné à 200 au lieu de 100, plafond de chaque caractéristique 20 → 25 (voir Progression permanente) |
 - Coffres ordinaires : bonus de partie seulement (niveau d'arme, soin). Distinction visuelle nette :
 | Coffre | Apparence | Minimap |
 |---|---|---|
@@ -371,6 +373,7 @@ Mesures du 16/11/2026 : 50 parties simulées, robot simple (esquive de près, to
 Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur le téléphone.
 
 ## Décisions
+- 18/12/2026 — v5 (conception) : la Couronne déchue devient la récompense obligatoire de fin de campagne (une par personnage, emplacement à part, apparence selon la fin) : niveau 200 et plafonds de rang à 25.
 - 18/12/2026 — v5 (conception) : caractéristiques montables jusqu'au rang 20 dès le début ; niveau de personnage plafonné à 100 ; un objet légendaire permet d'aller au niveau 200.
 - 18/12/2026 — v5 (conception) : ton des textes validé ; liste des 21 objets permanents validée.
 - 18/12/2026 — v5 (conception) : arme angélique gardée pour les niveaux 14-15 ; mage du niveau 4 intouchable (s'en approcher déclenche un afflux de démons) ; niveau caché « La Brèche céleste » ; quêtes mises de côté pour refonte complète.
@@ -383,7 +386,8 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
 - 16/11/2026 — Survivors-like, univers original (pas de Warhammer 40K). Portrait, joystick, parties de 5 minutes pour commencer. Hordes très denses de petits démons, ennemis plus imposants, méga-boss au centre de la carte. Progression entre parties voulue, mais pas dans ce MVP.
 
 ## Questions ouvertes
-- v5 — campagne : cinématiques écrites dans CINEMATIQUES.md, à relire ; bonus des trois fins proposés, à valider ; objet légendaire du niveau 200 (lequel, et plafonds de rang au-delà de 100).
+- v5 — campagne : cinématiques écrites dans CINEMATIQUES.md, à relire ; bonus des trois fins proposés, à valider.
+- v5 — progression : 8 caractéristiques aujourd'hui (Vitalité, Puissance, Cadence, Mobilité, Amplitude, Magnétisme, Régénération, Savoir) ; ajout proposé d'une 9e, Armure.
 - Quêtes : mises de côté, à refondre entièrement avec les nouveaux niveaux.
 - v5 — valeurs chiffrées (armure, épines, variantes, objets) : hypothèses à fixer puis mesurer.
 - v4 — propositions de Claude, à valider : les 8 ennemis et leur répartition, La Faille et son boss, Mines et Drones, les 3 ultimes alternatives, Sapeuse et Opérateur, le catalogue des quêtes et les montants des récompenses.
