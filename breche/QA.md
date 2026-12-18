@@ -1,5 +1,31 @@
 # Brèche — rapports de test
 
+## 18/12/2026 — version 5 (campagne, lot 1)
+Verdict : livrable avec réserves (équilibrage au robot uniquement, niveau court, rien de vérifié sur iPhone).
+
+Scripts : `breche_campagne.py` (nouveau : titre → Campagne → perso → ouverture → niveau 1 → portails → boss → victoire en jeu réel → cinématique de fin → écran de fin ; fluidité ; export, effacement, import), `breche_qa.py`, `breche_victoire.py`, `breche_flow.py` (mode classique, non-régression).
+
+| Sévérité | Constat | Mesure | Piste |
+|---|---|---|---|
+| gênant | Le robot d'avant (fait pour l'arène) se coinçait contre les maisons : 0 victoire sur 8 quel que soit le réglage | 10 s sur place, PV perdus au contact | robot de campagne réécrit (16 directions, murs, objectif) ; mesures refaites avec lui |
+| gênant | Niveau court | victoire médiane 2:30 à 0 point | question ouverte (DESIGN.md) |
+| mineur | Processeur ralenti ×4 : 23 i/s dans le village (mode classique : 13 i/s) | normal : 59 à 61 i/s | — |
+| — | Parcours campagne complet, cinématiques passables (toucher ou « Passer »), écran de fin « Niveau suivant : prochaine version » | OK | |
+| — | Coffre brun : +1 choix et +20 PV ; coffre bleu : Égide fêlée enregistrée pour le perso ; décombres cassés, passage ouvert | OK | |
+| — | Reprise après mise en arrière-plan en plein niveau : même temps, mêmes portails, même position, carte et mini-carte rétablies | OK | |
+| — | Mode libre : niveau 1 listé dans « Mode classique » une fois réussi, se joue sans faire avancer la campagne | OK | |
+| — | Mode classique : victoire → écran de fin, migration, paysage, export/import, hors ligne ; 0 erreur, 0 requête externe | OK | |
+
+Équilibrage : voir DESIGN.md, « v5, lot 1 ».
+
+### À vérifier sur l'iPhone
+1. Lisibilité de la carte : maisons, arbres, décombres, coffres brun et bleu.
+2. Mini-carte et flèche : on trouve les portails sans chercher.
+3. Déplacements dans les ruelles : on ne se coince pas contre les coins de maisons.
+4. Durée et difficulté ressenties du niveau 1.
+5. Fermer puis relancer l'appli pour passer en version 5.
+
+
 ## 13/12/2026 — version 4
 Verdict : livrable avec réserves (équilibrage au robot, rien de vérifié sur iPhone, fluidité en baisse sur processeur lent).
 

@@ -163,7 +163,7 @@ Tirage du tableau : poids 6 (petite), 3 (moyenne), 1,5 (grande), 1 (légendaire)
 Chaque caractéristique permanente démarre plafonnée à 5 rangs (et non plus 15). Chaque plafond se relève par quête : 5 → 10 → 15 → 20 → 25. La quête de chaque palier demande de vaincre une carte avec cette caractéristique déjà au plafond actuel : 10 = La Brèche avec le rang 5, 15 = La Fonderie avec le rang 10, 20 = L'Abîme avec le rang 15, 25 = La Faille avec le rang 20. Cela fait 32 quêtes. Plafond total 8 × 25 = 200 rangs, pour 99 points.
 Migration : les rangs déjà répartis au-delà de 5 sont rendus en points libres.
 
-## v5 — cahier de conception (en cours, rien n'est codé)
+## v5 — cahier de conception (en cours ; lot 1 codé en version 5 : moteur de niveaux et niveau 1)
 Arrêté le 18/12/2026 après itération. La campagne (15 niveaux, récit, répartition des objets, refonte des quêtes) fera l'objet d'une conversation dédiée ; le tableau de campagne ci-dessous n'est qu'une base de travail.
 
 ### Niveaux
@@ -343,6 +343,24 @@ Pas de capacité active.
 - Écarté : deux allures, capacité active, relance et bannissement des choix de niveau, conversion des doublons.
 
 ## Équilibrage
+### v5, lot 1 — niveau 1 « Village attaqué », mesures du 18/12/2026
+Carte de 32 × 54 cases de 40 px (1280 × 2160). 4 portails, grand portail au nord, départ au sud. Robot de campagne : essaie 16 directions et garde la plus sûre (murs, ennemis), tiré vers l'objectif par le chemin le plus court. Veilleur, 24 parties par ligne, marge ±20 points.
+| Points de perso | Victoires | Durée d'une victoire | Combat de boss | Niveau du joueur au boss |
+|---|---|---|---|---|
+| 0 | 63 % (15/24) | médiane 2:30 (1:45 à 3:46) | 47 s | 11 |
+| 20 | 92 % (22/24) | médiane 1:55 (1:30 à 3:33) | 44 s | 11 |
+Valeurs retenues (hypothèses, réglées sur mesure) :
+| Valeur | Réglage | Raison |
+|---|---|---|
+| Flux continu | 1,2 → 4,5 ennemis/s sur 5 min ; spéciaux 6 % ; brutes 8 % après 1:00 | « léger flux » du cahier |
+| Portails | 250 PV ; 2 diablotins toutes les 4 s quand le joueur est à moins de 750 px, côté opposé au joueur | à 500 PV et 3 toutes les 3 s : 0 victoire sur 8, le joueur reste collé au portail |
+| Embuscades (franchir une ligne) | 30 diablotins, 6 scindeurs, 4 brutes, 3 chargeurs | à 8 brutes et 6 chargeurs, mort sur l'embuscade |
+| Élites | à 1:40, 3:40, 5:40 | |
+| Gemmes | ×1,5 dans ce niveau | moins d'ennemis qu'en arène : sans ça, le joueur arrive au boss niveau 8 et perd |
+| Démon du portail | 30 % des PV du colosse, salves de 8 orbes, invoque 12 diablotins | à 60 % : combats de plus de 60 s perdus |
+| Décombres | 80 PV (cassés en 4,5 s par l'épée de départ) | |
+Écart avec le cahier : une partie gagnée dure 2 à 4 minutes, plus court que les 5 minutes du mode classique (pas de cible écrite pour les niveaux de campagne).
+
 ### v4 — mesures du 13/12/2026
 24 parties simulées par ligne, même robot qu'en v2, Veilleur, armes de base seulement, sans bonus de quête. Marge ±20 points.
 | Niveau | Points / plafond | Victoires | Morts avant 4:00 | Combat de boss |
@@ -402,6 +420,7 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
 - 16/11/2026 — Survivors-like, univers original (pas de Warhammer 40K). Portrait, joystick, parties de 5 minutes pour commencer. Hordes très denses de petits démons, ennemis plus imposants, méga-boss au centre de la carte. Progression entre parties voulue, mais pas dans ce MVP.
 
 ## Questions ouvertes
+- Durée cible d'un niveau de campagne : le niveau 1 se gagne en 2 à 4 minutes au robot. Allonger (plus de portails, carte plus grande) ou garder court pour un premier niveau ?
 - v5 — campagne : cinématiques écrites dans CINEMATIQUES.md, à relire ; bonus des trois fins proposés, à valider.
 - Quêtes : mises de côté, à refondre entièrement avec les nouveaux niveaux.
 - v5 — valeurs chiffrées (armure, épines, variantes, objets) : hypothèses à fixer puis mesurer.
