@@ -253,7 +253,7 @@ textarea { width:100%; height:110px; font-size:13px; background:#140c0c; color:v
 
 <script>
 'use strict';
-const APP_VERSION = '10';
+const APP_VERSION = '11';
 const SLUG = 'breche';
 const SAVE_KEY = SLUG + ':save';
 
@@ -515,7 +515,7 @@ const CONFIG = {
         path: '#3a3430', pathDark: '#2a2420', roof: '#3a3634', roofDark: '#2a2624', roofEdge: '#16120f', tree: '#2e4a24', treeLight: '#4a6a34', rubble: '#5a4a3a', well: '#7a7468',
         lava: '#e85a10', lavaLight: '#ffb030', lavaDark: '#8a2a08' } },
     { id: 'c4', camp: { num: 4, chapter: 'L\'armée', type: 'Couloir', objective: 'hold', cine: { after: 'after4' },
-        hold: 150, north: 0.75, flux: { rate0: 2, rate1: 6, ramp: 150 }, bestP: 0.08, bruteP: 0.1, elites: [90, 130], xpRun: 1.5,
+        hold: 150, north: 0.75, flux: { rate0: 2, rate1: 6, ramp: 150 }, bestP: 0.08, bruteP: 0.08, elites: [110, 140], xpRun: 1.5,
         mage: { r: 560, every: 0.8, n: 8 },
         waves: [{ t: 20, kind: 'brute', n: 5 }, { t: 45, kind: 'chargeur', n: 4 }, { t: 70, kind: 'scindeur', n: 7 }, { t: 95, kind: 'cuirasse', n: 3 }, { t: 120, kind: 'brute', n: 8 }],
         triggers: [], items: { R: 'bottes' },
@@ -733,6 +733,8 @@ const CONFIG = {
                desc: ['Brûle tout ce qui t\'approche.', 'Plus large, plus chaud.', 'Plus large, plus chaud.', 'Plus large, plus chaud.', 'Rayon et dégâts max.', 'Rayon 150, et les ennemis dedans sont ralentis de 40 %.'] },
     arc:     { name: 'Arc électrique', ult: 'Tempête', dmg: [14,17,20,23,26,40], cd: [1.6,1.5,1.35,1.2,1.1,0.8], n: [3,4,5,6,7,12], range: 300, jump: [120,120,120,120,120,180],
                desc: ['Éclair qui saute de cible en cible.', '4 cibles.', '5 cibles.', '6 cibles.', '7 cibles.', '12 cibles, frappe deux fois, 40 dégâts.'] },
+    rayon:   { name: 'Rayon', ult: 'Jugement', dps: [30,37,44,52,60,110], range: [340,360,380,400,420,520], n: [1,1,2,2,2,3], tick: 0.1, mark: 3,
+               desc: ['Faisceau continu sur l\'ennemi qui a le plus de PV ; il le marque (+30 % de dégâts reçus de toutes les sources).', 'Plus de dégâts et de portée.', 'Deux faisceaux.', 'Plus de dégâts et de portée.', 'Dégâts et portée max.', '3 faisceaux, portée 520, 110 dégâts par seconde.'] },
     orbite:  { name: 'Lames orbitales', ult: 'Tourbillon', dmg: [6,8,10,12,14,32], n: [2,3,3,4,5,8], rad: [55,60,65,70,75,110], spin: [3,3,3.3,3.6,4,5.5], bladeR: 11, rehit: 0.5,
                desc: ['Des lames tournent autour de toi.', '3 lames.', 'Plus de dégâts, plus rapides.', '4 lames.', '5 lames.', '8 lames, rayon 110, 32 dégâts.'] },
     mines:   { name: 'Mines', ult: 'Champ de mines', locked: true, dmg: [24,30,36,42,50,80], cd: [1.4,1.3,1.2,1.1,1.0,0.8], n: [1,1,2,2,3,6], rad: [45,50,55,60,70,90], trig: 18, life: 12, max: 25,
@@ -783,9 +785,9 @@ const ITEMS = {
   gantelet: { name: 'Gantelet de forge', rare: 'rare', desc: '+2 d\'armure : chaque coup reçu perd 2 dégâts (1 au minimum).', armor: 2 },
   peau: { name: 'Seconde peau', rare: 'legendaire', desc: 'Une fois par partie, au lieu de mourir, tu reviens à 50 % de tes PV.' },
   etendard: { name: 'Étendard du Morgoroth', rare: 'rare', desc: 'Un soldat allié t\'accompagne dans chaque niveau.' },
-  bottes: { name: 'Bottes du col', rare: 'rare', desc: '+10 % de vitesse, insensible aux ralentissements (il n\'y en a pas encore : ils arrivent avec les élites à traits).', speed: 0.1 },
-  charbon: { name: 'Charbon ardent', rare: 'rare', desc: 'La brûlure dure deux fois plus longtemps. Sans effet pour l\'instant : la brûlure arrive avec le lot des armes.' },
-  oeil: { name: 'Œil du chasseur', rare: 'legendaire', desc: 'La marque double les dégâts reçus. Sans effet pour l\'instant : la marque arrive avec le lot des armes.' },
+  bottes: { name: 'Bottes du col', rare: 'rare', desc: '+10 % de vitesse, insensible aux ralentissements (aura de gel des élites).', speed: 0.1 },
+  charbon: { name: 'Charbon ardent', rare: 'rare', desc: 'La brûlure (Brasier) dure deux fois plus longtemps.' },
+  oeil: { name: 'Œil du chasseur', rare: 'legendaire', desc: 'Les ennemis marqués (Rayon) prennent deux fois plus de dégâts, au lieu de +30 %.' },
   medaille: { name: 'Médaille du lieutenant', rare: 'rare', desc: '+25 % de dégâts contre les élites et les lieutenants.', mul: 1.25 },
 };
 const CAMP = () => CONFIG.levels.map((l, i) => ({ l, i })).filter(o => o.l.camp).sort((a, b) => a.l.camp.num - b.l.camp.num);
@@ -938,7 +940,7 @@ function pStats() {
   return {
     dmg: 1 + 0.1 * pl('puissance') + m.dmg,
     cd: (1 - 0.08 * pl('cadence')) * (1 - m.cd),
-    speed: CONFIG.player.speed * (1 + 0.08 * pl('servos') + m.speed + (S.items && S.items.includes('bottes') ? ITEMS.bottes.speed : 0)),
+    speed: CONFIG.player.speed * (1 + 0.08 * pl('servos') + m.speed + (S.items && S.items.includes('bottes') ? ITEMS.bottes.speed : 0)) * ((S.chillT > S.t && !(S.items && S.items.includes('bottes'))) ? 1 - TRAITS.gel.slow : 1),
     maxhp: CONFIG.player.hp + 20 * pl('blindage') + m.hp,
     regen: 0.4 * pl('regen') + m.regen,
     magnet: CONFIG.player.magnet * (1 + 0.35 * pl('aimant') + m.magnet),
@@ -1111,6 +1113,7 @@ function spawnEnemy(kind, x, y) {
   const e = { k: kind, x: clampX(x, d.r), y: clampY(y, d.r), hp, mhp: hp, r: d.r, sp: d.sp + (d.sp1 - d.sp) * f, dm: d.dmg * L.dmg, kx: 0, ky: 0, fl: 0, ot: 0, ph: rnd() * 6.28 };
   if (d.charge) { e.ct = rnd() * d.charge.every; e.cs = 0; }
   if (d.ranged || d.summon) e.ft = 1 + rnd() * 2;
+  if (kind === 'elite') giveTraits(e);
   S.enemies.push(e);
 }
 const clampA = (v, r) => Math.max(r + 4, Math.min(A - r - 4, v));
@@ -1199,6 +1202,46 @@ function campSpawning(dt) {
   if (S.phase === 2 && !S.boss.awake && t - S.phaseT > 2.5) { S.boss.awake = true; S.boss.awokeAt = t; S.stats.levelAt240 = S.player.lvl; showAlert(bc.name.toUpperCase() + ' !'); }
 }
 const inSecret = (x, y) => { const r = LV().camp && LV().camp.secretRoom; return !!r && x > r[0] && y > r[1] && x < r[2] && y < r[3]; };
+/* ================= États infligés aux ennemis ================= */
+// brûlure : dégâts dans le temps ; étourdissement : bref arrêt (ni déplacement, ni contact, ni attaque) ; marque : dégâts reçus augmentés
+const STATES = { burnT: 2, burnShare: 0.5, stunP: 0.35, stun: 0.5, markMul: 1.3 };
+function burn(e, dps) { const T = STATES.burnT * ((S.items && S.items.includes('charbon')) ? 2 : 1); e.burnT = Math.max(e.burnT || 0, T); e.burnD = Math.max(e.burnD || 0, dps); }
+function tickStates(e, dt) {
+  if (e.burnT > 0) { e.burnT -= dt; e.burnAcc = (e.burnAcc || 0) + dt; if (e.burnAcc >= 0.5) { damageEnemy(e, e.burnD * e.burnAcc, 0, 0, true); e.burnAcc = 0; } if (e.burnT <= 0) e.burnD = 0; }
+}
+/* ================= Élites à traits ================= */
+const TRAITS = {
+  rapide:     { name: 'rapide', c: '#ffe04a' },
+  blinde:     { name: 'blindé', c: '#9aa6b1', arm: 8 },
+  bouclier:   { name: 'bouclier', c: '#7ac0ff', r: 100 },
+  explosif:   { name: 'explosif', c: '#ff6a2a', fuse: 0.7, r: 85, dmg: 22 },
+  regenerant: { name: 'régénérant', c: '#7aff8a', rate: 0.03 },
+  invocateur: { name: 'invocateur', c: '#c880ff', every: 6, n: 4 },
+  enrage:     { name: 'enragé', c: '#ff3a3a' },
+  gel:        { name: 'aura de gel', c: '#bfe8ff', r: 150, slow: 0.35 },
+  vampirique: { name: 'vampirique', c: '#b0102a', heal: 0.15 },
+};
+function eliteTraitCount() { const K = LV().camp; if (K) return K.num <= 3 ? 1 : K.num <= 9 ? 2 : 3; return S.level === 0 ? 1 : S.level === 1 ? 2 : 3; }
+function giveTraits(e) {
+  const ids = Object.keys(TRAITS), n = eliteTraitCount(); e.traits = [];
+  while (e.traits.length < n) { const t = ids[(rnd() * ids.length) | 0]; if (!e.traits.includes(t)) e.traits.push(t); }
+  if (e.traits.includes('rapide')) e.sp *= 1.6;
+  if (e.traits.includes('blinde')) e.arm = TRAITS.blinde.arm;
+  if (e.traits.includes('invocateur')) e.it = TRAITS.invocateur.every;
+}
+function eliteTraits(e, dt, d) {
+  const T = e.traits;
+  if (T.includes('regenerant') && e.hp < e.mhp) e.hp = Math.min(e.mhp, e.hp + e.mhp * TRAITS.regenerant.rate * dt);
+  if (T.includes('enrage') && !e.rage && e.hp < e.mhp * 0.5) { e.rage = true; e.sp *= 1.5; e.dm *= 1.5; }
+  if (T.includes('invocateur')) { e.it -= dt; if (e.it <= 0) { e.it = TRAITS.invocateur.every; for (let k = 0; k < TRAITS.invocateur.n; k++) { const a = k / TRAITS.invocateur.n * 6.2832; spawnEnemy('imp', e.x + Math.cos(a) * 45, e.y + Math.sin(a) * 45); } } }
+  if (T.includes('bouclier')) query(e.x, e.y, TRAITS.bouclier.r, (o) => { if (o !== e) o.shT = S.t + 0.25; });
+  if (T.includes('gel') && d < TRAITS.gel.r) S.chillT = S.t + 0.15;
+}
+function updateFuses(dt) {
+  if (!S.fuses || !S.fuses.length) return; const p = S.player, F = TRAITS.explosif;
+  for (const f of S.fuses) { f.t -= dt; if (f.t <= 0) { if (Math.hypot(p.x - f.x, p.y - f.y) < F.r + CONFIG.player.r) hurtPlayer(F.dmg * LV().dmg, true, 'élite explosive'); if (RENDER) FX.booms.push({ x: f.x, y: f.y, R: F.r, t: 0.35, T: 0.35, big: 1 }); sfx('boom'); } }
+  S.fuses = S.fuses.filter(f => f.t > 0);
+}
 /* ================= Alliés : ils frappent tout ce qui bouge, sans tir ami ================= */
 const ALLY = { hp: 70, dmg: 16, every: 0.7, sp: 130, range: 380, reach: 30, r: 11 };
 function addAlly(x, y, banner) { if (!S.allies) S.allies = []; S.allies.push({ x, y, hp: ALLY.hp, mhp: ALLY.hp, cd: 0, ang: -1.57, banner: !!banner, hitT: -9 }); }
@@ -1291,7 +1334,10 @@ function moveEnemies(dt) {
   for (let i = 0; i < E.length; i++) {
     const e = E[i], D = CONFIG.enemies[e.k];
     let dx = p.x - e.x, dy = p.y - e.y; const d2 = dx * dx + dy * dy, d = Math.sqrt(d2) || 1;
+    tickStates(e, dt);
     if (D.limb) { if (e.fl > 0) e.fl -= dt; continue; }   // les membres attaquent via updateColossus
+    if (e.stunT > S.t) { e.x += e.kx * dt; e.y += e.ky * dt; const kd = Math.exp(-8 * dt); e.kx *= kd; e.ky *= kd; if (e.fl > 0) e.fl -= dt; continue; }   // étourdi
+    if (e.traits) eliteTraits(e, dt, d);
     if (D.static) { // portail : immobile, fait apparaître des ennemis quand le joueur est à portée
       if (e.fl > 0) e.fl -= dt;
       const K = LV().camp; e.ft -= dt;
@@ -1375,19 +1421,22 @@ function explodeBoutefeu(e) {
   if (RENDER && FX.booms.length < 40) FX.booms.push({ x: e.x, y: e.y, R: B.r, t: 0.3, T: 0.3, big: 1 });
   sfx('boom');
 }
-function damageEnemy(e, dmg, kx, ky) {
+function damageEnemy(e, dmg, kx, ky, soft) {
   if (e.hp <= 0) return;
   const D = CONFIG.enemies[e.k];
+  if (e.markT > S.t) dmg *= (S.items && S.items.includes('oeil')) ? 2 : STATES.markMul;   // marque : dégâts reçus augmentés de toutes les sources
   if (D.armor) dmg = Math.max(1, dmg - D.armor);
+  if (e.arm) dmg = Math.max(1, dmg - e.arm);                                                // élite « blindé »
   if (e.shT > S.t) dmg *= CONFIG.enemies.bouclier.aura.mul;
   if ((e.k === 'elite' || e.k === 'lieutenant') && S.items && S.items.includes('medaille')) dmg *= ITEMS.medaille.mul;
   if (D.limb && (!S.colossus || !S.colossus.awake || (e.k === 'coeur' && S.enemies.some(o => o.k === 'bras' && o.hp > 0)))) return;
-  e.hp -= dmg; e.fl = 0.08;
+  e.hp -= dmg; if (!soft) e.fl = 0.08;
   if (kx || ky) { const m = D.mass; e.kx += kx / m; e.ky += ky / m; }
   if (e.hp <= 0) {
     S.player.kills++; S.killsBy[e.k] = (S.killsBy[e.k] || 0) + 1;
     S.gems.push({ x: e.x, y: e.y, v: D.xp * ((LV().camp && LV().camp.xpRun) || 1), m: 0 });
     if (D.static && RENDER) { FX.booms.push({ x: e.x, y: e.y, R: 70, t: 0.5, T: 0.5, big: 1 }); sfx('roar'); }
+    if (e.traits && e.traits.includes('explosif')) { (S.fuses = S.fuses || []).push({ x: e.x, y: e.y, t: TRAITS.explosif.fuse }); }
     if (D.lieut) { const left = S.enemies.filter(o => o.k === 'lieutenant' && o.hp > 0).length; sfx('roar'); if (RENDER) FX.booms.push({ x: e.x, y: e.y, R: 90, t: 0.6, T: 0.6, big: 1 });
       if (left) showAlert('Lieutenant abattu (' + left + ' restant' + (left > 1 ? 's' : '') + ')'); else { const K = LV().camp; if (K && K.items && K.items.lastL) grantItem(K.items.lastL, e.x, e.y); } }
     if (D.split) for (let k = 0; k < D.split; k++) { const a = k / D.split * 6.2832 + e.ph; spawnEnemy('imp', e.x + Math.cos(a) * 14, e.y + Math.sin(a) * 14); }
@@ -1420,6 +1469,7 @@ function arcStrike(D, L, dmg, st) {
   const hit = new Set();
   while (cur && n > 0) {
     damageEnemy(cur, dmg, 0, 0); hit.add(cur); pts.push([cur.x, cur.y]); n--;
+    if (S.char === 'foudroyeuse' || rnd() < STATES.stunP) cur.stunT = S.t + STATES.stun;   // étourdissement (la Foudroyeuse étourdit toujours)
     let best = null, bd = Infinity;
     query(cur.x, cur.y, jump, (e, i, d2) => { if (!hit.has(e) && d2 < bd) { bd = d2; best = e; } });
     cur = best;
@@ -1438,7 +1488,7 @@ function fireWeapons(dt) {
         if (RENDER) FX.booms.push({ x: p.x, y: p.y, R, t: 0.4, T: 0.4, nova: 1 }); sfx('boom'); } }
       w.cd -= dt; if (w.cd > 0) continue; w.cd += D.tick;
       const R = D.rad[L] * st.area, dmg = D.dmg[L] * st.dmg;
-      query(p.x, p.y, R, (e) => { damageEnemy(e, dmg, 0, 0); });
+      query(p.x, p.y, R, (e) => { damageEnemy(e, dmg, 0, 0); burn(e, dmg / D.tick * STATES.burnShare); });
       damageRubbleNear(p.x, p.y, R, dmg);
       if (bossHittable() && Math.hypot(b.x - p.x, b.y - p.y) < R + BR) damageBoss(dmg);
       continue;
@@ -1518,6 +1568,14 @@ function fireWeapons(dt) {
         else { const e = targets[(rnd() * targets.length) | 0]; tx = e.x; ty = e.y; }
         S.grenades.push({ x0: p.x, y0: p.y, x: tx, y: ty, t: 0, T: 0.45, dmg: D.dmg[L] * st.dmg, rad: D.rad[L] * st.area });
       }
+    } else if (w.id === 'rayon') {
+      // faisceaux continus sur les ennemis qui ont le plus de PV (et le boss) ; chaque tic marque la cible
+      w.beams = []; const R = D.range[L] * st.area, n = D.n[L], dmg = D.dps[L] * D.tick * st.dmg, R2 = R * R, top = [];
+      for (const e of S.enemies) { const dx = e.x - p.x, dy = e.y - p.y; if (dx * dx + dy * dy > R2) continue; if (top.length < n || e.hp > top[top.length - 1].hp) { top.push(e); top.sort((a, c) => c.hp - a.hp); if (top.length > n) top.pop(); } }
+      const useBoss = bossHittable() && Math.hypot(b.x - p.x, b.y - p.y) < R + BR && (!top.length || b.hp > top[0].hp);
+      if (useBoss) { damageBoss(dmg); w.beams.push([b.x, b.y]); if (top.length >= n) top.pop(); }
+      for (const e of top) { damageEnemy(e, dmg, 0, 0, true); e.markT = S.t + D.mark; w.beams.push([e.x, e.y]); }
+      w.cd = D.tick; continue;
     } else if (w.id === 'arc') {
       const dmg = D.dmg[L] * st.dmg;
       if (!arcStrike(D, L, dmg, st)) { w.cd = 0.2; continue; }
@@ -1662,8 +1720,9 @@ function updatePlayer(dt, ix, iy) {
   p.hp = Math.min(st.maxhp, p.hp + st.regen * dt);
   // contacts
   if (p.inv <= 0) {
-    let worst = 0, src = '';
-    query(p.x, p.y, CONFIG.player.r, (e) => { const dm = e.dm ?? CONFIG.enemies[e.k].dmg; if (dm > worst) { worst = dm; src = e.k; } });
+    let worst = 0, src = '', who = null;
+    query(p.x, p.y, CONFIG.player.r, (e) => { if (e.stunT > S.t) return; const dm = e.dm ?? CONFIG.enemies[e.k].dmg; if (dm > worst) { worst = dm; src = e.k; who = e; } });
+    if (who && who.traits && who.traits.includes('vampirique') && worst) who.hp = Math.min(who.mhp, who.hp + who.mhp * TRAITS.vampirique.heal);
     const bd = bossCfg().dmg * LV().dmg;
     if (bossHittable() && Math.hypot(b.x - p.x, b.y - p.y) < BR + CONFIG.player.r + 2 && bd > worst) { worst = bd; src = 'boss'; }
     if (worst) hurtPlayer(worst, false, src);
@@ -1732,6 +1791,7 @@ function step(dt, ix, iy) {
   updateBoss(dt);
   updateAllies(dt);
   updateColossus(dt);
+  updateFuses(dt);
   if (S.enemies.some(e => e.hp <= 0)) S.enemies = S.enemies.filter(e => e.hp > 0);
   buildGrid();
   updateGems(dt);
@@ -2474,6 +2534,27 @@ function draw(dtReal) {
       if (S.colossus && S.colossus.awake) { ctx.fillStyle = '#300'; ctx.fillRect(e.x - 34, e.y - e.r - 14, 68, 6); ctx.fillStyle = prot ? '#7a8aa8' : '#ff5a3a'; ctx.fillRect(e.x - 34, e.y - e.r - 14, 68 * Math.max(0, e.hp) / e.mhp, 6); } }
     if (e.k === 'lieutenant') { ctx.fillStyle = '#300'; ctx.fillRect(e.x - 26, e.y - 40, 52, 5); ctx.fillStyle = '#ffb21f'; ctx.fillRect(e.x - 26, e.y - 40, 52 * Math.max(0, e.hp) / e.mhp, 5); }
   }
+  // états et traits : brûlure, étourdissement, marque ; couronne et nom des traits d'élite ; auras
+  ctx.font = '600 11px system-ui, sans-serif'; ctx.textAlign = 'center';
+  for (const e of S.enemies) {
+    if (e.x < vx0 - 60 || e.x > vx1 + 60 || e.y < vy0 - 60 || e.y > vy1 + 60) continue;
+    if (e.burnT > 0) { ctx.fillStyle = `rgba(255,${120 + ((tt * 20 + e.ph * 10) % 80) | 0},30,.85)`; ctx.beginPath(); ctx.moveTo(e.x - 4, e.y - e.r * 0.2); ctx.quadraticCurveTo(e.x, e.y - e.r - 6 - Math.sin(tt * 18 + e.ph) * 3, e.x + 4, e.y - e.r * 0.2); ctx.fill(); }
+    if (e.stunT > tt) { ctx.fillStyle = '#ffe04a'; for (let k = 0; k < 3; k++) { const a = tt * 6 + k * 2.09; ctx.fillRect(e.x + Math.cos(a) * (e.r + 4) - 2, e.y - e.r - 4 + Math.sin(a) * 4 - 2, 4, 4); } }
+    if (e.markT > tt) { ctx.strokeStyle = 'rgba(200,120,255,.9)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 5, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.moveTo(e.x - e.r - 9, e.y); ctx.lineTo(e.x - e.r - 2, e.y); ctx.moveTo(e.x + e.r + 2, e.y); ctx.lineTo(e.x + e.r + 9, e.y); ctx.stroke(); }
+    if (e.traits) {
+      if (e.traits.includes('gel')) { ctx.fillStyle = 'rgba(180,225,255,.12)'; ctx.beginPath(); ctx.arc(e.x, e.y, TRAITS.gel.r, 0, 7); ctx.fill(); }
+      const c0 = TRAITS[e.traits[0]].c; ctx.fillStyle = c0; ctx.beginPath(); for (let k = -2; k <= 2; k++) { ctx.moveTo(e.x + k * 7 - 3, e.y - e.r - 6); ctx.lineTo(e.x + k * 7, e.y - e.r - 15 - (k === 0 ? 3 : 0)); ctx.lineTo(e.x + k * 7 + 3, e.y - e.r - 6); } ctx.fill();
+      ctx.fillStyle = '#000a'; const label = e.traits.map(k => TRAITS[k].name).join(' · '), w2 = ctx.measureText(label).width + 8; ctx.fillRect(e.x - w2 / 2, e.y - e.r - 31, w2, 14);
+      ctx.fillStyle = '#fff'; ctx.fillText(label, e.x, e.y - e.r - 20);
+    }
+  }
+  if (S.fuses) for (const f of S.fuses) { ctx.strokeStyle = Math.floor(tt * 12) % 2 ? '#ff6a2a' : '#ffe04a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(f.x, f.y, TRAITS.explosif.r, 0, 7); ctx.stroke(); }
+  if (S.chillT > tt) { ctx.strokeStyle = 'rgba(180,225,255,.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x, p.y, 16, 0, 7); ctx.stroke(); }
+  ctx.textAlign = 'left';
+  // faisceaux du Rayon
+  for (const w of S.weapons) if (w.id === 'rayon' && w.beams) for (const [bx, by] of w.beams) {
+    ctx.strokeStyle = w.lvl >= CONFIG.ultLvl ? 'rgba(255,230,140,.9)' : 'rgba(200,120,255,.85)'; ctx.lineWidth = 3 + Math.sin(tt * 30) * 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(bx, by); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1; ctx.stroke(); }
   // boss
   if (bossSolid()) {
     const s = SPR[(b.awake ? 'boss' : 'bossDorm') + (LV().bossSprite ?? (S.level || 0))], shake = (!b.awake && S.warned) ? (Math.random() - .5) * 4 : 0;

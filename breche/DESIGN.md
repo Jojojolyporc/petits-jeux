@@ -163,7 +163,7 @@ Tirage du tableau : poids 6 (petite), 3 (moyenne), 1,5 (grande), 1 (légendaire)
 Chaque caractéristique permanente démarre plafonnée à 5 rangs (et non plus 15). Chaque plafond se relève par quête : 5 → 10 → 15 → 20 → 25. La quête de chaque palier demande de vaincre une carte avec cette caractéristique déjà au plafond actuel : 10 = La Brèche avec le rang 5, 15 = La Fonderie avec le rang 10, 20 = L'Abîme avec le rang 15, 25 = La Faille avec le rang 20. Cela fait 32 quêtes. Plafond total 8 × 25 = 200 rangs, pour 99 points.
 Migration : les rangs déjà répartis au-delà de 5 sont rendus en points libres.
 
-## v5 — cahier de conception (en cours ; codé : lot 1 en version 5 — moteur de niveaux et niveau 1 ; lot 2 en version 6 — niveau 2 et écran des objets ; lot 3 en version 7 — niveau 3, métal en fusion, porte secrète et La Faille en niveau caché ; niveau 4 en version 8 ; niveau 5 et alliés en version 9 ; niveau 6 et premier boss colossal en version 10)
+## v5 — cahier de conception (en cours ; codé : lot 1 en version 5 — moteur de niveaux et niveau 1 ; lot 2 en version 6 — niveau 2 et écran des objets ; lot 3 en version 7 — niveau 3, métal en fusion, porte secrète et La Faille en niveau caché ; niveau 4 en version 8 ; niveau 5 et alliés en version 9 ; niveau 6 et premier boss colossal en version 10 ; états, Rayon et élites à traits en version 11)
 Arrêté le 18/12/2026 après itération. La campagne (15 niveaux, récit, répartition des objets, refonte des quêtes) fera l'objet d'une conversation dédiée ; le tableau de campagne ci-dessous n'est qu'une base de travail.
 
 ### Niveaux
@@ -343,6 +343,27 @@ Pas de capacité active.
 - Écarté : deux allures, capacité active, relance et bannissement des choix de niveau, conversion des doublons.
 
 ## Équilibrage
+### v5, lot des effets (version 11), mesures du 19/12/2026
+États sur les ennemis, sixième arme de visée lointaine (Rayon), élites à traits, ralentissement du joueur. Robot de campagne ou robot classique, Veilleur.
+| Valeur | Réglage (proposition) | Effet voulu |
+|---|---|---|
+| Brûlure | 50 % des dégâts du coup qui l'allume, répartis sur 2 s (un tic toutes les 0,5 s) ; Charbon ardent : 4 s | dégâts qui continuent après le passage |
+| Étourdissement | Arc électrique : 35 % de chances par éclair (toujours avec la Foudroyeuse), 0,5 s ; un ennemi étourdi ne bouge pas et ne blesse pas au contact | répit bref |
+| Marque | posée par le Rayon, dure 3 s : +30 % de dégâts reçus de toutes les sources ; Œil du chasseur : ×2 | concentrer le feu sur les gros |
+| Rayon | faisceau continu sur l'ennemi qui a le plus de PV (le boss en priorité) : 30 → 60 dégâts/s, portée 340 → 420, 1 → 2 faisceaux ; ultime « Jugement » : 110 dégâts/s, portée 520, 3 faisceaux | arme de visée lointaine |
+| Élites à traits | 1 trait aux niveaux 1 à 3 de la campagne et sur La Brèche ; 2 aux niveaux 4 à 9 et sur La Fonderie ; 3 au-delà et sur L'Abîme | élites qui demandent une réponse différente |
+| Traits | rapide (vitesse ×1,5) ; blindé (−8 par coup) ; bouclier (réduit de moitié les dégâts reçus par les démons à 100 px) ; explosif (mèche de 0,7 s à sa mort, 22 dégâts à 85 px) ; régénérant (3 % des PV/s) ; invocateur (4 diablotins toutes les 6 s) ; enragé (vitesse et dégâts ×1,5 sous 50 % de PV) ; aura de gel (ralentit le joueur de 35 % à 150 px) ; vampirique (rend 15 % de ses PV quand il touche) | |
+| Bottes du col | le joueur ne peut plus être ralenti (en plus des +10 % de vitesse) | |
+| Niveau 4 « Le col » | élites déplacées à 1:50 et 2:20, 8 % de brutes au lieu de 10 % | avec 2 traits, les élites de 1:30 et 2:10 faisaient tomber la victoire à 54 % (13/24) |
+Mesures (marge ±20 points sur 24 parties, ±14 sur 48) :
+| Situation | Avant (v10) | Après (v11) |
+|---|---|---|
+| La Brèche, 0 point, 48 parties | 50 % (24/48) | 58 % (28/48) ; le Rayon pris dans 22 parties sur 48 |
+| La Fonderie, 30 points, 24 parties | 17 % (4/24) | 17 % (4/24) ; défaites par les brutes 13 fois sur 20 |
+| Niveau 4, 15 points, 24 parties | 79 % (19/24) | 92 % (22/24) |
+| Niveau 5, 20 points, 24 parties | 67 % (16/24) | 54 % (13/24) ; élites 4 défaites, cuirassés 4 |
+| Niveau 6, 25 points, 24 parties | 92 % (11/12) | 75 % (18/24) ; orbes du colosse 3, diablotins 3 |
+Aucun écart ne dépasse la marge. Non codés dans ce lot : le gel sur les ennemis (aucune arme de givre n'existe encore), la Ténacité, les objets des niveaux 11 et 13.
 ### v5, niveau 6 « La cathédrale », mesures du 18/12/2026
 Nef de 30 × 58 cases (1200 × 2320) : allée centrale, piliers, rangées de bancs cassables, deux chapelles (coffres ordinaires), deux portails ; le démon colossal occupe le haut. Robot de campagne (il évite les bandes rouges), Veilleur.
 | Points de perso | Victoires | Durée d'une victoire | Combat contre le colosse |
@@ -495,6 +516,7 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
 - 16/11/2026 — Survivors-like, univers original (pas de Warhammer 40K). Portrait, joystick, parties de 5 minutes pour commencer. Hordes très denses de petits démons, ennemis plus imposants, méga-boss au centre de la carte. Progression entre parties voulue, mais pas dans ce MVP.
 
 ## Questions ouvertes
+- Lot des effets (propositions codées en version 11, à valider en jeu) : toutes les valeurs du tableau « lot des effets » (brûlure, étourdissement, marque, Rayon, les 9 traits, nombre de traits par niveau) ; le Rayon est l'arme « visée lointaine » ajoutée à tous les tirages, pas seulement à un personnage ; le Brasier allume la brûlure, l'Arc étourdit, le Rayon marque ; les élites du niveau 4 déplacées à 1:50 et 2:20.
 - Niveau 6 (propositions codées, à valider en jeu) : le démon colossal bouche le haut de la nef et s'éveille quand on arrive à 12 cases de lui. Bras (220 PV ×1,1 chacun) : coup en ligne vers le joueur, prévenu 1 s à l'avance par une bande rouge, 22 dégâts, en alternance toutes les 4,2 s (plus vite quand il ne reste qu'un bras). Tête (300 PV) : salve de 9 orbes toutes les 4 s. Cœur (400 PV) : appelle 1 brute et 5 diablotins toutes les 6 s ; protégé (bouclier bleu) tant qu'un bras vit ; le détruire fait tomber le colosse. Pas encore de balayage ni de rayon. Les bancs de la nef sont cassables ; deux portails entre les bancs alimentent la nef. Seconde peau : une fois par partie, au lieu de mourir, retour à 50 % des PV, 1,5 s d'invulnérabilité.
 - Levels 3 à 6 : le robot atteint vite l'objectif ; les combats de boss durent 45 à 90 s. Ressenti à vérifier en jeu.
 - Niveau 5 (propositions codées, à valider en jeu) : victoire quand les 6 portails et tous les démons sont détruits ; le flux s'arrête quand le dernier portail tombe ; 8 groupes de démons posés sur la carte au départ (16 diablotins, 3 brutes, 4 spéciaux chacun) ; 8 alliés au départ.
@@ -504,7 +526,7 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
   - Métal en fusion : on peut le traverser, il retire 5 PV toutes les 0,5 s au joueur (sans le rendre invulnérable, l'Égide ne l'arrête pas) et 25 PV/s aux démons ; les démons le contournent par les passerelles.
   - Maître des forges : endormi sur son îlot, il s'éveille quand le joueur y pose le pied ; il avance sur le joueur, salves de 8 orbes toutes les 4,5 s, appelle 3 boutefeux toutes les 9 s. Deuxième phase à 50 % : 2 s d'invulnérabilité, onde qui repousse les démons, salves doublées, appelle 3 cuirassés.
   - Mur fissuré : 80 PV comme les décombres, dessiné comme un mur avec de fines fêlures ; la chambre derrière reste couverte tant qu'il tient (sur la carte et la mini-carte). Entrer dans la faille la découvre : La Faille devient jouable depuis l'écran Campagne, avec n'importe quel perso, sans interrompre le niveau 3. C'est l'arène « La Faille » du mode classique ; la gagner donne l'Œil du chasseur.
-  - Charbon ardent et Œil du chasseur sont donnés mais sans effet tant que la brûlure et la marque n'existent pas (lot des armes) ; leur description le dit.
+  - Charbon ardent et Œil du chasseur : effets actifs depuis la version 11.
 - Lieutenants du niveau 2 (proposition codée, à valider en jeu) : chacun garde son quartier (rayon de 520 px), tire une salve de 3 orbes en éventail toutes les 4,5 s, appelle 3 diablotins toutes les 7 s.
 - v5 — campagne : cinématiques écrites dans CINEMATIQUES.md, à relire ; bonus des trois fins proposés, à valider.
 - Quêtes : mises de côté, à refondre entièrement avec les nouveaux niveaux.

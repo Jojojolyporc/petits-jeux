@@ -1,5 +1,17 @@
 # Brèche — rapports de test
 
+## 19/12/2026 — version 11 (lot des effets)
+Verdict : livrable avec réserves (robot uniquement, lisibilité des traits et des états à juger sur iPhone).
+Scripts : `breche_etats.py` (Rayon : 58 dégâts en 2 s, marque visible 60 images sur 60 ; Rayon + Œil du chasseur : 87, rapport 1,5 = 2 / 1,3 attendu ; brûlure du Brasier : 2 s, 4 s avec le Charbon ardent ; Arc : 15 étourdissements sur 120 images ; élites de La Brèche : 1 trait chacune, noms affichés ; aura de gel : 98 px parcourus en 1 s contre 165 avec les Bottes du col ; élite explosive : 22 dégâts) ; non-régression `breche_campagne.py`, `breche_campagne3.py`, `breche_campagne6.py`, `breche_qa.py 0` (60 images/s, 21,5 avec le processeur ralenti ×4, 0 erreur, 0 requête externe).
+| Sévérité | Constat | Mesure | Piste |
+|---|---|---|---|
+| bloquant (corrigé) | Plantage à l'apparition d'une élite (variable utilisée avant sa déclaration) | toutes les simulations s'arrêtaient | corrigé dans `spawnEnemy` |
+| gênant (corrigé) | Niveau 4 plus dur avec des élites à 2 traits | 54 % (13/24) au lieu de 79 % | élites à 1:50 et 2:20, 8 % de brutes → 92 % (22/24) |
+| mineur | Niveau 5 un peu plus dur | 54 % au lieu de 67 % (dans la marge de ±20 points) | à surveiller en jeu |
+| mineur | Texte des traits sous la couronne petit | capture | à juger sur le téléphone |
+À vérifier sur l'iPhone : on lit le nom des traits des élites ; on voit la flamme, les étoiles et l'anneau de marque ; l'aura de gel et le ralentissement se comprennent ; le faisceau du Rayon reste lisible dans la foule ; images par seconde avec plusieurs faisceaux.
+
+
 ## 18/12/2026 — version 10 (campagne, niveau 6)
 Verdict : livrable avec réserves (robot uniquement, combat de boss peut-être trop facile, rien de vérifié sur iPhone).
 Scripts : `breche_campagne6.py` (reprise au niveau 6, éveil du colosse, bande rouge du coup en ligne, cœur intouchable tant qu'un bras vit, puis frappable, victoire → Seconde peau → cinématique → écran de fin ; Seconde peau en mode classique : le joueur revient à 60 PV au lieu de mourir). Non-régression complète : campagnes 1 à 5, niveau caché, mode classique (60 i/s, ×4 : 26 i/s), écran de fin, export/import, paysage, hors ligne : 0 erreur.

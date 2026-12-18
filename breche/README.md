@@ -23,6 +23,7 @@ La partie en cours s'enregistre quand tu mets en pause, quand l'appli passe en a
 Univers, personnages, dessins (tracés en code), sons (synthétisés) et code : originaux, GPL v3 ou ultérieure. Aucune ressource externe.
 
 ## Versions
+- **11** (19/12/2026) : effets. Brûlure (Brasier), étourdissement (Arc électrique), marque (nouvelle arme **Rayon**, faisceau continu sur l'ennemi le plus solide). Les élites ont désormais des traits (rapide, blindé, bouclier, explosif, régénérant, invocateur, enragé, aura de gel, vampirique), affichés sous leur couronne. Charbon ardent, Œil du chasseur et Bottes du col ont maintenant leur effet. Niveau 4 : élites un peu plus tard.
 - **10** (18/12/2026) : campagne — niveau 6 « La cathédrale » (premier boss colossal à membres), cinématique de fin du niveau 6, Seconde peau. Fin du premier acte : le chasseur entre dans le portail.
 - **9** (18/12/2026) : campagne — niveau 5 « Champs du Morgoroth » (alliés, portails, nettoyer le champ de bataille), cinématique de fin du niveau 5, Étendard du Morgoroth. Les rivières bloquent le passage mais pas les tirs.
 - **8** (18/12/2026) : campagne — niveau 4 « Le col » (tenir 2:30, mage intouchable), cinématique de fin du niveau 4, Bottes du col.
