@@ -213,7 +213,7 @@ Niveaux cachés : **La Faille** (porte secrète du niveau 3) ; **La Brèche cél
 Mécaniques ajoutées par la campagne :
 - Structures à défendre (églises du niveau 2) : PV, visées par les démons, défaite quand toutes sont détruites.
 - Alliés (niveaux 5 et 13) : ils attaquent tout ce qui bouge jusqu'à l'objectif, tant qu'ils vivent ; pas de tir ami. Les prisonniers du niveau 13 sont libérés dès que leur cage est cassée, puis se battent.
-- Arme angélique (trouvée au niveau 13, gardée pour les niveaux 14 et 15) : l'arme habituelle du perso, dégâts augmentés, halo léger, couleur blanche ou bleue selon la famille. Phase sans arme courte (proposition : une trentaine de secondes).
+- Arme angélique (trouvée au niveau 13, gardée pour les niveaux 14 et 15) : l'arme habituelle du perso, dégâts augmentés, halo léger, couleur blanche ou bleue selon la famille. Phase sans arme d'environ 30 s, sans combat : le héros est enfermé dans sa cellule et les anges ne l'y attaquent pas ; il cherche la brèche.
 - Objectifs en étapes (niveaux 1 et 13).
 - Ennemis nouveaux : mages noirs, lieutenants, prêtres démoniaques, anges, humains au service des anges.
 - Boss colossaux à membres : démon monstrueux (6), diable (12), Ange Suprême (15).
@@ -345,7 +345,7 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
 - 16/11/2026 — Survivors-like, univers original (pas de Warhammer 40K). Portrait, joystick, parties de 5 minutes pour commencer. Hordes très denses de petits démons, ennemis plus imposants, méga-boss au centre de la carte. Progression entre parties voulue, mais pas dans ce MVP.
 
 ## Questions ouvertes
-- v5 — campagne : répartition des objets par niveau (liste proposée le 18/12, à valider) ; textes (ton à valider sur échantillon) ; durée de la phase sans arme.
+- v5 — campagne : répartition des objets par niveau (liste proposée le 18/12, à valider) ; textes (ton à valider sur échantillon).
 - Quêtes : mises de côté, à refondre entièrement avec les nouveaux niveaux.
 - v5 — valeurs chiffrées (armure, épines, variantes, objets) : hypothèses à fixer puis mesurer.
 - v4 — propositions de Claude, à valider : les 8 ennemis et leur répartition, La Faille et son boss, Mines et Drones, les 3 ultimes alternatives, Sapeuse et Opérateur, le catalogue des quêtes et les montants des récompenses.
