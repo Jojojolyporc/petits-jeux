@@ -136,6 +136,12 @@ textarea { width:100%; height:110px; font-size:13px; background:#140c0c; color:v
     <button class="btn" data-act="title">Retour</button>
   </div></div>
 
+  <div class="screen" id="sEnd"><div class="box">
+    <h2>Où finir tes jours ?</h2>
+    <p class="mut">Le triangle insiste : un seul choix, pour ce personnage. Il reçoit aussi la Couronne déchue (niveau 200, plafonds +5).</p>
+    <div id="endBody"></div>
+  </div></div>
+
   <div class="screen" id="sCine" style="background:#000"><div style="width:100%;max-width:420px;text-align:center">
     <canvas id="cineCv" style="width:100%;aspect-ratio:1/1;border-radius:14px;display:block"></canvas>
     <p id="cineTxt" style="font-size:19px;line-height:1.4;min-height:110px;margin:14px 4px 6px"></p>
@@ -254,7 +260,7 @@ textarea { width:100%; height:110px; font-size:13px; background:#140c0c; color:v
 
 <script>
 'use strict';
-const APP_VERSION = '19';
+const APP_VERSION = '20';
 const SLUG = 'breche';
 const SAVE_KEY = SLUG + ':save';
 
@@ -1577,6 +1583,68 @@ const CONFIG = {
       pal: { base: '#9aa0b0', blot: [160, 166, 182, 8, 8, 8], crack: 'rgba(40,50,80,.15)', grid: 'rgba(0,0,0,.08)', wall: '#4e5464', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#3a3e4a',
         path: '#c8b88a', pathDark: '#b8a87a', roof: '#6e7484', roofDark: '#626878', roofEdge: '#d8dce6', tree: '#c8d0dc', treeLight: '#f0f4fa', rubble: '#7a8090', well: '#b0b8c8',
         water: '#d8e4f4', waterLight: '#f4f8ff' } },
+    { id: 'c15', camp: { num: 15, chapter: 'Les anges', type: 'Arène', objective: 'colossus', angelic: true, cine: { after: 'after15' },
+        flux: { rate0: 1, rate1: 3, ramp: 240 }, bestP: 0.08, bruteP: 0.1, elites: [], xpRun: 1.6, wakeRow: 99, skin: '_s',
+        parts: { bras: 900, tete: 1200, coeur: 1600 }, ring: true, waveTxt: 'Des renforts célestes !',
+        waves: [{ t: 30, kind: 'gardien', n: 5 }, { t: 60, kind: 'templier', n: 8 }, { t: 90, kind: 'seraphin', n: 8 }, { t: 120, kind: 'gardien', n: 8 }, { t: 150, kind: 'templier', n: 12 }, { t: 180, kind: 'seraphin', n: 10 }, { t: 210, kind: 'gardien', n: 10 }, { t: 240, kind: 'templier', n: 14 }],
+        colo: { name: 'L\'ANGE SUPRÊME !', src: 'l\'Ange Suprême', wakeTxt: 'Abats l\'Ange Suprême', armName: 'Ailes', guardHead: true, armEvery: 4, lineDmg: 20, headEvery: 3.8, headN: 9, orbDmg: 6, heartEvery: 5, heartN: 5,
+          body: ['#f4f0e4', '#d8d4c8', '#fff8e0', '#e8e4d8'],
+          phase2: { txt: 'L\'Ange Suprême déploie sa lumière !', speed: 1.4, ring: 12, lava: [[3, 16, 5, 18], [34, 16, 36, 18], [9, 26, 12, 28], [27, 26, 30, 28], [4, 34, 7, 36], [32, 34, 35, 36]] },
+          phase3: { txt: 'L\'Ange Suprême vacille… et frappe !', speed: 1.6, heartN: 8, lineEvery: 3.2, lineSpread: [-0.35, 0, 0.35] } },
+        lava: { every: 0.5, dmg: 6, edps: 25, name: 'feu sacré' },
+        triggers: [], items: {},
+        map: [
+          '########################################',
+          '########################################',
+          '########################################',
+          '########################################',
+          '########################################',
+          '#......................................#',
+          '#..................h...................#',
+          '#......................................#',
+          '#......a........................a......#',
+          '#......................................#',
+          '#......................................#',
+          '#..................o...................#',
+          '#.................,,,,.................#',
+          '#.................,,,,.................#',
+          '#.................,,,,.................#',
+          '#.................,,,,.................#',
+          '#.....##..........,,,,..........##.....#',
+          '#.....##..........,,,,..........##.....#',
+          '#.................,,,,.................#',
+          '#.................,,,,.................#',
+          '#.................,,,,.................#',
+          '#.................,,,,.................#',
+          '#.................,,,,.................#',
+          '#.....##..........,,,,..........##.....#',
+          '#.....##..........,,,,..........##.....#',
+          '#.................,,,,.................#',
+          '#.................,,,,.................#',
+          '#.................,,,,.................#',
+          '#.................,,,,.................#',
+          '#.................,,,,.................#',
+          '#.....##..........,,,,..........##.....#',
+          '#.....##..........,,,,..........##.....#',
+          '#.................,,,,.................#',
+          '#.................,,,,.................#',
+          '#.................,,,,.................#',
+          '#.................,,,,.................#',
+          '#.................,,,,.................#',
+          '#.....##..........,,,,..........##.....#',
+          '#.....##..........,,,,..........##.....#',
+          '#.................,,,,.................#',
+          '#..c..............,S,,..............c..#',
+          '#.................,,,,.................#',
+          '#.................,,,,.................#',
+          '########################################'
+        ] },
+      name: 'Salle du trône', diff: 'Campagne', hp: 1.6, dmg: 1.2, spawn: 1, xp: 1.6, best: ['seraphin', 'arbaletrier', 'templier'], bossSprite: 0,
+      remap: { imp: 'ange', brute: 'gardien' },
+      boss: { name: 'L\'Ange Suprême', hpMul: 0.1 },
+      pal: { base: '#c8c0a8', blot: [210, 202, 180, 8, 8, 8], crack: 'rgba(120,100,60,.15)', grid: 'rgba(0,0,0,.06)', wall: '#8a7a5a', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#4a4234',
+        path: '#a83a3a', pathDark: '#982e2e', roof: '#9a8a68', roofDark: '#8a7a5a', roofEdge: '#f4ecd8', tree: '#c8d0dc', treeLight: '#f0f4fa', rubble: '#8a8070', well: '#b0b8c8',
+        lava: '#fff0b0', lavaLight: '#ffffff', lavaDark: '#e8c050' } },
     { id: 'celeste', name: 'La Brèche céleste', diff: 'Légendaire', hidden: true, secretOnly: true, hp: 2.6, dmg: 1.6, spawn: 1.5, xp: 3, bossSprite: 5,
       best: ['seraphin', 'gardien', 'templier', 'arbaletrier'], remap: { imp: 'ange', brute: 'gardien', cracheur: 'seraphin', scindeur: 'ange', chargeur: 'templier', feufollet: 'ange', boutefeu: 'templier', cuirasse: 'gardien', invocateur: 'seraphin', bouclier: 'gardien' },
       boss: { name: 'L\'Archange', hpMul: 3.4, sp: 40, slamEvery: 4.5, volleyEvery: 3, volleyN: 26, volleyWaves: 2, summonEvery: 8, summonN: 24, summon: 'mix' },
@@ -1625,7 +1693,7 @@ const CONFIG = {
     { id: 'operateur',   name: 'Opérateur',        weapon: 'drone',   trait: { magnet: 0.2, speed: 0.1 },  traitTxt: '+20 % de ramassage, +10 % de vitesse', pal: ['#8ab0a8', '#4a6e68', '#9affd8'], unlock: { type: 'quest', q: 'L_operateur' } },
   ],
   // progression permanente
-  meta: { maxLvl: 100, rankMax: 25, capStart: 5, capStep: 5, xpNext: (L) => 40 + 6 * L,
+  meta: { maxLvl: 100, crownLvl: 200, crownCap: 5, rankMax: 25, capStart: 5, capStep: 5, xpNext: (L) => 40 + 6 * L,
     runXp: (kills, t, win) => kills / 8 + t / 2 + (win ? 200 : 0) },
   branches: {
     vitalite:     { name: 'Vitalité',     per: '+4 PV max',                   k: 'hp',     v: 4 },
@@ -1734,11 +1802,19 @@ let FX = { parts: [], slashes: [], bolts: [], booms: [] };   // effets visuels (
 const A = CONFIG.arena, CX = A / 2, CY = A / 2;
 
 // modificateurs permanents : trait du personnage + points répartis
+// fins de campagne : une par personnage, choisie une seule fois ; bonus permanent et apparence ; la Couronne déchue vient avec
+const ENDINGS = {
+  hommes: { name: 'Chez les hommes', mods: { hp: 20 }, armor: 2, desc: '+20 PV max et +2 d\'armure · armure d\'origine, cape de chasseur' },
+  demon: { name: 'Comme démon', mods: { dmg: 0.15 }, armor: 0, desc: '+15 % de dégâts · cornes, teinte rouge sombre' },
+  ange: { name: 'Comme ange', mods: { regen: 0.8, speed: 0.1 }, armor: 0, desc: '+0,8 PV par seconde et +10 % de vitesse · ailes, teinte blanche et bleue' },
+};
+const maxLvlOf = (id) => (SAVE.chars[id] && SAVE.chars[id].crown) ? CONFIG.meta.crownLvl : CONFIG.meta.maxLvl;
 function computeMods(charId, pts, bonus) {
   const m = { hp: 0, dmg: 0, cd: 0, speed: 0, area: 0, magnet: 0, regen: 0, xp: 0, bullets: 0 };
   const c = CHAR(charId); for (const k in c.trait) m[k] += c.trait[k];
   for (const k in (bonus || {})) if (k in m) m[k] += bonus[k];
   for (const b in (pts || {})) { const B = CONFIG.branches[b]; if (B) m[B.k] += B.v * pts[b]; }
+  const E = ENDINGS[SAVE && SAVE.chars && SAVE.chars[charId] && SAVE.chars[charId].ending]; if (E) for (const k in E.mods) m[k] += E.mods[k];   // fin de campagne choisie
   return m;
 }
 function newState(seed, opts = {}) {
@@ -2186,6 +2262,8 @@ function runWaves(K, t) {
     showAlert(K.waveTxt || 'L\'armée avance !');
   }
 }
+// cœur protégé : tant qu'un bras vit (et, si le niveau le veut, tant que la tête vit)
+function heartGuarded() { const G = LV().camp && LV().camp.colo && LV().camp.colo.guardHead; return S.enemies.some(o => (o.k === 'bras' || (G && o.k === 'tete')) && o.hp > 0); }
 function updateColossus(dt) {
   const C = S.colossus; if (!C) return; const p = S.player, K = LV().camp, CO = Object.assign({}, COLO, K.colo || {});
   if (!C.awake) { if (Math.floor(p.y / TILE) <= K.wakeRow) { C.awake = true; S.boss.awokeAt = S.t; showAlert(CO.name || 'LE DÉMON MONSTRUEUX !'); sfx('roar'); } else return; }
@@ -2197,7 +2275,12 @@ function updateColossus(dt) {
     for (const e of S.enemies) { if (CONFIG.enemies[e.k].static) continue; const dx = e.x - p.x, dy = e.y - p.y, d = Math.hypot(dx, dy) || 1; if (d < 320) { e.kx += dx / d * 520; e.ky += dy / d * 520; } }
     for (const r of CO.phase2.lava || []) for (let y = r[1]; y <= r[3]; y++) for (let x = r[0]; x <= r[2]; x++) { const i = y * MAP.C + x; if (MAP.t[i] < 2) MAP.t[i] = 8; }
     MAP.miniDirty = true; if (RENDER) FX.booms.push({ x: p.x, y: p.y, R: 320, t: 0.6, T: 0.6, nova: 1 }); }
-  const sp = C.ph2 ? CO.phase2.speed : 1;
+  // troisième phase (si prévue) : la tête tombée → 2 s d'invulnérabilité, onde, le cœur frappe en ligne et appelle plus souvent
+  if (CO.phase3 && C.ph2 && !C.ph3 && !head && heart) { C.ph3 = true; C.invT = S.t + 2; showAlert(CO.phase3.txt); sfx('roar'); C.lineT = 2;
+    for (const e of S.enemies) { if (CONFIG.enemies[e.k].static) continue; const dx = e.x - p.x, dy = e.y - p.y, d = Math.hypot(dx, dy) || 1; if (d < 320) { e.kx += dx / d * 520; e.ky += dy / d * 520; } }
+    if (RENDER) FX.booms.push({ x: p.x, y: p.y, R: 320, t: 0.6, T: 0.6, nova: 1 }); }
+  if (C.ph3 && heart) { C.lineT -= dt; if (C.lineT <= 0) { C.lineT = CO.phase3.lineEvery; for (const off of CO.phase3.lineSpread) { const a0 = Math.atan2(p.y - heart.y, p.x - heart.x) + off; S.lines.push({ x: heart.x, y: heart.y, ux: Math.cos(a0), uy: Math.sin(a0), t: 0 }); } } }
+  const sp = C.ph3 ? CO.phase3.speed : C.ph2 ? CO.phase2.speed : 1;
   if (arms.length) { C.armT -= dt; if (C.armT <= 0) { C.armT = CO.armEvery / (arms.length === 1 ? 1.3 : 1); const a = arms[C.side++ % arms.length];
       const dx = p.x - a.x, dy = p.y - a.y, d = Math.hypot(dx, dy) || 1; S.lines.push({ x: a.x, y: a.y, ux: dx / d, uy: dy / d, t: 0 }); } }
   for (const L of S.lines) { L.t += dt; if (L.t >= COLO.lineWarn && !L.done) { L.done = true; sfx('boom');
@@ -2208,7 +2291,8 @@ function updateColossus(dt) {
   if (head) { C.headT -= dt * sp; if (C.headT <= 0) { C.headT = CO.headEvery; const a0 = Math.atan2(p.y - head.y, p.x - head.x), ring = C.ph2 && CO.phase2.ring;
       const n = ring ? CO.phase2.ring : CO.headN;
       for (let k = 0; k < n; k++) { const a = ring ? a0 + k / n * 6.2832 : a0 + (k - (n - 1) / 2) * 0.16; S.orbs.push({ x: head.x, y: head.y + 20, vx: Math.cos(a) * 150, vy: Math.sin(a) * 150, life: 5, d: CO.orbDmg * LV().dmg, r: 7, c: 0, src: CO.src }); } } }
-  if (heart) { C.heartT -= dt * sp; if (C.heartT <= 0) { C.heartT = CO.heartEvery; for (let k = 0; k < CO.heartN; k++) { const a = Math.PI / 2 + (k - CO.heartN / 2) * 0.35; spawnEnemy(k === 0 ? 'brute' : 'imp', heart.x + Math.cos(a) * 70, heart.y + Math.sin(a) * 70); } } }
+  const HN = C.ph3 ? CO.phase3.heartN : CO.heartN;
+  if (heart) { C.heartT -= dt * sp; if (C.heartT <= 0) { C.heartT = CO.heartEvery; for (let k = 0; k < HN; k++) { const a = Math.PI / 2 + (k - HN / 2) * 0.35; spawnEnemy(k === 0 ? 'brute' : 'imp', heart.x + Math.cos(a) * 70, heart.y + Math.sin(a) * 70); } } }
   else if (!S.over) { // cœur détruit : le colosse s'effondre
     for (const e of S.enemies) if (CONFIG.enemies[e.k].limb) e.hp = 0;
     const it = K.items && K.items.colossus; if (it) grantItem(it, p.x, p.y);
@@ -2330,7 +2414,7 @@ function moveEnemies(dt) {
     query(e.x, e.y, e.r, (o, j) => {
       if (j === i) return;
       // distance recalculée sur la position courante : e bouge à chaque voisin (sinon, dans une pile, la poussée s'emballe)
-      const ox = o.x - e.x, oy = o.y - e.y, d = Math.hypot(ox, oy) || 0.01, ov = e.r + o.r - d; if (ov <= 0) return;
+      const ox = o.x - e.x, oy = o.y - e.y, d = Math.sqrt(ox * ox + oy * oy) || 0.01, ov = e.r + o.r - d; if (ov <= 0) return;
       const m2 = CONFIG.enemies[o.k].mass, w = m2 / (m1 + m2);
       const push = Math.min(ov, 6) * w * 0.6;
       e.x -= ox / d * push; e.y -= oy / d * push;
@@ -2357,7 +2441,7 @@ function damageEnemy(e, dmg, kx, ky, soft) {
   if (e.arm) dmg = Math.max(1, dmg - e.arm);                                                // élite « blindé »
   if (e.shT > S.t) dmg *= CONFIG.enemies.bouclier.aura.mul;
   if ((e.k === 'elite' || D.lieut) && S.items && S.items.includes('medaille')) dmg *= ITEMS.medaille.mul;
-  if (D.limb && (!S.colossus || !S.colossus.awake || S.colossus.invT > S.t || (e.k === 'coeur' && S.enemies.some(o => o.k === 'bras' && o.hp > 0)))) return;
+  if (D.limb && (!S.colossus || !S.colossus.awake || S.colossus.invT > S.t || (e.k === 'coeur' && heartGuarded()))) return;
   e.hp -= dmg; if (!soft) e.fl = 0.08;
   if (kx || ky) { const m = D.mass; e.kx += kx / m; e.ky += ky / m; }
   if (e.hp <= 0) {
@@ -2625,7 +2709,7 @@ function hurtPlayer(dmg, ignoreInv, src, noInv) {
   const p = S.player; if (S.over || S.god) return;
   if (p.inv > 0 && !ignoreInv) return;
   if (S.egide && S.egideT <= 0 && !noInv) { S.egideT = ITEMS.egide.every; p.inv = 0.3; if (RENDER) FX.booms.push({ x: p.x, y: p.y, R: 30, t: 0.3, T: 0.3, nova: 1 }); return; }
-  const arm = S.items && S.items.includes('gantelet') ? ITEMS.gantelet.armor : 0; if (arm) dmg = Math.max(1, dmg - arm);
+  const EN = ENDINGS[SAVE.chars[S.char] && SAVE.chars[S.char].ending], arm = (S.items && S.items.includes('gantelet') ? ITEMS.gantelet.armor : 0) + (EN ? EN.armor : 0); if (arm) dmg = Math.max(1, dmg - arm);
   p.hp -= dmg; p.dmgTaken += dmg; if (src) { p.dmgBy = p.dmgBy || {}; p.dmgBy[src] = (p.dmgBy[src] || 0) + dmg; } if (!noInv) p.inv = CONFIG.player.invuln; HURT_FLASH = 0.25; sfx('hurt');
   if (p.hp <= 0 && S.items && S.items.includes('peau') && !S.peauUsed) { S.peauUsed = true; p.hp = pStats().maxhp * 0.5; p.inv = 1.5; showAlert('Seconde peau !'); if (RENDER) FX.booms.push({ x: p.x, y: p.y, R: 120, t: 0.6, T: 0.6, nova: 1 }); }
   if (p.hp <= 0) { p.hp = 0; S.over = 'lose'; }
@@ -2926,7 +3010,7 @@ function checkUnlocks() {
 const qDone = (id) => SAVE.quests.done.includes(id);
 function qRewards(t) { return SAVE.quests.done.map(id => QBYID[id]).filter(q => q && q.reward.t === t).map(q => q.reward); }
 function qBonus() { const o = {}; for (const r of qRewards('bonus')) o[r.k] = (o[r.k] || 0) + r.v; return o; }
-function capOf(b) { return CONFIG.meta.capStart + CONFIG.meta.capStep * qRewards('cap').filter(r => r.b === b).length; }
+function capOf(b, id) { return CONFIG.meta.capStart + CONFIG.meta.capStep * qRewards('cap').filter(r => r.b === b).length + ((id && SAVE.chars[id] && SAVE.chars[id].crown) ? CONFIG.meta.crownCap : 0); }
 const weaponOK = (w) => !CONFIG.weapons[w].locked || qRewards('weapon').some(r => r.w === w);
 const altOK = (w) => qRewards('alt').some(r => r.w === w);
 const HIDDEN = {
@@ -3009,7 +3093,7 @@ function finishRun() {
   const quest = settleQuest(win, t);
   const gain = Math.round(CONFIG.meta.runXp(S.player.kills, t, win) * CONFIG.levels[S.level].xp * (1 + (qBonus().xpPerso || 0))) + (quest && quest.xp || 0);
   const lvl0 = c.lvl;
-  if (c.lvl < CONFIG.meta.maxLvl) { c.xp += gain; while (c.lvl < CONFIG.meta.maxLvl && c.xp >= CONFIG.meta.xpNext(c.lvl)) { c.xp -= CONFIG.meta.xpNext(c.lvl); c.lvl++; } if (c.lvl >= CONFIG.meta.maxLvl) c.xp = 0; }
+  const ML = maxLvlOf(S.char); if (c.lvl < ML) { c.xp += gain; while (c.lvl < ML && c.xp >= CONFIG.meta.xpNext(c.lvl)) { c.xp -= CONFIG.meta.xpNext(c.lvl); c.lvl++; } if (c.lvl >= ML) c.xp = 0; }
   const newChars = checkUnlocks();
   SAVE.run = null; writeSave();
   return { gain, lvl0, lvl1: c.lvl, newChars, quest, campNext };
@@ -3184,6 +3268,14 @@ function buildSprites() {
     g.fillStyle = f ? '#ddd' : '#3a0806'; g.beginPath(); g.arc(0, 0, 32, 0, 7); g.fill();
     g.fillStyle = c; g.beginPath(); g.moveTo(0, 22); g.bezierCurveTo(-34, -2, -18, -28, 0, -12); g.bezierCurveTo(18, -28, 34, -2, 0, 22); g.fill();
     g.fillStyle = l; g.beginPath(); g.ellipse(-8, -8, 5, 3, -0.6, 0, 7); g.fill(); });
+  // l'Ange Suprême : ailes, tête couronnée, cœur de lumière
+  sprite('bras_s', 40, (g, f) => { g.fillStyle = f ? '#fff' : 'rgba(240,244,255,.97)'; g.beginPath(); g.moveTo(-6, 30); g.quadraticCurveTo(-40, -10, -10, -38); g.quadraticCurveTo(10, -20, 34, -34); g.quadraticCurveTo(30, 6, 6, 30); g.fill();
+    g.strokeStyle = f ? '#ddd' : '#c8d0e8'; g.lineWidth = 2; for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(0, 26 - k * 4); g.quadraticCurveTo(-14 + k * 8, -6, -10 + k * 12, -30 + k * 2); g.stroke(); } });
+  sprite('tete_s', 44, (g, f) => { g.fillStyle = f ? '#fff' : '#f0d8c0'; g.beginPath(); g.ellipse(0, 4, 30, 32, 0, 0, 7); g.fill(); g.fillStyle = f ? '#fff' : '#ffd860';
+    g.beginPath(); g.moveTo(-28, -18); for (let k = 0; k <= 6; k++) g.lineTo(-28 + k * 9.3, k % 2 ? -40 : -24); g.lineTo(28, -18); g.fill();
+    g.fillStyle = f ? '#fff' : '#3a6aff'; g.beginPath(); g.ellipse(-11, 2, 6, 4, 0, 0, 7); g.ellipse(11, 2, 6, 4, 0, 0, 7); g.fill(); g.strokeStyle = f ? '#fff' : '#8a5a3a'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-8, 20); g.lineTo(8, 20); g.stroke(); });
+  sprite('coeur_s', 34, (g, f) => { const gr = g.createRadialGradient(0, 0, 2, 0, 0, 32); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.5, f ? '#fff' : '#ffe8a0'); gr.addColorStop(1, 'rgba(255,220,120,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 32, 0, 7); g.fill();
+    g.fillStyle = f ? '#fff' : '#ffd040'; g.beginPath(); for (let k = 0; k < 8; k++) { const a = k / 8 * 6.2832; g.lineTo(Math.cos(a) * 20, Math.sin(a) * 20); g.lineTo(Math.cos(a + 0.39) * 9, Math.sin(a + 0.39) * 9); } g.fill(); });
   // le Diable : membres noirs, cornes d'or
   sprite('bras_d', 40, (g, f) => { const c = f ? '#fff' : '#1a0606', d = f ? '#ddd' : '#0a0202', cl = f ? '#fff' : '#ffc040';
     g.fillStyle = d; g.beginPath(); g.ellipse(0, -6, 30, 34, 0, 0, 7); g.fill(); g.fillStyle = c; g.beginPath(); g.ellipse(0, -4, 26, 30, 0, 0, 7); g.fill();
@@ -3313,7 +3405,7 @@ function objTarget() {
   if (LV().camp.objective === 'hold') return null;
   if (LV().camp.objective === 'exit' && LV().camp.sealed && !exitOpen()) { let best = null, bd = Infinity; for (const e of S.enemies) if (e.k === 'portail' && e.hp > 0) { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; best = e; } } return best ? { x: best.x, y: best.y, hot: true } : null; }
   if (LV().camp.objective === 'exit') return exitOpen() ? { x: S.exit[0], y: S.exit[1], hot: true } : null;
-  if (LV().camp.objective === 'colossus') { const arms = S.enemies.filter(e => e.k === 'bras' && e.hp > 0); let t2 = arms.length ? arms.reduce((a, e) => Math.hypot(e.x - p.x, e.y - p.y) < Math.hypot(a.x - p.x, a.y - p.y) ? e : a) : S.enemies.find(e => e.k === 'coeur'); return t2 ? { x: t2.x, y: t2.y, hot: S.colossus.awake } : null; }
+  if (LV().camp.objective === 'colossus') { const arms = S.enemies.filter(e => e.k === 'bras' && e.hp > 0); let t2 = arms.length ? arms.reduce((a, e) => Math.hypot(e.x - p.x, e.y - p.y) < Math.hypot(a.x - p.x, a.y - p.y) ? e : a) : heartGuarded() ? S.enemies.find(e => e.k === 'tete' && e.hp > 0) : S.enemies.find(e => e.k === 'coeur'); return t2 ? { x: t2.x, y: t2.y, hot: S.colossus.awake } : null; }
   if (LV().camp.objective === 'prison') { if (!S.cellOpen) return null; if (S.unarmed) return { x: S.armory[0], y: S.armory[1], hot: true };
     let best = null, bd = Infinity; for (const e of S.enemies) if (e.k === 'cage' && e.hp > 0) { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; best = e; } } return best ? { x: best.x, y: best.y, hot: true } : null; }
   if (LV().camp.objective === 'elites') { let best = null, bd = Infinity; for (const e of S.enemies) if (e.post && e.hp > 0) { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; best = e; } } return best ? { x: best.x, y: best.y, hot: true } : null; }
@@ -3329,8 +3421,9 @@ function objText() {
   if (LV().camp.objective === 'exit' && LV().camp.sealed && !exitOpen()) return `Brise les sceaux célestes : ${S.enemies.filter(e => e.k === 'portail' && e.hp > 0).length}/${S.portalsTotal}`;
   if (LV().camp.objective === 'exit') return exitOpen() ? (LV().camp.exitTxt || 'Rejoins la sortie !') : 'Trouve la sortie : derrière un mur fissuré';
   if (LV().camp.objective === 'colossus') { if (!S.colossus.awake) return LV().camp.colo && LV().camp.colo.wakeTxt || 'Remonte la nef';
-    const a = S.enemies.filter(e => e.k === 'bras' && e.hp > 0).length;
-    return a ? `Bras ${a}/2 · cœur protégé` : 'Frappe le cœur !'; }
+    const a = S.enemies.filter(e => e.k === 'bras' && e.hp > 0).length, CL = LV().camp.colo || {};
+    if (a) return `${CL.armName || 'Bras'} ${a}/2 · cœur protégé`;
+    return heartGuarded() ? 'Frappe la tête · cœur protégé' : 'Frappe le cœur !'; }
   if (LV().camp.objective === 'prison') return !S.cellOpen ? 'Cherche une brèche dans ta cellule' : S.unarmed ? 'Trouve ton arme (évite les anges)' : `Libère les prisonniers : cages ${S.enemies.filter(e => e.k === 'cage' && e.hp > 0).length}/${S.cagesTotal}`;
   if (LV().camp.objective === 'elites') return `Élites ${S.enemies.filter(e => e.post && e.hp > 0).length}/${S.postTotal}`;
   if (LV().camp.objective === 'clear') { const P = S.enemies.filter(e => e.k === 'portail').length, n = S.enemies.length - P;
@@ -3574,7 +3667,7 @@ function draw(dtReal) {
     }
     const bob = Math.sin(tt * 12 + e.ph) * (e.k === 'imp' ? 1 : 0.6);
     ctx.drawImage(img, e.x - s.half, e.y - s.half + bob, s.half * 2, s.half * 2);
-    if (CONFIG.enemies[e.k].limb) { const prot = e.k === 'coeur' && S.enemies.some(o => o.k === 'bras' && o.hp > 0);
+    if (CONFIG.enemies[e.k].limb) { const prot = e.k === 'coeur' && heartGuarded();
       if (prot) { ctx.strokeStyle = `rgba(140,190,255,${0.5 + 0.3 * Math.sin(tt * 4)})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 8, 0, 7); ctx.stroke(); }
       if (S.colossus && S.colossus.awake) { ctx.fillStyle = '#300'; ctx.fillRect(e.x - 34, e.y - e.r - 14, 68, 6); ctx.fillStyle = prot ? '#7a8aa8' : '#ff5a3a'; ctx.fillRect(e.x - 34, e.y - e.r - 14, 68 * Math.max(0, e.hp) / e.mhp, 6); } }
     if (CONFIG.enemies[e.k].lieut) { ctx.fillStyle = '#300'; ctx.fillRect(e.x - 26, e.y - 40, 52, 5); ctx.fillStyle = '#ffb21f'; ctx.fillRect(e.x - 26, e.y - 40, 52 * Math.max(0, e.hp) / e.mhp, 5); }
@@ -3647,7 +3740,14 @@ function draw(dtReal) {
       ctx.restore();
     }
     if (S.weapons.some(w => w.angel)) { const gr = ctx.createRadialGradient(p.x, p.y, 8, p.x, p.y, 34); gr.addColorStop(0, 'rgba(190,220,255,.45)'); gr.addColorStop(1, 'rgba(190,220,255,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(p.x, p.y, 34, 0, 7); ctx.fill(); }
+    const EN = SAVE.chars[S.char] && SAVE.chars[S.char].ending;
+    if (EN === 'ange') { ctx.fillStyle = 'rgba(240,246,255,.92)'; for (const sx of [-1, 1]) { ctx.beginPath(); ctx.moveTo(p.x + sx * 6, p.y - 2); ctx.quadraticCurveTo(p.x + sx * 30, p.y - 26, p.x + sx * 30, p.y + 6); ctx.quadraticCurveTo(p.x + sx * 16, p.y, p.x + sx * 6, p.y + 6); ctx.fill(); } }
+    if (EN === 'hommes') { ctx.fillStyle = '#5a4a2a'; ctx.beginPath(); ctx.moveTo(p.x - 12, p.y - 4); ctx.lineTo(p.x + 12, p.y - 4); ctx.lineTo(p.x + 15, p.y + 18); ctx.lineTo(p.x - 15, p.y + 18); ctx.fill(); }
     const s = SPR['p_' + (S.char || 'veilleur')]; ctx.drawImage(s.img, p.x - s.half, p.y - s.half, s.half * 2, s.half * 2);
+    if (EN === 'demon') { ctx.fillStyle = 'rgba(140,20,20,.28)'; ctx.beginPath(); ctx.arc(p.x, p.y, 14, 0, 7); ctx.fill(); ctx.fillStyle = '#e8d8b0'; ctx.strokeStyle = '#3a0a06'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(p.x - 8, p.y - 10); ctx.lineTo(p.x - 14, p.y - 24); ctx.lineTo(p.x - 3, p.y - 13); ctx.moveTo(p.x + 8, p.y - 10); ctx.lineTo(p.x + 14, p.y - 24); ctx.lineTo(p.x + 3, p.y - 13); ctx.fill(); ctx.stroke(); }
+    if (EN === 'ange') { ctx.fillStyle = 'rgba(160,200,255,.22)'; ctx.beginPath(); ctx.arc(p.x, p.y, 14, 0, 7); ctx.fill(); }
+    if (SAVE.chars[S.char] && SAVE.chars[S.char].crown) { const cc = EN === 'demon' ? '#c8202a' : EN === 'ange' ? '#e8f0ff' : '#ffd040', cy = p.y - (EN === 'demon' ? 22 : 18);
+      ctx.fillStyle = cc; ctx.strokeStyle = '#3a2a10'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(p.x - 9, cy + 5); ctx.lineTo(p.x - 9, cy - 3); ctx.lineTo(p.x - 4.5, cy + 1); ctx.lineTo(p.x, cy - 5); ctx.lineTo(p.x + 4.5, cy + 1); ctx.lineTo(p.x + 9, cy - 3); ctx.lineTo(p.x + 9, cy + 5); ctx.closePath(); ctx.fill(); ctx.stroke(); }
   }
   // projectiles
   for (const u of S.bullets) {
@@ -3778,18 +3878,18 @@ function toggleItem(k) {
 }
 function charDetail(id) {
   SEL_CHAR = id; show('sCharD');
-  const c = CHAR(id), s = SAVE.chars[id], f = ptsFree(s), maxed = s.lvl >= CONFIG.meta.maxLvl;
+  const c = CHAR(id), s = SAVE.chars[id], f = ptsFree(s), maxed = s.lvl >= maxLvlOf(id);
   $('cdName').textContent = c.name;
   const its = Object.entries(SAVE.items).filter(([k, o]) => o.owner === id).map(([k]) => ITEMS[k].name);
-  $('cdInfo').innerHTML = `<span>Niveau</span><b>${s.lvl} / ${CONFIG.meta.maxLvl}</b><span>Arme de départ</span><b>${CONFIG.weapons[c.weapon].name}</b><span>Trait</span><b>${c.traitTxt}</b><span>Objets</span><b>${its.length ? its.join(', ') : '—'} (${its.length}/3)</b>`;
+  $('cdInfo').innerHTML = `<span>Niveau</span><b>${s.lvl} / ${maxLvlOf(id)}</b>${s.ending ? `<span>Fin</span><b>${ENDINGS[s.ending].name}${s.crown ? ' · Couronne déchue' : ''}</b>` : ''}<span>Arme de départ</span><b>${CONFIG.weapons[c.weapon].name}</b><span>Trait</span><b>${c.traitTxt}</b><span>Objets</span><b>${its.length ? its.join(', ') : '—'} (${its.length}/3)</b>`;
   document.querySelector('#sCharD [data-act=toMaps]').textContent = CHAR_MODE === 'camp' ? 'Commencer la campagne' : HIDDEN[CHAR_MODE] ? HIDDEN[CHAR_MODE].go : 'Choisir ce personnage';
   $('cdItemsBtn').textContent = `Objets (${its.length} / 3)`;
   const need = CONFIG.meta.xpNext(s.lvl);
   $('cdXp').style.width = (maxed ? 100 : s.xp / need * 100) + '%';
   $('cdXpTxt').textContent = maxed ? 'Niveau maximum' : `${fmtN(s.xp)} / ${fmtN(need)} XP pour le niveau ${s.lvl + 1}`;
-  $('cdPts').textContent = f > 0 ? `${f} point${f > 1 ? 's' : ''} à répartir` + (Object.keys(CONFIG.branches).every(b => (s.pts[b] || 0) >= capOf(b)) ? ' (tous les plafonds sont atteints)' : '') : 'Aucun point à répartir';
+  $('cdPts').textContent = f > 0 ? `${f} point${f > 1 ? 's' : ''} à répartir` + (Object.keys(CONFIG.branches).every(b => (s.pts[b] || 0) >= capOf(b, id)) ? ' (tous les plafonds sont atteints)' : '') : 'Aucun point à répartir';
   $('branches').innerHTML = Object.entries(CONFIG.branches).map(([k, B]) => {
-    const r = s.pts[k] || 0, cap = capOf(k);
+    const r = s.pts[k] || 0, cap = capOf(k, id);
     return `<div class="brow"><div class="bn"><b>${B.name}</b><div>${B.per} par rang${cap < CONFIG.meta.rankMax && r >= cap ? ' · plafond à relever par quête' : ''}</div></div><div class="rk">${r}/${cap}</div><button data-br="${k}" ${f <= 0 || r >= cap ? 'disabled' : ''} aria-label="Ajouter un point en ${B.name}">+</button></div>`;
   }).join('');
 }
@@ -3869,15 +3969,21 @@ function pauseGame() { if (MODE !== 'play') return; setMode('pause'); show('sPau
 function pauseInfo() { $('inv2').innerHTML = invHtml(); $('pauseWho').textContent = CHAR(S.char).name + ' · ' + CONFIG.levels[S.level].name; soundLabel(); }
 function endRun() {
   const sum = finishRun(), win = S.over === 'win', K = LV().camp;
-  if (K && win && S.campRun && K.cine && K.cine.after) { playCine(K.cine.after, () => showOver(sum)); return; }
+  if (K && win && S.campRun && K.cine && K.cine.after) { playCine(K.cine.after, () => (K.num === 15 && !(SAVE.chars[S.char] || {}).ending) ? endingScreen(sum) : showOver(sum)); return; }
   if (win && S.hidden && HIDDEN[S.hidden]) { playCine(S.hidden + '_out', () => showOver(sum)); return; }
   showOver(sum);
+}
+function endingScreen(sum) {
+  setMode('over'); show('sEnd');
+  $('endBody').innerHTML = Object.entries(ENDINGS).map(([k, E]) => `<button class="card" data-end="${k}"><span class="t">${E.name}</span><div class="d">${E.desc}</div></button>`).join('');
+  $('endBody').onclick = (e) => { const b = e.target.closest('[data-end]'); if (!b) return; const k = b.dataset.end, c = SAVE.chars[S.char];
+    c.ending = k; c.crown = true; writeSave(); sum.ending = k; playCine('end_' + k, () => showOver(sum)); };
 }
 function showOver(sum) {
   setMode('over'); show('sOver');
   const win = S.over === 'win', K = LV().camp;
   const next = K && S.campRun && win ? campIdx(K.num + 1) : -1;
-  $('againBtn').textContent = K && S.campRun ? (win ? (next >= 0 ? 'Continuer la campagne' : 'Niveau suivant : prochaine version') : 'Recommencer le niveau') : 'Rejouer';
+  $('againBtn').textContent = K && S.campRun ? (win ? (next >= 0 ? 'Continuer la campagne' : K.num === 15 ? 'Campagne terminée' : 'Niveau suivant : prochaine version') : 'Recommencer le niveau') : 'Rejouer';
   $('againBtn').disabled = !!(K && S.campRun && win && next < 0);
   $('overTitle').textContent = win ? (K ? K.num + '. ' + LV().name + ' — réussi' : bossCfg().name + ' est tombé') : (S.over === 'quit' ? 'Partie abandonnée' : S.loseWhy === 'churches' ? 'Les églises sont tombées' : 'Submergé');
   $('overStats').innerHTML = `<span>Temps</span><b>${fmtT(win ? S.wonAt : S.t)}</b><span>Niveau</span><b>${S.player.lvl}</b><span>Ennemis abattus</span><b>${fmtN(S.player.kills)}</b>` + (S.ult ? `<span>Ultime</span><b>${ultName(S.weapons.find(w => w.id === S.ult))}</b>` : '') + (!win && S.boss.awake ? `<span>PV du boss</span><b>${Math.ceil(S.boss.hp / S.boss.max * 100)} %</b>` : '');
@@ -3893,7 +3999,7 @@ document.addEventListener('click', async (e) => {
   const itb = e.target.closest('[data-item]'); if (itb) { toggleItem(itb.dataset.item); return; }
   const mp = e.target.closest('[data-map]'); if (mp) { startRun(+mp.dataset.map, SEL_CHAR); return; }
   const qb = e.target.closest('[data-q]'); if (qb) { const id = qb.dataset.q; SAVE.quests.active = SAVE.quests.active === id ? null : id; writeSave(); questsScreen(); return; }
-  const br = e.target.closest('[data-br]'); if (br) { const s = SAVE.chars[SEL_CHAR], k = br.dataset.br; if (ptsFree(s) > 0 && (s.pts[k] || 0) < capOf(k)) { s.pts[k] = (s.pts[k] || 0) + 1; writeSave(); charDetail(SEL_CHAR); } return; }
+  const br = e.target.closest('[data-br]'); if (br) { const s = SAVE.chars[SEL_CHAR], k = br.dataset.br; if (ptsFree(s) > 0 && (s.pts[k] || 0) < capOf(k, SEL_CHAR)) { s.pts[k] = (s.pts[k] || 0) + 1; writeSave(); charDetail(SEL_CHAR); } return; }
   const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
   initAudio();
   if (a === 'play') { CHAR_MODE = null; charsScreen(); }
@@ -4183,6 +4289,40 @@ const CINES = {
     { d(g) { CG.sky(g, '#f4f8ff', '#dde6f4'); CG.hunter(g, 300, 520, 1.1); g.save(); g.translate(300, 300); g.rotate(-0.25); g.strokeStyle = '#ffd860'; g.lineWidth = 8; g.beginPath(); g.ellipse(0, 0, 60, 16, 0, 0.4, 6.0); g.stroke(); g.restore(); },
       txt: 'Au centre de la Brèche céleste, une auréole brisée. Elle va très bien au chasseur. Un peu de travers.' },
   ],
+  after15: [
+    { d(g) { CG.sky(g, '#fffbe8', '#f4ecd0'); CG.angel(g, 300, 300, 2.2); g.strokeStyle = '#8a7a5a'; g.lineWidth = 4; g.beginPath(); g.moveTo(240, 420); g.lineTo(270, 400); g.moveTo(360, 420); g.lineTo(330, 400); g.stroke(); },
+      txt: 'L\'Ange Suprême vacille. Mais il tient debout. C\'est vexant.' },
+    { d(g) { CG.sky(g, '#fffbe8', '#f4ecd0'); CG.angel(g, 300, 300, 2.2); g.fillStyle = 'rgba(20,6,6,.85)'; g.beginPath(); g.arc(470, 230, 50, 0, 7); g.fill(); horn(g, 440, 200, -20, -40, 8, '#ffc040'); horn(g, 500, 200, 20, -40, 8, '#ffc040'); },
+      txt: 'Derrière lui, une voix connue : “Tu pensais vraiment avoir détruit Lucifer ?”' },
+    { d(g) { CG.sky(g, '#fffbe8', '#f4ecd0'); g.fillStyle = '#1a0606'; g.beginPath(); g.ellipse(300, 420, 110, 90, 0, 0, 7); g.fill(); g.beginPath(); g.arc(300, 290, 60, 0, 7); g.fill(); horn(g, 262, 250, -34, -56, 11, '#ffc040'); horn(g, 338, 250, 34, -56, 11, '#ffc040');
+        g.strokeStyle = '#ffc040'; g.lineWidth = 5; g.beginPath(); g.arc(300, 300, 26, 0.3, 2.84); g.stroke(); g.strokeStyle = '#5a2a20'; g.lineWidth = 3; g.beginPath(); g.moveTo(260, 260); g.lineTo(280, 280); g.moveTo(330, 320); g.lineTo(345, 300); g.stroke(); },
+      txt: 'L\'ange se retourne. Le Diable est là, un peu cabossé, très souriant.' },
+    { d(g) { CG.sky(g, '#fffbe8', '#f4ecd0'); g.fillStyle = '#ffe060'; g.beginPath(); g.moveTo(300, 60); g.lineTo(390, 220); g.lineTo(210, 220); g.closePath(); g.fill(); const gr = g.createRadialGradient(300, 160, 10, 300, 160, 200); gr.addColorStop(0, 'rgba(255,255,255,.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 600, 400);
+        CG.angel(g, 180, 420, 1.1); g.fillStyle = '#1a0606'; g.beginPath(); g.arc(440, 430, 40, 0, 7); g.fill(); },
+      txt: 'Puis un triangle apparaît. Personne ne sait pourquoi un triangle. Le triangle non plus, visiblement.' },
+    { d(g) { CG.sky(g, '#ffffff', '#fff8e0'); g.fillStyle = '#ffe060'; g.beginPath(); g.moveTo(300, 60); g.lineTo(390, 220); g.lineTo(210, 220); g.closePath(); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 10; g.beginPath(); g.moveTo(300, 220); g.lineTo(260, 330); g.lineTo(320, 360); g.lineTo(280, 470); g.stroke();
+        g.fillStyle = '#f4f0e8'; g.beginPath(); g.ellipse(280, 500, 30, 8, 0.5, 0, 7); g.fill(); },
+      txt: 'Le triangle détruit l\'Ange Suprême. Le Diable applaudit poliment. Le chasseur a besoin de s\'asseoir.' },
+    { d(g) { CG.sky(g, '#2a2a3a', '#4a4a5a'); g.fillStyle = '#ffe060'; g.beginPath(); g.moveTo(300, 40); g.lineTo(360, 150); g.lineTo(240, 150); g.closePath(); g.fill();
+        const door = (x, c1, c2) => { g.fillStyle = '#1a1410'; g.fillRect(x - 60, 220, 120, 220); g.fillStyle = c1; g.fillRect(x - 52, 228, 104, 204); g.fillStyle = c2; g.fillRect(x - 52, 380, 104, 52); };
+        door(110, '#8ac0e8', '#5a8a3a'); door(300, '#ff8a3a', '#c82a0a'); door(490, '#f4f8ff', '#c8d8f0'); CG.hunter(g, 300, 560, 0.55); },
+      txt: 'Le triangle propose au chasseur de choisir où finir ses jours. Il insiste : un seul choix.' },
+  ],
+  end_hommes: [
+    { d(g) { CG.sky(g, '#9ac0e8', '#e8f0f4'); CG.hills(g, '#5a8a3a', 420, 6); for (const x of [90, 220, 420, 520]) { g.fillStyle = '#c8a878'; g.fillRect(x - 40, 330, 80, 90); g.fillStyle = '#8a3a2a'; g.beginPath(); g.moveTo(x - 50, 330); g.lineTo(x, 280); g.lineTo(x + 50, 330); g.fill(); }
+        CG.hunter(g, 320, 520, 0.8); CG.goat(g, 180, 540, 1.1); },
+      txt: 'Le chasseur rentre au village. On l\'accueille en héros. La chèvre, en vieille amie.' },
+  ],
+  end_demon: [
+    { d(g) { CG.sky(g, '#3a0a06', '#6a1a0a'); g.fillStyle = '#4a2a1a'; g.fillRect(150, 360, 300, 30); g.fillRect(170, 390, 20, 100); g.fillRect(410, 390, 20, 100); g.fillStyle = '#e8e0d0'; g.fillRect(200, 340, 60, 20); g.fillRect(330, 330, 40, 30);
+        CG.hunter(g, 300, 520, 0.75); horn(g, 288, 430, -12, -26, 5, '#e8d8b0'); horn(g, 312, 430, 12, -26, 5, '#e8d8b0'); },
+      txt: 'Le chasseur rejoint les enfers. Le Diable lui offre des cornes, un bureau et une mutuelle.' },
+  ],
+  end_ange: [
+    { d(g) { CG.sky(g, '#fffbe8', '#e8f0ff'); g.fillStyle = 'rgba(255,255,255,.95)'; for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(300 + sx * 10, 400); g.quadraticCurveTo(300 + sx * 120, 290, 300 + sx * 130, 430); g.quadraticCurveTo(300 + sx * 60, 400, 300 + sx * 10, 440); g.fill(); }
+        CG.hunter(g, 300, 540, 0.8); g.fillStyle = '#1a1010'; g.font = 'bold 40px sans-serif'; g.fillText('?', 360, 360); },
+      txt: 'Le chasseur reçoit des ailes. Elles grattent un peu. Il s\'y fera.' },
+  ],
   faille_in: [
     { d(g) { CG.sky(g, '#1a1418', '#0c0a0c'); g.fillStyle = '#3a3438'; g.fillRect(100, 40, 400, 520);
         g.strokeStyle = '#1a161a'; g.lineWidth = 3; for (let y = 80; y < 560; y += 60) { g.beginPath(); g.moveTo(100, y); g.lineTo(500, y); g.stroke(); }
@@ -4227,9 +4367,11 @@ function campScreen() {
   let h = '';
   if (C) {
     const n = campIdx(C.lvl), ch = CHAR(C.char), lvName = n >= 0 ? CONFIG.levels[n].name : '';
-    h += `<div class="stats"><span>Personnage</span><b>${ch.name} · niv. ${SAVE.chars[C.char].lvl}</b><span>Niveau suivant</span><b>${n >= 0 ? C.lvl + '. ' + lvName : 'prochaine version'}</b></div>`;
-    h += n >= 0 ? `<button class="btn main" data-act="campGo">Continuer : ${C.lvl}. ${lvName}</button>` : '<p class="mut">Les niveaux suivants arrivent dans une prochaine version.</p>';
-    h += `<button class="btn" data-act="campQuit">Abandonner la campagne</button>`;
+    const fini = C.lvl > 15, E = ENDINGS[SAVE.chars[C.char].ending];
+    h += `<div class="stats"><span>Personnage</span><b>${ch.name} · niv. ${SAVE.chars[C.char].lvl}</b><span>${fini ? 'Fin' : 'Niveau suivant'}</span><b>${fini ? (E ? E.name : 'campagne terminée') : n >= 0 ? C.lvl + '. ' + lvName : 'prochaine version'}</b></div>`;
+    h += fini ? '<p class="mut">Campagne terminée. Chaque niveau se rejoue en mode libre ; une nouvelle campagne peut être menée par un autre personnage.</p><button class="btn main" data-act="campQuit">Nouvelle campagne</button>'
+      : n >= 0 ? `<button class="btn main" data-act="campGo">Continuer : ${C.lvl}. ${lvName}</button>` : '<p class="mut">Les niveaux suivants arrivent dans une prochaine version.</p>';
+    if (!fini) h += `<button class="btn" data-act="campQuit">Abandonner la campagne</button>`;
   } else {
     h += '<p class="mut">Un chasseur de démons, une campagne. Choisis le personnage qui la mènera de bout en bout.</p><button class="btn main" data-act="campNew">Nouvelle campagne</button>';
   }

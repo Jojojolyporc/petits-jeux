@@ -1,5 +1,14 @@
 # Brèche — rapports de test
 
+## 19/12/2026 — version 20 (campagne, niveau 15, fins)
+Verdict : livrable avec réserves (robot uniquement, rien de vérifié sur iPhone).
+Script : `breche_campagne15.py` (reprise au niveau 15, « Ailes 2/2 · cœur protégé », arme angélique ; ailes détruites → seconde phase, le cœur ne prend aucun dégât tant que la tête vit, « Frappe la tête · cœur protégé » ; tête détruite → troisième phase ; cœur abattu → cinématique de 6 images → choix des trois fins → « Comme démon » → image de fin → écran de fin « Campagne terminée » ; sauvegarde : fin « demon », couronne ; écran Campagne : « Campagne terminée » ; fiche du Veilleur : « 6 / 200 », « Comme démon · Couronne déchue » ; en mode classique : +15 % de dégâts, cornes et couronne dessinées ; 0 erreur). Non-régression : `breche_campagne.py`, `breche_campagne3.py`, `breche_campagne6.py`, `breche_campagne9.py`, `breche_campagne12.py` à `breche_campagne14.py`, `breche_etats.py`, `breche_qa.py 0` (60 images/s ; avec le processeur ralenti ×4 : 15 images/s, comme la version 11 mesurée le même jour), `breche_fps_niveau.py 15 100` (60 images/s).
+| Sévérité | Constat | Mesure | Piste |
+|---|---|---|---|
+| gênant (corrigé) | Cornes du skin démon invisibles sur un sol sombre | capture zoomée | cornes claires cernées de sombre |
+| mineur | Le combat final dépend beaucoup des points du personnage | 21 % à 70 points, 67 % à 90 | voulu (« très difficile ») |
+À vérifier sur l'iPhone : les trois phases se comprennent ; le choix de la fin se lit bien ; la couronne et le skin se voient sur le personnage.
+
 ## 19/12/2026 — version 19 (campagne, niveau 14, La Brèche céleste)
 Verdict : livrable avec réserves (robot uniquement, rien de vérifié sur iPhone).
 Script : `breche_campagne14.py` (reprise au niveau 14 : Grande lame angélique dès le départ, « Brise les sceaux célestes : 4/4 » ; en 10 s, le flux n'amène que des anges, séraphins et templiers ; les deux îlots à objet ouverts → Miroir d'épines et Plume d'ange ; Miroir : 10 dégâts renvoyés en 2 contacts ; salle secrète ouverte → secret « celeste » enregistré ; sceaux brisés → « Gagne la salle du trône » ; porte → cinématique de 2 images → écran de fin, campagne au niveau 15 ; écran Campagne : bouton « Niveau caché : La Brèche céleste » → cinématique d'entrée → partie avec uniquement des anges → victoire → cinématique de sortie → Auréole brisée ; 0 erreur).
