@@ -1,5 +1,16 @@
 # Brèche — rapports de test
 
+## 19/12/2026 — version 13 (campagne, niveau 8)
+Verdict : livrable avec réserves (robot uniquement, comportement des prêtres à juger en jeu, rien de vérifié sur iPhone).
+Script : `breche_campagne8.py` (reprise au niveau 8 : « Prêtres démoniaques 6/6 », un prêtre approché à 60 px recule à 181 px en 2 s, sacristie ouverte → Chapelet noir équipé, élite abattue → +10 PV, plus qu'un prêtre → « 1/6 », victoire → cinématique de 3 images → écran de fin, campagne au niveau 9 ; 0 erreur).
+| Sévérité | Constat | Mesure | Piste |
+|---|---|---|---|
+| bloquant (corrigé) | Prêtres trop forts à la première version | 0 victoire sur 4 | PV, salves et escorte réduits |
+| gênant (corrigé) | Les cracheurs tirent à l'angle des couloirs, le robot meurt tôt | 19 % de victoires avec, 62 % sans | remplacés par des boutefeux dans ce niveau |
+| mineur (corrigé) | Les dégâts des orbes des prêtres étaient comptés comme « lieutenant » | `dmgBy` | source propre à chaque mini-boss |
+À vérifier sur l'iPhone : on rattrape un prêtre qui recule sans se faire coincer ; les chapelles se repèrent (mini-carte : points jaunes) ; durée réelle.
+
+
 ## 19/12/2026 — version 12 (campagne, niveau 7)
 Verdict : livrable avec réserves (robot uniquement ; temps de recherche d'un humain inconnu ; rien de vérifié sur iPhone).
 Scripts : `breche_campagne7.py` (reprise au niveau 7, ligne d'objectif, mur fissuré poussé → salle ouverte, Boussole tordue ramassée et équipée, sortie découverte → « Rejoins la sortie ! », victoire → cinématique de 3 images → écran de fin, campagne au niveau 8) ; `breche_fps_niveau.py 7 50` (60 images/s, 36 avec le processeur ralenti ×4, pire seconde 26) ; non-régression `breche_campagne6.py`, `breche_qa.py 0` (60 images/s, 0 erreur).

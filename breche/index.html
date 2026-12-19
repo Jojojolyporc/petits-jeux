@@ -253,7 +253,7 @@ textarea { width:100%; height:110px; font-size:13px; background:#140c0c; color:v
 
 <script>
 'use strict';
-const APP_VERSION = '12';
+const APP_VERSION = '13';
 const SLUG = 'breche';
 const SAVE_KEY = SLUG + ':save';
 
@@ -285,6 +285,7 @@ const CONFIG = {
     bras: { name: 'Bras', pl: 'bras', r: 40, hp: 700, sp: 0, sp1: 0, dmg: 0, xp: 40, mass: 9999, static: 1, limb: 1 },
     tete: { name: 'Tête', pl: 'têtes', r: 44, hp: 900, sp: 0, sp1: 0, dmg: 0, xp: 50, mass: 9999, static: 1, limb: 1 },
     coeur: { name: 'Cœur', pl: 'cœurs', r: 34, hp: 1100, sp: 0, sp1: 0, dmg: 0, xp: 80, mass: 9999, static: 1, limb: 1 },
+    pretre: { name: 'Prêtre démoniaque', pl: 'prêtres démoniaques', r: 20, hp: 900, sp: 62, sp1: 62, dmg: 10, xp: 60, mass: 30, keep: 220, lieut: { leash: 420, volleyEvery: 3.5, volleyN: 3, spread: 0.8, orbSp: 140, orbDmg: 4, summonEvery: 8, summonN: 3 } },
     lieutenant: { name: 'Lieutenant', pl: 'lieutenants', r: 24, hp: 900, sp: 52, sp1: 52, dmg: 12, xp: 60, mass: 30, lieut: { leash: 520, volleyEvery: 4.5, volleyN: 3, spread: 0.6, orbSp: 130, orbDmg: 4, summonEvery: 7, summonN: 3 } },
     bouclier:   { name: 'Porte-bouclier', pl: 'porte-boucliers', r: 18, hp: 80, sp: 45, sp1: 45, dmg: 8, xp: 8, mass: 3, aura: { r: 90, mul: 0.5 } },
   },
@@ -811,6 +812,86 @@ const CONFIG = {
       pal: { base: '#2a1210', blot: [52, 22, 18, 12, 6, 6], crack: 'rgba(0,0,0,.25)', grid: 'rgba(0,0,0,.2)', wall: '#4a1c16', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#0a0404',
         path: '#3a1a16', pathDark: '#2a1210', roof: '#4a221c', roofDark: '#3a1814', roofEdge: '#1a0806', tree: '#2e2a24', treeLight: '#4a4034', rubble: '#5a3a2a', well: '#7a7468',
         lava: '#e85a10', lavaLight: '#ffb030', lavaDark: '#8a2a08' } },
+    { id: 'c8', camp: { num: 8, chapter: 'Les Enfers', type: 'Labyrinthe', objective: 'lieutenants', cine: { after: 'after8' },
+        flux: { rate0: 1.5, rate1: 4, ramp: 200 }, bestP: 0.08, bruteP: 0.1, elites: [90, 160, 230], xpRun: 1.6,
+        lieut: { hp: 320, escort: 2, kind: 'pretre' },
+        triggers: [{ rect: [25, 30, 27, 34], kind: 'brute', n: 5 }, { rect: [25, 5, 27, 9], kind: 'chargeur', n: 5 }],
+        items: { R: 'chapelet' },
+        map: [
+          '#####################################################',
+          '#.......#.......#...D....####.......................#',
+          '#.......#.......#.R.D.......#.......................#',
+          '#.......#.......#...D.......#.......................#',
+          '#...#...#...#...#####...#...#########...#####...#...#',
+          '#...........#...............#...........#...........#',
+          '#...........#...............#...........#.c.........#',
+          '#...........#...............#...........#...........#',
+          '#...#########...#####...#...#...#...#############...#',
+          '#...........#.......#.......#.......#...........#...#',
+          '#.....#...#.#.......#.......#.......#.c...#...#.#...#',
+          '#...........#.......#.......#.......#...........#...#',
+          '#...#...L...#...#...#...#...#####...#...#...L...#...#',
+          '#...#...........#...#...#...#.......#...#...........#',
+          '#...#.#...#...c.#...#...#...#.......#...#.#...#.....#',
+          '#...#...........#...#...#...#.......#...#...........#',
+          '#...#############...#...#...#...#####...#########...#',
+          '#...................#...#...#...#...........#.......#',
+          '#...................#...#...#...#...........#.......#',
+          '#...................#...#...#...#...........#.......#',
+          '#####################...#...#...#####...#####...#...#',
+          '#.......................#...#.......#...............#',
+          '#.......................#...#.......#...............#',
+          '#.......................#...#.......#...............#',
+          '#...#...#...#####...#...#...#...#...#################',
+          '#...............#.......#...#...#...#...............#',
+          '#...............#.......#...#...#...#...............#',
+          '#...............#.......#...#...#...#...............#',
+          '#...#########...#####...#...#####...#...#########...#',
+          '#...........#.......#...........#...............#...#',
+          '#.....#...#.#.......#...........#.........#...#.#...#',
+          '#...........#.......#...........#...............#...#',
+          '#...#...L...#####...#...#...#...#########...L...#...#',
+          '#...#...............#...#...#...........#...........#',
+          '#...#.#...#.........#...#...#...........#.#...#.....#',
+          '#...#...............#...#...#...........#...........#',
+          '#...#########...#...#...#...#...#####...#########...#',
+          '#...#...........#...#...#...#.......#...............#',
+          '#...#...........#...#...#...#.....c.#...............#',
+          '#...#...........#...#...#...#.......#...............#',
+          '#...#...#...#...#...#...#...#...#####...#...#####...#',
+          '#...#...#.......#...#...#...#.......#.......#.......#',
+          '#...#...#.......#...#...#...#.......#.......#.......#',
+          '#...#...#.......#...#...#...#.......#.......#.......#',
+          '#...#...#...#...#####...#,,,#####...#########...#####',
+          '#...............#.......#,,,#...............#.......#',
+          '#...............#.......#,,,#...............#.......#',
+          '#...............#.......#,,,#...............#.......#',
+          '#...#########...#...#...#,,,#...#####...#########...#',
+          '#...#...........#........,,,#.......#...#...........#',
+          '#...#.#...#.....#........,,,#.......#...#.#...#.....#',
+          '#...#...........#........,,,#.......#...#...........#',
+          '#...#...L...#...#...#...#,,,#...#...#####...L...#...#',
+          '#...........#...........#,,,#...#...............#...#',
+          '#.....#...#.#...........#,,,#...#.........#...#.#...#',
+          '#...........#...........#,,,#...#...............#...#',
+          '#...#####################,,,#...#####...#########...#',
+          '#...#...................#,,,#.......#...............#',
+          '#...#...................#,,,#.......#...............#',
+          '#...#...................#,,,#.......#...............#',
+          '#...#####...#########...#,,,#...#...#########...#...#',
+          '#...........#............,,,#...#.......#.......#...#',
+          '#...........#............,,,#...#.......#.......#...#',
+          '#...........#............,,,#...#.......#.......#...#',
+          '#############...#########,,,#...#...#...#...#...#...#',
+          '#.......................#,,,#...............#.......#',
+          '#.....................c.#,S,#...............#.......#',
+          '#.......................#,,,#...............#.......#',
+          '#####################################################'
+        ] },
+      name: 'L\'église noire', diff: 'Campagne', hp: 1.2, dmg: 1.25, spawn: 1, xp: 1.6, best: ['chargeur', 'scindeur', 'boutefeu'], bossSprite: 0,
+      boss: { name: 'Les prêtres démoniaques', hpMul: 0.3 },
+      pal: { base: '#1e1820', blot: [34, 28, 38, 8, 6, 10], crack: 'rgba(0,0,0,.25)', grid: 'rgba(0,0,0,.2)', wall: '#2a2230', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#08060a',
+        path: '#5a1418', pathDark: '#4a1014', roof: '#2e2634', roofDark: '#241e2a', roofEdge: '#0e0a10', tree: '#3a3440', treeLight: '#5a5262', rubble: '#4a3e4a', well: '#6a5a6a' } },
   ],
   weapons: {
     lame:    { name: 'Grande lame', ult: 'Couperet', alt: { name: 'Onde tranchante', desc: 'Chaque coup lance une onde qui traverse tout (portée 400, 60 dégâts).', dmg: 60, sp: 500, life: 0.8, w: 20 }, dmg: [16,21,26,31,36,80], cd: [1.0,0.92,0.85,0.77,0.7,0.6], range: [75,84,92,101,110,150], arc: 150,
@@ -879,7 +960,8 @@ const ITEMS = {
   charbon: { name: 'Charbon ardent', rare: 'rare', desc: 'La brûlure (Brasier) dure deux fois plus longtemps.' },
   oeil: { name: 'Œil du chasseur', rare: 'legendaire', desc: 'Les ennemis marqués (Rayon) prennent deux fois plus de dégâts, au lieu de +30 %.' },
   boussole: { name: 'Boussole tordue', rare: 'rare', desc: 'La mini-carte montre dès le départ les coffres et les murs fissurés du niveau.' },
-  medaille: { name: 'Médaille du lieutenant', rare: 'rare', desc: '+25 % de dégâts contre les élites et les lieutenants.', mul: 1.25 },
+  chapelet: { name: 'Chapelet noir', rare: 'rare', desc: 'Abattre une élite rend 10 PV.', heal: 10 },
+  medaille: { name: 'Médaille du lieutenant', rare: 'rare', desc: '+25 % de dégâts contre les élites, les lieutenants et les prêtres démoniaques.', mul: 1.25 },
 };
 const CAMP = () => CONFIG.levels.map((l, i) => ({ l, i })).filter(o => o.l.camp).sort((a, b) => a.l.camp.num - b.l.camp.num);
 const campIdx = (num) => { const o = CAMP().find(o => o.l.camp.num === num); return o ? o.i : -1; };
@@ -1006,9 +1088,9 @@ function initCampLevel(opts = {}) {
   buildRuntimeMap();
   const PD = CONFIG.enemies.portail;
   for (const [x, y] of m.mk.P) S.enemies.push({ k: 'portail', x, y, hp: K.portal.hp * lv.hp, mhp: K.portal.hp * lv.hp, r: PD.r, sp: 0, dm: 0, kx: 0, ky: 0, fl: 0, ot: 0, ph: rnd() * 6.28, ft: 1 + rnd() * K.portal.every });
-  const LD = CONFIG.enemies.lieutenant;
+  const LK = (K.lieut && K.lieut.kind) || 'lieutenant', LD = CONFIG.enemies[LK];
   for (const [x, y] of m.mk.L) {
-    S.enemies.push({ k: 'lieutenant', x, y, hp: K.lieut.hp * lv.hp, mhp: K.lieut.hp * lv.hp, r: LD.r, sp: LD.sp, dm: LD.dmg * lv.dmg, kx: 0, ky: 0, fl: 0, ot: 0, ph: rnd() * 6.28, ft: 1 + rnd() * 2, st: 2 + rnd() * 3, post: [x, y] });
+    S.enemies.push({ k: LK, x, y, hp: K.lieut.hp * lv.hp, mhp: K.lieut.hp * lv.hp, r: LD.r, sp: LD.sp, dm: LD.dmg * lv.dmg, kx: 0, ky: 0, fl: 0, ot: 0, ph: rnd() * 6.28, ft: 1 + rnd() * 2, st: 2 + rnd() * 3, post: [x, y] });
     for (let k = 0; k < K.lieut.escort; k++) { const a = k / K.lieut.escort * 6.2832; spawnEnemy('imp', x + Math.cos(a) * 60, y + Math.sin(a) * 60); }
   }
 }
@@ -1284,7 +1366,7 @@ function campSpawning(dt) {
   }
   if (K.objective === 'lieutenants') {
     // objectif : abattre tous les lieutenants ; défaite si toutes les églises tombent
-    if (!S.enemies.some(e => e.k === 'lieutenant' && e.hp > 0)) { S.over = 'win'; S.wonAt = t; sfx('boom'); return; }
+    if (!S.enemies.some(e => CONFIG.enemies[e.k].lieut && e.hp > 0)) { S.over = 'win'; S.wonAt = t; sfx('boom'); return; }
     if (S.churches.length && S.churches.every(c => c.hp <= 0)) { S.over = 'lose'; S.loseWhy = 'churches'; return; }
     return;
   }
@@ -1468,9 +1550,10 @@ function moveEnemies(dt) {
     if (D.lieut) { // lieutenant : garde son quartier, salves en éventail et renforts
       const Q = D.lieut, hd = Math.hypot(e.x - e.post[0], e.y - e.post[1]);
       if (d > Q.leash || hd > Q.leash * 1.3) { if (hd > 20) { mx = (e.post[0] - e.x) / hd; my = (e.post[1] - e.y) / hd; } else sp = 0; }
+      else if (D.keep && d < D.keep) { mx = -mx; my = -my; }   // prêtre : garde ses distances
       else if (d < 150) { const t2 = mx; mx = -my * 0.7; my = t2 * 0.7; }
       if (d < Q.leash) {
-        e.ft -= dt; if (e.ft <= 0) { e.ft = Q.volleyEvery; const a0 = Math.atan2(dy, dx); for (let k = 0; k < Q.volleyN; k++) { const a = a0 + (k - (Q.volleyN - 1) / 2) * Q.spread / (Q.volleyN - 1); S.orbs.push({ x: e.x, y: e.y, vx: Math.cos(a) * Q.orbSp, vy: Math.sin(a) * Q.orbSp, life: 4, d: Q.orbDmg * L.dmg, r: 6, c: 2 }); } }
+        e.ft -= dt; if (e.ft <= 0) { e.ft = Q.volleyEvery; const a0 = Math.atan2(dy, dx); for (let k = 0; k < Q.volleyN; k++) { const a = a0 + (k - (Q.volleyN - 1) / 2) * Q.spread / (Q.volleyN - 1); S.orbs.push({ x: e.x, y: e.y, vx: Math.cos(a) * Q.orbSp, vy: Math.sin(a) * Q.orbSp, life: 4, d: Q.orbDmg * L.dmg, r: 6, c: 2, src: e.k }); } }
         e.st -= dt; if (e.st <= 0) { e.st = Q.summonEvery; for (let k = 0; k < Q.summonN; k++) { const a = k / Q.summonN * 6.2832; spawnEnemy('imp', e.x + Math.cos(a) * 40, e.y + Math.sin(a) * 40); } if (RENDER) FX.booms.push({ x: e.x, y: e.y, R: 46, t: 0.3, T: 0.3, sum: 1 }); }
       }
     }
@@ -1532,7 +1615,7 @@ function damageEnemy(e, dmg, kx, ky, soft) {
   if (D.armor) dmg = Math.max(1, dmg - D.armor);
   if (e.arm) dmg = Math.max(1, dmg - e.arm);                                                // élite « blindé »
   if (e.shT > S.t) dmg *= CONFIG.enemies.bouclier.aura.mul;
-  if ((e.k === 'elite' || e.k === 'lieutenant') && S.items && S.items.includes('medaille')) dmg *= ITEMS.medaille.mul;
+  if ((e.k === 'elite' || D.lieut) && S.items && S.items.includes('medaille')) dmg *= ITEMS.medaille.mul;
   if (D.limb && (!S.colossus || !S.colossus.awake || (e.k === 'coeur' && S.enemies.some(o => o.k === 'bras' && o.hp > 0)))) return;
   e.hp -= dmg; if (!soft) e.fl = 0.08;
   if (kx || ky) { const m = D.mass; e.kx += kx / m; e.ky += ky / m; }
@@ -1541,8 +1624,9 @@ function damageEnemy(e, dmg, kx, ky, soft) {
     S.gems.push({ x: e.x, y: e.y, v: D.xp * ((LV().camp && LV().camp.xpRun) || 1), m: 0 });
     if (D.static && RENDER) { FX.booms.push({ x: e.x, y: e.y, R: 70, t: 0.5, T: 0.5, big: 1 }); sfx('roar'); }
     if (e.traits && e.traits.includes('explosif')) { (S.fuses = S.fuses || []).push({ x: e.x, y: e.y, t: TRAITS.explosif.fuse }); }
-    if (D.lieut) { const left = S.enemies.filter(o => o.k === 'lieutenant' && o.hp > 0).length; sfx('roar'); if (RENDER) FX.booms.push({ x: e.x, y: e.y, R: 90, t: 0.6, T: 0.6, big: 1 });
-      if (left) showAlert('Lieutenant abattu (' + left + ' restant' + (left > 1 ? 's' : '') + ')'); else { const K = LV().camp; if (K && K.items && K.items.lastL) grantItem(K.items.lastL, e.x, e.y); } }
+    if (e.k === 'elite' && S.items && S.items.includes('chapelet')) S.player.hp = Math.min(pStats().maxhp, S.player.hp + ITEMS.chapelet.heal);
+    if (D.lieut) { const left = S.enemies.filter(o => o.k === e.k && o.hp > 0).length; sfx('roar'); if (RENDER) FX.booms.push({ x: e.x, y: e.y, R: 90, t: 0.6, T: 0.6, big: 1 });
+      if (left) showAlert(D.name + ' abattu (' + left + ' restant' + (left > 1 ? 's' : '') + ')'); else { const K = LV().camp; if (K && K.items && K.items.lastL) grantItem(K.items.lastL, e.x, e.y); } }
     if (D.split) for (let k = 0; k < D.split; k++) { const a = k / D.split * 6.2832 + e.ph; spawnEnemy('imp', e.x + Math.cos(a) * 14, e.y + Math.sin(a) * 14); }
     if (RENDER) { const n = e.k === 'imp' ? 3 : 10; for (let i = 0; i < n && FX.parts.length < 500; i++) FX.parts.push({ x: e.x, y: e.y, vx: (rnd() - .5) * 160, vy: (rnd() - .5) * 160, t: 0.4 + rnd() * 0.3, c: e.k === 'elite' ? '#b46cff' : '#ff6a2a' }); }
     sfx('kill');
@@ -1738,7 +1822,7 @@ function updateProjectiles(dt) {
   const p = S.player, oD = CONFIG.boss.orbDmg * LV().dmg;
   for (let i = S.orbs.length - 1; i >= 0; i--) {
     const o = S.orbs[i]; o.x += o.vx * dt; o.y += o.vy * dt; o.life -= dt;
-    if (Math.hypot(o.x - p.x, o.y - p.y) < (o.r || CONFIG.boss.orbR) + CONFIG.player.r) { hurtPlayer(o.d != null ? o.d : oD, false, o.c === 2 ? 'lieutenant' : o.c ? 'cracheur' : 'orbe'); o.life = 0; }
+    if (Math.hypot(o.x - p.x, o.y - p.y) < (o.r || CONFIG.boss.orbR) + CONFIG.player.r) { hurtPlayer(o.d != null ? o.d : oD, false, o.c === 2 ? (o.src || 'lieutenant') : o.c ? 'cracheur' : 'orbe'); o.life = 0; }
     if (MAP && solidAt(o.x, o.y)) o.life = 0;
     if (o.life <= 0 || o.x < 0 || o.y < 0 || o.x > A || o.y > A) S.orbs.splice(i, 1);
   }
@@ -2331,6 +2415,14 @@ function buildSprites() {
     g.fillStyle = f ? '#ddd' : '#3a0806'; g.beginPath(); g.arc(0, 0, 32, 0, 7); g.fill();
     g.fillStyle = c; g.beginPath(); g.moveTo(0, 22); g.bezierCurveTo(-34, -2, -18, -28, 0, -12); g.bezierCurveTo(18, -28, 34, -2, 0, 22); g.fill();
     g.fillStyle = l; g.beginPath(); g.ellipse(-8, -8, 5, 3, -0.6, 0, 7); g.fill(); });
+  sprite('pretre', 20, (g, f) => {
+    g.fillStyle = f ? '#ddd' : '#100a14'; g.beginPath(); g.moveTo(-18, 18); g.quadraticCurveTo(-16, -4, -9, -16); g.lineTo(9, -16); g.quadraticCurveTo(16, -4, 18, 18); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(-11, -8); g.quadraticCurveTo(0, -30, 11, -8); g.fill();
+    horn(g, -6, -18, -5, -9, 2.5, f ? '#fff' : '#a08070'); horn(g, 6, -18, 5, -9, 2.5, f ? '#fff' : '#a08070');
+    g.fillStyle = f ? '#fff' : '#ff3a1a'; g.fillRect(-5, -13, 3, 2.5); g.fillRect(2, -13, 3, 2.5);
+    g.fillStyle = f ? '#eee' : '#8a1010'; g.fillRect(-2, -4, 4, 18); g.fillRect(-7, 1, 14, 4);
+    g.strokeStyle = f ? '#fff' : '#ffb21f'; g.lineWidth = 2; g.beginPath(); g.arc(0, 2, 21, 0.3, 2.84); g.stroke();
+  });
   sprite('lieutenant', 24, (g, f) => {
     horn(g, -11, -12, -14, -15, 4, f ? '#fff' : '#e8c070'); horn(g, 11, -12, 14, -15, 4, f ? '#fff' : '#e8c070');
     g.fillStyle = f ? '#ddd' : '#2a0806'; g.beginPath(); g.ellipse(0, 4, 22, 18, 0, 0, 7); g.fill();
@@ -2422,7 +2514,7 @@ function objTarget() {
   if (LV().camp.objective === 'clear') { let best = null, bd = Infinity, portal = S.enemies.some(e => e.k === 'portail');
     for (const e of S.enemies) if (!portal || e.k === 'portail') { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; best = e; } }
     return best ? { x: best.x, y: best.y, hot: !portal } : null; }
-  if (LV().camp.objective === 'lieutenants') { let best = null, bd = Infinity; for (const e of S.enemies) if (e.k === 'lieutenant' && e.hp > 0) { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; best = e; } } return best ? { x: best.x, y: best.y, hot: true } : null; }
+  if (LV().camp.objective === 'lieutenants') { let best = null, bd = Infinity; for (const e of S.enemies) if (CONFIG.enemies[e.k].lieut && e.hp > 0) { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; best = e; } } return best ? { x: best.x, y: best.y, hot: true } : null; }
   if (S.phase === 1) { let best = null, bd = Infinity; for (const e of S.enemies) if (e.k === 'portail' && e.hp > 0) { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; best = e; } } return best ? { x: best.x, y: best.y, hot: true } : null; }
   return b.hp > 0 ? { x: b.x, y: b.y, hot: true } : null;
 }
@@ -2436,6 +2528,7 @@ function objText() {
     return `Portails ${P}/${S.portalsTotal} · Démons ${n} · Alliés ${(S.allies || []).filter(a => !a.banner).length}`; }
   if (LV().camp.objective === 'hold') { const left = Math.max(0, LV().camp.hold - S.t); return 'Tiens le col : ' + fmtT(left) + (S.mage && S.mage.warned ? ' · trop près du mage !' : ''); }
   if (LV().camp.objective === 'boss') return S.boss.awake ? 'Abats le maître des forges' : 'Rejoins l\'îlot du maître des forges';
+  if (LV().camp.objective === 'lieutenants' && !S.churches.length) { const n = S.enemies.filter(e => CONFIG.enemies[e.k].lieut && e.hp > 0).length; return `Prêtres démoniaques ${n}/${S.lieutTotal}`; }
   if (LV().camp.objective === 'lieutenants') { const n = S.enemies.filter(e => e.k === 'lieutenant' && e.hp > 0).length, c = S.churches.filter(o => o.hp > 0).length; return `Lieutenants ${n}/${S.lieutTotal} · Églises ${c}/${S.churches.length}`; }
   if (S.phase === 1) { const n = S.enemies.filter(e => e.k === 'portail' && e.hp > 0).length; return `Portails à détruire : ${n} / ${S.portalsTotal}`; }
   return S.boss.awake ? `Abats ${bossCfg().name.replace(/^Le /, 'le ')}` : 'Le grand portail s\'ouvre…';
@@ -2590,7 +2683,7 @@ function drawMini() {
   g.clearRect(0, 0, W, H); g.drawImage(MAP.mini, 0, 0, W, H);
   const k = sc / TILE, dot = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x * k, y * k, r, 0, 7); g.fill(); };
   for (const c of (S.churches || [])) { g.fillStyle = c.hp <= 0 ? '#3a2a24' : (S.t - c.hitT < 1 && Math.floor(S.t * 4) % 2) ? '#ff3a2a' : '#f0e6c8'; g.fillRect(c.x0 * sc, c.y0 * sc, (c.x1 - c.x0 + 1) * sc, (c.y1 - c.y0 + 1) * sc); }
-  for (const e of S.enemies) if (e.k === 'portail') dot(e.x, e.y, 2.6, '#ff3a2a'); else if (e.k === 'elite') dot(e.x, e.y, 2, '#c880ff'); else if (e.k === 'lieutenant') dot(e.x, e.y, 3, '#ffb21f');
+  for (const e of S.enemies) if (e.k === 'portail') dot(e.x, e.y, 2.6, '#ff3a2a'); else if (e.k === 'elite') dot(e.x, e.y, 2, '#c880ff'); else if (CONFIG.enemies[e.k].lieut) dot(e.x, e.y, 3, '#ffb21f');
   const bous = S.items.includes('boussole');
   for (const c of S.chests) if (!c.open && (bous || (c.k === 'r' && c.seen))) dot(c.x, c.y, c.k === 'r' ? 2.2 : 1.6, c.k === 'r' ? '#7ac0ff' : '#c89a50');
   if (S.exit && exitOpen()) dot(S.exit[0], S.exit[1], 3.4, '#ffc060');
@@ -2667,7 +2760,7 @@ function draw(dtReal) {
     if (CONFIG.enemies[e.k].limb) { const prot = e.k === 'coeur' && S.enemies.some(o => o.k === 'bras' && o.hp > 0);
       if (prot) { ctx.strokeStyle = `rgba(140,190,255,${0.5 + 0.3 * Math.sin(tt * 4)})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 8, 0, 7); ctx.stroke(); }
       if (S.colossus && S.colossus.awake) { ctx.fillStyle = '#300'; ctx.fillRect(e.x - 34, e.y - e.r - 14, 68, 6); ctx.fillStyle = prot ? '#7a8aa8' : '#ff5a3a'; ctx.fillRect(e.x - 34, e.y - e.r - 14, 68 * Math.max(0, e.hp) / e.mhp, 6); } }
-    if (e.k === 'lieutenant') { ctx.fillStyle = '#300'; ctx.fillRect(e.x - 26, e.y - 40, 52, 5); ctx.fillStyle = '#ffb21f'; ctx.fillRect(e.x - 26, e.y - 40, 52 * Math.max(0, e.hp) / e.mhp, 5); }
+    if (CONFIG.enemies[e.k].lieut) { ctx.fillStyle = '#300'; ctx.fillRect(e.x - 26, e.y - 40, 52, 5); ctx.fillStyle = '#ffb21f'; ctx.fillRect(e.x - 26, e.y - 40, 52 * Math.max(0, e.hp) / e.mhp, 5); }
   }
   // états et traits : brûlure, étourdissement, marque ; couronne et nom des traits d'élite ; auras
   ctx.font = '600 11px system-ui, sans-serif'; ctx.textAlign = 'center';
@@ -3180,6 +3273,22 @@ const CINES = {
     { d(g) { CG.sky(g, '#1a0e10', '#2a1618'); g.fillStyle = '#3a2a2a'; g.fillRect(60, 60, 480, 120); g.fillStyle = '#e8e0d0'; g.font = 'bold 22px sans-serif'; g.textAlign = 'center'; g.fillText('MALÉDICTIONS, NIVEAU 1', 300, 130); g.textAlign = 'left';
         for (let r = 0; r < 2; r++) for (let k = 0; k < 4; k++) CG.priest(g, 120 + k * 120, 330 + r * 150, 0.9 - r * 0.05); },
       txt: 'On y forme des prêtres démoniaques. Le chasseur décide de fermer l\'établissement.' },
+  ],
+  after8: [
+    { d(g) { CG.sky(g, '#140e16', '#2a1e2a'); g.fillStyle = '#0e0a10'; g.fillRect(230, 300, 140, 240); g.beginPath(); g.moveTo(200, 300); g.lineTo(400, 300); g.lineTo(380, 260); g.lineTo(220, 260); g.fill();
+        g.fillStyle = '#e8e0d0'; for (const [x, y, a] of [[150, 150, -0.4], [420, 120, 0.3], [300, 70, 0.1], [480, 220, 0.6], [110, 250, -0.2]]) { g.save(); g.translate(x, y); g.rotate(a); g.fillRect(-28, -36, 56, 72); g.fillStyle = '#8a8070'; for (let k = 0; k < 5; k++) g.fillRect(-20, -26 + k * 12, 40, 3); g.fillStyle = '#e8e0d0'; g.restore(); }
+        CG.priest(g, 300, 520, 0.8); g.fillStyle = 'rgba(20,10,20,.6)'; g.fillRect(0, 480, 600, 120); },
+      txt: 'Le dernier prêtre démoniaque tombe et lâche ses notes de sermon.' },
+    { d(g) { CG.sky(g, '#2a1e1a', '#1a1210'); g.fillStyle = '#d8c8a0'; g.fillRect(110, 60, 380, 480); g.fillStyle = '#b8a880'; g.fillRect(110, 60, 380, 20); g.fillRect(110, 520, 380, 20);
+        g.fillStyle = '#3a2a20'; g.font = 'bold 26px serif'; g.textAlign = 'center'; g.fillText('ORDRE DE MISSION', 300, 140); g.font = '22px serif'; g.fillText('Objet : détruire la Terre', 300, 210);
+        for (let k = 0; k < 5; k++) g.fillRect(160, 250 + k * 30, 280 - (k * 47 % 90), 4);
+        g.strokeStyle = '#8a1010'; g.lineWidth = 5; g.beginPath(); g.moveTo(190, 470); g.bezierCurveTo(240, 380, 280, 520, 330, 440); g.bezierCurveTo(360, 400, 380, 480, 420, 450); g.stroke();
+        horn(g, 300, 430, -20, -50, 6, '#8a1010'); horn(g, 340, 430, 20, -50, 6, '#8a1010'); g.textAlign = 'left'; },
+      txt: 'Ordre de mission : “Détruire la Terre”. Signé : le Diable. En personne. Avec une signature très appliquée.' },
+    { d(g) { CG.sky(g, '#140e16', '#2a1e2a'); g.fillStyle = '#3a2a1a'; g.fillRect(60, 80, 220, 440); g.fillRect(320, 80, 220, 440); g.fillStyle = '#2a1e12'; g.fillRect(70, 90, 200, 420); g.fillRect(330, 90, 200, 420);
+        g.fillStyle = '#c8a050'; g.fillRect(255, 290, 12, 40); g.fillRect(333, 290, 12, 40); g.fillStyle = '#ffd890'; g.font = 'bold 60px sans-serif'; g.textAlign = 'center'; g.fillText('BAM', 300, 70); g.textAlign = 'left';
+        CG.hunter(g, 300, 560, 0.9); },
+      txt: 'Au moins, on sait à qui se plaindre. Dehors, quelque chose de très nombreux arrive.' },
   ],
   faille_in: [
     { d(g) { CG.sky(g, '#1a1418', '#0c0a0c'); g.fillStyle = '#3a3438'; g.fillRect(100, 40, 400, 520);

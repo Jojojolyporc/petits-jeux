@@ -163,7 +163,7 @@ Tirage du tableau : poids 6 (petite), 3 (moyenne), 1,5 (grande), 1 (légendaire)
 Chaque caractéristique permanente démarre plafonnée à 5 rangs (et non plus 15). Chaque plafond se relève par quête : 5 → 10 → 15 → 20 → 25. La quête de chaque palier demande de vaincre une carte avec cette caractéristique déjà au plafond actuel : 10 = La Brèche avec le rang 5, 15 = La Fonderie avec le rang 10, 20 = L'Abîme avec le rang 15, 25 = La Faille avec le rang 20. Cela fait 32 quêtes. Plafond total 8 × 25 = 200 rangs, pour 99 points.
 Migration : les rangs déjà répartis au-delà de 5 sont rendus en points libres.
 
-## v5 — cahier de conception (en cours ; codé : lot 1 en version 5 — moteur de niveaux et niveau 1 ; lot 2 en version 6 — niveau 2 et écran des objets ; lot 3 en version 7 — niveau 3, métal en fusion, porte secrète et La Faille en niveau caché ; niveau 4 en version 8 ; niveau 5 et alliés en version 9 ; niveau 6 et premier boss colossal en version 10 ; états, Rayon et élites à traits en version 11 ; niveau 7 et salles cachées en version 12)
+## v5 — cahier de conception (en cours ; codé : lot 1 en version 5 — moteur de niveaux et niveau 1 ; lot 2 en version 6 — niveau 2 et écran des objets ; lot 3 en version 7 — niveau 3, métal en fusion, porte secrète et La Faille en niveau caché ; niveau 4 en version 8 ; niveau 5 et alliés en version 9 ; niveau 6 et premier boss colossal en version 10 ; états, Rayon et élites à traits en version 11 ; niveau 7 et salles cachées en version 12 ; niveau 8 et prêtres démoniaques en version 13)
 Arrêté le 18/12/2026 après itération. La campagne (15 niveaux, récit, répartition des objets, refonte des quêtes) fera l'objet d'une conversation dédiée ; le tableau de campagne ci-dessous n'est qu'une base de travail.
 
 ### Niveaux
@@ -343,6 +343,18 @@ Pas de capacité active.
 - Écarté : deux allures, capacité active, relance et bannissement des choix de niveau, conversion des doublons.
 
 ## Équilibrage
+### v5, niveau 8 « L'église noire », mesures du 19/12/2026
+Église en labyrinthe de 13 × 17 cellules (53 × 69 cases) : nef centrale du porche à l'autel, couloirs de part et d'autre, six chapelles de 7 × 7 cases à piliers (un prêtre démoniaque chacune), sacristie fermée par des décombres au fond (Chapelet noir), coffres dans des culs-de-sac. Carte : `outils/breche_cartes/eglise_noire.py`.
+Robot de campagne, Veilleur, 24 parties, marge ±20 points.
+| Points de perso | Victoires | Durée d'une victoire | Causes de défaite |
+|---|---|---|---|
+| 35 (après les niveaux 1 à 7) | 58 % (14/24) | médiane 2:51 (2:12 à 4:26) | prêtres (4), diablotins (5), brute |
+| Valeur | Réglage (proposition) | Raison |
+|---|---|---|
+| Prêtre démoniaque | 320 PV ×1,2 ; garde ses distances (recule sous 220 px), reste dans sa chapelle (420 px) ; salve de 3 orbes (4 dégâts) toutes les 3,5 s ; 3 diablotins toutes les 8 s ; 2 diablotins d'escorte | à 450 PV, salves de 5 orbes à 5 dégâts : 0 victoire sur 4 |
+| Ennemis | PV ×1,2, dégâts ×1,25 ; flux 1,5 → 4 ennemis/s ; spéciaux : chargeurs, scindeurs, boutefeux ; élites à 1:30, 2:40, 3:50 | avec les cracheurs dans les couloirs : 19 % (3/16) ; sans : 62 % |
+| Chapelet noir | abattre une élite rend 10 PV | |
+
 ### v5, niveau 7 « Labyrinthe démoniaque », mesures du 19/12/2026
 Labyrinthe de 13 × 19 cellules (53 × 77 cases, 2120 × 3080 px) : couloirs de 3 cases, 22 boucles en plus d'un labyrinthe parfait (plusieurs chemins), mares de lave aux carrefours. Carte générée par `outils/breche_cartes/labyrinthe.py` (graine fixe). Cinq culs-de-sac finissent sur un mur fissuré : la sortie (le plus lointain du tiers haut), la Boussole tordue, trois coffres ordinaires ; une embuscade attend devant chacun.
 Robot explorateur (il voit à 6 cases, pousse tout mur fissuré aperçu, sinon va vers la case inconnue la plus proche ; il ne sait pas où est la sortie), Veilleur, 24 parties, marge ±20 points.
@@ -530,6 +542,7 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
 - 16/11/2026 — Survivors-like, univers original (pas de Warhammer 40K). Portrait, joystick, parties de 5 minutes pour commencer. Hordes très denses de petits démons, ennemis plus imposants, méga-boss au centre de la carte. Progression entre parties voulue, mais pas dans ce MVP.
 
 ## Questions ouvertes
+- Niveau 8 (propositions codées, à valider en jeu) : le prêtre démoniaque (comportement ci-dessus, dessin à capuche et cornes) ; une chapelle par prêtre ; pas de cracheurs dans ce niveau ; la Médaille du lieutenant compte aussi contre les prêtres.
 - Niveau 7 (propositions codées, à valider en jeu) : pas de flèche tant que la sortie n'est pas découverte, la ligne d'objectif dit qu'elle est derrière un mur fissuré ; la mini-carte montre les murs mais pas les murs fissurés (sauf avec la Boussole tordue) ; un mur fissuré se casse aussi en le poussant (règle propre à ce niveau) ; cinq murs fissurés, dont un seul mène à la sortie ; une embuscade devant chacun ; mares de lave.
 - Lot des effets (propositions codées en version 11, à valider en jeu) : toutes les valeurs du tableau « lot des effets » (brûlure, étourdissement, marque, Rayon, les 9 traits, nombre de traits par niveau) ; le Rayon est l'arme « visée lointaine » ajoutée à tous les tirages, pas seulement à un personnage ; le Brasier allume la brûlure, l'Arc étourdit, le Rayon marque ; les élites du niveau 4 déplacées à 1:50 et 2:20.
 - Niveau 6 (propositions codées, à valider en jeu) : le démon colossal bouche le haut de la nef et s'éveille quand on arrive à 12 cases de lui. Bras (220 PV ×1,1 chacun) : coup en ligne vers le joueur, prévenu 1 s à l'avance par une bande rouge, 22 dégâts, en alternance toutes les 4,2 s (plus vite quand il ne reste qu'un bras). Tête (300 PV) : salve de 9 orbes toutes les 4 s. Cœur (400 PV) : appelle 1 brute et 5 diablotins toutes les 6 s ; protégé (bouclier bleu) tant qu'un bras vit ; le détruire fait tomber le colosse. Pas encore de balayage ni de rayon. Les bancs de la nef sont cassables ; deux portails entre les bancs alimentent la nef. Seconde peau : une fois par partie, au lieu de mourir, retour à 50 % des PV, 1,5 s d'invulnérabilité.
