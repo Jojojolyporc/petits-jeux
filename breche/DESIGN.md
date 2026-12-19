@@ -163,7 +163,7 @@ Tirage du tableau : poids 6 (petite), 3 (moyenne), 1,5 (grande), 1 (légendaire)
 Chaque caractéristique permanente démarre plafonnée à 5 rangs (et non plus 15). Chaque plafond se relève par quête : 5 → 10 → 15 → 20 → 25. La quête de chaque palier demande de vaincre une carte avec cette caractéristique déjà au plafond actuel : 10 = La Brèche avec le rang 5, 15 = La Fonderie avec le rang 10, 20 = L'Abîme avec le rang 15, 25 = La Faille avec le rang 20. Cela fait 32 quêtes. Plafond total 8 × 25 = 200 rangs, pour 99 points.
 Migration : les rangs déjà répartis au-delà de 5 sont rendus en points libres.
 
-## v5 — cahier de conception (en cours ; codé : lot 1 en version 5 — moteur de niveaux et niveau 1 ; lot 2 en version 6 — niveau 2 et écran des objets ; lot 3 en version 7 — niveau 3, métal en fusion, porte secrète et La Faille en niveau caché ; niveau 4 en version 8 ; niveau 5 et alliés en version 9 ; niveau 6 et premier boss colossal en version 10 ; états, Rayon et élites à traits en version 11 ; niveau 7 et salles cachées en version 12 ; niveau 8 et prêtres démoniaques en version 13 ; niveau 9 en version 14, fin du chapitre des Enfers ; niveau 10 et élites postées en version 15)
+## v5 — cahier de conception (en cours ; codé : lot 1 en version 5 — moteur de niveaux et niveau 1 ; lot 2 en version 6 — niveau 2 et écran des objets ; lot 3 en version 7 — niveau 3, métal en fusion, porte secrète et La Faille en niveau caché ; niveau 4 en version 8 ; niveau 5 et alliés en version 9 ; niveau 6 et premier boss colossal en version 10 ; états, Rayon et élites à traits en version 11 ; niveau 7 et salles cachées en version 12 ; niveau 8 et prêtres démoniaques en version 13 ; niveau 9 en version 14, fin du chapitre des Enfers ; niveau 10 et élites postées en version 15 ; niveau 11 en version 16 (avec deux correctifs du moteur : grille spatiale et séparation des ennemis))
 Arrêté le 18/12/2026 après itération. La campagne (15 niveaux, récit, répartition des objets, refonte des quêtes) fera l'objet d'une conversation dédiée ; le tableau de campagne ci-dessous n'est qu'une base de travail.
 
 ### Niveaux
@@ -343,6 +343,35 @@ Pas de capacité active.
 - Écarté : deux allures, capacité active, relance et bannissement des choix de niveau, conversion des doublons.
 
 ## Équilibrage
+### v5, niveau 11 « Vers le cœur de la Terre », mesures du 19/12/2026
+Galerie de 30 × 300 cases (12 000 px de haut, `outils/breche_cartes/vers_le_coeur.py`) : elle serpente vers le nord, avec un goulet toutes les 22 cases, une rivière de lave toutes les 24 cases franchie par un pont de 3 cases, des éboulis et des mares de lave. Un groupe posté par goulet (10 diablotins, 3 brutes, 3 spéciaux, qui attendent qu'on approche à 380 px), une embuscade à une rivière sur deux, deux niches fermées par des décombres (Cœur de givre, puis Sceau du bûcher). Le cœur de la Terre (sortie visible, flèche) est tout en haut.
+Robot de campagne, Veilleur, 24 parties, marge ±20 points.
+| Points de perso | Victoires | Durée d'une victoire | Causes de défaite |
+|---|---|---|---|
+| 50 (après les niveaux 1 à 10) | 67 % (16/24) | médiane 1:52 (1:45 à 2:09) | diablotins (4), brutes (2), élites (2) |
+| Essai | Résultat |
+|---|---|
+| galerie de 110 cases | 100 % en 0:30 : le robot traverse en courant |
+| 300 cases, sans groupes postés | 100 % en 1:25 |
+| ponts de 2 cases, lave près des ponts | 33 % : le robot reste coincé sur la lave |
+| Ennemis | PV ×1,6, dégâts ×1,55 ; flux 3 → 8 ennemis/s, 75 % venant du nord ; élites à 0:50, 1:50, 2:50, 3:50 |
+| Sceau du bûcher | un ennemi qui meurt en brûlant enflamme les ennemis à 80 px (même force de brûlure) |
+| Cœur de givre | sans effet : aucune arme ne gèle encore |
+
+### Correctifs du moteur (version 16) et nouvelles mesures
+- Grille spatiale : elle ne couvrait que 2 400 px. Au-delà, armes de zone, séparation des ennemis et objets à effet de zone ne trouvaient aucun ennemi (niveaux 7, 8 et 11, dans leur partie haute). Elle couvre maintenant toute la carte.
+- Séparation des ennemis : dans une pile d'ennemis, la poussée était calculée sur une distance périmée et s'emballait (ennemis projetés à des milliards de pixels, puis jeu figé). Corrigé.
+Mêmes graines qu'avant, 24 parties, marge ±20 points :
+| Niveau | Points | Avant | Après | Décision |
+|---|---|---|---|---|
+| 4 | 15 | 92 % | 88 % | |
+| 5 | 20 | 54 % | 88 % | dégâts des ennemis ×1,3 → ×1,5 : 54 % |
+| 6 | 25 | 75 % | 92 % | à surveiller |
+| 7 | 30 | 75 % | 83 % | |
+| 8 | 35 | 58 % | 54 % | |
+| 9 | 40 | 75 % | 83 % | |
+| 10 | 45 | 79 % | 83 % | |
+
 ### v5, niveau 10 « La capitale », mesures du 19/12/2026
 Ville en ruine de 52 × 60 cases (`outils/breche_cartes/capitale.py`) : rues et grandes places, ruelles de 2 cases, palais au nord, cour fermée par des décombres (Carquois sans fond).
 Objectif : abattre sept élites postées (3 traits chacune, ce niveau étant au-delà du 9). Une élite postée attend qu'on approche à 420 px (ou qu'on la touche) ; quatre diablotins postés autour d'elle. Un léger flux de diablotins (1,5 → 3 par seconde, 4 % de brutes) nourrit l'XP de la partie et s'arrête avec la dernière élite.
@@ -568,6 +597,7 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
 - 16/11/2026 — Survivors-like, univers original (pas de Warhammer 40K). Portrait, joystick, parties de 5 minutes pour commencer. Hordes très denses de petits démons, ennemis plus imposants, méga-boss au centre de la carte. Progression entre parties voulue, mais pas dans ce MVP.
 
 ## Questions ouvertes
+- Niveau 11 (propositions codées, à valider en jeu) : galerie très longue (12 000 px) plutôt qu'un obstacle à franchir, groupes postés dans les goulets, rivières de lave à ponts ; deux objets dans le niveau (Sceau du bûcher, Cœur de givre) ; le Cœur de givre est donné sans effet tant qu'aucune arme ne gèle (à décider : une arme de givre, ou un autre effet). La mini-carte d'une carte aussi haute n'est qu'un trait.
 - Niveau 10 (propositions codées, à valider en jeu) : objectif « abattre les sept élites » (le reste n'a pas besoin d'être tué) ; élites postées qui attendent qu'on approche, avec quatre diablotins ; léger flux de diablotins pour l'XP, qui contredit un peu « peu de démons » mais sans lui la partie reste au niveau 1 ; Carquois sans fond : +1 projectile pour le Fusil, l'Arc électrique, les Drones et le Rayon.
 - Niveau 9 (propositions codées, à valider en jeu) : tenir 4:00 dans la nef, vagues écrites toutes les 30 s venant de tous côtés, flux qui monte jusqu'à 9 ennemis/s ; les anges n'apparaissent que dans la cinématique ; la Cloche d'alarme est donnée à la victoire.
 - Niveau 8 (propositions codées, à valider en jeu) : le prêtre démoniaque (comportement ci-dessus, dessin à capuche et cornes) ; une chapelle par prêtre ; pas de cracheurs dans ce niveau ; la Médaille du lieutenant compte aussi contre les prêtres.

@@ -253,7 +253,7 @@ textarea { width:100%; height:110px; font-size:13px; background:#140c0c; color:v
 
 <script>
 'use strict';
-const APP_VERSION = '15';
+const APP_VERSION = '16';
 const SLUG = 'breche';
 const SAVE_KEY = SLUG + ':save';
 
@@ -648,7 +648,7 @@ const CONFIG = {
           '#................www................www................#',
           '########################################################'
         ] },
-      name: 'Champs du Morgoroth', diff: 'Campagne', hp: 1.3, dmg: 1.3, spawn: 1, xp: 1.5, best: ['chargeur', 'scindeur', 'cuirasse'], bossSprite: 0,
+      name: 'Champs du Morgoroth', diff: 'Campagne', hp: 1.3, dmg: 1.5, spawn: 1, xp: 1.5, best: ['chargeur', 'scindeur', 'cuirasse'], bossSprite: 0,
       boss: { name: 'L\'armée du Morgoroth', hpMul: 0.1 },
       pal: { base: '#3a4a26', blot: [62, 82, 40, 16, 18, 10], crack: 'rgba(0,0,0,.12)', grid: 'rgba(0,0,0,.12)', wall: '#5a5a4a', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#1a2410',
         path: '#8a7a52', pathDark: '#7a6a44', roof: '#6a665a', roofDark: '#5a564c', roofEdge: '#3a382e', tree: '#24401c', treeLight: '#3e6a2c', rubble: '#7a6e5a', well: '#7a7468',
@@ -1022,6 +1022,318 @@ const CONFIG = {
       boss: { name: 'Les derniers démons', hpMul: 0.1 },
       pal: { base: '#6a625a', blot: [96, 90, 84, 10, 10, 10], crack: 'rgba(0,0,0,.18)', grid: 'rgba(0,0,0,.12)', wall: '#5a524c', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#2a2420',
         path: '#8a8278', pathDark: '#7e766c', roof: '#7a3a2a', roofDark: '#6a3022', roofEdge: '#3a1a12', tree: '#3a4a2a', treeLight: '#5a6a3a', rubble: '#6a5a4a', well: '#7a7468' } },
+    { id: 'c11', camp: { num: 11, chapter: 'La fin des temps', type: 'Couloir', objective: 'exit', exitLook: 'coeur', exitTxt: 'Atteins le cœur de la Terre', cine: { after: 'after11' },
+        flux: { rate0: 3, rate1: 8, ramp: 200 }, bestP: 0.12, bruteP: 0.1, elites: [50, 110, 170, 230], xpRun: 1.6, north: 0.75, groups: { imp: 10, brute: 3, best: 3, guard: 380 },
+        lava: { every: 0.5, dmg: 6, edps: 25, name: 'lave' },
+        triggers: [{ rect: [1, 18, 28, 19], kind: 'chargeur', n: 6 }, { rect: [1, 66, 28, 67], kind: 'brute', n: 6 }, { rect: [1, 114, 28, 115], kind: 'cuirasse', n: 4 }, { rect: [1, 162, 28, 163], kind: 'boutefeu', n: 8 }, { rect: [1, 210, 28, 211], kind: 'scindeur', n: 8 }, { rect: [1, 258, 28, 259], kind: 'chargeur', n: 6 }],
+        items: { R: ['sceau', 'givre'] },
+        map: [
+          '##############################',
+          '#######..................#####',
+          '#########.................####',
+          '###########........Z.......###',
+          '############...............~##',
+          '##############....#.#.......##',
+          '################............##',
+          '###############....#.......###',
+          '################...~.......###',
+          '################..........####',
+          '##################......######',
+          '##################..g..#######',
+          '#################.......######',
+          '#################.......######',
+          '#################.......######',
+          '################........######',
+          '################~.......######',
+          '################........######',
+          '################.~.......#####',
+          '################.........#####',
+          '################..........####',
+          '###############............###',
+          '###############~~~~~~,,,~~~###',
+          '##############~~~~~~~,,,~~~###',
+          '#############..............###',
+          '############...............###',
+          '##########.................###',
+          '#########.................####',
+          '#######..................#####',
+          '#####............#......######',
+          '####...................#######',
+          '##..................##########',
+          '########.#...#################',
+          '#######..g..##################',
+          '#.................############',
+          '#........#.......#############',
+          '#...............##############',
+          '#..#.~..........##############',
+          '#..............###############',
+          '##.............###############',
+          '###c.....#.....###############',
+          '####......#....###############',
+          '#####..........###############',
+          '#####..........###############',
+          '######........################',
+          '######........################',
+          '######~,,,~~~~################',
+          '######~,,,~~~#################',
+          '######.......#################',
+          '######.......#################',
+          '######.......#################',
+          '######........################',
+          '#####.........################',
+          '#####..~.......###############',
+          '########......################',
+          '#########...g..###############',
+          '#######............###########',
+          '#######...............########',
+          '########...............#######',
+          '#########................#####',
+          '##########.............~...###',
+          '###########..................#',
+          '############.................#',
+          '############.................#',
+          '#############................#',
+          '#############............#...#',
+          '#############~...............#',
+          '#############................#',
+          '#############................#',
+          '#############................#',
+          '#############~~~~~~~~,,,~~~~~#',
+          '#############~~~~~~~~,,,~~~~##',
+          '#############..............###',
+          '#############.............####',
+          '##############...........#####',
+          '##############...........#####',
+          '#################.....########',
+          '#################..g..########',
+          '################........######',
+          '################........######',
+          '################c......#######',
+          '################....~..#######',
+          '################.......#######',
+          '###############.......########',
+          '##############.......#########',
+          '############.........#########',
+          '##########~.........##########',
+          '#########.......~..###########',
+          '#######...........############',
+          '#####............#############',
+          '###....#.........#############',
+          '#...............##############',
+          '#...............##############',
+          '#...............##############',
+          '#~~~~,,,D.....~~##############',
+          '#~~~~,,,D...R.~~##############',
+          '#.......D........#############',
+          '#................#############',
+          '######.....###################',
+          '######...g..##################',
+          '#.................############',
+          '#.#.......~........###########',
+          '##.................###########',
+          '###................###########',
+          '###...............############',
+          '####.............~############',
+          '####..~......~...#############',
+          '#####............#############',
+          '#####....#......##############',
+          '######.....#....##############',
+          '#######...~....###############',
+          '#######.........##############',
+          '########........##############',
+          '#########....~...#############',
+          '###########...#...############',
+          '############.......###########',
+          '#############.......##########',
+          '##############........########',
+          '###############~~~~,,,~~######',
+          '################~~~,,,~~~#####',
+          '###################c....######',
+          '####################..g..#####',
+          '#################............#',
+          '################.............#',
+          '################..........#..#',
+          '###############..............#',
+          '##############.........#.....#',
+          '#############................#',
+          '############...........~.....#',
+          '###########.....~............#',
+          '##########.........#....#....#',
+          '###########.#................#',
+          '##########...................#',
+          '##########..................##',
+          '##########............#.....##',
+          '##########.................###',
+          '##########.................###',
+          '###########..............~####',
+          '###########.~.............####',
+          '############.............#####',
+          '############............######',
+          '############...........#######',
+          '##############,,,~~###########',
+          '#############~,g,~############',
+          '##########........############',
+          '#########........#############',
+          '########.......###############',
+          '#######.......################',
+          '######.......#################',
+          '#####.......##################',
+          '####.......###################',
+          '###........###################',
+          '##.........###################',
+          '##..#.......##################',
+          '##..........##################',
+          '#.........~..#################',
+          '##.............###############',
+          '##.......~.....###############',
+          '##...........~...#############',
+          '##......~.........############',
+          '##c................###########',
+          '##..................##########',
+          '##...................#########',
+          '##...................#########',
+          '#########......###############',
+          '#########...g..###############',
+          '###~~~~~~~~,,,~~~~~~~#########',
+          '###~~~~~~~~,,,~~~~~~~#########',
+          '####.................#########',
+          '####.................#########',
+          '#####................#########',
+          '#######..............#########',
+          '########..............########',
+          '##########............########',
+          '############.....~.....#######',
+          '##############..........######',
+          '###############..........#####',
+          '#################...#....#####',
+          '##################......#.####',
+          '###################.#......###',
+          '####################.......###',
+          '####################.......###',
+          '####################.......###',
+          '###################........###',
+          '###################........###',
+          '##################...#....####',
+          '##################......######',
+          '##################..g..#######',
+          '##############...........#####',
+          '#############............#####',
+          '###########~~~~~,,,~~~~~~#####',
+          '##########~~~~~~,,,~~~~~~#####',
+          '##########................####',
+          '#########.................####',
+          '#########.................####',
+          '########...................###',
+          '########...................###',
+          '########......#............###',
+          '#######...................####',
+          '#######...................####',
+          '######c...........~......#####',
+          '######.................#######',
+          '#####......~#.........########',
+          '####..#.............##########',
+          '###..............D.....#######',
+          '###..............D...R.#######',
+          '##.#......#....##D.....#######',
+          '##~~.........#################',
+          '####......####################',
+          '####..g..#####################',
+          '##.........###################',
+          '##........####################',
+          '###.......####################',
+          '####.......###################',
+          '####~~~~,,,###################',
+          '#####~~~,,,~##################',
+          '######.......#################',
+          '#######.......################',
+          '#######.........##############',
+          '#######..........#############',
+          '#######...........############',
+          '#######...........############',
+          '#######....~.....#.###########',
+          '######........~.....##########',
+          '######.........#.....#########',
+          '######...............#########',
+          '#####.................########',
+          '#####..................#######',
+          '#####............#......######',
+          '######.....#............######',
+          '#############......###########',
+          '##############...g..##########',
+          '#########................~..##',
+          '##########...................#',
+          '############..#..............#',
+          '#############................#',
+          '##############...............#',
+          '################.............#',
+          '#################~~~~,,,~~~~~#',
+          '#################~~~~,,,~~~~~#',
+          '##################c..........#',
+          '##################...........#',
+          '##################..........##',
+          '#################..........###',
+          '#################........#####',
+          '################......~.######',
+          '################.......#######',
+          '###############.......########',
+          '##############.......#########',
+          '#############....~...#########',
+          '#############.......##########',
+          '############........##########',
+          '#############......###########',
+          '#############.#.g..###########',
+          '##########...........#########',
+          '##########.....#......########',
+          '#########........#..#.########',
+          '########.......##.....########',
+          '#######..#............########',
+          '#####.................########',
+          '####.................#########',
+          '###..................#########',
+          '#~~~~~~~~~~,,,~~~~~~##########',
+          '#~~~~~~~~~~,,,~~~~~###########',
+          '#.................############',
+          '#................#############',
+          '#...............##############',
+          '#..............###############',
+          '#...........#..###############',
+          '#...~.........################',
+          '#..........~..################',
+          '#..............###############',
+          '#..............###############',
+          '###............###############',
+          '#######......#################',
+          '########...g..################',
+          '#######..........#############',
+          '#########........#############',
+          '##########.....#.#############',
+          '##########........############',
+          '###########c......############',
+          '############......############',
+          '###########.......############',
+          '###########........###########',
+          '###########........###########',
+          '###########.........##########',
+          '###########.........##########',
+          '###########...........########',
+          '###########............#######',
+          '###########.............######',
+          '############..............####',
+          '############...............###',
+          '#############...............##',
+          '#############................#',
+          '##############...............#',
+          '##############...............#',
+          '#####################...S..###',
+          '#####################......###',
+          '##############...............#',
+          '##############################'
+        ] },
+      name: 'Vers le cœur de la Terre', diff: 'Campagne', hp: 1.6, dmg: 1.55, spawn: 1, xp: 1.6, best: ['chargeur', 'scindeur', 'cracheur'], bossSprite: 0,
+      boss: { name: 'Le chemin', hpMul: 0.1 },
+      pal: { base: '#3a2420', blot: [64, 40, 34, 10, 8, 8], crack: 'rgba(0,0,0,.25)', grid: 'rgba(0,0,0,.18)', wall: '#4a2a22', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#120806',
+        path: '#5a3a2a', pathDark: '#4a2e22', roof: '#5a3428', roofDark: '#4a2a20', roofEdge: '#1e0e0a', tree: '#2e2a24', treeLight: '#4a4034', rubble: '#6a4a3a', well: '#7a7468',
+        lava: '#e85a10', lavaLight: '#ffb030', lavaDark: '#8a2a08' } },
   ],
   weapons: {
     lame:    { name: 'Grande lame', ult: 'Couperet', alt: { name: 'Onde tranchante', desc: 'Chaque coup lance une onde qui traverse tout (portée 400, 60 dégâts).', dmg: 60, sp: 500, life: 0.8, w: 20 }, dmg: [16,21,26,31,36,80], cd: [1.0,0.92,0.85,0.77,0.7,0.6], range: [75,84,92,101,110,150], arc: 150,
@@ -1093,6 +1405,8 @@ const ITEMS = {
   chapelet: { name: 'Chapelet noir', rare: 'rare', desc: 'Abattre une élite rend 10 PV.', heal: 10 },
   cloche: { name: 'Cloche d\'alarme', rare: 'rare', desc: 'Toutes les 45 s, une onde repousse les ennemis proches.', every: 45, r: 220, push: 520 },
   carquois: { name: 'Carquois sans fond', rare: 'rare', desc: '+1 projectile pour le Fusil, l\'Arc électrique, les Drones et le Rayon.' },
+  sceau: { name: 'Sceau du bûcher', rare: 'legendaire', desc: 'Un ennemi qui meurt en brûlant enflamme les ennemis autour de lui (80 px).', r: 80 },
+  givre: { name: 'Cœur de givre', rare: 'rare', desc: 'Les ennemis gelés se brisent en éclats. Sans effet pour l\'instant : aucune arme ne gèle encore.' },
   medaille: { name: 'Médaille du lieutenant', rare: 'rare', desc: '+25 % de dégâts contre les élites, les lieutenants et les prêtres démoniaques.', mul: 1.25 },
 };
 const CAMP = () => CONFIG.levels.map((l, i) => ({ l, i })).filter(o => o.l.camp).sort((a, b) => a.l.camp.num - b.l.camp.num);
@@ -1211,14 +1525,14 @@ function initCampLevel(opts = {}) {
   S.mage = m.mk.M ? { x: m.mk.M[0], y: m.mk.M[1], t: 0, warned: false } : null; S.wavesDone = 0;
   S.exit = m.mk.Z ? m.mk.Z.slice() : null; S.hid = (K.hidden || []).map(() => 1);
   if (K.groups) for (const [gx, gy] of m.mk.g) { const G = K.groups, n = G.imp + G.brute + G.best, best = lv.best || [];
-    for (let k = 0; k < n; k++) { const a = k / n * 6.2832, r = 30 + (k % 3) * 22; spawnEnemy(k < G.brute ? 'brute' : k < G.brute + G.best ? best[(k * 7) % best.length] : 'imp', gx + Math.cos(a) * r, gy + Math.sin(a) * r); } }
+    for (let k = 0; k < n; k++) { const a = k / n * 6.2832, r = 30 + (k % 3) * 22, o = spawnEnemy(k < G.brute ? 'brute' : k < G.brute + G.best ? best[(k * 7) % best.length] : 'imp', gx + Math.cos(a) * r, gy + Math.sin(a) * r); if (o && G.guard) o.guard = G.guard; } }
   if (K.parts) { S.colossus = { awake: false, armT: 2, side: 0, headT: 3, heartT: 4 }; S.lines = [];
     for (const [k2, x, y] of m.mk.parts) { const D = CONFIG.enemies[k2], hp = K.parts[k2] * lv.hp; S.enemies.push({ k: k2, x, y, hp, mhp: hp, r: D.r, sp: 0, dm: 0, kx: 0, ky: 0, fl: 0, ot: 0, ph: rnd() * 6.28, ft: 9e9 }); } }
   S.postTotal = m.mk.e.length;
   for (const [x, y] of m.mk.e) { const e = spawnEnemy('elite', x, y); if (e) { e.guard = K.guardR || 420; e.post = true; }
     for (let k = 0; k < (K.escort || 0); k++) { const a = k / K.escort * 6.2832, o = spawnEnemy('imp', x + Math.cos(a) * 50, y + Math.sin(a) * 50); if (o) o.guard = K.guardR || 420; } }
   if (K.allies) for (let k = 0; k < K.allies.n; k++) { const a = k / K.allies.n * 6.2832; addAlly(S.player.x + Math.cos(a) * 50, S.player.y + Math.sin(a) * 50); }
-  S.chests = m.mk.c.map(([x, y]) => ({ x, y, k: 'o', open: false })).concat(m.mk.R.map(([x, y]) => { const it = K.items.R; return { x, y, k: 'r', item: it, open: !!SAVE.items[it] }; }));
+  S.chests = m.mk.c.map(([x, y]) => ({ x, y, k: 'o', open: false })).concat(m.mk.R.map(([x, y], i) => { const it = Array.isArray(K.items.R) ? K.items.R[i] : K.items.R; return { x, y, k: 'r', item: it, open: !!SAVE.items[it] }; }));
   S.portalsTotal = m.mk.P.length;
   buildRuntimeMap();
   const PD = CONFIG.enemies.portail;
@@ -1259,9 +1573,12 @@ function pStats() {
 }
 
 /* ================= Grille spatiale ================= */
-const CELL = 48, GW = Math.ceil(A / CELL);
-const gHead = new Int32Array(GW * GW).fill(-1), gNext = new Int32Array(4096);
+// grille carrée qui couvre l'arène ou la carte du niveau, la plus grande des deux (une carte de campagne peut dépasser l'arène)
+const CELL = 48; let GW = Math.ceil(A / CELL);
+let gHead = new Int32Array(GW * GW).fill(-1); const gNext = new Int32Array(4096);
 function buildGrid() {
+  const need = Math.ceil(Math.max(A, MAP ? MAP.w : 0, MAP ? MAP.h : 0) / CELL);
+  if (need !== GW) { GW = need; gHead = new Int32Array(GW * GW); }
   gHead.fill(-1);
   const E = S.enemies;
   for (let i = 0; i < E.length; i++) {
@@ -1726,12 +2043,13 @@ function moveEnemies(dt) {
   for (let i = 0; i < E.length; i++) {
     const e = E[i], m1 = CONFIG.enemies[e.k].mass;
     if (CONFIG.enemies[e.k].static) continue;
-    query(e.x, e.y, e.r, (o, j, d2) => {
+    query(e.x, e.y, e.r, (o, j) => {
       if (j === i) return;
-      const d = Math.sqrt(d2) || 0.01, ov = e.r + o.r - d; if (ov <= 0) return;
+      // distance recalculée sur la position courante : e bouge à chaque voisin (sinon, dans une pile, la poussée s'emballe)
+      const ox = o.x - e.x, oy = o.y - e.y, d = Math.hypot(ox, oy) || 0.01, ov = e.r + o.r - d; if (ov <= 0) return;
       const m2 = CONFIG.enemies[o.k].mass, w = m2 / (m1 + m2);
       const push = Math.min(ov, 6) * w * 0.6;
-      e.x -= (o.x - e.x) / d * push; e.y -= (o.y - e.y) / d * push;
+      e.x -= ox / d * push; e.y -= oy / d * push;
     });
     // le boss est un obstacle solide
     const bx = e.x - b.x, by = e.y - b.y, bd = Math.hypot(bx, by), rr = bR + e.r;
@@ -1763,6 +2081,7 @@ function damageEnemy(e, dmg, kx, ky, soft) {
     S.gems.push({ x: e.x, y: e.y, v: D.xp * ((LV().camp && LV().camp.xpRun) || 1), m: 0 });
     if (D.static && RENDER) { FX.booms.push({ x: e.x, y: e.y, R: 70, t: 0.5, T: 0.5, big: 1 }); sfx('roar'); }
     if (e.traits && e.traits.includes('explosif')) { (S.fuses = S.fuses || []).push({ x: e.x, y: e.y, t: TRAITS.explosif.fuse }); }
+    if (e.burnT > 0 && S.items && S.items.includes('sceau')) { const bd = e.burnD; query(e.x, e.y, ITEMS.sceau.r, (o) => { if (o !== e && o.hp > 0) burn(o, bd); }); }
     if (e.k === 'elite' && S.items && S.items.includes('chapelet')) S.player.hp = Math.min(pStats().maxhp, S.player.hp + ITEMS.chapelet.heal);
     if (D.lieut) { const left = S.enemies.filter(o => o.k === e.k && o.hp > 0).length; sfx('roar'); if (RENDER) FX.booms.push({ x: e.x, y: e.y, R: 90, t: 0.6, T: 0.6, big: 1 });
       if (left) showAlert(D.name + ' abattu (' + left + ' restant' + (left > 1 ? 's' : '') + ')'); else { const K = LV().camp; if (K && K.items && K.items.lastL) grantItem(K.items.lastL, e.x, e.y); } }
@@ -2667,7 +2986,7 @@ function objTarget() {
 }
 function objText() {
   if (!LV().camp) return '';
-  if (LV().camp.objective === 'exit') return exitOpen() ? 'Rejoins la sortie !' : 'Trouve la sortie : derrière un mur fissuré';
+  if (LV().camp.objective === 'exit') return exitOpen() ? (LV().camp.exitTxt || 'Rejoins la sortie !') : 'Trouve la sortie : derrière un mur fissuré';
   if (LV().camp.objective === 'colossus') { if (!S.colossus.awake) return 'Remonte la nef';
     const a = S.enemies.filter(e => e.k === 'bras' && e.hp > 0).length;
     return a ? `Bras ${a}/2 · cœur protégé` : 'Frappe le cœur !'; }
@@ -2796,7 +3115,11 @@ function drawCampMap(vx0, vy0, vx1, vy1, pal) {
     ctx.restore();
   }
   // coffres
-  if (S.exit && exitOpen()) { const [ex, ey] = S.exit, pu = 0.5 + 0.5 * Math.sin(S.t * 3);
+  if (S.exit && exitOpen() && LV().camp.exitLook === 'coeur') { const [ex, ey] = S.exit, pu = 0.5 + 0.5 * Math.sin(S.t * 4);
+    const gr = ctx.createRadialGradient(ex, ey, 8, ex, ey, 110); gr.addColorStop(0, `rgba(255,80,60,${0.55 + 0.3 * pu})`); gr.addColorStop(1, 'rgba(255,80,60,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(ex, ey, 110, 0, 7); ctx.fill();
+    const k = 1 + 0.08 * pu; ctx.save(); ctx.translate(ex, ey); ctx.scale(k, k); ctx.fillStyle = '#c8202a'; ctx.beginPath(); ctx.moveTo(0, -30); ctx.lineTo(24, -6); ctx.lineTo(0, 34); ctx.lineTo(-24, -6); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ff8a7a'; ctx.beginPath(); ctx.moveTo(0, -30); ctx.lineTo(10, -6); ctx.lineTo(0, 10); ctx.lineTo(-8, -6); ctx.closePath(); ctx.fill(); ctx.restore(); }
+  else if (S.exit && exitOpen()) { const [ex, ey] = S.exit, pu = 0.5 + 0.5 * Math.sin(S.t * 3);
     const gr = ctx.createRadialGradient(ex, ey, 6, ex, ey, 60); gr.addColorStop(0, `rgba(255,190,90,${0.5 + 0.3 * pu})`); gr.addColorStop(1, 'rgba(255,190,90,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(ex, ey, 60, 0, 7); ctx.fill();
     ctx.fillStyle = '#1a0a06'; ctx.beginPath(); ctx.moveTo(ex - 22, ey + 22); ctx.lineTo(ex - 22, ey - 6); ctx.arc(ex, ey - 6, 22, 3.1416, 0); ctx.lineTo(ex + 22, ey + 22); ctx.fill();
     ctx.fillStyle = '#5a3a2a'; for (let k = 0; k < 4; k++) ctx.fillRect(ex - 18 + k * 2, ey + 14 - k * 8, 36 - k * 4, 5); }
@@ -3462,6 +3785,16 @@ const CINES = {
     { d(g) { CG.sky(g, '#fff4d8', '#e8e0d0'); CG.angel(g, 380, 240, 1.2); g.strokeStyle = '#f0d0b0'; g.lineWidth = 8; g.beginPath(); g.moveTo(400, 300); g.lineTo(440, 440); g.stroke();
         g.fillStyle = '#8a8278'; g.fillRect(0, 470, 600, 130); CG.hunter(g, 170, 470, 0.8); },
       txt: 'Le chasseur demande où se trouve le cœur de la Terre. “En bas”, répond l\'ange. Les anges sont précis.' },
+  ],
+  after11: [
+    { d(g) { CG.sky(g, '#2a0a06', '#6a1a0a'); g.fillStyle = '#3a1410'; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(300, 140, 600, 0); g.lineTo(600, 600); g.lineTo(0, 600); g.fill();
+        const gr = g.createRadialGradient(300, 300, 20, 300, 300, 240); gr.addColorStop(0, 'rgba(255,90,60,.8)'); gr.addColorStop(1, 'rgba(255,90,60,0)'); g.fillStyle = gr; g.fillRect(0, 0, 600, 600);
+        g.fillStyle = '#c8202a'; g.beginPath(); g.moveTo(300, 180); g.lineTo(380, 280); g.lineTo(300, 420); g.lineTo(220, 280); g.closePath(); g.fill(); g.fillStyle = '#ff8a7a'; g.beginPath(); g.moveTo(300, 180); g.lineTo(330, 280); g.lineTo(300, 330); g.lineTo(272, 280); g.closePath(); g.fill(); },
+      txt: 'Le cœur de la Terre. Grand, chaud, palpitant. Un peu gênant à regarder.' },
+    { d(g) { CG.sky(g, '#2a0a06', '#6a1a0a'); const gr = g.createRadialGradient(300, 200, 20, 300, 200, 260); gr.addColorStop(0, 'rgba(255,90,60,.7)'); gr.addColorStop(1, 'rgba(255,90,60,0)'); g.fillStyle = gr; g.fillRect(0, 0, 600, 600);
+        CG.chair(g, 300, 470, 1.6); g.fillStyle = '#1a0606'; g.beginPath(); g.arc(300, 300, 70, 0, 7); g.fill(); g.fillRect(230, 300, 140, 140); horn(g, 260, 250, -40, -80, 14, '#3a1a10'); horn(g, 340, 250, 40, -80, 14, '#3a1a10');
+        g.fillStyle = '#ffb030'; g.fillRect(270, 290, 14, 8); g.fillRect(316, 290, 14, 8); },
+      txt: 'Trop tard : le Diable est déjà là. Il a apporté une chaise. Il attendait.' },
   ],
   faille_in: [
     { d(g) { CG.sky(g, '#1a1418', '#0c0a0c'); g.fillStyle = '#3a3438'; g.fillRect(100, 40, 400, 520);

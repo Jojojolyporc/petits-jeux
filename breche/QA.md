@@ -1,5 +1,17 @@
 # Brèche — rapports de test
 
+## 19/12/2026 — version 16 (campagne, niveau 11, correctifs du moteur)
+Verdict : livrable avec réserves (robot uniquement, rien de vérifié sur iPhone).
+Scripts : `breche_campagne11.py` (reprise au niveau 11, « Atteins le cœur de la Terre », flèche présente, 208 démons postés ; les deux niches ouvertes → Cœur de givre et Sceau du bûcher équipés ; Sceau : un diablotin qui meurt en brûlant enflamme les 4 voisins ; cœur atteint → cinématique de 2 images → écran de fin, campagne au niveau 12 ; 0 erreur) ; `breche_fps_niveau.py 11 80` (60 images/s, pire seconde 53 ; 15 avec le processeur ralenti ×4 et 310 ennemis).
+| Sévérité | Constat | Mesure | Piste |
+|---|---|---|---|
+| bloquant (corrigé) | Jeu figé : la séparation des ennemis s'emballait dans une pile | une partie bloquée plus de 5 min sur une seule image | distance recalculée à chaque voisin |
+| bloquant (corrigé) | Au-delà de 2 400 px, la grille spatiale ne trouvait aucun ennemi | Sceau du bûcher : 0 voisin enflammé à y = 3 800 px, 5 à y = 800 px | grille à la taille de la carte |
+| gênant (corrigé) | Équilibre des niveaux 5 à 10 décalé par ces correctifs | voir DESIGN.md | niveau 5 rééquilibré |
+| mineur | Mini-carte du niveau 11 : un simple trait | capture `01_depart.png` | mini-carte qui suit le joueur si gênant |
+| mineur | 15 images/s avec le processeur ralenti ×4 et 310 ennemis | `breche_fps_niveau.py` | à juger sur le téléphone |
+À vérifier sur l'iPhone : fluidité dans la galerie avec beaucoup d'ennemis ; les ponts se repèrent ; durée réelle.
+
 ## 19/12/2026 — version 15 (campagne, niveau 10)
 Verdict : livrable avec réserves (robot uniquement, rien de vérifié sur iPhone).
 Script : `breche_campagne10.py` (reprise au niveau 10, « Élites 7/7 », une élite postée ne bouge pas en 2 s, puis bouge quand on approche ; Carquois sans fond : Fusil 3 balles au lieu de 2 ; plus qu'une élite → « Élites 1/7 » ; victoire → cinématique de 3 images → écran de fin, campagne au niveau 11 ; 0 erreur).
