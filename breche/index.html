@@ -253,7 +253,7 @@ textarea { width:100%; height:110px; font-size:13px; background:#140c0c; color:v
 
 <script>
 'use strict';
-const APP_VERSION = '11';
+const APP_VERSION = '12';
 const SLUG = 'breche';
 const SAVE_KEY = SLUG + ':save';
 
@@ -721,6 +721,96 @@ const CONFIG = {
       boss: { name: 'Le démon monstrueux', hpMul: 0.1 },
       pal: { base: '#3a3634', blot: [62, 58, 54, 10, 10, 10], crack: 'rgba(0,0,0,.2)', grid: 'rgba(0,0,0,.18)', wall: '#4a4440', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#140e0c',
         path: '#7a2420', pathDark: '#6a1c18', roof: '#5a524c', roofDark: '#4e4640', roofEdge: '#2a2420', tree: '#2e4a24', treeLight: '#4a6a34', rubble: '#6a4a2a', well: '#7a7468', pew: true } },
+    { id: 'c7', camp: { num: 7, chapter: 'Les Enfers', type: 'Labyrinthe', objective: 'exit', cine: { after: 'after7' },
+        flux: { rate0: 1.5, rate1: 4.5, ramp: 180 }, bestP: 0.1, bruteP: 0.1, elites: [60, 130, 200], xpRun: 1.6,
+        lava: { every: 0.5, dmg: 5, edps: 25, name: 'lave' }, pushWalls: 40,
+        hidden: [[44, 12, 48, 16], [40, 32, 44, 36], [24, 0, 28, 4], [44, 52, 48, 56], [4, 20, 8, 24]], exitWall: [44, 14], exitFront: [43, 14],
+        triggers: [{ rect: [41, 13, 43, 15], kind: 'brute', n: 4 }, { rect: [37, 33, 39, 35], kind: 'chargeur', n: 4 }, { rect: [29, 1, 31, 3], kind: 'cuirasse', n: 2 }, { rect: [49, 53, 51, 55], kind: 'boutefeu', n: 5 }, { rect: [9, 21, 11, 23], kind: 'scindeur', n: 5 }],
+        items: { R: 'boussole' },
+        map: [
+          '#####################################################',
+          '#.......................#...X...#...........#.......#',
+          '#.........~~............#.c.X...#...........#.......#',
+          '#.......................#...X...#...........#.......#',
+          '#...#...#...#########...#####...#...#####...#...#...#',
+          '#...#...#...#...................#...#.......#...#...#',
+          '#...#...#...#.c.................#...#.......#...#...#',
+          '#...#...#...#...................#...#.......#...#...#',
+          '#...#...#...#####################...#...#####...#...#',
+          '#...#...#...........#...........#...#...........#...#',
+          '#...#...#...........#...........#...#...........#...#',
+          '#...#...#...........#...........#...#...........#...#',
+          '#...#...#########...#...#####...#...#############...#',
+          '#...#...#.......#.......#...#...#...#.......X...#...#',
+          '#...#...#.......#.......#.c.#...#...#.......X.Z.#...#',
+          '#...#...#.......#.......#...#...#...#.......X...#...#',
+          '#...#...#...#...#########...#...#...#...#########...#',
+          '#.......#...................#...#.......#...........#',
+          '#.~~....#.~.................#...#.......#...........#',
+          '#.......#...................#...#.......#...........#',
+          '#...#####...#...#...#####...#...#...#...#...#####...#',
+          '#...#...X.......#...#.......#.......#...#...........#',
+          '#...#.c.X.~~....#...#.......#.....~~#...#...........#',
+          '#...#...X.......#...#.......#.......#...#...........#',
+          '#...#########...#...#...#########...#...#########...#',
+          '#...#.......#.......#...........#...#.......#.......#',
+          '#...#.......#.....~.#.....~~..c.#...#.......#.....~~#',
+          '#...#.......#.......#...........#...#.......#.......#',
+          '#...#...#...#...#...#####...#####...#####...#...#...#',
+          '#.......#...........#.......#.......#.......#...#...#',
+          '#.....~.#.....~~..~.#.....~~#.......#.......#...#...#',
+          '#.......#...........#.......#.......#.......#...#...#',
+          '#####...#########...#...#...#...#...#...#####...#...#',
+          '#.......#.......#.......#...#...........X...#...#...#',
+          '#.......#.......#.......#...#.....~...~.X.R.#...#...#',
+          '#.......#.......#.......#...#...........X...#...#...#',
+          '#...#####...#...#########...#################...#...#',
+          '#.......#...#...........#...#.......#...........#...#',
+          '#.......#...#...........#...#.......#...........#...#',
+          '#.......#...#...........#...#.......#...........#...#',
+          '#####...#...#...#####...#...#####...#...#########...#',
+          '#.......#...#...#...................#...#...........#',
+          '#.......#...#...#.c...~...~~......~~#...#...........#',
+          '#.......#...#...#...................#...#...........#',
+          '#...#...#...#...#################...#...#...#########',
+          '#...#...#...#.......#...............#...#...........#',
+          '#...#.c.#...#.......#...............#...#.....~~....#',
+          '#...#...#...#.......#...............#...#...........#',
+          '#...#####...#####...#...#############...#####...#...#',
+          '#...........#...#...#...#.......#.......#...........#',
+          '#.~.........#...#...#...#.......#.......#.c...~...~~#',
+          '#...........#...#...#...#.......#.......#...........#',
+          '#...#...#####...#...#...#####...#...#############...#',
+          '#...#...........#...............#...........#...X...#',
+          '#...#.....~...~~#.........~...~~#...........#.c.X...#',
+          '#...#...........#...............#...........#...X...#',
+          '#...#####...#...#########...#...#########...#########',
+          '#...........................#...........#...........#',
+          '#.....................~~..~.#...........#...........#',
+          '#...........................#...........#...........#',
+          '#####################...#...#####################...#',
+          '#.......................#.......#...............#...#',
+          '#.........~~............#.~~....#...............#...#',
+          '#.......................#.......#...............#...#',
+          '#...#####...#...#########...#...#...#########...#...#',
+          '#...#...#...#...#...........#...................#...#',
+          '#...#...#...#...#...........#.............~~....#...#',
+          '#...#...#...#...#...........#...................#...#',
+          '#...#...#...#...#...#################...#...#####...#',
+          '#...#.......#...#...#.......................#.......#',
+          '#...#.......#...#...#.........~...~.......~~#.....~~#',
+          '#...#.......#...#...#.......................#.......#',
+          '#...#########...#...#...#####...#...#####...#####...#',
+          '#...............#...........#.......................#',
+          '#...............#.........S.#.............~.........#',
+          '#...............#...........#.......................#',
+          '#####################################################'
+        ] },
+      name: 'Labyrinthe démoniaque', diff: 'Campagne', hp: 1.2, dmg: 1.3, spawn: 1, xp: 1.6, best: ['chargeur', 'scindeur', 'cracheur'], bossSprite: 0,
+      boss: { name: 'Le labyrinthe', hpMul: 0.1 },
+      pal: { base: '#2a1210', blot: [52, 22, 18, 12, 6, 6], crack: 'rgba(0,0,0,.25)', grid: 'rgba(0,0,0,.2)', wall: '#4a1c16', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#0a0404',
+        path: '#3a1a16', pathDark: '#2a1210', roof: '#4a221c', roofDark: '#3a1814', roofEdge: '#1a0806', tree: '#2e2a24', treeLight: '#4a4034', rubble: '#5a3a2a', well: '#7a7468',
+        lava: '#e85a10', lavaLight: '#ffb030', lavaDark: '#8a2a08' } },
   ],
   weapons: {
     lame:    { name: 'Grande lame', ult: 'Couperet', alt: { name: 'Onde tranchante', desc: 'Chaque coup lance une onde qui traverse tout (portée 400, 60 dégâts).', dmg: 60, sp: 500, life: 0.8, w: 20 }, dmg: [16,21,26,31,36,80], cd: [1.0,0.92,0.85,0.77,0.7,0.6], range: [75,84,92,101,110,150], arc: 150,
@@ -788,6 +878,7 @@ const ITEMS = {
   bottes: { name: 'Bottes du col', rare: 'rare', desc: '+10 % de vitesse, insensible aux ralentissements (aura de gel des élites).', speed: 0.1 },
   charbon: { name: 'Charbon ardent', rare: 'rare', desc: 'La brûlure (Brasier) dure deux fois plus longtemps.' },
   oeil: { name: 'Œil du chasseur', rare: 'legendaire', desc: 'Les ennemis marqués (Rayon) prennent deux fois plus de dégâts, au lieu de +30 %.' },
+  boussole: { name: 'Boussole tordue', rare: 'rare', desc: 'La mini-carte montre dès le départ les coffres et les murs fissurés du niveau.' },
   medaille: { name: 'Médaille du lieutenant', rare: 'rare', desc: '+25 % de dégâts contre les élites et les lieutenants.', mul: 1.25 },
 };
 const CAMP = () => CONFIG.levels.map((l, i) => ({ l, i })).filter(o => o.l.camp).sort((a, b) => a.l.camp.num - b.l.camp.num);
@@ -904,6 +995,7 @@ function initCampLevel(opts = {}) {
   S.churches = m.mk.E.map((c, i) => Object.assign({}, c, { hp: (K.church ? K.church.hp : 1), mhp: (K.church ? K.church.hp : 1), hitT: -9, i }));
   S.lieutTotal = m.mk.L.length; S.chAlertT = -99; S.lavaT = 0; S.faille = m.mk.F ? m.mk.F.slice() : null; S.secretShut = !!(K.secretRoom && !SAVE.secrets[K.secret]);
   S.mage = m.mk.M ? { x: m.mk.M[0], y: m.mk.M[1], t: 0, warned: false } : null; S.wavesDone = 0;
+  S.exit = m.mk.Z ? m.mk.Z.slice() : null; S.hid = (K.hidden || []).map(() => 1);
   if (K.groups) for (const [gx, gy] of m.mk.g) { const G = K.groups, n = G.imp + G.brute + G.best, best = lv.best || [];
     for (let k = 0; k < n; k++) { const a = k / n * 6.2832, r = 30 + (k % 3) * 22; spawnEnemy(k < G.brute ? 'brute' : k < G.brute + G.best ? best[(k * 7) % best.length] : 'imp', gx + Math.cos(a) * r, gy + Math.sin(a) * r); } }
   if (K.parts) { S.colossus = { awake: false, armT: 2, side: 0, headT: 3, heartT: 4 }; S.lines = [];
@@ -986,7 +1078,7 @@ function nearestEnemy(x, y, maxR) {
 const TILE = 40, RUBBLE_HP = 80;
 let MAP = null;   // carte d'exécution, reconstruite depuis le niveau et S.broken (pas sauvegardée)
 function parseMap(lv) {
-  const rows = lv.camp.map, R = rows.length, C = rows[0].length, t = new Uint8Array(R * C), mk = { P: [], B: null, S: null, c: [], R: [], L: [], E: [], F: null, M: null, g: [], parts: [] };
+  const rows = lv.camp.map, R = rows.length, C = rows[0].length, t = new Uint8Array(R * C), mk = { P: [], B: null, S: null, c: [], R: [], L: [], E: [], F: null, M: null, Z: null, g: [], parts: [] };
   for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) {
     const ch = rows[y][x], i = y * C + x, cx = (x + 0.5) * TILE, cy = (y + 0.5) * TILE;
     t[i] = ch === '#' ? 2 : ch === 'T' ? 3 : ch === 'D' ? 4 : ch === 'W' ? 5 : ch === 'E' ? 6 : ch === 'w' ? 7 : ch === '~' ? 8 : ch === 'X' ? 9 : ch === ',' ? 1 : 0;
@@ -994,12 +1086,13 @@ function parseMap(lv) {
     if (ch === 'a' || ch === 'h' || ch === 'o') mk.parts.push([ch === 'a' ? 'bras' : ch === 'h' ? 'tete' : 'coeur', cx, cy]);
     if (ch === 'F') mk.F = [cx, cy];
     if (ch === 'M') mk.M = [cx, cy];
+    if (ch === 'Z') mk.Z = [cx, cy];
     if (ch === 'L') mk.L.push([cx, cy]);
     if (ch === 'P') mk.P.push([cx, cy]); else if (ch === 'B') mk.B = [cx, cy]; else if (ch === 'S') mk.S = [cx, cy];
     else if (ch === 'c') mk.c.push([cx, cy]); else if (ch === 'R') mk.R.push([cx, cy]);
   }
   // une case de repère (départ, coffre, portail…) prend le sol de ses voisines : pas de trou dans un chemin
-  for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) { const ch = rows[y][x]; if (!'SPcRLgahoMFB'.includes(ch)) continue;
+  for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) { const ch = rows[y][x]; if (!'SPcRLgahoMFBZ'.includes(ch)) continue;
     const nb = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b2]) => rows[y + b2] && rows[y + b2][x + a]).filter(Boolean);
     if (nb.filter(c => c === ',').length >= 2) t[y * C + x] = 1; }
   // églises : blocs de cases E (rectangles)
@@ -1097,7 +1190,7 @@ function damageRubbleNear(x, y, R, dmg) {
     const i = ty * MAP.C + tx; if (MAP.t[i] !== 4 && MAP.t[i] !== 9) continue;
     if (Math.hypot((tx + 0.5) * TILE - x, (ty + 0.5) * TILE - y) > R + TILE * 0.7) continue;
     S.rub[i] = (S.rub[i] ?? RUBBLE_HP) - dmg;
-    if (S.rub[i] <= 0) { if (MAP.t[i] === 9) S.secretShut = false; MAP.t[i] = 0; S.broken.push(i); MAP.flowT = 0; MAP.goalT = 0; MAP.miniDirty = true; sfx('boom');
+    if (S.rub[i] <= 0) { if (MAP.t[i] === 9) { S.secretShut = false; openHidden(tx, ty); } MAP.t[i] = 0; S.broken.push(i); MAP.flowT = 0; MAP.goalT = 0; MAP.miniDirty = true; sfx('boom');
       if (RENDER) { FX.booms.push({ x: (tx + 0.5) * TILE, y: (ty + 0.5) * TILE, R: 30, t: 0.3, T: 0.3 }); for (let k = 0; k < 14; k++) FX.parts.push({ x: (tx + 0.5) * TILE, y: (ty + 0.5) * TILE, vx: (rnd() - .5) * 200, vy: (rnd() - .5) * 200, t: 0.5, c: '#8a8278' }); } }
   }
 }
@@ -1158,6 +1251,7 @@ function campSpawning(dt) {
     showAlert('Embuscade !');
   });
   if (K.objective === 'colossus') return;
+  if (K.objective === 'exit') { if (exitOpen() && Math.hypot(S.exit[0] - p.x, S.exit[1] - p.y) < 34) { S.over = 'win'; S.wonAt = t; sfx('boom'); } return; }
   if (K.objective === 'clear') {
     // un démon coincé hors d'atteinte (enclos fermé) ne bloque pas la victoire
     if (!S.enemies.some(e => e.k === 'portail')) for (const e of S.enemies) { const i = tileOf(e.x, e.y); if (i >= 0 && MAP.dist[i] < 0 && MAP.t[i] < 2) e.hp = 0; }
@@ -1200,6 +1294,16 @@ function campSpawning(dt) {
     if (RENDER) FX.booms.push({ x: S.boss.x, y: S.boss.y, R: 160, t: 0.8, T: 0.8, big: 1 });
   }
   if (S.phase === 2 && !S.boss.awake && t - S.phaseT > 2.5) { S.boss.awake = true; S.boss.awokeAt = t; S.stats.levelAt240 = S.player.lvl; showAlert(bc.name.toUpperCase() + ' !'); }
+}
+const inRect = (r, x, y) => x > r[0] && y > r[1] && x < r[2] && y < r[3];
+// case (x, y) recouverte : salle secrète du niveau 3, ou salle cachée encore fermée
+const covered = (x, y) => (S.secretShut && inSecret(x, y)) || (!!S.hid && S.hid.some((h, i) => h && inRect(LV().camp.hidden[i], x, y)));
+const exitOpen = () => !!S.exit && !covered(Math.floor(S.exit[0] / TILE), Math.floor(S.exit[1] / TILE));
+// un mur fissuré cassé ouvre la salle cachée qu'il borde
+function openHidden(tx, ty) {
+  const H = LV().camp && LV().camp.hidden; if (!H || !S.hid) return;
+  H.forEach((r, i) => { if (!S.hid[i] || tx < r[0] || ty < r[1] || tx > r[2] || ty > r[3]) return; S.hid[i] = 0;
+    if (S.exit && inRect(r, Math.floor(S.exit[0] / TILE), Math.floor(S.exit[1] / TILE))) { showAlert('La sortie !'); sfx('roar'); } });
 }
 const inSecret = (x, y) => { const r = LV().camp && LV().camp.secretRoom; return !!r && x > r[0] && y > r[1] && x < r[2] && y < r[3]; };
 /* ================= États infligés aux ennemis ================= */
@@ -1708,8 +1812,11 @@ function updatePlayer(dt, ix, iy) {
   if (S.egide && S.egideT > 0) S.egideT -= dt;
   if (S.items && S.items.includes('aimant')) { S.aimT -= dt; if (S.aimT <= 0) { S.aimT = ITEMS.aimant.every; let n = 0; for (const g of S.gems) if (Math.abs(g.x - p.x) < 260 && Math.abs(g.y - p.y) < 480) { g.m = 1; n++; } if (RENDER && n) FX.booms.push({ x: p.x, y: p.y, R: 120, t: 0.5, T: 0.5, nova: 1 }); } }
   if (S.chests) for (const c of S.chests) if (!c.open && Math.hypot(c.x - p.x, c.y - p.y) < 26) openChest(c);
+  // niveau 7 : le joueur abat un mur fissuré en le poussant
+  const KP = LV().camp && LV().camp.pushWalls;
+  if (KP && m > 0.05) { const i = tileOf(p.x + p.fx * (CONFIG.player.r + 8), p.y + p.fy * (CONFIG.player.r + 8)); if (i >= 0 && MAP.t[i] === 9) { const tx = i % MAP.C, ty = (i / MAP.C) | 0; damageRubbleNear((tx + 0.5) * TILE, (ty + 0.5) * TILE, 1, KP * dt); } }
   const KL = LV().camp && LV().camp.lava;
-  if (KL && lavaAt(p.x, p.y)) { S.lavaT -= dt; if (S.lavaT <= 0) { S.lavaT = KL.every; hurtPlayer(KL.dmg, true, 'métal en fusion', true); } } else S.lavaT = 0;
+  if (KL && lavaAt(p.x, p.y)) { S.lavaT -= dt; if (S.lavaT <= 0) { S.lavaT = KL.every; hurtPlayer(KL.dmg, true, KL.name || 'métal en fusion', true); } } else S.lavaT = 0;
   if (S.faille && Math.hypot(S.faille[0] - p.x, S.faille[1] - p.y) < 30) {
     const id = LV().camp.secret; S.faille = null;
     if (!SAVE.secrets[id]) { SAVE.secrets[id] = 1; writeSave(); }
@@ -1805,7 +1912,10 @@ const BOTDIRS = Array.from({ length: 16 }, (_, k) => [Math.cos(k / 16 * 6.2832),
 function botInputMap() {
   const p = S.player, b = S.boss, C = bossCfg(), near = [];
   query(p.x, p.y, 260, (e) => near.push(e));
-  const tg = objTarget() || (S.phase === 2 ? { x: S.bigP[0], y: S.bigP[1] } : null); let f = null, tgd = 1e9;
+  const KX = LV().camp;
+  let ex = null;
+  if (KX.objective === 'exit' && !exitOpen()) { ex = botExplore(p); if (ex.push) return ex.push; }
+  const tg = objTarget() || (ex && ex.tg) || (S.phase === 2 ? { x: S.bigP[0], y: S.bigP[1] } : null); let f = null, tgd = 1e9;
   if (tg) { const ti = tileOf(tg.x, tg.y); if (MAP.goalKey !== ti || MAP.goalT <= 0) { MAP.goalKey = ti; MAP.goalT = 0.5; computeField(ti, MAP.gdist, MAP.gfx, MAP.gfy); } MAP.goalT -= 1 / 30; f = flowDir(p, MAP.gdist, MAP.gfx, MAP.gfy); tgd = Math.hypot(tg.x - p.x, tg.y - p.y); }
   let g = null, gd = 220 * 220; for (const q of S.gems) { const d2 = (q.x - p.x) ** 2 + (q.y - p.y) ** 2; if (d2 < gd) { gd = d2; g = q; } }
   const orbsNear = S.orbs.filter(o => Math.abs(o.x - p.x) < 220 && Math.abs(o.y - p.y) < 220);
@@ -1818,15 +1928,31 @@ function botInputMap() {
   for (const [dx, dy] of BOTDIRS) {
     let ok = true; const onLava = lavaAt(p.x, p.y); for (const k of [14, 28, 42]) if (onLava ? blockedAt(p.x + dx * k, p.y + dy * k) : pathBlockedAt(p.x + dx * k, p.y + dy * k)) { ok = false; break; } if (!ok) continue;
     const x = p.x + dx * 42, y = p.y + dy * 42; let sc = -danger(x, y) * 40 + (onLava && !lavaAt(x, y) ? 1.5 : 0);
-    if (f && tgd > 120) sc += (dx * f[0] + dy * f[1]) * BOTOBJ * (d0 > 0.15 ? 0.3 : 1);
+    if (f && tgd > (KX.objective === 'exit' ? 20 : 120)) sc += (dx * f[0] + dy * f[1]) * BOTOBJ * (d0 > 0.15 ? 0.3 : 1);
     if (g) { const gl = Math.sqrt(gd) || 1; sc += ((g.x - p.x) * dx + (g.y - p.y) * dy) / gl * 0.5; }
     // garder un peu de place autour de soi (éviter les culs-de-sac)
     let free = 0; for (const [ex, ey] of BOTDIRS) if (!pathBlockedAt(x + ex * 50, y + ey * 50)) free++; sc += free * 0.03;
     if (sc > bs) { bs = sc; best = [dx, dy]; }
   }
   if (!best) return [0, 0];
-  if (d0 < 0.02 && !(f && tgd > 120) && !g) return [0, 0];
+  if (d0 < 0.02 && !(f && tgd > (KX.objective === 'exit' ? 20 : 120)) && !g && !lavaAt(p.x, p.y)) return [0, 0];
   return best;
+}
+// robot du labyrinthe : il voit à 6 cases ; il pousse chaque mur fissuré aperçu, sinon il va vers la case inconnue la plus proche
+function botExplore(p) {
+  const C = MAP.C, R = MAP.R, px = Math.floor(p.x / TILE), py = Math.floor(p.y / TILE);
+  if (!MAP.seen) { MAP.seen = new Uint8Array(C * R); MAP.exT = 0; }
+  for (let y = Math.max(0, py - 6); y <= Math.min(R - 1, py + 6); y++) for (let x = Math.max(0, px - 6); x <= Math.min(C - 1, px + 6); x++) MAP.seen[y * C + x] = 1;
+  MAP.exT -= 1 / 30;
+  if (MAP.exT <= 0 || !MAP.exTg) { MAP.exT = 0.5; let best = null, bd = 1e9, wall = null;
+    for (let i = 0; i < C * R; i++) { if (!MAP.seen[i] || MAP.t[i] !== 9) continue; const x = i % C, y = (i / C) | 0;
+      if (![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b2]) => covered(x + a, y + b2))) continue;   // salle déjà ouverte
+      for (const [a, b2] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const j = (y + b2) * C + x + a; if (MAP.dist[j] >= 0 && MAP.dist[j] < bd) { bd = MAP.dist[j]; best = j; wall = i; } } }
+    if (best == null) for (let i = 0; i < C * R; i++) if (!MAP.seen[i] && MAP.dist[i] >= 0 && MAP.dist[i] < bd) { bd = MAP.dist[i]; best = i; }
+    MAP.exTg = best == null ? null : { x: (best % C + 0.5) * TILE, y: (((best / C) | 0) + 0.5) * TILE }; MAP.exWall = wall; }
+  const T = MAP.exTg; if (!T) return {};
+  if (MAP.exWall != null && MAP.t[MAP.exWall] === 9 && Math.hypot(T.x - p.x, T.y - p.y) < 50) { const wx = (MAP.exWall % C + 0.5) * TILE, wy = (((MAP.exWall / C) | 0) + 0.5) * TILE, dx = wx - p.x, dy = wy - p.y, d = Math.hypot(dx, dy) || 1; return { push: [dx / d, dy / d] }; }
+  return { tg: T };
 }
 function botInput() {
   if (MAP) return botInputMap();
@@ -2291,6 +2417,7 @@ function objTarget() {
   if (!LV().camp) return b.hp > 0 ? { x: b.x, y: b.y, hot: b.awake } : null;
   if (LV().camp.objective === 'boss') return b.hp > 0 ? { x: b.x, y: b.y, hot: b.awake } : null;
   if (LV().camp.objective === 'hold') return null;
+  if (LV().camp.objective === 'exit') return exitOpen() ? { x: S.exit[0], y: S.exit[1], hot: true } : null;
   if (LV().camp.objective === 'colossus') { const arms = S.enemies.filter(e => e.k === 'bras' && e.hp > 0); let t2 = arms.length ? arms.reduce((a, e) => Math.hypot(e.x - p.x, e.y - p.y) < Math.hypot(a.x - p.x, a.y - p.y) ? e : a) : S.enemies.find(e => e.k === 'coeur'); return t2 ? { x: t2.x, y: t2.y, hot: S.colossus.awake } : null; }
   if (LV().camp.objective === 'clear') { let best = null, bd = Infinity, portal = S.enemies.some(e => e.k === 'portail');
     for (const e of S.enemies) if (!portal || e.k === 'portail') { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; best = e; } }
@@ -2301,6 +2428,7 @@ function objTarget() {
 }
 function objText() {
   if (!LV().camp) return '';
+  if (LV().camp.objective === 'exit') return exitOpen() ? 'Rejoins la sortie !' : 'Trouve la sortie : derrière un mur fissuré';
   if (LV().camp.objective === 'colossus') { if (!S.colossus.awake) return 'Remonte la nef';
     const a = S.enemies.filter(e => e.k === 'bras' && e.hp > 0).length;
     return a ? `Bras ${a}/2 · cœur protégé` : 'Frappe le cœur !'; }
@@ -2314,7 +2442,7 @@ function objText() {
 }
 function drawCampMap(vx0, vy0, vx1, vy1, pal) {
   const C = MAP.C, t = MAP.t, tx0 = Math.max(0, Math.floor(vx0 / TILE)), tx1 = Math.min(C - 1, Math.floor(vx1 / TILE)), ty0 = Math.max(0, Math.floor(vy0 / TILE)), ty1 = Math.min(MAP.R - 1, Math.floor(vy1 / TILE));
-  const at = (x, y) => (x < 0 || y < 0 || x >= C || y >= MAP.R) ? 3 : (S.secretShut && inSecret(x, y)) ? -2 : t[y * C + x];
+  const at = (x, y) => (x < 0 || y < 0 || x >= C || y >= MAP.R) ? 3 : covered(x, y) ? -2 : t[y * C + x];
   // chemins
   ctx.fillStyle = pal.path;
   for (let y = ty0; y <= ty1; y++) for (let x = tx0; x <= tx1; x++) if (t[y * C + x] === 1) ctx.fillRect(x * TILE - 0.5, y * TILE - 0.5, TILE + 1, TILE + 1);
@@ -2348,7 +2476,7 @@ function drawCampMap(vx0, vy0, vx1, vy1, pal) {
   for (let y = ty0; y <= ty1; y++) for (let x = tx0; x <= tx1; x++) if ((t[y * C + x] === 2 || t[y * C + x] === 9) && at(x, y + 1) !== 2 && at(x, y + 1) !== 9) ctx.fillRect(x * TILE + 4, (y + 1) * TILE, TILE, 10);
   for (let y = ty0; y <= ty1; y++) for (let x = tx0; x <= tx1; x++) {
     let c = t[y * C + x]; const X = x * TILE, Y = y * TILE;
-    if (S.secretShut && c < 2 && inSecret(x, y)) c = 2;
+    if (c < 2 && covered(x, y)) c = 2;
     if (c === 2 || c === 9) {
       ctx.fillStyle = pal.roof; ctx.fillRect(X - 0.5, Y - 0.5, TILE + 1, TILE + 1);
       ctx.fillStyle = pal.roofDark; for (let k = 6; k < TILE; k += 10) ctx.fillRect(X, Y + k, TILE, 2);
@@ -2426,8 +2554,13 @@ function drawCampMap(vx0, vy0, vx1, vy1, pal) {
     ctx.restore();
   }
   // coffres
+  if (S.exit && exitOpen()) { const [ex, ey] = S.exit, pu = 0.5 + 0.5 * Math.sin(S.t * 3);
+    const gr = ctx.createRadialGradient(ex, ey, 6, ex, ey, 60); gr.addColorStop(0, `rgba(255,190,90,${0.5 + 0.3 * pu})`); gr.addColorStop(1, 'rgba(255,190,90,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(ex, ey, 60, 0, 7); ctx.fill();
+    ctx.fillStyle = '#1a0a06'; ctx.beginPath(); ctx.moveTo(ex - 22, ey + 22); ctx.lineTo(ex - 22, ey - 6); ctx.arc(ex, ey - 6, 22, 3.1416, 0); ctx.lineTo(ex + 22, ey + 22); ctx.fill();
+    ctx.fillStyle = '#5a3a2a'; for (let k = 0; k < 4; k++) ctx.fillRect(ex - 18 + k * 2, ey + 14 - k * 8, 36 - k * 4, 5); }
   for (const c of S.chests) {
     if (c.x < vx0 - 40 || c.x > vx1 + 40 || c.y < vy0 - 40 || c.y > vy1 + 40) continue;
+    if (covered(Math.floor(c.x / TILE), Math.floor(c.y / TILE))) continue;
     c.seen = true;
     if (c.k === 'r') {
       if (!c.open) { const pu = 0.5 + 0.5 * Math.sin(S.t * 3); const gr = ctx.createRadialGradient(c.x, c.y, 4, c.x, c.y, 34); gr.addColorStop(0, `rgba(120,190,255,${0.35 + 0.3 * pu})`); gr.addColorStop(1, 'rgba(120,190,255,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(c.x, c.y, 34, 0, 7); ctx.fill(); }
@@ -2450,7 +2583,7 @@ function drawMini() {
   if (MAP.miniDirty || !MAP.mini) {
     const m = MAP.mini = MAP.mini || document.createElement('canvas'); m.width = MAP.C; m.height = MAP.R; const g = m.getContext('2d');
     const im = g.createImageData(MAP.C, MAP.R);
-    for (let i = 0; i < MAP.C * MAP.R; i++) { const c = (S.secretShut && inSecret(i % MAP.C, (i / MAP.C) | 0)) ? 2 : MAP.t[i], o = i * 4, col = c === 7 ? [40, 90, 130] : c === 8 ? [150, 50, 10] : c >= 2 ? (c === 3 ? [20, 50, 20] : c === 4 ? [110, 100, 90] : c === 6 ? [200, 190, 160] : [120, 70, 50]) : c === 1 ? [90, 76, 52] : [36, 46, 28]; im.data[o] = col[0]; im.data[o + 1] = col[1]; im.data[o + 2] = col[2]; im.data[o + 3] = 230; }
+    for (let i = 0; i < MAP.C * MAP.R; i++) { const c = covered(i % MAP.C, (i / MAP.C) | 0) ? 2 : MAP.t[i], o = i * 4, col = (c === 9 && S.items.includes('boussole')) ? [190, 110, 255] : c === 7 ? [40, 90, 130] : c === 8 ? [150, 50, 10] : c >= 2 ? (c === 3 ? [20, 50, 20] : c === 4 ? [110, 100, 90] : c === 6 ? [200, 190, 160] : [120, 70, 50]) : c === 1 ? [90, 76, 52] : [36, 46, 28]; im.data[o] = col[0]; im.data[o + 1] = col[1]; im.data[o + 2] = col[2]; im.data[o + 3] = 230; }
     g.putImageData(im, 0, 0); MAP.miniDirty = false;
   }
   const g = cvm.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingEnabled = false;
@@ -2458,7 +2591,9 @@ function drawMini() {
   const k = sc / TILE, dot = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x * k, y * k, r, 0, 7); g.fill(); };
   for (const c of (S.churches || [])) { g.fillStyle = c.hp <= 0 ? '#3a2a24' : (S.t - c.hitT < 1 && Math.floor(S.t * 4) % 2) ? '#ff3a2a' : '#f0e6c8'; g.fillRect(c.x0 * sc, c.y0 * sc, (c.x1 - c.x0 + 1) * sc, (c.y1 - c.y0 + 1) * sc); }
   for (const e of S.enemies) if (e.k === 'portail') dot(e.x, e.y, 2.6, '#ff3a2a'); else if (e.k === 'elite') dot(e.x, e.y, 2, '#c880ff'); else if (e.k === 'lieutenant') dot(e.x, e.y, 3, '#ffb21f');
-  for (const c of S.chests) if (c.k === 'r' && c.seen && !c.open) dot(c.x, c.y, 2.2, '#7ac0ff');
+  const bous = S.items.includes('boussole');
+  for (const c of S.chests) if (!c.open && (bous || (c.k === 'r' && c.seen))) dot(c.x, c.y, c.k === 'r' ? 2.2 : 1.6, c.k === 'r' ? '#7ac0ff' : '#c89a50');
+  if (S.exit && exitOpen()) dot(S.exit[0], S.exit[1], 3.4, '#ffc060');
   if ((S.phase === 2 || LV().camp.objective === 'boss') && S.boss.hp > 0) dot(S.boss.x, S.boss.y, 3.4, '#ffb21f');
   if (S.mage) dot(S.mage.x, S.mage.y, 3.4, '#b070ff');
   for (const e of S.enemies) if (CONFIG.enemies[e.k].limb) dot(e.x, e.y, 3, e.k === 'coeur' ? '#ff3a6a' : '#ffb21f');
@@ -2938,6 +3073,12 @@ const CG = {   // petits outils de dessin, repère 600 × 600
     g.strokeStyle = '#1a0806'; g.lineWidth = 3; g.beginPath(); g.moveTo(-26, -19); g.lineTo(-6, -26); g.moveTo(26, -19); g.lineTo(6, -26); g.stroke();
     g.beginPath(); g.arc(0, 20, 9, 3.6, 5.8); g.stroke(); g.restore(); },
   chair(g, x, y) { g.fillStyle = '#6a4a2a'; g.fillRect(x - 60, y - 120, 14, 200); g.fillRect(x + 46, y - 120, 14, 200); g.fillRect(x - 60, y - 120, 120, 18); g.fillRect(x - 66, y + 10, 132, 18); g.fillRect(x - 60, y + 28, 12, 60); g.fillRect(x + 48, y + 28, 12, 60); },
+  priest(g, x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = '#16101c'; g.beginPath(); g.moveTo(-34, 60); g.quadraticCurveTo(-30, -10, -16, -40); g.lineTo(16, -40); g.quadraticCurveTo(30, -10, 34, 60); g.fill();
+    g.beginPath(); g.moveTo(-20, -30); g.quadraticCurveTo(0, -84, 20, -30); g.fill(); horn(g, -10, -62, -8, -16, 4, '#8a6a5a'); horn(g, 10, -62, 8, -16, 4, '#8a6a5a');
+    g.fillStyle = '#ff3a1a'; g.fillRect(-9, -46, 5, 4); g.fillRect(4, -46, 5, 4); g.fillStyle = '#7a1010'; g.fillRect(-5, -20, 10, 46); g.fillRect(-14, -8, 28, 8); g.restore(); },
+  blackChurch(g, x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = '#0e0a0c'; g.fillRect(-80, -120, 160, 120); g.beginPath(); g.moveTo(-90, -116); g.lineTo(0, -190); g.lineTo(90, -116); g.fill();
+    g.beginPath(); g.moveTo(-18, -180); g.lineTo(-24, -300); g.quadraticCurveTo(10, -330, 30, -360); g.quadraticCurveTo(20, -300, 18, -180); g.fill();
+    g.fillStyle = '#ff5a1a'; for (const [a, b] of [[-50, -80], [30, -80], [-50, -40], [30, -40]]) g.fillRect(a, b, 20, 28); g.restore(); },
   rope(g, x, y) { g.strokeStyle = '#d8c090'; g.lineWidth = 6; for (const dy of [-10, 14]) { g.beginPath(); g.ellipse(x, y + dy, 56, 12, 0, 0, 7); g.stroke(); } },
   bubble(g, x, y, w, h, tx, ty) { g.fillStyle = '#f4efe4'; g.beginPath(); g.ellipse(x, y, w, h, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(x - w * 0.15, y + h * 0.8); g.lineTo(tx, ty); g.lineTo(x + w * 0.15, y + h * 0.8); g.fill(); },
   village(g, burning) {
@@ -3026,6 +3167,19 @@ const CINES = {
       txt: 'Le chasseur pourrait le refermer. Il pourrait aussi entrer et régler le problème à la source.' },
     { d(g) { CG.sky(g, '#1a1214', '#2a1e1c'); CG.portal(g, 300, 260, 200, 1); g.fillStyle = '#2a1e1c'; g.fillRect(0, 500, 600, 100); },
       txt: 'Il entre. Évidemment qu\'il entre.' },
+  ],
+  after7: [
+    { d(g) { CG.sky(g, '#1a0806', '#3a1410'); g.fillStyle = '#4a221c'; g.fillRect(0, 60, 600, 480); g.fillStyle = '#3a1814'; for (let y = 80; y < 540; y += 40) g.fillRect(0, y, 600, 4);
+        g.fillStyle = '#ffb060'; g.fillRect(250, 160, 130, 380); const gr = g.createRadialGradient(315, 330, 10, 315, 330, 220); gr.addColorStop(0, 'rgba(255,190,90,.6)'); gr.addColorStop(1, 'rgba(255,190,90,0)'); g.fillStyle = gr; g.fillRect(0, 0, 600, 600);
+        g.fillStyle = '#5a2a22'; g.beginPath(); g.moveTo(250, 160); g.lineTo(330, 120); g.lineTo(330, 500); g.lineTo(250, 540); g.fill();
+        g.strokeStyle = '#1a0806'; g.lineWidth = 3; g.beginPath(); g.moveTo(262, 220); g.lineTo(300, 260); g.lineTo(285, 320); g.stroke(); CG.hunter(g, 330, 560, 0.7); },
+      txt: 'La sortie était derrière un mur. Évidemment. Les démons n\'aiment pas les panneaux.' },
+    { d(g) { CG.sky(g, '#2a0a08', '#6a2010'); CG.hills(g, '#1a0806', 430, 14); CG.blackChurch(g, 300, 440, 0.9); g.fillStyle = '#ffb060';
+        for (const [x, y] of [[180, 180], [420, 160], [380, 230]]) { g.font = 'bold 28px sans-serif'; g.fillText('♪', x, y); } },
+      txt: 'Au bout du chemin, une église noire. Ses cloches sonnent faux. Exprès, apparemment.' },
+    { d(g) { CG.sky(g, '#1a0e10', '#2a1618'); g.fillStyle = '#3a2a2a'; g.fillRect(60, 60, 480, 120); g.fillStyle = '#e8e0d0'; g.font = 'bold 22px sans-serif'; g.textAlign = 'center'; g.fillText('MALÉDICTIONS, NIVEAU 1', 300, 130); g.textAlign = 'left';
+        for (let r = 0; r < 2; r++) for (let k = 0; k < 4; k++) CG.priest(g, 120 + k * 120, 330 + r * 150, 0.9 - r * 0.05); },
+      txt: 'On y forme des prêtres démoniaques. Le chasseur décide de fermer l\'établissement.' },
   ],
   faille_in: [
     { d(g) { CG.sky(g, '#1a1418', '#0c0a0c'); g.fillStyle = '#3a3438'; g.fillRect(100, 40, 400, 520);
@@ -3124,7 +3278,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 
 /* ================= Point d'accès de test ================= */
 window.__game = {
-  CONFIG, get state() { return S; }, set state(v) { S = v; }, get save() { return SAVE; },
+  CONFIG, get state() { return S; }, set state(v) { S = v; }, get save() { return SAVE; }, get map() { return MAP; },
   newRun: (seed, opts) => { S = newState(seed, opts); initCampLevel(opts || {}); $('bossname').textContent = bossCfg().name; setMode('play'); return S; },
   step: (dt = 1 / 30, n = 1, ix = 0, iy = 0) => { for (let i = 0; i < n; i++) step(dt, ix, iy); return S; },
   setSeed: (s) => { RNG = makeRng(s); }, rng: () => RNG,

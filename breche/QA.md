@@ -1,5 +1,17 @@
 # Brèche — rapports de test
 
+## 19/12/2026 — version 12 (campagne, niveau 7)
+Verdict : livrable avec réserves (robot uniquement ; temps de recherche d'un humain inconnu ; rien de vérifié sur iPhone).
+Scripts : `breche_campagne7.py` (reprise au niveau 7, ligne d'objectif, mur fissuré poussé → salle ouverte, Boussole tordue ramassée et équipée, sortie découverte → « Rejoins la sortie ! », victoire → cinématique de 3 images → écran de fin, campagne au niveau 8) ; `breche_fps_niveau.py 7 50` (60 images/s, 36 avec le processeur ralenti ×4, pire seconde 26) ; non-régression `breche_campagne6.py`, `breche_qa.py 0` (60 images/s, 0 erreur).
+| Sévérité | Constat | Mesure | Piste |
+|---|---|---|---|
+| bloquant (corrigé) | Le robot restait immobile sur la lave (pas de chemin depuis une case de lave) | 4 défaites sur 24 par la lave | il ne s'arrête plus sur la lave |
+| gênant (corrigé) | Labyrinthe trop petit à la première version | sortie trouvée en 0:40 | 13 × 19 cellules : 1:18 de médiane |
+| mineur | Une mare de lave d'une case ressemble à un bloc | capture `01_depart.png` | à juger sur le téléphone |
+| mineur | Mini-carte aux couleurs vertes des niveaux précédents | capture | teinte par niveau si gênant |
+À vérifier sur l'iPhone : on repère les fêlures d'un mur fissuré ; on comprend qu'on peut le pousser ; temps réel pour trouver la sortie ; lisibilité de la mini-carte de 53 × 77 cases.
+
+
 ## 19/12/2026 — version 11 (lot des effets)
 Verdict : livrable avec réserves (robot uniquement, lisibilité des traits et des états à juger sur iPhone).
 Scripts : `breche_etats.py` (Rayon : 58 dégâts en 2 s, marque visible 60 images sur 60 ; Rayon + Œil du chasseur : 87, rapport 1,5 = 2 / 1,3 attendu ; brûlure du Brasier : 2 s, 4 s avec le Charbon ardent ; Arc : 15 étourdissements sur 120 images ; élites de La Brèche : 1 trait chacune, noms affichés ; aura de gel : 98 px parcourus en 1 s contre 165 avec les Bottes du col ; élite explosive : 22 dégâts) ; non-régression `breche_campagne.py`, `breche_campagne3.py`, `breche_campagne6.py`, `breche_qa.py 0` (60 images/s, 21,5 avec le processeur ralenti ×4, 0 erreur, 0 requête externe).

@@ -23,6 +23,7 @@ La partie en cours s'enregistre quand tu mets en pause, quand l'appli passe en a
 Univers, personnages, dessins (tracés en code), sons (synthétisés) et code : originaux, GPL v3 ou ultérieure. Aucune ressource externe.
 
 ## Versions
+- **12** (19/12/2026) : campagne — niveau 7 « Labyrinthe démoniaque » : trouve la sortie, cachée derrière un mur fissuré (on le casse avec ses armes ou en le poussant). Quatre autres murs fissurés cachent des coffres, dont la Boussole tordue (la mini-carte montre coffres et murs fissurés dès le départ). Cinématique de fin du niveau 7.
 - **11** (19/12/2026) : effets. Brûlure (Brasier), étourdissement (Arc électrique), marque (nouvelle arme **Rayon**, faisceau continu sur l'ennemi le plus solide). Les élites ont désormais des traits (rapide, blindé, bouclier, explosif, régénérant, invocateur, enragé, aura de gel, vampirique), affichés sous leur couronne. Charbon ardent, Œil du chasseur et Bottes du col ont maintenant leur effet. Niveau 4 : élites un peu plus tard.
 - **10** (18/12/2026) : campagne — niveau 6 « La cathédrale » (premier boss colossal à membres), cinématique de fin du niveau 6, Seconde peau. Fin du premier acte : le chasseur entre dans le portail.
 - **9** (18/12/2026) : campagne — niveau 5 « Champs du Morgoroth » (alliés, portails, nettoyer le champ de bataille), cinématique de fin du niveau 5, Étendard du Morgoroth. Les rivières bloquent le passage mais pas les tirs.
