@@ -163,7 +163,7 @@ Tirage du tableau : poids 6 (petite), 3 (moyenne), 1,5 (grande), 1 (légendaire)
 Chaque caractéristique permanente démarre plafonnée à 5 rangs (et non plus 15). Chaque plafond se relève par quête : 5 → 10 → 15 → 20 → 25. La quête de chaque palier demande de vaincre une carte avec cette caractéristique déjà au plafond actuel : 10 = La Brèche avec le rang 5, 15 = La Fonderie avec le rang 10, 20 = L'Abîme avec le rang 15, 25 = La Faille avec le rang 20. Cela fait 32 quêtes. Plafond total 8 × 25 = 200 rangs, pour 99 points.
 Migration : les rangs déjà répartis au-delà de 5 sont rendus en points libres.
 
-## v5 — cahier de conception (en cours ; codé : lot 1 en version 5 — moteur de niveaux et niveau 1 ; lot 2 en version 6 — niveau 2 et écran des objets ; lot 3 en version 7 — niveau 3, métal en fusion, porte secrète et La Faille en niveau caché ; niveau 4 en version 8 ; niveau 5 et alliés en version 9 ; niveau 6 et premier boss colossal en version 10 ; états, Rayon et élites à traits en version 11 ; niveau 7 et salles cachées en version 12 ; niveau 8 et prêtres démoniaques en version 13 ; niveau 9 en version 14, fin du chapitre des Enfers ; niveau 10 et élites postées en version 15 ; niveau 11 en version 16 (avec deux correctifs du moteur : grille spatiale et séparation des ennemis) ; niveau 12, le Diable et la seconde phase des colosses en version 17)
+## v5 — cahier de conception (en cours ; codé : lot 1 en version 5 — moteur de niveaux et niveau 1 ; lot 2 en version 6 — niveau 2 et écran des objets ; lot 3 en version 7 — niveau 3, métal en fusion, porte secrète et La Faille en niveau caché ; niveau 4 en version 8 ; niveau 5 et alliés en version 9 ; niveau 6 et premier boss colossal en version 10 ; états, Rayon et élites à traits en version 11 ; niveau 7 et salles cachées en version 12 ; niveau 8 et prêtres démoniaques en version 13 ; niveau 9 en version 14, fin du chapitre des Enfers ; niveau 10 et élites postées en version 15 ; niveau 11 en version 16 (avec deux correctifs du moteur : grille spatiale et séparation des ennemis) ; niveau 12, le Diable et la seconde phase des colosses en version 17 ; niveau 13, anges, poings, arme angélique et prisonniers en version 18)
 Arrêté le 18/12/2026 après itération. La campagne (15 niveaux, récit, répartition des objets, refonte des quêtes) fera l'objet d'une conversation dédiée ; le tableau de campagne ci-dessous n'est qu'une base de travail.
 
 ### Niveaux
@@ -343,6 +343,24 @@ Pas de capacité active.
 - Écarté : deux allures, capacité active, relance et bannissement des choix de niveau, conversion des doublons.
 
 ## Équilibrage
+### v5, niveau 13 « Prison angélique », mesures du 19/12/2026
+Labyrinthe de 13 × 17 cellules (53 × 69 cases, `outils/breche_cartes/prison.py`). Trois étapes : 1) le héros est dans sa cellule, aux poings, sans aucun ennemi ; il pousse le mur fissuré (la brèche) ; 2) les anges arrivent, il faut rejoindre l'armurerie au milieu du labyrinthe (l'arme angélique : l'arme de départ du personnage, dégâts ×1,5, halo bleu) ; 3) casser les huit cages des culs-de-sac : chaque cage libère deux alliés, un démon et un humain. Victoire quand toutes les cages sont cassées. Poings de pierre derrière des décombres.
+Robot de campagne, Veilleur, 24 parties, marge ±20 points.
+| Points de perso | Victoires | Durée d'une victoire | Causes de défaite |
+|---|---|---|---|
+| 60 (après les niveaux 1 à 12) | 58 % (14/24) | médiane 1:50 (1:29 à 2:24) | séraphins (5), anges (5) |
+Le robot sort de sa cellule en 2 s et atteint l'arme en 15 s : il connaît la brèche et le chemin. Un joueur cherchera plus longtemps (le cahier prévoyait environ 30 s).
+| Valeur | Réglage (proposition) | Raison |
+|---|---|---|
+| Ange | 14 PV, vitesse 92 → 112, 4 dégâts au contact | ennemi de base du flux |
+| Séraphin | 30 PV, tire à distance (9 dégâts toutes les 2,4 s), 15 % du flux | |
+| Gardien céleste | 90 PV, 12 dégâts, 8 % du flux après 1:00 | remplace la brute |
+| Cage | 120 PV ×1,6 ; deux alliés (70 PV, 16 dégâts) | |
+| Poings | 8 dégâts toutes les 0,45 s, portée 44 ; aucun choix d'arme tant qu'on est aux poings (seulement des passifs) | |
+| Mur de la cellule | 80 PV ; poussé : 30 PV/s ; aucun ennemi n'apparaît tant qu'il tient | |
+| Ennemis | PV ×1,6, dégâts ×1,5 ; flux 1,5 → 4 ennemis/s | à ×1,7 / ×1,55 et flux 1,8 → 4,5 : 17 % ; à ×2 / ×1,8 : 0 % |
+| Poings de pierre | la Grande lame, les Lames orbitales et les poings étourdissent 0,3 s | |
+
 ### v5, niveau 12 « Le cœur de la Terre », mesures du 19/12/2026
 Caverne ronde de 40 × 44 cases (`outils/breche_cartes/coeur_terre.py`), quatre piliers ; le Diable, colosse à membres, occupe le haut (deux bras, tête, cœur protégé tant que les bras vivent). Le combat commence dès l'arrivée.
 Robot de campagne, Veilleur, 24 parties, marge ±20 points.
@@ -612,6 +630,7 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
 - 16/11/2026 — Survivors-like, univers original (pas de Warhammer 40K). Portrait, joystick, parties de 5 minutes pour commencer. Hordes très denses de petits démons, ennemis plus imposants, méga-boss au centre de la carte. Progression entre parties voulue, mais pas dans ce MVP.
 
 ## Questions ouvertes
+- Niveau 13 (propositions codées, à valider en jeu) : la brèche de la cellule est un mur fissuré qu'on pousse ; aucune attaque tant qu'on est dans la cellule ; aux poings, les montées de niveau ne proposent que des passifs ; l'arme angélique est l'arme de départ du personnage avec dégâts ×1,5 et un halo bleu (pas de couleur par famille) ; deux alliés par cage (un démon, un humain) ; l'objectif est de casser toutes les cages (« tuer des anges » n'est pas un objectif chiffré) ; trois types d'anges (ange, séraphin, gardien céleste). Les humains au service des anges arrivent au niveau 14.
 - Niveau 12 (propositions codées, à valider en jeu) : le Diable reprend le colosse du niveau 6 (bras, tête, cœur) avec une seconde phase quand les bras tombent (invulnérabilité de 2 s, onde, lave, tir en cercle, attaques plus rapides) ; hordes toutes les 35 s ; combat d'environ 1:45.
 - Niveau 11 (propositions codées, à valider en jeu) : galerie très longue (12 000 px) plutôt qu'un obstacle à franchir, groupes postés dans les goulets, rivières de lave à ponts ; deux objets dans le niveau (Sceau du bûcher, Cœur de givre) ; le Cœur de givre est donné sans effet tant qu'aucune arme ne gèle (à décider : une arme de givre, ou un autre effet). La mini-carte d'une carte aussi haute n'est qu'un trait.
 - Niveau 10 (propositions codées, à valider en jeu) : objectif « abattre les sept élites » (le reste n'a pas besoin d'être tué) ; élites postées qui attendent qu'on approche, avec quatre diablotins ; léger flux de diablotins pour l'XP, qui contredit un peu « peu de démons » mais sans lui la partie reste au niveau 1 ; Carquois sans fond : +1 projectile pour le Fusil, l'Arc électrique, les Drones et le Rayon.

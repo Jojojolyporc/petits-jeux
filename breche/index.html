@@ -253,7 +253,7 @@ textarea { width:100%; height:110px; font-size:13px; background:#140c0c; color:v
 
 <script>
 'use strict';
-const APP_VERSION = '17';
+const APP_VERSION = '18';
 const SLUG = 'breche';
 const SAVE_KEY = SLUG + ':save';
 
@@ -286,6 +286,10 @@ const CONFIG = {
     tete: { name: 'Tête', pl: 'têtes', r: 44, hp: 900, sp: 0, sp1: 0, dmg: 0, xp: 50, mass: 9999, static: 1, limb: 1 },
     coeur: { name: 'Cœur', pl: 'cœurs', r: 34, hp: 1100, sp: 0, sp1: 0, dmg: 0, xp: 80, mass: 9999, static: 1, limb: 1 },
     pretre: { name: 'Prêtre démoniaque', pl: 'prêtres démoniaques', r: 20, hp: 900, sp: 62, sp1: 62, dmg: 10, xp: 60, mass: 30, keep: 220, lieut: { leash: 420, volleyEvery: 3.5, volleyN: 3, spread: 0.8, orbSp: 140, orbDmg: 4, summonEvery: 8, summonN: 3 } },
+    ange: { name: 'Ange', pl: 'anges', r: 12, hp: 14, sp: 92, sp1: 112, dmg: 4, xp: 2, mass: 1.2 },
+    seraphin: { name: 'Séraphin', pl: 'séraphins', r: 13, hp: 30, sp: 62, sp1: 62, dmg: 5, xp: 5, mass: 2, ranged: { min: 200, max: 270, every: 2.4, sp: 190, dmg: 9 } },
+    gardien: { name: 'Gardien céleste', pl: 'gardiens célestes', r: 20, hp: 90, sp: 58, sp1: 62, dmg: 12, xp: 12, mass: 10 },
+    cage: { name: 'Cage', pl: 'cages', r: 18, hp: 120, sp: 0, sp1: 0, dmg: 0, xp: 0, mass: 9999, static: 1, cage: 1 },
     lieutenant: { name: 'Lieutenant', pl: 'lieutenants', r: 24, hp: 900, sp: 52, sp1: 52, dmg: 12, xp: 60, mass: 30, lieut: { leash: 520, volleyEvery: 4.5, volleyN: 3, spread: 0.6, orbSp: 130, orbDmg: 4, summonEvery: 7, summonN: 3 } },
     bouclier:   { name: 'Porte-bouclier', pl: 'porte-boucliers', r: 18, hp: 80, sp: 45, sp1: 45, dmg: 8, xp: 8, mass: 3, aura: { r: 90, mul: 0.5 } },
   },
@@ -1394,6 +1398,85 @@ const CONFIG = {
       pal: { base: '#3a1614', blot: [70, 30, 26, 10, 8, 8], crack: 'rgba(0,0,0,.25)', grid: 'rgba(0,0,0,.18)', wall: '#4a1a16', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#120806',
         path: '#5a2a1a', pathDark: '#4a2016', roof: '#5a2a22', roofDark: '#4a2018', roofEdge: '#1e0a08', tree: '#2e2a24', treeLight: '#4a4034', rubble: '#6a4a3a', well: '#7a7468',
         lava: '#e85a10', lavaLight: '#ffb030', lavaDark: '#8a2a08' } },
+    { id: 'c13', camp: { num: 13, chapter: 'Les anges', type: 'Labyrinthe', objective: 'prison', cine: { after: 'after13' },
+        flux: { rate0: 1.5, rate1: 4, ramp: 200 }, bestP: 0.15, bruteP: 0.08, elites: [], xpRun: 1.6, base: 'ange', heavy: 'gardien', pushWalls: 30,
+        cellWall: [[25, 64], [26, 64], [27, 64]], cellFront: [26,  65],
+        triggers: [], items: { R: 'pierre' },
+        map: [
+          '#####################################################',
+          '#.......#...........................................#',
+          '#.....K.#.........................................K.#',
+          '#.......#...........................................#',
+          '#...#####...#...#...#...#########...#####DDD#...#####',
+          '#...........#...#...#...........#.......#...#.......#',
+          '#...........#...#...#...........#.......#.R.#.......#',
+          '#...........#...#...#...........#.......#...#.......#',
+          '#...#########...#...#########...#####...#########...#',
+          '#...#...................#...#.......#...........#...#',
+          '#...#...................#.K.#.......#...........#...#',
+          '#...#...................#...#.......#...........#...#',
+          '#...#...#########...#...#...#####...#...#####...#...#',
+          '#...#...............#...#.......#...#...#.......#...#',
+          '#...#...............#...#.....c.#...#...#.......#...#',
+          '#...#...............#...#.......#...#...#.......#...#',
+          '#...#...#####...#####...#...#####...#...#...#####...#',
+          '#.......#...#...............#.......#...............#',
+          '#.......#.c.#...............#.......#...............#',
+          '#.......#...#...............#.......#...............#',
+          '#...#...#...#####...#...#####...#####...#########...#',
+          '#...#...#.......#...............#...................#',
+          '#...#...#.......#...............#...................#',
+          '#...#...#.......#...............#...................#',
+          '#...#...#...#...#########...#####...#...#####...#...#',
+          '#...#...#...#.......#...#...#.......#...........#...#',
+          '#...#...#...#.......#.K.#...#.......#...........#...#',
+          '#...#...#...#.......#...#...#.......#...........#...#',
+          '#...#...#...#...#...#...#...#...#####...#########...#',
+          '#...#...#...#...#...............#.......#...........#',
+          '#...#...#.K.#...#...............#.......#...........#',
+          '#...#...#...#...#...............#.......#...........#',
+          '#...#...#####...#####...#########...#####...#...#####',
+          '#...#...........#.......#.......#...................#',
+          '#...#...........#.......#.A...c.#...................#',
+          '#...#...........#.......#.......#...................#',
+          '#...#...#...#####...#####...#####...#############...#',
+          '#...#...#.......#.......#.......#...#.......#...#...#',
+          '#...#...#.......#.......#.......#...#.......#.K.#...#',
+          '#...#...#.......#.......#.......#...#.......#...#...#',
+          '#...#...#####...#####...#...#...#...#...#...#...#...#',
+          '#...#.......#.......#...#...#...#.......#...#.......#',
+          '#...#.......#.......#...#.c.#...#.......#...#.......#',
+          '#...#.......#.......#...#...#...#.......#...#.......#',
+          '#...#####...#...#...#...#####...#########...#####...#',
+          '#...........#...#...#.......#...........#.......#...#',
+          '#...........#.K.#...#.......#...........#.......#...#',
+          '#...........#...#...#.......#...........#.......#...#',
+          '#...#############...#####...#...#...#########...#...#',
+          '#.......#...........#...........#...........#...#...#',
+          '#.......#...........#...........#...........#...#...#',
+          '#.......#...........#...........#...........#...#...#',
+          '#####...#...#...#########...#####...#...#...#...#...#',
+          '#...#.......#...............#...........#...#...#...#',
+          '#...#.......#...............#...........#...#...#.K.#',
+          '#...#.......#...............#...........#...#...#...#',
+          '#...#...#########...#####...#########...#...#...#####',
+          '#.......#.......#...#...............#.......#.......#',
+          '#.......#.......#...#...............#.......#.......#',
+          '#.......#.......#...#...............#.......#.......#',
+          '#####...#...#...#...#############...#...#...#...#...#',
+          '#...........#.......#...............#...#.......#...#',
+          '#...........#.......#...............#...#.......#...#',
+          '#...........#.......#...............#...#.......#...#',
+          '#...#################...#XXX#...#####...#####...#...#',
+          '#.......................#...#...........#...........#',
+          '#.......................#.S.#...........#...........#',
+          '#.......................#...#...........#...........#',
+          '#####################################################'
+        ] },
+      name: 'Prison angélique', diff: 'Campagne', hp: 1.6, dmg: 1.5, spawn: 1, xp: 1.6, best: ['seraphin'], bossSprite: 0,
+      boss: { name: 'Les geôliers', hpMul: 0.1 },
+      pal: { base: '#8a90a0', blot: [142, 148, 164, 8, 8, 8], crack: 'rgba(40,50,80,.15)', grid: 'rgba(0,0,0,.08)', wall: '#4e5464', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#3a3e4a',
+        path: '#9aa0b0', pathDark: '#9298a8', roof: '#5e6474', roofDark: '#525868', roofEdge: '#c8ccd8', tree: '#c8d0dc', treeLight: '#f0f4fa', rubble: '#6a7080', well: '#b0b8c8' } },
   ],
   weapons: {
     lame:    { name: 'Grande lame', ult: 'Couperet', alt: { name: 'Onde tranchante', desc: 'Chaque coup lance une onde qui traverse tout (portée 400, 60 dégâts).', dmg: 60, sp: 500, life: 0.8, w: 20 }, dmg: [16,21,26,31,36,80], cd: [1.0,0.92,0.85,0.77,0.7,0.6], range: [75,84,92,101,110,150], arc: 150,
@@ -1406,6 +1489,7 @@ const CONFIG = {
                desc: ['Brûle tout ce qui t\'approche.', 'Plus large, plus chaud.', 'Plus large, plus chaud.', 'Plus large, plus chaud.', 'Rayon et dégâts max.', 'Rayon 150, et les ennemis dedans sont ralentis de 40 %.'] },
     arc:     { name: 'Arc électrique', ult: 'Tempête', dmg: [14,17,20,23,26,40], cd: [1.6,1.5,1.35,1.2,1.1,0.8], n: [3,4,5,6,7,12], range: 300, jump: [120,120,120,120,120,180],
                desc: ['Éclair qui saute de cible en cible.', '4 cibles.', '5 cibles.', '6 cibles.', '7 cibles.', '12 cibles, frappe deux fois, 40 dégâts.'] },
+    poings:  { name: 'Poings', locked: true, noUp: true, dmg: [8,8,8,8,8,8], cd: [0.45,0.45,0.45,0.45,0.45,0.45], range: [44,44,44,44,44,44], arc: 110, desc: ['Tes poings.'] },
     rayon:   { name: 'Rayon', ult: 'Jugement', dps: [30,37,44,52,60,110], range: [340,360,380,400,420,520], n: [1,1,2,2,2,3], tick: 0.1, mark: 3,
                desc: ['Faisceau continu sur l\'ennemi qui a le plus de PV ; il le marque (+30 % de dégâts reçus de toutes les sources).', 'Plus de dégâts et de portée.', 'Deux faisceaux.', 'Plus de dégâts et de portée.', 'Dégâts et portée max.', '3 faisceaux, portée 520, 110 dégâts par seconde.'] },
     orbite:  { name: 'Lames orbitales', ult: 'Tourbillon', dmg: [6,8,10,12,14,32], n: [2,3,3,4,5,8], rad: [55,60,65,70,75,110], spin: [3,3,3.3,3.6,4,5.5], bladeR: 11, rehit: 0.5,
@@ -1468,6 +1552,7 @@ const ITEMS = {
   sceau: { name: 'Sceau du bûcher', rare: 'legendaire', desc: 'Un ennemi qui meurt en brûlant enflamme les ennemis autour de lui (80 px).', r: 80 },
   givre: { name: 'Cœur de givre', rare: 'rare', desc: 'Les ennemis gelés se brisent en éclats. Sans effet pour l\'instant : aucune arme ne gèle encore.' },
   pacte: { name: 'Pacte infernal', rare: 'legendaire', desc: '+40 % de dégâts, mais −25 % de PV max.', dmg: 1.4, hp: 0.75 },
+  pierre: { name: 'Poings de pierre', rare: 'rare', desc: 'La Grande lame, les Lames orbitales et les poings étourdissent brièvement (0,3 s).', stun: 0.3 },
   medaille: { name: 'Médaille du lieutenant', rare: 'rare', desc: '+25 % de dégâts contre les élites, les lieutenants et les prêtres démoniaques.', mul: 1.25 },
 };
 const CAMP = () => CONFIG.levels.map((l, i) => ({ l, i })).filter(o => o.l.camp).sort((a, b) => a.l.camp.num - b.l.camp.num);
@@ -1590,6 +1675,11 @@ function initCampLevel(opts = {}) {
   if (K.parts) { S.colossus = { awake: false, armT: 2, side: 0, headT: 3, heartT: 4 }; S.lines = [];
     for (const [k2, x, y] of m.mk.parts) { const D = CONFIG.enemies[k2], hp = K.parts[k2] * lv.hp; S.enemies.push({ k: k2, x, y, hp, mhp: hp, r: D.r, sp: 0, dm: 0, kx: 0, ky: 0, fl: 0, ot: 0, ph: rnd() * 6.28, ft: 9e9 }); } }
   S.postTotal = m.mk.e.length;
+  // prison : on commence aux poings, l'arme angélique est à trouver ; cages de prisonniers
+  S.armory = m.mk.A ? m.mk.A.slice() : null; S.cagesTotal = m.mk.K.length; S.cellOpen = !K.cellWall;
+  for (const [x, y] of m.mk.K) { const D = CONFIG.enemies.cage, hp = D.hp * lv.hp; S.enemies.push({ k: 'cage', x, y, hp, mhp: hp, r: D.r, sp: 0, dm: 0, kx: 0, ky: 0, fl: 0, ot: 0, ph: 0 }); }
+  if (S.armory) { S.unarmed = true; S.angelWeapon = S.weapons[0] && S.weapons[0].id; S.weapons = [{ id: 'poings', lvl: 1, cd: 0.3, ang: 0 }]; }
+  else if (K.angelic) for (const w of S.weapons) w.angel = true;   // niveaux 14 et 15 : l'arme de départ reste angélique
   for (const [x, y] of m.mk.e) { const e = spawnEnemy('elite', x, y); if (e) { e.guard = K.guardR || 420; e.post = true; }
     for (let k = 0; k < (K.escort || 0); k++) { const a = k / K.escort * 6.2832, o = spawnEnemy('imp', x + Math.cos(a) * 50, y + Math.sin(a) * 50); if (o) o.guard = K.guardR || 420; } }
   if (K.allies) for (let k = 0; k < K.allies.n; k++) { const a = k / K.allies.n * 6.2832; addAlly(S.player.x + Math.cos(a) * 50, S.player.y + Math.sin(a) * 50); }
@@ -1673,7 +1763,7 @@ function nearestEnemy(x, y, maxR) {
 const TILE = 40, RUBBLE_HP = 80;
 let MAP = null;   // carte d'exécution, reconstruite depuis le niveau et S.broken (pas sauvegardée)
 function parseMap(lv) {
-  const rows = lv.camp.map, R = rows.length, C = rows[0].length, t = new Uint8Array(R * C), mk = { P: [], B: null, S: null, c: [], R: [], L: [], E: [], F: null, M: null, Z: null, g: [], e: [], parts: [] };
+  const rows = lv.camp.map, R = rows.length, C = rows[0].length, t = new Uint8Array(R * C), mk = { P: [], B: null, S: null, c: [], R: [], L: [], E: [], F: null, M: null, Z: null, A: null, g: [], e: [], K: [], parts: [] };
   for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) {
     const ch = rows[y][x], i = y * C + x, cx = (x + 0.5) * TILE, cy = (y + 0.5) * TILE;
     t[i] = ch === '#' ? 2 : ch === 'T' ? 3 : ch === 'D' ? 4 : ch === 'W' ? 5 : ch === 'E' ? 6 : ch === 'w' ? 7 : ch === '~' ? 8 : ch === 'X' ? 9 : ch === ',' ? 1 : 0;
@@ -1683,12 +1773,14 @@ function parseMap(lv) {
     if (ch === 'M') mk.M = [cx, cy];
     if (ch === 'Z') mk.Z = [cx, cy];
     if (ch === 'e') mk.e.push([cx, cy]);
+    if (ch === 'A') mk.A = [cx, cy];
+    if (ch === 'K') mk.K.push([cx, cy]);
     if (ch === 'L') mk.L.push([cx, cy]);
     if (ch === 'P') mk.P.push([cx, cy]); else if (ch === 'B') mk.B = [cx, cy]; else if (ch === 'S') mk.S = [cx, cy];
     else if (ch === 'c') mk.c.push([cx, cy]); else if (ch === 'R') mk.R.push([cx, cy]);
   }
   // une case de repère (départ, coffre, portail…) prend le sol de ses voisines : pas de trou dans un chemin
-  for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) { const ch = rows[y][x]; if (!'SPcRLgahoMFBZe'.includes(ch)) continue;
+  for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) { const ch = rows[y][x]; if (!'SPcRLgahoMFBZeAK'.includes(ch)) continue;
     const nb = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b2]) => rows[y + b2] && rows[y + b2][x + a]).filter(Boolean);
     if (nb.filter(c => c === ',').length >= 2) t[y * C + x] = 1; }
   // églises : blocs de cases E (rectangles)
@@ -1827,6 +1919,7 @@ function campSpawning(dt) {
   let rate = K.flux.rate0 + (K.flux.rate1 - K.flux.rate0) * Math.min(1, t / K.flux.ramp);
   if (K.objective === 'clear' && !S.enemies.some(e => e.k === 'portail')) rate = 0;   // plus de portails : plus de renforts
   if (S.phase === 2 || S.boss.awake) rate *= 0.6;
+  if (K.cellWall && !S.cellOpen) rate = 0;   // prison : personne ne vient dans la cellule
   S.spawnAcc += rate * dt;
   const best = LV().best || [];
   while (S.spawnAcc >= 1) {
@@ -1834,7 +1927,7 @@ function campSpawning(dt) {
     for (let k = 0; k < 8; k++) { const [x, y] = edgePoint(); if (x < 20 || y < 20 || x > MAP.w - 20 || y > MAP.h - 20 || pathBlockedAt(x, y)) continue;
       if (K.north && y > p.y - 40 && rnd() < K.north) continue;   // l'armée descend du nord
       if (MAP.dist[tileOf(x, y)] < 0) continue;                    // case coupée du joueur (enclos fermé…)
-      const r = rnd(), n0 = S.enemies.length; spawnEnemy(r < K.bestP ? best[(rnd() * best.length) | 0] : r < K.bestP + (t > 60 ? K.bruteP : 0) ? 'brute' : 'imp', x, y);
+      const r = rnd(), n0 = S.enemies.length; spawnEnemy(r < K.bestP ? best[(rnd() * best.length) | 0] : r < K.bestP + (t > 60 ? K.bruteP : 0) ? (K.heavy || 'brute') : (K.base || 'imp'), x, y);
       if (K.churchP && S.enemies.length > n0 && rnd() < K.churchP) { const e = S.enemies[S.enemies.length - 1], c = nearestChurch(x, y); if (c) e.tg = c.i; }
       break; }
   }
@@ -1851,6 +1944,13 @@ function campSpawning(dt) {
   });
   if (K.objective === 'colossus') return;
   if (K.objective === 'exit') { if (exitOpen() && Math.hypot(S.exit[0] - p.x, S.exit[1] - p.y) < 34) { S.over = 'win'; S.wonAt = t; sfx('boom'); } return; }
+  if (K.objective === 'prison') {
+    if (!S.cellOpen && K.cellWall.some(([x, y]) => MAP.t[y * MAP.C + x] !== 9)) { S.cellOpen = true; S.cellAt = t; showAlert('Une brèche !'); sfx('roar'); }
+    if (S.unarmed && S.armory && Math.hypot(S.armory[0] - p.x, S.armory[1] - p.y) < 34) { S.unarmed = false; S.armAt = t; S.weapons = [{ id: S.angelWeapon || 'lame', lvl: 1, cd: 0, ang: 0, angel: true }]; showAlert('L\'arme angélique !'); sfx('boom');
+      if (RENDER) FX.booms.push({ x: p.x, y: p.y, R: 120, t: 0.6, T: 0.6, nova: 1 }); }
+    if (!S.unarmed && S.t > 2 && !S.enemies.some(e => e.k === 'cage' && e.hp > 0)) { S.over = 'win'; S.wonAt = t; sfx('boom'); }
+    return;
+  }
   if (K.objective === 'elites') { if (S.t > 2 && !S.enemies.some(e => e.post && e.hp > 0)) { S.over = 'win'; S.wonAt = t; sfx('boom'); } return; }
   if (K.objective === 'clear') {
     // un démon coincé hors d'atteinte (enclos fermé) ne bloque pas la victoire
@@ -2055,6 +2155,7 @@ function moveEnemies(dt) {
     if (e.stunT > S.t) { e.x += e.kx * dt; e.y += e.ky * dt; const kd = Math.exp(-8 * dt); e.kx *= kd; e.ky *= kd; if (e.fl > 0) e.fl -= dt; continue; }   // étourdi
     if (e.guard) { if (d < e.guard || e.hp < e.mhp) e.guard = 0; else { if (e.fl > 0) e.fl -= dt; continue; } }   // élite postée : attend qu'on approche
     if (e.traits) eliteTraits(e, dt, d);
+    if (D.cage) { if (e.fl > 0) e.fl -= dt; continue; }   // cage : ne fait rien
     if (D.static) { // portail : immobile, fait apparaître des ennemis quand le joueur est à portée
       if (e.fl > 0) e.fl -= dt;
       const K = LV().camp; e.ft -= dt;
@@ -2098,7 +2199,7 @@ function moveEnemies(dt) {
       const R = D.ranged;
       if (d < R.min) { mx = -mx; my = -my; } else if (d < R.max) { const t = mx; mx = -my * 0.6; my = t * 0.6; }
       e.ft -= dt;
-      if (e.ft <= 0 && d < R.max + 80) { e.ft = R.every; S.orbs.push({ x: e.x, y: e.y, vx: dx / d * R.sp, vy: dy / d * R.sp, life: 4, d: R.dmg * L.dmg, r: 5, c: 1 }); }
+      if (e.ft <= 0 && d < R.max + 80) { e.ft = R.every; S.orbs.push({ x: e.x, y: e.y, vx: dx / d * R.sp, vy: dy / d * R.sp, life: 4, d: R.dmg * L.dmg, r: 5, c: 1, src: e.k === 'cracheur' ? undefined : D.name.toLowerCase() }); }
     } else if (D.summon) {
       if (d < D.keep - 40) { mx = -mx; my = -my; } else if (d < D.keep + 40) { const t = mx; mx = -my * 0.5; my = t * 0.5; }
       e.ft -= dt;
@@ -2152,6 +2253,8 @@ function damageEnemy(e, dmg, kx, ky, soft) {
   e.hp -= dmg; if (!soft) e.fl = 0.08;
   if (kx || ky) { const m = D.mass; e.kx += kx / m; e.ky += ky / m; }
   if (e.hp <= 0) {
+    if (D.cage) { const lk = (S.freed = (S.freed || 0) + 1) % 2 ? 'demon' : 'humain'; for (let k = 0; k < 2; k++) { addAlly(e.x + (k ? 14 : -14), e.y); S.allies[S.allies.length - 1].look = k ? 'humain' : 'demon'; }
+      showAlert('Prisonniers libérés'); sfx('boom'); if (RENDER) FX.booms.push({ x: e.x, y: e.y, R: 60, t: 0.4, T: 0.4 }); }
     S.player.kills++; S.killsBy[e.k] = (S.killsBy[e.k] || 0) + 1;
     S.gems.push({ x: e.x, y: e.y, v: D.xp * ((LV().camp && LV().camp.xpRun) || 1), m: 0 });
     if (D.static && RENDER) { FX.booms.push({ x: e.x, y: e.y, R: 70, t: 0.5, T: 0.5, big: 1 }); sfx('roar'); }
@@ -2198,10 +2301,12 @@ function arcStrike(D, L, dmg, st) {
   if (RENDER && FX.bolts.length < 20) FX.bolts.push({ pts, t: 0.14, u: L >= 5 });
   return true;
 }
+const ANGEL = { dmg: 1.5 };
 const quiver = () => (S.items && S.items.includes('carquois')) ? 1 : 0;
 function fireWeapons(dt) {
-  const st = pStats(), p = S.player, b = S.boss, BR = CONFIG.boss.r;
+  const st0 = pStats(), p = S.player, b = S.boss, BR = CONFIG.boss.r, stone = !!(S.items && S.items.includes('pierre'));
   for (const w of S.weapons) {
+    const st = w.angel ? Object.assign({}, st0, { dmg: st0.dmg * ANGEL.dmg }) : st0;   // arme angélique
     const D = CONFIG.weapons[w.id], L = w.alt ? 4 : w.lvl - 1;   // ultime alternative : valeurs du niveau 5 + effet propre
     if (w.id === 'brasier') {
       if (w.alt) { w.nt = (w.nt ?? D.alt.every) - dt; if (w.nt <= 0) { w.nt = D.alt.every; const R = D.alt.r * st.area, dm = D.alt.dmg * st.dmg;
@@ -2251,14 +2356,14 @@ function fireWeapons(dt) {
       }
       continue;
     }
-    if (w.id === 'lame') {
+    if (w.id === 'lame' || w.id === 'poings') {
       w.cd = D.cd[L] * st.cd;
       const R = D.range[L] * st.area, dmg = D.dmg[L] * st.dmg, ult = w.lvl >= CONFIG.ultLvl && !w.alt, half = ult ? Math.PI : D.arc / 2 * Math.PI / 180;
       const dirs = [Math.atan2(p.fy, p.fx)]; if (w.lvl >= 4 && !ult) dirs.push(dirs[0] + Math.PI);
       for (const a0 of dirs) {
         query(p.x, p.y, R, (e) => {
           const da = ult ? 0 : Math.abs(angDiff(Math.atan2(e.y - p.y, e.x - p.x), a0));
-          if (da <= half + Math.atan2(e.r, R)) { const dx = e.x - p.x, dy = e.y - p.y, d = Math.hypot(dx, dy) || 1; damageEnemy(e, dmg, dx / d * 260, dy / d * 260); }
+          if (da <= half + Math.atan2(e.r, R)) { const dx = e.x - p.x, dy = e.y - p.y, d = Math.hypot(dx, dy) || 1; damageEnemy(e, dmg, dx / d * 260, dy / d * 260); if (stone) e.stunT = Math.max(e.stunT || 0, S.t + ITEMS.pierre.stun); }
         });
         if (bossHittable()) { const dx = b.x - p.x, dy = b.y - p.y, d = Math.hypot(dx, dy); if (d < R + BR && (ult || d < BR + 10 || Math.abs(angDiff(Math.atan2(dy, dx), a0)) <= half + Math.atan2(BR, d))) damageBoss(dmg); }
         if (RENDER && FX.slashes.length < 12) FX.slashes.push({ x: p.x, y: p.y, a: a0, R, half, t: 0.16, u: ult });
@@ -2477,6 +2582,7 @@ function gainXp(v) {
 function buildChoices() {
   const opts = [];
   for (const w of S.weapons) {
+    if (CONFIG.weapons[w.id].noUp) continue;
     if (w.lvl < CONFIG.maxLvl) opts.push({ type: 'w', id: w.id, lvl: w.lvl + 1 });
     else if (w.lvl === CONFIG.maxLvl && !S.ult && CONFIG.ultOn !== false) {
       opts.push({ type: 'w', id: w.id, lvl: CONFIG.ultLvl, ult: true });
@@ -2484,7 +2590,7 @@ function buildChoices() {
     }
   }
   const pool = S.wpool || Object.keys(CONFIG.weapons);
-  if (S.weapons.length < CONFIG.maxWeapons) for (const id of pool) if (!S.weapons.some(w => w.id === id)) opts.push({ type: 'w', id, lvl: 1 });
+  if (S.weapons.length < CONFIG.maxWeapons && !S.unarmed) for (const id of pool) if (!S.weapons.some(w => w.id === id)) opts.push({ type: 'w', id, lvl: 1 });
   for (const id in S.passives) if (S.passives[id] < CONFIG.maxLvl) opts.push({ type: 'p', id, lvl: S.passives[id] + 1 });
   if (Object.keys(S.passives).length < CONFIG.maxPassives) for (const id in CONFIG.passives) if (!(id in S.passives)) opts.push({ type: 'p', id, lvl: 1 });
   const out = [];
@@ -2536,14 +2642,16 @@ function botInputMap() {
   const KX = LV().camp;
   let ex = null;
   if (KX.objective === 'exit' && !exitOpen()) { ex = botExplore(p); if (ex.push) return ex.push; }
+  if (KX.objective === 'prison' && !S.cellOpen) { const [fx0, fy0] = KX.cellFront, X = (fx0 + 0.5) * TILE, Y = (fy0 + 0.5) * TILE, [wx, wy] = KX.cellWall[1];
+    const tx = Math.hypot(X - p.x, Y - p.y) < 24 ? (wx + 0.5) * TILE : X, ty = Math.hypot(X - p.x, Y - p.y) < 24 ? (wy + 0.5) * TILE : Y, dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy) || 1; return [dx / d, dy / d]; }
   const tg = objTarget() || (ex && ex.tg) || (S.phase === 2 ? { x: S.bigP[0], y: S.bigP[1] } : null); let f = null, tgd = 1e9;
   if (tg) { const ti = tileOf(tg.x, tg.y); if (MAP.goalKey !== ti || MAP.goalT <= 0) { MAP.goalKey = ti; MAP.goalT = 0.5; computeField(ti, MAP.gdist, MAP.gfx, MAP.gfy); } MAP.goalT -= 1 / 30; f = flowDir(p, MAP.gdist, MAP.gfx, MAP.gfy); tgd = Math.hypot(tg.x - p.x, tg.y - p.y); }
   // loin à vol d'oiseau, ou proche mais derrière un mur
   const far = !!f && (tgd > (KX.objective === 'exit' ? 20 : 120) || (MAP.dist[tileOf(tg.x, tg.y)] | 0) > 4);
   let g = null, gd = 220 * 220; for (const q of S.gems) { const d2 = (q.x - p.x) ** 2 + (q.y - p.y) ** 2; if (d2 < gd) { gd = d2; g = q; } }
   const orbsNear = S.orbs.filter(o => Math.abs(o.x - p.x) < 220 && Math.abs(o.y - p.y) < 220);
-  const bold = tg && tg.hot && (KX.objective === 'clear' || KX.objective === 'elites') && p.hp > pStats().maxhp * 0.4;
-  const danger = (x, y) => { let s = 0; for (const e of near) { const D = CONFIG.enemies[e.k]; if (D.static || e.guard) continue; const d = Math.hypot(e.x - x, e.y - y) - e.r; s += D.mass / Math.max(16, d) ** 1.5 * (bold && e.k === 'elite' ? 0.2 : 1); }
+  const bold = tg && tg.hot && (KX.objective === 'clear' || KX.objective === 'elites' || (KX.objective === 'prison' && !S.unarmed)) && p.hp > pStats().maxhp * 0.4;
+  const danger = (x, y) => { let s = 0; for (const e of near) { const D = CONFIG.enemies[e.k]; if (D.static || e.guard) continue; const d = Math.hypot(e.x - x, e.y - y) - e.r; s += D.mass / Math.max(16, d) ** 1.5 * (bold && (e.k === 'elite' || e.k === 'gardien') ? 0.2 : 1); }
     if (bossSolid() && b.awake) { const d = Math.hypot(b.x - x, b.y - y); const want = b.slam >= 0 ? C.slamR + 30 : C.r + 45; if (d < want) s += (want - d) * 0.05; }
     if (S.lines) for (const L of S.lines) if (!L.done) { const qx = x - L.x, qy = y - L.y, al = qx * L.ux + qy * L.uy, sd = Math.abs(qx * L.uy - qy * L.ux); if (al > 0 && al < COLO.lineLen && sd < COLO.lineW / 2 + 14) s += 0.6; }
     for (const o of orbsNear) for (const tt of [0.15, 0.3, 0.45]) { const d = Math.hypot(o.x + o.vx * tt - x, o.y + o.vy * tt - y); if (d < 26) s += (26 - d) * 0.02; }
@@ -3023,6 +3131,16 @@ function buildSprites() {
     g.fillStyle = W(f, '#9aa2aa'); g.beginPath(); g.arc(-12, -6, 4, 0, 7); g.arc(12, -6, 4, 0, 7); g.fill();
     g.fillStyle = W(f, '#ff4a2a'); g.fillRect(-6, -11, 12, 3);
   });
+  const wing = (g, f, s, col) => { g.fillStyle = f ? '#fff' : col; for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(sx * 4, -2); g.quadraticCurveTo(sx * 20 * s, -18 * s, sx * 22 * s, 4 * s); g.quadraticCurveTo(sx * 12 * s, -2, sx * 4, 4); g.fill(); } };
+  sprite('ange', 12, (g, f) => { wing(g, f, 0.8, 'rgba(235,240,255,.95)'); g.fillStyle = f ? '#fff' : '#f4f0e8'; g.beginPath(); g.moveTo(-7, 11); g.lineTo(-4, -4); g.lineTo(4, -4); g.lineTo(7, 11); g.fill();
+    g.fillStyle = f ? '#fff' : '#f0d0b0'; g.beginPath(); g.arc(0, -7, 4.5, 0, 7); g.fill(); g.strokeStyle = f ? '#fff' : '#ffd860'; g.lineWidth = 1.6; g.beginPath(); g.ellipse(0, -13, 5, 1.6, 0, 0, 7); g.stroke(); });
+  sprite('seraphin', 13, (g, f) => { wing(g, f, 1, 'rgba(255,230,160,.95)'); g.fillStyle = f ? '#fff' : '#fff4d0'; g.beginPath(); g.moveTo(-8, 12); g.lineTo(-4, -4); g.lineTo(4, -4); g.lineTo(8, 12); g.fill();
+    g.fillStyle = f ? '#fff' : '#f0d0b0'; g.beginPath(); g.arc(0, -7, 5, 0, 7); g.fill(); g.fillStyle = f ? '#fff' : '#ffd860'; g.beginPath(); g.arc(0, -7, 9, 3.4, 6.0); g.fill(); });
+  sprite('gardien', 20, (g, f) => { wing(g, f, 1.2, 'rgba(220,228,245,.95)'); g.fillStyle = f ? '#fff' : '#c8d0e0'; g.beginPath(); g.moveTo(-14, 18); g.lineTo(-9, -8); g.lineTo(9, -8); g.lineTo(14, 18); g.fill();
+    g.fillStyle = f ? '#fff' : '#9aa8c0'; g.beginPath(); g.arc(0, -12, 8, 0, 7); g.fill(); g.fillStyle = f ? '#fff' : '#ffd860'; g.fillRect(-1.5, -14, 3, 8);
+    g.strokeStyle = f ? '#fff' : '#e8c050'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(15, 18); g.lineTo(15, -24); g.stroke(); g.fillStyle = f ? '#fff' : '#e8c050'; g.beginPath(); g.moveTo(15, -30); g.lineTo(11, -22); g.lineTo(19, -22); g.fill(); });
+  sprite('cage', 18, (g, f) => { g.fillStyle = f ? '#ddd' : 'rgba(40,40,60,.35)'; g.fillRect(-16, -16, 32, 32); g.strokeStyle = f ? '#fff' : '#e8d8a0'; g.lineWidth = 2.5; g.strokeRect(-16, -16, 32, 32);
+    for (let k = -8; k <= 8; k += 8) { g.beginPath(); g.moveTo(k, -16); g.lineTo(k, 16); g.stroke(); } g.fillStyle = f ? '#fff' : '#6a1410'; g.beginPath(); g.arc(-4, 4, 5, 0, 7); g.fill(); g.fillStyle = f ? '#fff' : '#6a7a8a'; g.beginPath(); g.arc(5, 4, 5, 0, 7); g.fill(); });
   sprite('cracheur', 12, (g, f) => {
     g.fillStyle = W(f, '#2a3a1a'); g.beginPath(); g.ellipse(0, 2, 12, 11, 0, 0, 7); g.fill();
     g.fillStyle = W(f, '#6a8a2a'); g.beginPath(); g.ellipse(0, 0, 10, 10, 0, 0, 7); g.fill();
@@ -3064,6 +3182,8 @@ function objTarget() {
   if (LV().camp.objective === 'hold') return null;
   if (LV().camp.objective === 'exit') return exitOpen() ? { x: S.exit[0], y: S.exit[1], hot: true } : null;
   if (LV().camp.objective === 'colossus') { const arms = S.enemies.filter(e => e.k === 'bras' && e.hp > 0); let t2 = arms.length ? arms.reduce((a, e) => Math.hypot(e.x - p.x, e.y - p.y) < Math.hypot(a.x - p.x, a.y - p.y) ? e : a) : S.enemies.find(e => e.k === 'coeur'); return t2 ? { x: t2.x, y: t2.y, hot: S.colossus.awake } : null; }
+  if (LV().camp.objective === 'prison') { if (!S.cellOpen) return null; if (S.unarmed) return { x: S.armory[0], y: S.armory[1], hot: true };
+    let best = null, bd = Infinity; for (const e of S.enemies) if (e.k === 'cage' && e.hp > 0) { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; best = e; } } return best ? { x: best.x, y: best.y, hot: true } : null; }
   if (LV().camp.objective === 'elites') { let best = null, bd = Infinity; for (const e of S.enemies) if (e.post && e.hp > 0) { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; best = e; } } return best ? { x: best.x, y: best.y, hot: true } : null; }
   if (LV().camp.objective === 'clear') { let best = null, bd = Infinity, portal = S.enemies.some(e => e.k === 'portail');
     for (const e of S.enemies) if (!portal || e.k === 'portail') { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; best = e; } }
@@ -3078,6 +3198,7 @@ function objText() {
   if (LV().camp.objective === 'colossus') { if (!S.colossus.awake) return LV().camp.colo && LV().camp.colo.wakeTxt || 'Remonte la nef';
     const a = S.enemies.filter(e => e.k === 'bras' && e.hp > 0).length;
     return a ? `Bras ${a}/2 · cœur protégé` : 'Frappe le cœur !'; }
+  if (LV().camp.objective === 'prison') return !S.cellOpen ? 'Cherche une brèche dans ta cellule' : S.unarmed ? 'Trouve ton arme (évite les anges)' : `Libère les prisonniers : cages ${S.enemies.filter(e => e.k === 'cage' && e.hp > 0).length}/${S.cagesTotal}`;
   if (LV().camp.objective === 'elites') return `Élites ${S.enemies.filter(e => e.post && e.hp > 0).length}/${S.postTotal}`;
   if (LV().camp.objective === 'clear') { const P = S.enemies.filter(e => e.k === 'portail').length, n = S.enemies.length - P;
     if (!S.portalsTotal) return `Démons restants : ${n}`;
@@ -3243,7 +3364,7 @@ function drawMini() {
   g.clearRect(0, 0, W, H); g.drawImage(MAP.mini, 0, 0, W, H);
   const k = sc / TILE, dot = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x * k, y * k, r, 0, 7); g.fill(); };
   for (const c of (S.churches || [])) { g.fillStyle = c.hp <= 0 ? '#3a2a24' : (S.t - c.hitT < 1 && Math.floor(S.t * 4) % 2) ? '#ff3a2a' : '#f0e6c8'; g.fillRect(c.x0 * sc, c.y0 * sc, (c.x1 - c.x0 + 1) * sc, (c.y1 - c.y0 + 1) * sc); }
-  for (const e of S.enemies) if (e.k === 'portail') dot(e.x, e.y, 2.6, '#ff3a2a'); else if (e.k === 'elite') dot(e.x, e.y, 2, '#c880ff'); else if (CONFIG.enemies[e.k].lieut || e.post) dot(e.x, e.y, 3, '#ffb21f');
+  for (const e of S.enemies) if (e.k === 'portail') dot(e.x, e.y, 2.6, '#ff3a2a'); else if (e.k === 'elite') dot(e.x, e.y, 2, '#c880ff'); else if (CONFIG.enemies[e.k].lieut || e.post || e.k === 'cage') dot(e.x, e.y, 3, '#ffb21f');
   const bous = S.items.includes('boussole');
   for (const c of S.chests) if (!c.open && (bous || (c.k === 'r' && c.seen))) dot(c.x, c.y, c.k === 'r' ? 2.2 : 1.6, c.k === 'r' ? '#7ac0ff' : '#c89a50');
   if (S.exit && exitOpen()) dot(S.exit[0], S.exit[1], 3.4, '#ffc060');
@@ -3352,10 +3473,14 @@ function draw(dtReal) {
   if (S.allies) for (const a of S.allies) {
     ctx.strokeStyle = '#6a5a4a'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(a.x - Math.cos(a.ang) * 8, a.y - Math.sin(a.ang) * 8); const L = S.t - a.hitT < 0.15 ? 30 : 22; ctx.lineTo(a.x + Math.cos(a.ang) * L, a.y + Math.sin(a.ang) * L); ctx.stroke();
     ctx.fillStyle = '#c8ccd4'; ctx.beginPath(); ctx.arc(a.x + Math.cos(a.ang) * (L + 2), a.y + Math.sin(a.ang) * (L + 2), 3, 0, 7); ctx.fill();
-    ctx.fillStyle = '#6a7a8a'; ctx.beginPath(); ctx.arc(a.x, a.y, 10, 0, 7); ctx.fill(); ctx.fillStyle = '#9aa8b8'; ctx.beginPath(); ctx.arc(a.x, a.y - 2, 6, 0, 7); ctx.fill();
+    if (a.look === 'demon') { ctx.fillStyle = '#7a1a14'; ctx.beginPath(); ctx.arc(a.x, a.y, 11, 0, 7); ctx.fill(); ctx.fillStyle = '#e8d8b0'; ctx.beginPath(); ctx.moveTo(a.x - 7, a.y - 6); ctx.lineTo(a.x - 11, a.y - 16); ctx.lineTo(a.x - 3, a.y - 9); ctx.moveTo(a.x + 7, a.y - 6); ctx.lineTo(a.x + 11, a.y - 16); ctx.lineTo(a.x + 3, a.y - 9); ctx.fill(); }
+    else { ctx.fillStyle = a.look === 'humain' ? '#5a6a4a' : '#6a7a8a'; ctx.beginPath(); ctx.arc(a.x, a.y, 10, 0, 7); ctx.fill(); ctx.fillStyle = a.look === 'humain' ? '#d8b890' : '#9aa8b8'; ctx.beginPath(); ctx.arc(a.x, a.y - 2, 6, 0, 7); ctx.fill(); }
     if (a.banner) { ctx.strokeStyle = '#3a2a1a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(a.x - 9, a.y + 6); ctx.lineTo(a.x - 9, a.y - 26); ctx.stroke(); ctx.fillStyle = '#2a6ab0'; ctx.fillRect(a.x - 8, a.y - 26, 14, 9); ctx.fillStyle = '#e8c050'; ctx.fillRect(a.x - 4, a.y - 24, 4, 4); }
     if (a.hp < a.mhp) { ctx.fillStyle = '#300'; ctx.fillRect(a.x - 11, a.y - 17, 22, 3); ctx.fillStyle = '#7ac0ff'; ctx.fillRect(a.x - 11, a.y - 17, 22 * a.hp / a.mhp, 3); }
   }
+  // prison : l'arme angélique attend sur son présentoir
+  if (S.armory && S.unarmed) { const [ax, ay] = S.armory, pu = 0.5 + 0.5 * Math.sin(S.t * 3); const gr = ctx.createRadialGradient(ax, ay, 4, ax, ay, 70); gr.addColorStop(0, `rgba(200,225,255,${0.6 + 0.3 * pu})`); gr.addColorStop(1, 'rgba(200,225,255,0)');
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(ax, ay, 70, 0, 7); ctx.fill(); ctx.strokeStyle = '#f4f8ff'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(ax - 14, ay + 16); ctx.lineTo(ax + 14, ay - 16); ctx.stroke(); ctx.fillStyle = '#ffd860'; ctx.fillRect(ax - 9, ay + 4, 10, 4); }
   // mage noir intouchable (niveau 4)
   if (S.mage) { const s = SPR['boss4'], k = 0.8, bob = Math.sin(S.t * 2) * 3;
     ctx.fillStyle = `rgba(150,60,220,${0.18 + 0.1 * Math.sin(S.t * 3)})`; ctx.beginPath(); ctx.arc(S.mage.x, S.mage.y, 70, 0, 7); ctx.fill();
@@ -3385,6 +3510,7 @@ function draw(dtReal) {
       ctx.fillStyle = '#ff9a2e'; ctx.fillRect(11, -6, 3, 12);
       ctx.restore();
     }
+    if (S.weapons.some(w => w.angel)) { const gr = ctx.createRadialGradient(p.x, p.y, 8, p.x, p.y, 34); gr.addColorStop(0, 'rgba(190,220,255,.45)'); gr.addColorStop(1, 'rgba(190,220,255,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(p.x, p.y, 34, 0, 7); ctx.fill(); }
     const s = SPR['p_' + (S.char || 'veilleur')]; ctx.drawImage(s.img, p.x - s.half, p.y - s.half, s.half * 2, s.half * 2);
   }
   // projectiles
@@ -3895,6 +4021,14 @@ const CINES = {
         CG.hunter(g, 300, 470, 0.9); g.strokeStyle = '#e8b830'; g.lineWidth = 8; for (const x of [262, 338]) { g.beginPath(); g.arc(x, 380, 16, 0, 7); g.stroke(); } g.beginPath(); g.moveTo(278, 380); g.lineTo(322, 380); g.stroke();
         CG.angel(g, 140, 200, 0.8); CG.angel(g, 460, 200, 0.8); },
       txt: 'Le chasseur aimerait en discuter. Les anges, eux, préfèrent les menottes.' },
+  ],
+  after13: [
+    { d(g) { CG.sky(g, '#f4f6fa', '#e4e8f0'); g.fillStyle = '#d8dce4'; g.beginPath(); g.moveTo(0, 600); g.lineTo(220, 260); g.lineTo(380, 260); g.lineTo(600, 600); g.fill(); g.fillStyle = '#c8ccd8'; for (let k = 0; k < 6; k++) g.fillRect(230 + k * 28, 120, 10, 140);
+        CG.hunter(g, 300, 470, 0.45); const gr = g.createRadialGradient(312, 420, 2, 312, 420, 40); gr.addColorStop(0, 'rgba(190,220,255,.9)'); gr.addColorStop(1, 'rgba(190,220,255,0)'); g.fillStyle = gr; g.fillRect(260, 370, 100, 100); },
+      txt: 'Libre, armé et franchement de mauvaise humeur, le chasseur atteint une salle monumentale.' },
+    { d(g) { CG.sky(g, '#f4f6fa', '#e4e8f0'); g.fillStyle = '#e8d8a0'; g.fillRect(160, 40, 280, 520); g.fillStyle = '#d8c890'; g.fillRect(296, 40, 8, 520); g.fillStyle = '#c8b070'; g.fillRect(270, 300, 12, 40); g.fillRect(318, 300, 12, 40);
+        g.fillStyle = '#5a4a2a'; g.fillRect(230, 470, 140, 50); g.fillStyle = '#f4f0e4'; g.font = 'bold 13px serif'; g.textAlign = 'center'; g.fillText('Château de l\'Ange Suprême', 300, 492); g.font = '11px serif'; g.fillText('Merci de vous essuyer les pieds.', 300, 510); g.textAlign = 'left'; CG.hunter(g, 120, 560, 0.4); },
+      txt: 'Une plaque : “Château de l\'Ange Suprême. Merci de vous essuyer les pieds.”' },
   ],
   faille_in: [
     { d(g) { CG.sky(g, '#1a1418', '#0c0a0c'); g.fillStyle = '#3a3438'; g.fillRect(100, 40, 400, 520);

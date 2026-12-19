@@ -1,5 +1,14 @@
 # Brèche — rapports de test
 
+## 19/12/2026 — version 18 (campagne, niveau 13)
+Verdict : livrable avec réserves (robot uniquement, rien de vérifié sur iPhone).
+Script : `breche_campagne13.py` (reprise au niveau 13 : aux poings, « Cherche une brèche dans ta cellule », choix de montée de niveau limités aux passifs, aucun ennemi en 3 s dans la cellule ; mur poussé → « Une brèche ! » ; armurerie → Grande lame angélique, 24 dégâts au lieu de 16 ; Poings de pierre ramassés ; une cage cassée → un démon et un humain alliés ; toutes les cages → cinématique de 2 images → écran de fin, campagne au niveau 14 ; 0 erreur).
+| Sévérité | Constat | Mesure | Piste |
+|---|---|---|---|
+| gênant (corrigé) | Texte du bandeau illisible sur le sol blanc de la première palette | capture | palette gris-bleu plus sombre |
+| mineur | Le robot connaît la brèche et l'armurerie | sorti en 2 s, armé en 15 s | durée réelle à juger en jeu |
+À vérifier sur l'iPhone : on comprend qu'il faut pousser le mur de la cellule ; on repère l'armurerie (halo) ; les alliés libérés se distinguent des anges.
+
 ## 19/12/2026 — version 17 (campagne, niveau 12)
 Verdict : livrable avec réserves (robot uniquement, rien de vérifié sur iPhone).
 Script : `breche_campagne12.py` (reprise au niveau 12, Diable réveillé dès l'arrivée, « Bras 2/2 · cœur protégé » ; première horde à 0:35 : 6 brutes ; bras détruits → seconde phase : 72 cases de lave, 2 s d'invulnérabilité ; cœur abattu → Pacte infernal → cinématique de 3 images → écran de fin, campagne au niveau 13 ; 0 erreur).
