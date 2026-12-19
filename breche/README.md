@@ -23,6 +23,7 @@ La partie en cours s'enregistre quand tu mets en pause, quand l'appli passe en a
 Univers, personnages, dessins (tracés en code), sons (synthétisés) et code : originaux, GPL v3 ou ultérieure. Aucune ressource externe.
 
 ## Versions
+- **15** (19/12/2026) : campagne — niveau 10 « La capitale » : niveau court, abats les sept élites postées dans la ville (elles attendent qu'on approche). Objet du niveau : Carquois sans fond (+1 projectile pour le Fusil, l'Arc électrique, les Drones et le Rayon). Cinématique de fin du niveau 10.
 - **14** (19/12/2026) : campagne — niveau 9 « L'église noire, assiégée » : tiens 4:00 dans la nef pendant que la horde enfonce les portes de tous côtés. Objet du niveau : Cloche d'alarme, donnée à la fin du siège (toutes les 45 s, une onde repousse les ennemis proches). Cinématique de fin : retour sur Terre. Fin du chapitre des Enfers.
 - **13** (19/12/2026) : campagne — niveau 8 « L'église noire » : abats les six prêtres démoniaques, un par chapelle. Ils gardent leurs distances, tirent des salves et appellent des diablotins. Objet du niveau : Chapelet noir (dans la sacristie fermée par des décombres : abattre une élite rend 10 PV). Cinématique de fin du niveau 8.
 - **12** (19/12/2026) : campagne — niveau 7 « Labyrinthe démoniaque » : trouve la sortie, cachée derrière un mur fissuré (on le casse avec ses armes ou en le poussant). Quatre autres murs fissurés cachent des coffres, dont la Boussole tordue (la mini-carte montre coffres et murs fissurés dès le départ). Cinématique de fin du niveau 7.

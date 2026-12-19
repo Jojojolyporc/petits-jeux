@@ -163,7 +163,7 @@ Tirage du tableau : poids 6 (petite), 3 (moyenne), 1,5 (grande), 1 (légendaire)
 Chaque caractéristique permanente démarre plafonnée à 5 rangs (et non plus 15). Chaque plafond se relève par quête : 5 → 10 → 15 → 20 → 25. La quête de chaque palier demande de vaincre une carte avec cette caractéristique déjà au plafond actuel : 10 = La Brèche avec le rang 5, 15 = La Fonderie avec le rang 10, 20 = L'Abîme avec le rang 15, 25 = La Faille avec le rang 20. Cela fait 32 quêtes. Plafond total 8 × 25 = 200 rangs, pour 99 points.
 Migration : les rangs déjà répartis au-delà de 5 sont rendus en points libres.
 
-## v5 — cahier de conception (en cours ; codé : lot 1 en version 5 — moteur de niveaux et niveau 1 ; lot 2 en version 6 — niveau 2 et écran des objets ; lot 3 en version 7 — niveau 3, métal en fusion, porte secrète et La Faille en niveau caché ; niveau 4 en version 8 ; niveau 5 et alliés en version 9 ; niveau 6 et premier boss colossal en version 10 ; états, Rayon et élites à traits en version 11 ; niveau 7 et salles cachées en version 12 ; niveau 8 et prêtres démoniaques en version 13 ; niveau 9 en version 14, fin du chapitre des Enfers)
+## v5 — cahier de conception (en cours ; codé : lot 1 en version 5 — moteur de niveaux et niveau 1 ; lot 2 en version 6 — niveau 2 et écran des objets ; lot 3 en version 7 — niveau 3, métal en fusion, porte secrète et La Faille en niveau caché ; niveau 4 en version 8 ; niveau 5 et alliés en version 9 ; niveau 6 et premier boss colossal en version 10 ; états, Rayon et élites à traits en version 11 ; niveau 7 et salles cachées en version 12 ; niveau 8 et prêtres démoniaques en version 13 ; niveau 9 en version 14, fin du chapitre des Enfers ; niveau 10 et élites postées en version 15)
 Arrêté le 18/12/2026 après itération. La campagne (15 niveaux, récit, répartition des objets, refonte des quêtes) fera l'objet d'une conversation dédiée ; le tableau de campagne ci-dessous n'est qu'une base de travail.
 
 ### Niveaux
@@ -343,6 +343,19 @@ Pas de capacité active.
 - Écarté : deux allures, capacité active, relance et bannissement des choix de niveau, conversion des doublons.
 
 ## Équilibrage
+### v5, niveau 10 « La capitale », mesures du 19/12/2026
+Ville en ruine de 52 × 60 cases (`outils/breche_cartes/capitale.py`) : rues et grandes places, ruelles de 2 cases, palais au nord, cour fermée par des décombres (Carquois sans fond).
+Objectif : abattre sept élites postées (3 traits chacune, ce niveau étant au-delà du 9). Une élite postée attend qu'on approche à 420 px (ou qu'on la touche) ; quatre diablotins postés autour d'elle. Un léger flux de diablotins (1,5 → 3 par seconde, 4 % de brutes) nourrit l'XP de la partie et s'arrête avec la dernière élite.
+Robot de campagne (il prend plus de risques contre la cible de l'objectif tant qu'il a plus de 40 % de PV), Veilleur, 24 parties, marge ±20 points.
+| Points de perso | Victoires | Durée d'une victoire | Causes de défaite |
+|---|---|---|---|
+| 45 (après les niveaux 1 à 9) | 79 % (19/24) | médiane 3:00 (1:49 à 6:17) | élites (4), diablotin |
+| Essai | Résultat | Décision |
+|---|---|---|
+| dix élites, sans aucun autre démon | joueur bloqué au niveau 1 : une élite régénérante et blindée ne descend plus ; 2 victoires sur 8 | flux de diablotins et escorte |
+| dix élites, flux, dégâts ×1,45 | 71 %, médiane 4:00 | trop long pour un « niveau court » : sept élites |
+| Ennemis | PV ×1,3, dégâts ×1,45 | |
+
 ### v5, niveau 9 « L'église noire, assiégée », mesures du 19/12/2026
 Nef de l'église noire en grand (40 × 50 cases) : deux rangées de piliers, bancs cassables, autel au fond, quatre coffres aux coins. Carte : `outils/breche_cartes/eglise_assiegee.py`.
 Robot de campagne, Veilleur, 24 parties, marge ±20 points.
@@ -555,6 +568,7 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
 - 16/11/2026 — Survivors-like, univers original (pas de Warhammer 40K). Portrait, joystick, parties de 5 minutes pour commencer. Hordes très denses de petits démons, ennemis plus imposants, méga-boss au centre de la carte. Progression entre parties voulue, mais pas dans ce MVP.
 
 ## Questions ouvertes
+- Niveau 10 (propositions codées, à valider en jeu) : objectif « abattre les sept élites » (le reste n'a pas besoin d'être tué) ; élites postées qui attendent qu'on approche, avec quatre diablotins ; léger flux de diablotins pour l'XP, qui contredit un peu « peu de démons » mais sans lui la partie reste au niveau 1 ; Carquois sans fond : +1 projectile pour le Fusil, l'Arc électrique, les Drones et le Rayon.
 - Niveau 9 (propositions codées, à valider en jeu) : tenir 4:00 dans la nef, vagues écrites toutes les 30 s venant de tous côtés, flux qui monte jusqu'à 9 ennemis/s ; les anges n'apparaissent que dans la cinématique ; la Cloche d'alarme est donnée à la victoire.
 - Niveau 8 (propositions codées, à valider en jeu) : le prêtre démoniaque (comportement ci-dessus, dessin à capuche et cornes) ; une chapelle par prêtre ; pas de cracheurs dans ce niveau ; la Médaille du lieutenant compte aussi contre les prêtres.
 - Niveau 7 (propositions codées, à valider en jeu) : pas de flèche tant que la sortie n'est pas découverte, la ligne d'objectif dit qu'elle est derrière un mur fissuré ; la mini-carte montre les murs mais pas les murs fissurés (sauf avec la Boussole tordue) ; un mur fissuré se casse aussi en le poussant (règle propre à ce niveau) ; cinq murs fissurés, dont un seul mène à la sortie ; une embuscade devant chacun ; mares de lave.

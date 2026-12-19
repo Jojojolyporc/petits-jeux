@@ -1,5 +1,15 @@
 # Brèche — rapports de test
 
+## 19/12/2026 — version 15 (campagne, niveau 10)
+Verdict : livrable avec réserves (robot uniquement, rien de vérifié sur iPhone).
+Script : `breche_campagne10.py` (reprise au niveau 10, « Élites 7/7 », une élite postée ne bouge pas en 2 s, puis bouge quand on approche ; Carquois sans fond : Fusil 3 balles au lieu de 2 ; plus qu'une élite → « Élites 1/7 » ; victoire → cinématique de 3 images → écran de fin, campagne au niveau 11 ; 0 erreur).
+| Sévérité | Constat | Mesure | Piste |
+|---|---|---|---|
+| bloquant (corrigé) | Sans démons ordinaires, le joueur reste au niveau 1 face à des élites à 3 traits | 2 victoires sur 8, parties bloquées | flux de diablotins, escorte |
+| gênant (corrigé) | Une élite (rayon 30) se coince dans une ruelle d'une case | robot bloqué | ruelles de 2 cases |
+| mineur (corrigé, robot) | Le robot fuyait les élites sans jamais les combattre ; à moins de 120 px d'une cible derrière un mur, il ne bougeait plus | parties à 15:00 | il suit le chemin quand la cible est à plus de 4 cases de marche |
+À vérifier sur l'iPhone : on repère les élites (points jaunes de la mini-carte) ; une élite à trois traits reste lisible.
+
 ## 19/12/2026 — version 14 (campagne, niveau 9)
 Verdict : livrable avec réserves (robot uniquement, rien de vérifié sur iPhone).
 Scripts : `breche_campagne9.py` (reprise au niveau 9, « Tiens jusqu'aux secours : 3:58 », première vague de 6 brutes répartie au-dessus (2) et au-dessous (4) du joueur, victoire à 4:00 → Cloche d'alarme → cinématique de 2 images → écran de fin, campagne au niveau 10 ; onde de la Cloche : distance moyenne des diablotins 130 → 204 px ; 0 erreur) ; `breche_fps_niveau.py 9 200` (60 images/s, 30 avec le processeur ralenti ×4) ; non-régression `breche_campagne4.py` (niveau 4 inchangé).
