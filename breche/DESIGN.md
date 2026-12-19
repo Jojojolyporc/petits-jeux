@@ -163,7 +163,7 @@ Tirage du tableau : poids 6 (petite), 3 (moyenne), 1,5 (grande), 1 (légendaire)
 Chaque caractéristique permanente démarre plafonnée à 5 rangs (et non plus 15). Chaque plafond se relève par quête : 5 → 10 → 15 → 20 → 25. La quête de chaque palier demande de vaincre une carte avec cette caractéristique déjà au plafond actuel : 10 = La Brèche avec le rang 5, 15 = La Fonderie avec le rang 10, 20 = L'Abîme avec le rang 15, 25 = La Faille avec le rang 20. Cela fait 32 quêtes. Plafond total 8 × 25 = 200 rangs, pour 99 points.
 Migration : les rangs déjà répartis au-delà de 5 sont rendus en points libres.
 
-## v5 — cahier de conception (en cours ; codé : lot 1 en version 5 — moteur de niveaux et niveau 1 ; lot 2 en version 6 — niveau 2 et écran des objets ; lot 3 en version 7 — niveau 3, métal en fusion, porte secrète et La Faille en niveau caché ; niveau 4 en version 8 ; niveau 5 et alliés en version 9 ; niveau 6 et premier boss colossal en version 10 ; états, Rayon et élites à traits en version 11 ; niveau 7 et salles cachées en version 12 ; niveau 8 et prêtres démoniaques en version 13)
+## v5 — cahier de conception (en cours ; codé : lot 1 en version 5 — moteur de niveaux et niveau 1 ; lot 2 en version 6 — niveau 2 et écran des objets ; lot 3 en version 7 — niveau 3, métal en fusion, porte secrète et La Faille en niveau caché ; niveau 4 en version 8 ; niveau 5 et alliés en version 9 ; niveau 6 et premier boss colossal en version 10 ; états, Rayon et élites à traits en version 11 ; niveau 7 et salles cachées en version 12 ; niveau 8 et prêtres démoniaques en version 13 ; niveau 9 en version 14, fin du chapitre des Enfers)
 Arrêté le 18/12/2026 après itération. La campagne (15 niveaux, récit, répartition des objets, refonte des quêtes) fera l'objet d'une conversation dédiée ; le tableau de campagne ci-dessous n'est qu'une base de travail.
 
 ### Niveaux
@@ -343,6 +343,19 @@ Pas de capacité active.
 - Écarté : deux allures, capacité active, relance et bannissement des choix de niveau, conversion des doublons.
 
 ## Équilibrage
+### v5, niveau 9 « L'église noire, assiégée », mesures du 19/12/2026
+Nef de l'église noire en grand (40 × 50 cases) : deux rangées de piliers, bancs cassables, autel au fond, quatre coffres aux coins. Carte : `outils/breche_cartes/eglise_assiegee.py`.
+Robot de campagne, Veilleur, 24 parties, marge ±20 points.
+| Points de perso | Victoires (tenir 4:00) | Niveau du joueur à la fin | Causes de défaite |
+|---|---|---|---|
+| 40 (après les niveaux 1 à 8) | 75 % (18/24) | 29 | élites (3), cracheurs (3) |
+| Valeur | Réglage (proposition) | Raison |
+|---|---|---|
+| Durée | tenir 4:00 | |
+| Ennemis | PV ×1,65, dégâts ×1,45 ; flux 3 → 9 ennemis/s ; élites à 1:00, 2:00, 2:50, 3:30 | à ×1,25 / ×1,3 et 2,5 → 7 ennemis/s : 96 % de victoires ; à ×1,5 / ×1,4 : 88 % |
+| Vagues | toutes les 30 s, de tous côtés : brutes, chargeurs, cuirassés, scindeurs, brutes, boutefeux, cuirassés | |
+| Cloche d'alarme | donnée à la fin du siège ; toutes les 45 s, onde de 220 px qui repousse les ennemis (poussée 520, divisée par leur masse) | |
+
 ### v5, niveau 8 « L'église noire », mesures du 19/12/2026
 Église en labyrinthe de 13 × 17 cellules (53 × 69 cases) : nef centrale du porche à l'autel, couloirs de part et d'autre, six chapelles de 7 × 7 cases à piliers (un prêtre démoniaque chacune), sacristie fermée par des décombres au fond (Chapelet noir), coffres dans des culs-de-sac. Carte : `outils/breche_cartes/eglise_noire.py`.
 Robot de campagne, Veilleur, 24 parties, marge ±20 points.
@@ -542,6 +555,7 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
 - 16/11/2026 — Survivors-like, univers original (pas de Warhammer 40K). Portrait, joystick, parties de 5 minutes pour commencer. Hordes très denses de petits démons, ennemis plus imposants, méga-boss au centre de la carte. Progression entre parties voulue, mais pas dans ce MVP.
 
 ## Questions ouvertes
+- Niveau 9 (propositions codées, à valider en jeu) : tenir 4:00 dans la nef, vagues écrites toutes les 30 s venant de tous côtés, flux qui monte jusqu'à 9 ennemis/s ; les anges n'apparaissent que dans la cinématique ; la Cloche d'alarme est donnée à la victoire.
 - Niveau 8 (propositions codées, à valider en jeu) : le prêtre démoniaque (comportement ci-dessus, dessin à capuche et cornes) ; une chapelle par prêtre ; pas de cracheurs dans ce niveau ; la Médaille du lieutenant compte aussi contre les prêtres.
 - Niveau 7 (propositions codées, à valider en jeu) : pas de flèche tant que la sortie n'est pas découverte, la ligne d'objectif dit qu'elle est derrière un mur fissuré ; la mini-carte montre les murs mais pas les murs fissurés (sauf avec la Boussole tordue) ; un mur fissuré se casse aussi en le poussant (règle propre à ce niveau) ; cinq murs fissurés, dont un seul mène à la sortie ; une embuscade devant chacun ; mares de lave.
 - Lot des effets (propositions codées en version 11, à valider en jeu) : toutes les valeurs du tableau « lot des effets » (brûlure, étourdissement, marque, Rayon, les 9 traits, nombre de traits par niveau) ; le Rayon est l'arme « visée lointaine » ajoutée à tous les tirages, pas seulement à un personnage ; le Brasier allume la brûlure, l'Arc étourdit, le Rayon marque ; les élites du niveau 4 déplacées à 1:50 et 2:20.
