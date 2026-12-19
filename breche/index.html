@@ -79,7 +79,8 @@ textarea { width:100%; height:110px; font-size:13px; background:#140c0c; color:v
 .camprow { display:none; align-items:flex-start; gap:8px; margin-top:6px; }
 .camprow.show { display:flex; }
 #mini { border-radius:6px; background:rgba(0,0,0,.4); flex:none; }
-#objline { flex:1; font-size:15px; font-weight:800; color:#ffe08a; text-shadow:0 1px 2px #000; padding-top:2px; }
+#objline { flex:0 1 auto; align-self:flex-start; font-size:15px; font-weight:800; color:#ffe08a; text-shadow:0 1px 2px #000; padding:2px 8px; border-radius:8px; background:rgba(10,8,12,.45); }
+#objline:empty { display:none; }
 .qline { margin-top:6px; text-align:center; font-size:14px; font-weight:700; color:#ffe08a; text-shadow:0 1px 2px #000; display:none; }
 .qline.ok { color:#8aff9a; } .qline.bad { color:#ff9a8a; }
 .tier { font-size:13px; font-weight:800; padding:1px 7px; border-radius:8px; margin-left:6px; vertical-align:2px; }
@@ -253,7 +254,7 @@ textarea { width:100%; height:110px; font-size:13px; background:#140c0c; color:v
 
 <script>
 'use strict';
-const APP_VERSION = '18';
+const APP_VERSION = '19';
 const SLUG = 'breche';
 const SAVE_KEY = SLUG + ':save';
 
@@ -289,6 +290,8 @@ const CONFIG = {
     ange: { name: 'Ange', pl: 'anges', r: 12, hp: 14, sp: 92, sp1: 112, dmg: 4, xp: 2, mass: 1.2 },
     seraphin: { name: 'Séraphin', pl: 'séraphins', r: 13, hp: 30, sp: 62, sp1: 62, dmg: 5, xp: 5, mass: 2, ranged: { min: 200, max: 270, every: 2.4, sp: 190, dmg: 9 } },
     gardien: { name: 'Gardien céleste', pl: 'gardiens célestes', r: 20, hp: 90, sp: 58, sp1: 62, dmg: 12, xp: 12, mass: 10 },
+    templier: { name: 'Templier', pl: 'templiers', r: 15, hp: 45, sp: 70, sp1: 82, dmg: 8, xp: 5, mass: 5 },
+    arbaletrier: { name: 'Arbalétrier', pl: 'arbalétriers', r: 13, hp: 28, sp: 58, sp1: 58, dmg: 4, xp: 5, mass: 2, ranged: { min: 220, max: 300, every: 2.8, sp: 260, dmg: 10 } },
     cage: { name: 'Cage', pl: 'cages', r: 18, hp: 120, sp: 0, sp1: 0, dmg: 0, xp: 0, mass: 9999, static: 1, cage: 1 },
     lieutenant: { name: 'Lieutenant', pl: 'lieutenants', r: 24, hp: 900, sp: 52, sp1: 52, dmg: 12, xp: 60, mass: 30, lieut: { leash: 520, volleyEvery: 4.5, volleyN: 3, spread: 0.6, orbSp: 130, orbDmg: 4, summonEvery: 7, summonN: 3 } },
     bouclier:   { name: 'Porte-bouclier', pl: 'porte-boucliers', r: 18, hp: 80, sp: 45, sp1: 45, dmg: 8, xp: 8, mass: 3, aura: { r: 90, mul: 0.5 } },
@@ -1477,6 +1480,107 @@ const CONFIG = {
       boss: { name: 'Les geôliers', hpMul: 0.1 },
       pal: { base: '#8a90a0', blot: [142, 148, 164, 8, 8, 8], crack: 'rgba(40,50,80,.15)', grid: 'rgba(0,0,0,.08)', wall: '#4e5464', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#3a3e4a',
         path: '#9aa0b0', pathDark: '#9298a8', roof: '#5e6474', roofDark: '#525868', roofEdge: '#c8ccd8', tree: '#c8d0dc', treeLight: '#f0f4fa', rubble: '#6a7080', well: '#b0b8c8' } },
+    { id: 'c14', camp: { num: 14, chapter: 'Les anges', type: 'Îlots', objective: 'exit', exitLook: 'porte', exitTxt: 'Gagne la salle du trône', angelic: true, skin: '_c', cine: { after: 'after14' },
+        flux: { rate0: 1.5, rate1: 4.5, ramp: 220 }, bestP: 0.2, bruteP: 0.08, elites: [70, 150, 230], xpRun: 1.6, north: 0.5,
+        groups: { imp: 8, brute: 2, best: 4, guard: 400 }, sealed: true, portal: { hp: 500, every: 4, n: 3, bruteP: 0.2 },
+        secret: 'celeste', secretRoom: [31, 49, 37, 54],
+        triggers: [], items: { R: ['miroir', 'plume'] },
+        map: [
+          'wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww',
+          'wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww',
+          'wwwwwwwwwwwwww..................wwwwwwwwwwwwww',
+          'wwwwwwwwwwwwww........Z.........wwwwwwwwwwwwww',
+          'w........wwwww..............#...wwwwwwwwwwwwww',
+          'w........wwwww.#..............#.wwwwwwwwwwwwww',
+          'w........wwwww..................wwwwwwwwwwwwww',
+          'w...R....D,,,,..................,,,,,wwwwwwwww',
+          'w....#...D,,,,..................,,,,,,wwwwwwww',
+          'w........D,www...#..............wwww,,wwwwwwww',
+          'w........D,www.............#....wwww,,wwwwwwww',
+          'w........D,www..................wwww,,wwwwwwww',
+          'wwwwwwwwwD,www..................wwww,,wwwwwwww',
+          'wwwwwwwww,,wwwwwwwwwwwwwwwwwwwwwwwww,,wwwwwwww',
+          'wwwwwwwww,,wwwwwwwwwwwwwwwwwwwwwwwww,,wwwwwwww',
+          'wwwwwwwww,,wwwwwwwwwwwwwwwwwww.............www',
+          'wwww............wwwwwwwwwwwwww.............www',
+          'wwww............wwwwwwwwwwwwww..#..#.c.....www',
+          'wwww............wwwwwwwwwwwwww.............www',
+          'wwww............wwwwwwwwwwwwww.............www',
+          'wwww.....P..#c..,,,,,,,,,,,,,,..#...P..#...www',
+          'wwww....#...#...,,,,,,,,,,,,,,.............www',
+          'wwww............wwwwww,,wwwwww.............www',
+          'wwww............wwwwww,,wwwwww.............www',
+          'wwww.c..........wwwwww,,wwwwww.............www',
+          'wwww............wwwwww,,wwwwww.............www',
+          'wwwwwwwwwwwwwwwwwwwwww,,wwwwwwwwwwwwwwwwwwwwww',
+          'wwwwwwwwwwwwwwwwwwwwww,,wwwwwwwwwwwwwwwwwwwwww',
+          'wwwwwwwwwwwwwww................wwwwwwwwwwwwwww',
+          'wwwwwwwwwwwwwww................wwwwwwwwwwwwwww',
+          'wwwwwwwwwwwwwww..............#.wwwwwwwwwwwwwww',
+          'wwwwwwwwwwwwwww......#.........wwwwwwwwwwwwwww',
+          'wwwwwwwwwwwwwww................wwwwwwwwwwwwwww',
+          'wwwwwwwwwwwwwww......c.c.......wwwwwwwwwwwwwww',
+          'wwwwwww,,,,,,,,................,,,,,,,,wwwwwww',
+          'wwwwwww,,,,,,,,................,,,,,,,,,wwwwww',
+          'wwwwwww,,wwwwww............#...w.............w',
+          'wwwwwww,,wwwwww................w.......c.....w',
+          'ww............w..........#.....w..........##.w',
+          'ww............w.........#.#....w.............w',
+          'ww.#..........w................w.............w',
+          'ww............wwwwwwww,,wwwwwwww......P......w',
+          'ww.....#......wwwwwwww,,wwwwwwww......c......w',
+          'ww.....P......wwwwwwww,,wwwwwwww.......#.....w',
+          'ww..#.........wwwwwwww,,wwwwwwww..........#..w',
+          'ww.c..........wwwwwwww,,wwwwwwww.............w',
+          'ww..........c.wwwwwwww,,wwwwwwww.............w',
+          'ww............wwwwwwww,,wwwwwwwwwwwww,,wwwwwww',
+          'ww............wwwwwwww,,wwwwwwwwwwwww,,wwwwwww',
+          'wwwwwwww,,wwwwwwwwwwww,,wwwwwww#######,wwwwwww',
+          'wwwwwwww,,wwwwww..............w#.....#,wwwwwww',
+          'wwwwwwww,,wwwwww...#...........X..F..#,wwwwwww',
+          'wwwwwwww,,wwwwww...........#...X.....#,wwwwwww',
+          'wwwwwwww,,wwwwww..c#..........w#.....#,wwwwwww',
+          'wwwwwwww,,wwwwww..............w#######,wwwwwww',
+          'wwwwwwww,,wwwwww........c#....wwwwwww,,wwwwwww',
+          'wwwwwwww,,wwwwww..............w.............ww',
+          'wwwwwwww,,wwwwww..............w.............ww',
+          'www............w..............w.............ww',
+          'www............w..............w.............ww',
+          'www.......c....w..............w.......c.....ww',
+          'www............wwwwwwww,,,,,,,,..#...#......ww',
+          'www............wwwwwwww,,,,,,,,....#........ww',
+          'www............,,,,,,,,,,wwwwww.............ww',
+          'www............,,,,,,,,,,wwwwww........c....ww',
+          'www.......#....wwwwwwww,,wwwwww......#......ww',
+          'www..#..#......wwwwwwww,,wwwwww.............ww',
+          'www............wwwwwwww,,wwwwwwwwwwww,,wwwwwww',
+          'www............wwwwwwww,,wwwwwwwwwwww,,wwwwwww',
+          'wwwwwwwwwwwwwwwwwwwwwww,,wwwwwwwwwwww,,wwwwwww',
+          'wwwwwwwwwwwwwwwww.............wwwwwww,,wwwwwww',
+          'wwwwwwwwwwwwwwwww.............wwwwwwwDDwwwwwww',
+          'wwwwwwwwwwwwwwwww.............wwwwww........ww',
+          'wwwwwwwwwwwwwwwww.............wwwwww........ww',
+          'wwwwwwwwwwwwwwwww.............wwwwww........ww',
+          'wwwwwwwwwwwwwwwww....##.......wwwwww...R....ww',
+          'wwwwwwwwwwwwwwwww.............wwwwww...#....ww',
+          'wwwwwwwwwwwwwwwww.............wwwwww........ww',
+          'wwwwwwwwwwwwwwwww......S......wwwwww........ww',
+          'wwwwwwwwwwwwwwwww...........#.wwwwww........ww',
+          'wwwwwwwwwwwwwwwww..#..........wwwwwwwwwwwwwwww',
+          'wwwwwwwwwwwwwwwww.............wwwwwwwwwwwwwwww',
+          'wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww',
+          'wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww'
+        ] },
+      name: 'Le château', diff: 'Campagne', hp: 1.5, dmg: 1.35, spawn: 1, xp: 1.6, best: ['seraphin', 'arbaletrier', 'templier'], bossSprite: 0,
+      remap: { imp: 'ange', brute: 'gardien' },
+      boss: { name: 'Le château', hpMul: 0.1 },
+      pal: { base: '#9aa0b0', blot: [160, 166, 182, 8, 8, 8], crack: 'rgba(40,50,80,.15)', grid: 'rgba(0,0,0,.08)', wall: '#4e5464', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#3a3e4a',
+        path: '#c8b88a', pathDark: '#b8a87a', roof: '#6e7484', roofDark: '#626878', roofEdge: '#d8dce6', tree: '#c8d0dc', treeLight: '#f0f4fa', rubble: '#7a8090', well: '#b0b8c8',
+        water: '#d8e4f4', waterLight: '#f4f8ff' } },
+    { id: 'celeste', name: 'La Brèche céleste', diff: 'Légendaire', hidden: true, secretOnly: true, hp: 2.6, dmg: 1.6, spawn: 1.5, xp: 3, bossSprite: 5,
+      best: ['seraphin', 'gardien', 'templier', 'arbaletrier'], remap: { imp: 'ange', brute: 'gardien', cracheur: 'seraphin', scindeur: 'ange', chargeur: 'templier', feufollet: 'ange', boutefeu: 'templier', cuirasse: 'gardien', invocateur: 'seraphin', bouclier: 'gardien' },
+      boss: { name: 'L\'Archange', hpMul: 3.4, sp: 40, slamEvery: 4.5, volleyEvery: 3, volleyN: 26, volleyWaves: 2, summonEvery: 8, summonN: 24, summon: 'mix' },
+      pal: { base: '#e8ecf4', blot: [228, 232, 242, 10, 10, 12], crack: 'rgba(120,150,220,.35)', grid: 'rgba(80,100,160,.15)', wall: '#7a9aff', dais: 'rgba(200,210,240,.85)', rune: 'rgba(120,160,255,.55)', void: '#c8d0e4' } },
   ],
   weapons: {
     lame:    { name: 'Grande lame', ult: 'Couperet', alt: { name: 'Onde tranchante', desc: 'Chaque coup lance une onde qui traverse tout (portée 400, 60 dégâts).', dmg: 60, sp: 500, life: 0.8, w: 20 }, dmg: [16,21,26,31,36,80], cd: [1.0,0.92,0.85,0.77,0.7,0.6], range: [75,84,92,101,110,150], arc: 150,
@@ -1553,6 +1657,9 @@ const ITEMS = {
   givre: { name: 'Cœur de givre', rare: 'rare', desc: 'Les ennemis gelés se brisent en éclats. Sans effet pour l\'instant : aucune arme ne gèle encore.' },
   pacte: { name: 'Pacte infernal', rare: 'legendaire', desc: '+40 % de dégâts, mais −25 % de PV max.', dmg: 1.4, hp: 0.75 },
   pierre: { name: 'Poings de pierre', rare: 'rare', desc: 'La Grande lame, les Lames orbitales et les poings étourdissent brièvement (0,3 s).', stun: 0.3 },
+  plume: { name: 'Plume d\'ange', rare: 'rare', desc: 'Les gemmes valent 20 % de plus.', xp: 1.2 },
+  miroir: { name: 'Miroir d\'épines', rare: 'rare', desc: 'Renvoie 5 dégâts à chaque ennemi qui te touche.', dmg: 5 },
+  aureole: { name: 'Auréole brisée', rare: 'legendaire', desc: 'Ton arme de départ garde l\'effet de l\'arme angélique (dégâts ×1,5, halo) dans tous les niveaux.' },
   medaille: { name: 'Médaille du lieutenant', rare: 'rare', desc: '+25 % de dégâts contre les élites, les lieutenants et les prêtres démoniaques.', mul: 1.25 },
 };
 const CAMP = () => CONFIG.levels.map((l, i) => ({ l, i })).filter(o => o.l.camp).sort((a, b) => a.l.camp.num - b.l.camp.num);
@@ -1889,6 +1996,7 @@ function damageRubbleNear(x, y, R, dmg) {
 function viewHalf() { return { w: CONFIG.viewW / 2, h: (CONFIG.viewW / 2) * VIEW_RATIO }; }
 let VIEW_RATIO = 844 / 390;
 function spawnEnemy(kind, x, y) {
+  const RM = LV().remap; if (RM && RM[kind]) kind = RM[kind];
   if (S.enemies.length >= CONFIG.spawn.cap && kind !== 'elite') return;
   const d = CONFIG.enemies[kind], f = Math.min(1, S.t / CONFIG.spawn.rampT), L = LV();
   const hp = d.hp * (1 + S.t / CONFIG.hpScale) * L.hp;
@@ -1993,7 +2101,7 @@ function campSpawning(dt) {
 const inRect = (r, x, y) => x > r[0] && y > r[1] && x < r[2] && y < r[3];
 // case (x, y) recouverte : salle secrète du niveau 3, ou salle cachée encore fermée
 const covered = (x, y) => (S.secretShut && inSecret(x, y)) || (!!S.hid && S.hid.some((h, i) => h && inRect(LV().camp.hidden[i], x, y)));
-const exitOpen = () => !!S.exit && !covered(Math.floor(S.exit[0] / TILE), Math.floor(S.exit[1] / TILE));
+const exitOpen = () => !!S.exit && !covered(Math.floor(S.exit[0] / TILE), Math.floor(S.exit[1] / TILE)) && !(LV().camp.sealed && S.enemies.some(e => e.k === 'portail' && e.hp > 0));
 // un mur fissuré cassé ouvre la salle cachée qu'il borde
 function openHidden(tx, ty) {
   const H = LV().camp && LV().camp.hidden; if (!H || !S.hid) return;
@@ -2546,7 +2654,7 @@ function updatePlayer(dt, ix, iy) {
   if (S.faille && Math.hypot(S.faille[0] - p.x, S.faille[1] - p.y) < 30) {
     const id = LV().camp.secret; S.faille = null;
     if (!SAVE.secrets[id]) { SAVE.secrets[id] = 1; writeSave(); }
-    showAlert('La Faille ! Jouable depuis l\'écran Campagne.'); sfx('roar'); if (RENDER) FX.booms.push({ x: p.x, y: p.y, R: 90, t: 0.7, T: 0.7, nova: 1 });
+    showAlert(HIDDEN[id].found); sfx('roar'); if (RENDER) FX.booms.push({ x: p.x, y: p.y, R: 90, t: 0.7, T: 0.7, nova: 1 });
   }
   if (bossSolid()) { const bx = p.x - b.x, by = p.y - b.y, bd = Math.hypot(bx, by) || 1, br = BR + CONFIG.player.r; if (bd < br) { p.x = b.x + bx / bd * br; p.y = b.y + by / bd * br; } }
   if (p.inv > 0) p.inv -= dt;
@@ -2558,7 +2666,7 @@ function updatePlayer(dt, ix, iy) {
     if (who && who.traits && who.traits.includes('vampirique') && worst) who.hp = Math.min(who.mhp, who.hp + who.mhp * TRAITS.vampirique.heal);
     const bd = bossCfg().dmg * LV().dmg;
     if (bossHittable() && Math.hypot(b.x - p.x, b.y - p.y) < BR + CONFIG.player.r + 2 && bd > worst) { worst = bd; src = 'boss'; }
-    if (worst) hurtPlayer(worst, false, src);
+    if (worst) { hurtPlayer(worst, false, src); if (who && S.items && S.items.includes('miroir')) damageEnemy(who, ITEMS.miroir.dmg, 0, 0, true); }
   }
 }
 function updateGems(dt) {
@@ -2574,7 +2682,7 @@ function updateGems(dt) {
   }
 }
 function gainXp(v) {
-  const p = S.player; p.xp += v * pStats().xp;
+  const p = S.player; p.xp += v * pStats().xp * (S.items && S.items.includes('plume') ? ITEMS.plume.xp : 1);
   while (p.xp >= CONFIG.xpNext(p.lvl)) { p.xp -= CONFIG.xpNext(p.lvl); p.lvl++; S.pending++; }
 }
 
@@ -2641,7 +2749,7 @@ function botInputMap() {
   query(p.x, p.y, 260, (e) => near.push(e));
   const KX = LV().camp;
   let ex = null;
-  if (KX.objective === 'exit' && !exitOpen()) { ex = botExplore(p); if (ex.push) return ex.push; }
+  if (KX.objective === 'exit' && !KX.sealed && !exitOpen()) { ex = botExplore(p); if (ex.push) return ex.push; }
   if (KX.objective === 'prison' && !S.cellOpen) { const [fx0, fy0] = KX.cellFront, X = (fx0 + 0.5) * TILE, Y = (fy0 + 0.5) * TILE, [wx, wy] = KX.cellWall[1];
     const tx = Math.hypot(X - p.x, Y - p.y) < 24 ? (wx + 0.5) * TILE : X, ty = Math.hypot(X - p.x, Y - p.y) < 24 ? (wy + 0.5) * TILE : Y, dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy) || 1; return [dx / d, dy / d]; }
   const tg = objTarget() || (ex && ex.tg) || (S.phase === 2 ? { x: S.bigP[0], y: S.bigP[1] } : null); let f = null, tgd = 1e9;
@@ -2650,7 +2758,7 @@ function botInputMap() {
   const far = !!f && (tgd > (KX.objective === 'exit' ? 20 : 120) || (MAP.dist[tileOf(tg.x, tg.y)] | 0) > 4);
   let g = null, gd = 220 * 220; for (const q of S.gems) { const d2 = (q.x - p.x) ** 2 + (q.y - p.y) ** 2; if (d2 < gd) { gd = d2; g = q; } }
   const orbsNear = S.orbs.filter(o => Math.abs(o.x - p.x) < 220 && Math.abs(o.y - p.y) < 220);
-  const bold = tg && tg.hot && (KX.objective === 'clear' || KX.objective === 'elites' || (KX.objective === 'prison' && !S.unarmed)) && p.hp > pStats().maxhp * 0.4;
+  const bold = tg && tg.hot && (KX.objective === 'clear' || KX.objective === 'elites' || KX.sealed || (KX.objective === 'prison' && !S.unarmed)) && p.hp > pStats().maxhp * 0.4;
   const danger = (x, y) => { let s = 0; for (const e of near) { const D = CONFIG.enemies[e.k]; if (D.static || e.guard) continue; const d = Math.hypot(e.x - x, e.y - y) - e.r; s += D.mass / Math.max(16, d) ** 1.5 * (bold && (e.k === 'elite' || e.k === 'gardien') ? 0.2 : 1); }
     if (bossSolid() && b.awake) { const d = Math.hypot(b.x - x, b.y - y); const want = b.slam >= 0 ? C.slamR + 30 : C.r + 45; if (d < want) s += (want - d) * 0.05; }
     if (S.lines) for (const L of S.lines) if (!L.done) { const qx = x - L.x, qy = y - L.y, al = qx * L.ux + qy * L.uy, sd = Math.abs(qx * L.uy - qy * L.ux); if (al > 0 && al < COLO.lineLen && sd < COLO.lineW / 2 + 14) s += 0.6; }
@@ -2821,6 +2929,10 @@ function qBonus() { const o = {}; for (const r of qRewards('bonus')) o[r.k] = (o
 function capOf(b) { return CONFIG.meta.capStart + CONFIG.meta.capStep * qRewards('cap').filter(r => r.b === b).length; }
 const weaponOK = (w) => !CONFIG.weapons[w].locked || qRewards('weapon').some(r => r.w === w);
 const altOK = (w) => qRewards('alt').some(r => r.w === w);
+const HIDDEN = {
+  faille: { item: 'oeil', found: 'La Faille ! Jouable depuis l\'écran Campagne.', who: 'Qui entre dans la Faille ?', go: 'Entrer dans la Faille' },
+  celeste: { item: 'aureole', found: 'La Brèche céleste ! Jouable depuis l\'écran Campagne.', who: 'Qui entre dans la Brèche céleste ?', go: 'Entrer dans la Brèche céleste' },
+};
 const mapOK = (i) => !CONFIG.levels[i].hidden || qRewards('map').some(r => r.m === i);
 function qAvailable(q) {
   if (qDone(q.id)) return false; const R = q.req || {};
@@ -2889,7 +3001,7 @@ function finishRun() {
   r.runs++; r.bestTime = Math.max(r.bestTime, t); r.bestKills = Math.max(r.bestKills, S.player.kills);
   if (win) { r.wins++; r.bestWin = r.bestWin ? Math.min(r.bestWin, t) : t; }
   P.kills += S.player.kills; P.bestTime = Math.max(P.bestTime, t); if (S.ult) P.ults++;
-  if (win && S.hidden === 'faille') grantItem('oeil', S.player.x, S.player.y);
+  if (win && S.hidden && HIDDEN[S.hidden]) grantItem(HIDDEN[S.hidden].item, S.player.x, S.player.y);
   if (win && !LV().camp && !S.hidden) { P.wins[S.level]++; P.bestWin[S.level] = P.bestWin[S.level] ? Math.min(P.bestWin[S.level], t) : t; }
   let campNext = false;
   if (LV().camp && win) { const n = LV().camp.num; if (!SAVE.campDone.includes(n)) SAVE.campDone.push(n); if (S.campRun && SAVE.camp) { SAVE.camp.lvl = n + 1; campNext = true; } }
@@ -3021,7 +3133,16 @@ const BOSS_DRAW = [
     g.fillStyle = glow; g.beginPath(); g.ellipse(-5, -31, 2.6, 1.6, 0, 0, 7); g.ellipse(5, -31, 2.6, 1.6, 0, 0, 7); g.fill();
     for (const sx of [-1, 1]) { const gr = g.createRadialGradient(sx * 46, 6, 1, sx * 46, 6, 16); gr.addColorStop(0, glow); gr.addColorStop(1, 'rgba(255,90,10,0)'); g.fillStyle = gr; g.beginPath(); g.arc(sx * 46, 6, 16, 0, 7); g.fill();
       g.fillStyle = robe; g.beginPath(); g.ellipse(sx * 40, 4, 10, 16, sx * 0.4, 0, 7); g.fill(); }
-  }
+  },
+  (dorm) => (g, f) => {   // L'Archange (La Brèche céleste)
+    const robe = f ? '#fff' : dorm ? '#b8bcc8' : '#f4f0e4', gold = f ? '#fff' : dorm ? '#8a7a4a' : '#ffd860', wingc = f ? '#fff' : dorm ? 'rgba(190,195,210,.9)' : 'rgba(235,240,255,.95)';
+    g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(0, 30, 60, 22, 0, 0, 7); g.fill();
+    g.fillStyle = wingc; for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(sx * 10, -10); g.quadraticCurveTo(sx * 80, -70, sx * 78, 20); g.quadraticCurveTo(sx * 46, 0, sx * 12, 12); g.fill(); }
+    g.fillStyle = robe; g.beginPath(); g.moveTo(-30, 44); g.lineTo(-16, -18); g.lineTo(16, -18); g.lineTo(30, 44); g.fill();
+    g.fillStyle = f ? '#fff' : '#f0d0b0'; g.beginPath(); g.arc(0, -28, 14, 0, 7); g.fill();
+    g.strokeStyle = gold; g.lineWidth = 4; g.beginPath(); g.ellipse(0, -48, 18, 5, 0, 0, 7); g.stroke();
+    g.fillStyle = gold; g.fillRect(-3, -10, 6, 40); g.fillRect(-14, 0, 28, 5);
+  },
 ];
 function buildSprites() {
   sprite('imp', 9, (g, f) => {
@@ -3094,6 +3215,12 @@ function buildSprites() {
   });
   BOSS_DRAW.forEach((fn, i) => { sprite('boss' + i, 70, fn(false)); sprite('bossDorm' + i, 70, fn(true)); });
   const W = (f, c) => f ? '#fff' : c;
+  sprite('portail_c', 26, (g, f) => {   // sceau céleste (niveau 14)
+    const gr = g.createRadialGradient(0, 0, 2, 0, 0, 26); gr.addColorStop(0, W(f, '#ffffff')); gr.addColorStop(0.6, W(f, '#c8d8ff')); gr.addColorStop(1, 'rgba(200,220,255,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 26, 0, 7); g.fill();
+    g.strokeStyle = W(f, '#e8c050'); g.lineWidth = 2.5; for (let k = 0; k < 4; k++) { g.beginPath(); g.arc(0, 0, 18, k * 1.57, k * 1.57 + 0.9); g.stroke(); }
+    g.strokeStyle = W(f, '#7a9aff'); g.lineWidth = 1.5; for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(0, 0, 10, k * 2.1 + 0.5, k * 2.1 + 1.4); g.stroke(); }
+  });
   sprite('portail', 26, (g, f) => {
     const gr = g.createRadialGradient(0, 0, 2, 0, 0, 26); gr.addColorStop(0, W(f, '#1a0204')); gr.addColorStop(0.6, W(f, '#7a0e0a')); gr.addColorStop(1, 'rgba(255,60,20,0)');
     g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 26, 0, 7); g.fill();
@@ -3139,6 +3266,10 @@ function buildSprites() {
   sprite('gardien', 20, (g, f) => { wing(g, f, 1.2, 'rgba(220,228,245,.95)'); g.fillStyle = f ? '#fff' : '#c8d0e0'; g.beginPath(); g.moveTo(-14, 18); g.lineTo(-9, -8); g.lineTo(9, -8); g.lineTo(14, 18); g.fill();
     g.fillStyle = f ? '#fff' : '#9aa8c0'; g.beginPath(); g.arc(0, -12, 8, 0, 7); g.fill(); g.fillStyle = f ? '#fff' : '#ffd860'; g.fillRect(-1.5, -14, 3, 8);
     g.strokeStyle = f ? '#fff' : '#e8c050'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(15, 18); g.lineTo(15, -24); g.stroke(); g.fillStyle = f ? '#fff' : '#e8c050'; g.beginPath(); g.moveTo(15, -30); g.lineTo(11, -22); g.lineTo(19, -22); g.fill(); });
+  const human = (g, f, tab) => { g.fillStyle = f ? '#fff' : '#8a8e98'; g.beginPath(); g.arc(0, 2, 12, 0, 7); g.fill(); g.fillStyle = f ? '#fff' : tab; g.fillRect(-7, -4, 14, 16);
+    g.fillStyle = f ? '#fff' : '#e8c050'; g.beginPath(); g.arc(0, 4, 3.5, 0, 7); g.fill(); g.fillStyle = f ? '#fff' : '#b8bcc8'; g.beginPath(); g.arc(0, -8, 6, 0, 7); g.fill(); g.fillStyle = f ? '#ddd' : '#2a2a30'; g.fillRect(-4, -9, 8, 2); };
+  sprite('templier', 15, (g, f) => { human(g, f, '#f4f0e4'); g.strokeStyle = f ? '#fff' : '#c8ccd8'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(12, 10); g.lineTo(12, -16); g.stroke(); g.fillStyle = f ? '#fff' : '#e8c050'; g.fillRect(8, -2, 8, 2); });
+  sprite('arbaletrier', 13, (g, f) => { human(g, f, '#d8e0f0'); g.strokeStyle = f ? '#fff' : '#6a4a2a'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(4, -12); g.lineTo(14, -2); g.stroke(); g.beginPath(); g.arc(9, -7, 8, -2.4, 0.8); g.stroke(); });
   sprite('cage', 18, (g, f) => { g.fillStyle = f ? '#ddd' : 'rgba(40,40,60,.35)'; g.fillRect(-16, -16, 32, 32); g.strokeStyle = f ? '#fff' : '#e8d8a0'; g.lineWidth = 2.5; g.strokeRect(-16, -16, 32, 32);
     for (let k = -8; k <= 8; k += 8) { g.beginPath(); g.moveTo(k, -16); g.lineTo(k, 16); g.stroke(); } g.fillStyle = f ? '#fff' : '#6a1410'; g.beginPath(); g.arc(-4, 4, 5, 0, 7); g.fill(); g.fillStyle = f ? '#fff' : '#6a7a8a'; g.beginPath(); g.arc(5, 4, 5, 0, 7); g.fill(); });
   sprite('cracheur', 12, (g, f) => {
@@ -3180,6 +3311,7 @@ function objTarget() {
   if (!LV().camp) return b.hp > 0 ? { x: b.x, y: b.y, hot: b.awake } : null;
   if (LV().camp.objective === 'boss') return b.hp > 0 ? { x: b.x, y: b.y, hot: b.awake } : null;
   if (LV().camp.objective === 'hold') return null;
+  if (LV().camp.objective === 'exit' && LV().camp.sealed && !exitOpen()) { let best = null, bd = Infinity; for (const e of S.enemies) if (e.k === 'portail' && e.hp > 0) { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; best = e; } } return best ? { x: best.x, y: best.y, hot: true } : null; }
   if (LV().camp.objective === 'exit') return exitOpen() ? { x: S.exit[0], y: S.exit[1], hot: true } : null;
   if (LV().camp.objective === 'colossus') { const arms = S.enemies.filter(e => e.k === 'bras' && e.hp > 0); let t2 = arms.length ? arms.reduce((a, e) => Math.hypot(e.x - p.x, e.y - p.y) < Math.hypot(a.x - p.x, a.y - p.y) ? e : a) : S.enemies.find(e => e.k === 'coeur'); return t2 ? { x: t2.x, y: t2.y, hot: S.colossus.awake } : null; }
   if (LV().camp.objective === 'prison') { if (!S.cellOpen) return null; if (S.unarmed) return { x: S.armory[0], y: S.armory[1], hot: true };
@@ -3194,6 +3326,7 @@ function objTarget() {
 }
 function objText() {
   if (!LV().camp) return '';
+  if (LV().camp.objective === 'exit' && LV().camp.sealed && !exitOpen()) return `Brise les sceaux célestes : ${S.enemies.filter(e => e.k === 'portail' && e.hp > 0).length}/${S.portalsTotal}`;
   if (LV().camp.objective === 'exit') return exitOpen() ? (LV().camp.exitTxt || 'Rejoins la sortie !') : 'Trouve la sortie : derrière un mur fissuré';
   if (LV().camp.objective === 'colossus') { if (!S.colossus.awake) return LV().camp.colo && LV().camp.colo.wakeTxt || 'Remonte la nef';
     const a = S.enemies.filter(e => e.k === 'bras' && e.hp > 0).length;
@@ -3288,7 +3421,7 @@ function drawCampMap(vx0, vy0, vx1, vy1, pal) {
       ctx.fillStyle = L.done ? 'rgba(255,140,40,.6)' : `rgba(255,40,20,${0.15 + 0.3 * a})`; ctx.fillRect(0, -COLO.lineW / 2, COLO.lineLen, COLO.lineW); ctx.restore(); } }
   // la faille (visible une fois le mur fissuré cassé)
   if (S.faille && !S.secretShut) { const [fx, fy] = S.faille;
-    ctx.fillStyle = `rgba(150,60,220,${0.25 + 0.15 * Math.sin(S.t * 3)})`; ctx.beginPath(); ctx.ellipse(fx, fy, 26, 18, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = LV().camp.secret === 'celeste' ? `rgba(200,220,255,${0.55 + 0.2 * Math.sin(S.t * 3)})` : `rgba(150,60,220,${0.25 + 0.15 * Math.sin(S.t * 3)})`; ctx.beginPath(); ctx.ellipse(fx, fy, 26, 18, 0, 0, 7); ctx.fill();
     ctx.fillStyle = '#050208'; ctx.beginPath(); ctx.moveTo(fx - 4, fy - 18); ctx.lineTo(fx + 5, fy - 6); ctx.lineTo(fx - 2, fy + 2); ctx.lineTo(fx + 4, fy + 18); ctx.lineTo(fx - 6, fy + 4); ctx.lineTo(fx + 1, fy - 5); ctx.closePath(); ctx.fill(); }
   // églises
   for (const c of (S.churches || [])) {
@@ -3328,6 +3461,9 @@ function drawCampMap(vx0, vy0, vx1, vy1, pal) {
     const gr = ctx.createRadialGradient(ex, ey, 8, ex, ey, 110); gr.addColorStop(0, `rgba(255,80,60,${0.55 + 0.3 * pu})`); gr.addColorStop(1, 'rgba(255,80,60,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(ex, ey, 110, 0, 7); ctx.fill();
     const k = 1 + 0.08 * pu; ctx.save(); ctx.translate(ex, ey); ctx.scale(k, k); ctx.fillStyle = '#c8202a'; ctx.beginPath(); ctx.moveTo(0, -30); ctx.lineTo(24, -6); ctx.lineTo(0, 34); ctx.lineTo(-24, -6); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#ff8a7a'; ctx.beginPath(); ctx.moveTo(0, -30); ctx.lineTo(10, -6); ctx.lineTo(0, 10); ctx.lineTo(-8, -6); ctx.closePath(); ctx.fill(); ctx.restore(); }
+  else if (S.exit && exitOpen() && LV().camp.exitLook === 'porte') { const [ex, ey] = S.exit, pu = 0.5 + 0.5 * Math.sin(S.t * 3);
+    const gr = ctx.createRadialGradient(ex, ey, 6, ex, ey, 90); gr.addColorStop(0, `rgba(255,240,180,${0.5 + 0.3 * pu})`); gr.addColorStop(1, 'rgba(255,240,180,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(ex, ey, 90, 0, 7); ctx.fill();
+    ctx.fillStyle = '#c8a850'; ctx.fillRect(ex - 30, ey - 34, 60, 64); ctx.fillStyle = '#e8d080'; ctx.fillRect(ex - 26, ey - 30, 25, 58); ctx.fillRect(ex + 1, ey - 30, 25, 58); ctx.fillStyle = '#8a6a2a'; ctx.fillRect(ex - 6, ey, 4, 8); ctx.fillRect(ex + 2, ey, 4, 8); }
   else if (S.exit && exitOpen()) { const [ex, ey] = S.exit, pu = 0.5 + 0.5 * Math.sin(S.t * 3);
     const gr = ctx.createRadialGradient(ex, ey, 6, ex, ey, 60); gr.addColorStop(0, `rgba(255,190,90,${0.5 + 0.3 * pu})`); gr.addColorStop(1, 'rgba(255,190,90,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(ex, ey, 60, 0, 7); ctx.fill();
     ctx.fillStyle = '#1a0a06'; ctx.beginPath(); ctx.moveTo(ex - 22, ey + 22); ctx.lineTo(ex - 22, ey - 6); ctx.arc(ex, ey - 6, 22, 3.1416, 0); ctx.lineTo(ex + 22, ey + 22); ctx.fill();
@@ -3610,7 +3746,7 @@ function titleScreen() {
   soundLabel();
 }
 function charsScreen() {
-  show('sChars'); document.querySelector('#sChars h2').textContent = CHAR_MODE === 'camp' ? 'Qui mène la campagne ?' : CHAR_MODE === 'faille' ? 'Qui entre dans la Faille ?' : 'Personnages';
+  show('sChars'); document.querySelector('#sChars h2').textContent = CHAR_MODE === 'camp' ? 'Qui mène la campagne ?' : HIDDEN[CHAR_MODE] ? HIDDEN[CHAR_MODE].who : 'Personnages';
   $('charList').innerHTML = CONFIG.chars.map(c => {
     const w = CONFIG.weapons[c.weapon].name;
     if (!SAVE.unlocked.includes(c.id)) {
@@ -3646,7 +3782,7 @@ function charDetail(id) {
   $('cdName').textContent = c.name;
   const its = Object.entries(SAVE.items).filter(([k, o]) => o.owner === id).map(([k]) => ITEMS[k].name);
   $('cdInfo').innerHTML = `<span>Niveau</span><b>${s.lvl} / ${CONFIG.meta.maxLvl}</b><span>Arme de départ</span><b>${CONFIG.weapons[c.weapon].name}</b><span>Trait</span><b>${c.traitTxt}</b><span>Objets</span><b>${its.length ? its.join(', ') : '—'} (${its.length}/3)</b>`;
-  document.querySelector('#sCharD [data-act=toMaps]').textContent = CHAR_MODE === 'camp' ? 'Commencer la campagne' : CHAR_MODE === 'faille' ? 'Entrer dans la Faille' : 'Choisir ce personnage';
+  document.querySelector('#sCharD [data-act=toMaps]').textContent = CHAR_MODE === 'camp' ? 'Commencer la campagne' : HIDDEN[CHAR_MODE] ? HIDDEN[CHAR_MODE].go : 'Choisir ce personnage';
   $('cdItemsBtn').textContent = `Objets (${its.length} / 3)`;
   const need = CONFIG.meta.xpNext(s.lvl);
   $('cdXp').style.width = (maxed ? 100 : s.xp / need * 100) + '%';
@@ -3688,7 +3824,7 @@ function mapsScreen() {
   const qm = aq && aq.goal.map != null ? aq.goal.map : null;
   $('mapsQuest').innerHTML = aq ? `Quête active : <b>${aq.txt}</b>${aq.goal.char && aq.goal.char !== SEL_CHAR ? `<br><span class="mut">Ne comptera qu'avec ${CHAR(aq.goal.char).name}.</span>` : ''}` : '<span class="mut">Aucune quête active.</span> <button class="btn" data-act="quests" style="min-height:44px;margin-top:6px">Choisir une quête</button>';
   $('mapList').innerHTML = CONFIG.levels.map((l, i) => {
-    if (l.camp) return '';
+    if (l.camp || l.secretOnly) return '';
     if (!mapOK(i)) return `<div class="card lock"><span class="t">???</span><span class="diff d2">Caché</span><div class="d">Un terrain se cache encore. Une quête légendaire y mène.</div></div>`;
     const qn = qm != null && qm !== i ? ' · la quête ne compte pas ici' : qm === i ? ' · <b style="color:#ffd35a">quête ici</b>' : '';
     return `<button class="card" data-map="${i}"><span class="t">${l.name}</span><span class="diff d${Math.min(i, 2)}">${l.diff}</span><div class="d">Boss : ${l.boss.name} · XP ×${String(l.xp).replace('.', ',')}${P.wins[i] ? ' · ' + P.wins[i] + ' victoire' + (P.wins[i] > 1 ? 's' : '') + ', meilleur ' + fmtT(P.bestWin[i]) : ''}${qn}</div></button>`;
@@ -3701,6 +3837,7 @@ function startRun(level, charId, opts = {}) {
   S = newState(null, { level, char: charId, pts: SAVE.chars[charId].pts, wpool, alts: Object.keys(CONFIG.weapons).filter(altOK), bonus: qBonus(), quest: (CONFIG.levels[level].camp || opts.hidden) ? null : SAVE.quests.active });
   initCampLevel(opts); S.hidden = opts.hidden || null;
   { S.items = Object.keys(SAVE.items).filter(k => ITEMS[k] && SAVE.items[k].owner === S.char); S.egide = S.items.includes('egide'); S.aimT = ITEMS.aimant.every; }
+  if (S.items.includes('aureole') && S.weapons[0] && S.weapons[0].id !== 'poings') S.weapons[0].angel = true;   // Auréole brisée
   if (!S.allies) S.allies = [];
   if (S.items.includes('etendard')) addAlly(S.player.x + 40, S.player.y + 30, true);
   questTick = 0; hudTick = 0;
@@ -3733,7 +3870,7 @@ function pauseInfo() { $('inv2').innerHTML = invHtml(); $('pauseWho').textConten
 function endRun() {
   const sum = finishRun(), win = S.over === 'win', K = LV().camp;
   if (K && win && S.campRun && K.cine && K.cine.after) { playCine(K.cine.after, () => showOver(sum)); return; }
-  if (win && S.hidden === 'faille') { playCine('faille_out', () => showOver(sum)); return; }
+  if (win && S.hidden && HIDDEN[S.hidden]) { playCine(S.hidden + '_out', () => showOver(sum)); return; }
   showOver(sum);
 }
 function showOver(sum) {
@@ -3768,17 +3905,18 @@ document.addEventListener('click', async (e) => {
   }
   else if (a === 'camp') campScreen();
   else if (a === 'hiddenFaille') { CHAR_MODE = 'faille'; charsScreen(); }
+  else if (a === 'hiddenCeleste') { CHAR_MODE = 'celeste'; charsScreen(); }
   else if (a === 'charsBack') charsScreen();
   else if (a === 'items') itemsScreen();
   else if (a === 'itemsBack') charDetail(SEL_CHAR);
-  else if (a === 'charsRet') { if (CHAR_MODE === 'camp' || CHAR_MODE === 'faille') { CHAR_MODE = null; campScreen(); } else titleScreen(); }
+  else if (a === 'charsRet') { if (CHAR_MODE === 'camp' || HIDDEN[CHAR_MODE]) { CHAR_MODE = null; campScreen(); } else titleScreen(); }
   else if (a === 'campNew') { CHAR_MODE = 'camp'; charsScreen(); }
   else if (a === 'campGo') { const n = campIdx(SAVE.camp.lvl); if (n >= 0) startRun(n, SAVE.camp.char, { campaign: true }); }
   else if (a === 'campQuit') { if (b.dataset.sure) { SAVE.camp = null; writeSave(); campScreen(); } else { b.dataset.sure = '1'; b.textContent = 'Confirmer : abandonner la campagne'; } }
   else if (a === 'cineSkip') { if (CINE) cineEnd(); }
   else if (a === 'toCharCur') { const id = S.char; titleScreen(); charDetail(id); }
   else if (a === 'toMaps') {
-    if (CHAR_MODE === 'faille') { CHAR_MODE = null; const n = CONFIG.levels.findIndex(l => l.id === 'faille'); playCine('faille_in', () => startRun(n, SEL_CHAR, { hidden: 'faille' })); }
+    if (HIDDEN[CHAR_MODE]) { const id = CHAR_MODE; CHAR_MODE = null; const n = CONFIG.levels.findIndex(l => l.id === id); playCine(id + '_in', () => startRun(n, SEL_CHAR, { hidden: id })); }
     else if (CHAR_MODE === 'camp') { CHAR_MODE = null; SAVE.camp = { char: SEL_CHAR, lvl: 1 }; writeSave(); const n = campIdx(1); playCine(CONFIG.levels[n].camp.cine.before, () => startRun(n, SEL_CHAR, { campaign: true })); }
     else mapsScreen();
   }
@@ -4030,6 +4168,21 @@ const CINES = {
         g.fillStyle = '#5a4a2a'; g.fillRect(230, 470, 140, 50); g.fillStyle = '#f4f0e4'; g.font = 'bold 13px serif'; g.textAlign = 'center'; g.fillText('Château de l\'Ange Suprême', 300, 492); g.font = '11px serif'; g.fillText('Merci de vous essuyer les pieds.', 300, 510); g.textAlign = 'left'; CG.hunter(g, 120, 560, 0.4); },
       txt: 'Une plaque : “Château de l\'Ange Suprême. Merci de vous essuyer les pieds.”' },
   ],
+  after14: [
+    { d(g) { CG.sky(g, '#fffbe8', '#f4ecd0'); const gr = g.createRadialGradient(300, 260, 10, 300, 260, 260); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,240,190,0)'); g.fillStyle = gr; g.fillRect(0, 0, 600, 600);
+        g.fillStyle = '#e8c050'; g.fillRect(230, 200, 140, 200); g.fillRect(210, 150, 30, 250); g.fillRect(360, 150, 30, 250); g.fillStyle = '#fff8e0'; g.fillRect(250, 230, 100, 160); g.fillStyle = '#c8b88a'; g.fillRect(0, 470, 600, 130); },
+      txt: 'La salle du trône. L\'Ange Suprême attend, immobile, aveuglant, très content de lui.' },
+    { d(g) { CG.sky(g, '#fffbe8', '#f4ecd0'); CG.angel(g, 180, 300, 2.2); CG.bubble(g, 420, 150, 160, 100, 280, 260); g.fillStyle = '#1a1010'; g.textAlign = 'center'; g.font = 'bold 24px serif'; g.fillText('Petit chasseur.', 420, 140); g.font = '19px serif'; g.fillText('Il me reste à te ranger.', 420, 175); g.textAlign = 'left'; },
+      txt: '“Petit chasseur. Tu as tué le Diable pour moi. Il ne me reste plus qu\'à te ranger.”' },
+  ],
+  celeste_in: [
+    { d(g) { CG.sky(g, '#f4f8ff', '#dde6f4'); g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(290, 80); g.lineTo(320, 80); g.lineTo(340, 520); g.lineTo(270, 520); g.fill(); const gr = g.createRadialGradient(305, 300, 10, 305, 300, 240); gr.addColorStop(0, 'rgba(200,220,255,.7)'); gr.addColorStop(1, 'rgba(200,220,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 600, 600); CG.hunter(g, 160, 540, 0.5); },
+      txt: 'Derrière la salle secrète, une brèche. Propre, blanche, et qui sent la lessive.' },
+  ],
+  celeste_out: [
+    { d(g) { CG.sky(g, '#f4f8ff', '#dde6f4'); CG.hunter(g, 300, 520, 1.1); g.save(); g.translate(300, 300); g.rotate(-0.25); g.strokeStyle = '#ffd860'; g.lineWidth = 8; g.beginPath(); g.ellipse(0, 0, 60, 16, 0, 0.4, 6.0); g.stroke(); g.restore(); },
+      txt: 'Au centre de la Brèche céleste, une auréole brisée. Elle va très bien au chasseur. Un peu de travers.' },
+  ],
   faille_in: [
     { d(g) { CG.sky(g, '#1a1418', '#0c0a0c'); g.fillStyle = '#3a3438'; g.fillRect(100, 40, 400, 520);
         g.strokeStyle = '#1a161a'; g.lineWidth = 3; for (let y = 80; y < 560; y += 60) { g.beginPath(); g.moveTo(100, y); g.lineTo(500, y); g.stroke(); }
@@ -4081,6 +4234,7 @@ function campScreen() {
     h += '<p class="mut">Un chasseur de démons, une campagne. Choisis le personnage qui la mènera de bout en bout.</p><button class="btn main" data-act="campNew">Nouvelle campagne</button>';
   }
   if (SAVE.secrets.faille) h += `<button class="btn" data-act="hiddenFaille">Niveau caché : La Faille${SAVE.items.oeil ? ' (réussi)' : ''}</button>`;
+  if (SAVE.secrets.celeste) h += `<button class="btn" data-act="hiddenCeleste">Niveau caché : La Brèche céleste${SAVE.items.aureole ? ' (réussi)' : ''}</button>`;
   const done = SAVE.campDone.slice().sort((a, b) => a - b);
   h += `<p class="mut small" style="margin-top:14px">Mode libre : ${done.length ? 'les niveaux réussis (' + done.map(n => n + '. ' + CONFIG.levels[campIdx(n)].name).join(', ') + ') se jouent avec n\'importe quel personnage depuis « Mode classique ».' : 'chaque niveau réussi en campagne devient jouable librement depuis « Mode classique ».'}</p>`;
   $('campBody').innerHTML = h;

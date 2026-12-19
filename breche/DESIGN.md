@@ -163,7 +163,7 @@ Tirage du tableau : poids 6 (petite), 3 (moyenne), 1,5 (grande), 1 (légendaire)
 Chaque caractéristique permanente démarre plafonnée à 5 rangs (et non plus 15). Chaque plafond se relève par quête : 5 → 10 → 15 → 20 → 25. La quête de chaque palier demande de vaincre une carte avec cette caractéristique déjà au plafond actuel : 10 = La Brèche avec le rang 5, 15 = La Fonderie avec le rang 10, 20 = L'Abîme avec le rang 15, 25 = La Faille avec le rang 20. Cela fait 32 quêtes. Plafond total 8 × 25 = 200 rangs, pour 99 points.
 Migration : les rangs déjà répartis au-delà de 5 sont rendus en points libres.
 
-## v5 — cahier de conception (en cours ; codé : lot 1 en version 5 — moteur de niveaux et niveau 1 ; lot 2 en version 6 — niveau 2 et écran des objets ; lot 3 en version 7 — niveau 3, métal en fusion, porte secrète et La Faille en niveau caché ; niveau 4 en version 8 ; niveau 5 et alliés en version 9 ; niveau 6 et premier boss colossal en version 10 ; états, Rayon et élites à traits en version 11 ; niveau 7 et salles cachées en version 12 ; niveau 8 et prêtres démoniaques en version 13 ; niveau 9 en version 14, fin du chapitre des Enfers ; niveau 10 et élites postées en version 15 ; niveau 11 en version 16 (avec deux correctifs du moteur : grille spatiale et séparation des ennemis) ; niveau 12, le Diable et la seconde phase des colosses en version 17 ; niveau 13, anges, poings, arme angélique et prisonniers en version 18)
+## v5 — cahier de conception (en cours ; codé : lot 1 en version 5 — moteur de niveaux et niveau 1 ; lot 2 en version 6 — niveau 2 et écran des objets ; lot 3 en version 7 — niveau 3, métal en fusion, porte secrète et La Faille en niveau caché ; niveau 4 en version 8 ; niveau 5 et alliés en version 9 ; niveau 6 et premier boss colossal en version 10 ; états, Rayon et élites à traits en version 11 ; niveau 7 et salles cachées en version 12 ; niveau 8 et prêtres démoniaques en version 13 ; niveau 9 en version 14, fin du chapitre des Enfers ; niveau 10 et élites postées en version 15 ; niveau 11 en version 16 (avec deux correctifs du moteur : grille spatiale et séparation des ennemis) ; niveau 12, le Diable et la seconde phase des colosses en version 17 ; niveau 13, anges, poings, arme angélique et prisonniers en version 18 ; niveau 14, humains au service des anges, sceaux célestes et La Brèche céleste en version 19)
 Arrêté le 18/12/2026 après itération. La campagne (15 niveaux, récit, répartition des objets, refonte des quêtes) fera l'objet d'une conversation dédiée ; le tableau de campagne ci-dessous n'est qu'une base de travail.
 
 ### Niveaux
@@ -343,6 +343,30 @@ Pas de capacité active.
 - Écarté : deux allures, capacité active, relance et bannissement des choix de niveau, conversion des doublons.
 
 ## Équilibrage
+### v5, niveau 14 « Le château » et La Brèche céleste, mesures du 19/12/2026
+Le château : îlots de pierre dans les nuages (46 × 84 cases, `outils/breche_cartes/chateau.py`), reliés par des ponts de 2 cases au-dessus du vide (infranchissable). Départ au sud, porte de la salle du trône au nord. Quatre sceaux célestes, un sur chacun des îlots latéraux, ferment la porte ; ils font apparaître des anges tant qu'ils tiennent. Deux îlots à l'écart fermés par des décombres (Miroir d'épines, Plume d'ange), douze coffres ordinaires, un groupe posté par îlot, une salle secrète derrière un mur fissuré qui ouvre La Brèche céleste. L'arme de départ est angélique dès le début.
+Robot de campagne, Veilleur, 24 parties, marge ±20 points.
+| Points de perso | Victoires | Durée d'une victoire | Causes de défaite |
+|---|---|---|---|
+| 65 (après les niveaux 1 à 13) | 79 % (19/24) | médiane 1:31 (1:14 à 1:56) | arbalétriers (3), anges (2) |
+| Essai | Résultat |
+|---|---|
+| porte toujours ouverte | 100 % en 0:22 : on file tout droit à la porte |
+| sceaux de 700 PV, flux 2 → 6, ennemis ×1,7 / ×1,55 | 12 % |
+| Valeur | Réglage (proposition) |
+|---|---|
+| Sceau céleste | 500 PV ×1,5 ; 3 anges toutes les 4 s quand on est à moins de 750 px (20 % de gardiens) |
+| Templier | 45 PV, vitesse 70 → 82, 8 dégâts au contact |
+| Arbalétrier | 28 PV, tire de loin (10 dégâts toutes les 2,8 s, carreau rapide) |
+| Ennemis | PV ×1,5, dégâts ×1,35 ; flux 1,5 → 4,5 ; diablotins remplacés par des anges, brutes par des gardiens ; spéciaux : séraphins, arbalétriers, templiers |
+| Miroir d'épines | renvoie 5 dégâts à chaque contact qui blesse |
+| Plume d'ange | gemmes +20 % |
+
+La Brèche céleste (niveau caché, ouvert par la salle secrète du niveau 14, joué depuis l'écran Campagne) : La Brèche en version anges. Les démons y sont remplacés par des anges, des gardiens, des séraphins et des templiers ; boss : l'Archange. Gagné une fois : Auréole brisée.
+| Points de perso | La Faille (référence) | La Brèche céleste |
+|---|---|---|
+| 99 (12 parties) | 50 % | 50 % (PV ×2,6, dégâts ×1,6) ; à PV ×3,4, dégâts ×2,6, comme La Faille : 0 % (les anges frappent deux fois plus fort que les diablotins) |
+
 ### v5, niveau 13 « Prison angélique », mesures du 19/12/2026
 Labyrinthe de 13 × 17 cellules (53 × 69 cases, `outils/breche_cartes/prison.py`). Trois étapes : 1) le héros est dans sa cellule, aux poings, sans aucun ennemi ; il pousse le mur fissuré (la brèche) ; 2) les anges arrivent, il faut rejoindre l'armurerie au milieu du labyrinthe (l'arme angélique : l'arme de départ du personnage, dégâts ×1,5, halo bleu) ; 3) casser les huit cages des culs-de-sac : chaque cage libère deux alliés, un démon et un humain. Victoire quand toutes les cages sont cassées. Poings de pierre derrière des décombres.
 Robot de campagne, Veilleur, 24 parties, marge ±20 points.
@@ -630,6 +654,7 @@ Le ressenti humain (difficulté, lisibilité de la horde) reste à valider sur l
 - 16/11/2026 — Survivors-like, univers original (pas de Warhammer 40K). Portrait, joystick, parties de 5 minutes pour commencer. Hordes très denses de petits démons, ennemis plus imposants, méga-boss au centre de la carte. Progression entre parties voulue, mais pas dans ce MVP.
 
 ## Questions ouvertes
+- Niveau 14 (propositions codées, à valider en jeu) : quatre sceaux célestes à briser pour ouvrir la porte du trône (sans eux, le niveau se traverse en 0:22) ; vide infranchissable entre les îlots ; humains au service des anges : templiers et arbalétriers. La Brèche céleste : remplacement automatique des démons par des anges, boss l'Archange (dessin nouveau, comportement du boss de La Faille). Bandeau d'objectif sur fond sombre, dans tous les niveaux, pour rester lisible sur les sols clairs.
 - Niveau 13 (propositions codées, à valider en jeu) : la brèche de la cellule est un mur fissuré qu'on pousse ; aucune attaque tant qu'on est dans la cellule ; aux poings, les montées de niveau ne proposent que des passifs ; l'arme angélique est l'arme de départ du personnage avec dégâts ×1,5 et un halo bleu (pas de couleur par famille) ; deux alliés par cage (un démon, un humain) ; l'objectif est de casser toutes les cages (« tuer des anges » n'est pas un objectif chiffré) ; trois types d'anges (ange, séraphin, gardien céleste). Les humains au service des anges arrivent au niveau 14.
 - Niveau 12 (propositions codées, à valider en jeu) : le Diable reprend le colosse du niveau 6 (bras, tête, cœur) avec une seconde phase quand les bras tombent (invulnérabilité de 2 s, onde, lave, tir en cercle, attaques plus rapides) ; hordes toutes les 35 s ; combat d'environ 1:45.
 - Niveau 11 (propositions codées, à valider en jeu) : galerie très longue (12 000 px) plutôt qu'un obstacle à franchir, groupes postés dans les goulets, rivières de lave à ponts ; deux objets dans le niveau (Sceau du bûcher, Cœur de givre) ; le Cœur de givre est donné sans effet tant qu'aucune arme ne gèle (à décider : une arme de givre, ou un autre effet). La mini-carte d'une carte aussi haute n'est qu'un trait.

@@ -1,5 +1,15 @@
 # Brèche — rapports de test
 
+## 19/12/2026 — version 19 (campagne, niveau 14, La Brèche céleste)
+Verdict : livrable avec réserves (robot uniquement, rien de vérifié sur iPhone).
+Script : `breche_campagne14.py` (reprise au niveau 14 : Grande lame angélique dès le départ, « Brise les sceaux célestes : 4/4 » ; en 10 s, le flux n'amène que des anges, séraphins et templiers ; les deux îlots à objet ouverts → Miroir d'épines et Plume d'ange ; Miroir : 10 dégâts renvoyés en 2 contacts ; salle secrète ouverte → secret « celeste » enregistré ; sceaux brisés → « Gagne la salle du trône » ; porte → cinématique de 2 images → écran de fin, campagne au niveau 15 ; écran Campagne : bouton « Niveau caché : La Brèche céleste » → cinématique d'entrée → partie avec uniquement des anges → victoire → cinématique de sortie → Auréole brisée ; 0 erreur).
+| Sévérité | Constat | Mesure | Piste |
+|---|---|---|---|
+| gênant (corrigé) | Bandeau d'objectif illisible sur les sols clairs | capture | fond sombre derrière le bandeau |
+| gênant (corrigé) | Niveau traversé en 22 s | 100 % de victoires | sceaux célestes |
+| mineur | Mini-carte : couleurs d'origine (vert, bleu) | capture | teinte par niveau si gênant |
+À vérifier sur l'iPhone : les ponts se voient sur le vide ; les sceaux se repèrent ; le bandeau d'objectif reste lisible partout.
+
 ## 19/12/2026 — version 18 (campagne, niveau 13)
 Verdict : livrable avec réserves (robot uniquement, rien de vérifié sur iPhone).
 Script : `breche_campagne13.py` (reprise au niveau 13 : aux poings, « Cherche une brèche dans ta cellule », choix de montée de niveau limités aux passifs, aucun ennemi en 3 s dans la cellule ; mur poussé → « Une brèche ! » ; armurerie → Grande lame angélique, 24 dégâts au lieu de 16 ; Poings de pierre ramassés ; une cage cassée → un démon et un humain alliés ; toutes les cages → cinématique de 2 images → écran de fin, campagne au niveau 14 ; 0 erreur).
