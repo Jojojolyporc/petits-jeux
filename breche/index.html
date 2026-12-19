@@ -253,7 +253,7 @@ textarea { width:100%; height:110px; font-size:13px; background:#140c0c; color:v
 
 <script>
 'use strict';
-const APP_VERSION = '16';
+const APP_VERSION = '17';
 const SLUG = 'breche';
 const SAVE_KEY = SLUG + ':save';
 
@@ -1334,6 +1334,66 @@ const CONFIG = {
       pal: { base: '#3a2420', blot: [64, 40, 34, 10, 8, 8], crack: 'rgba(0,0,0,.25)', grid: 'rgba(0,0,0,.18)', wall: '#4a2a22', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#120806',
         path: '#5a3a2a', pathDark: '#4a2e22', roof: '#5a3428', roofDark: '#4a2a20', roofEdge: '#1e0e0a', tree: '#2e2a24', treeLight: '#4a4034', rubble: '#6a4a3a', well: '#7a7468',
         lava: '#e85a10', lavaLight: '#ffb030', lavaDark: '#8a2a08' } },
+    { id: 'c12', camp: { num: 12, chapter: 'La fin des temps', type: 'Arène', objective: 'colossus', cine: { after: 'after12' },
+        flux: { rate0: 1, rate1: 3, ramp: 200 }, bestP: 0.1, bruteP: 0.1, elites: [60, 150], xpRun: 1.6, wakeRow: 99, skin: '_d',
+        parts: { bras: 800, tete: 1000, coeur: 1500 }, ring: true, waveTxt: 'Une horde arrive !',
+        waves: [{ t: 35, kind: 'brute', n: 6 }, { t: 70, kind: 'chargeur', n: 8 }, { t: 105, kind: 'scindeur', n: 10 }, { t: 140, kind: 'cuirasse', n: 5 }, { t: 175, kind: 'brute', n: 10 }, { t: 210, kind: 'boutefeu', n: 10 }, { t: 245, kind: 'chargeur', n: 12 }],
+        colo: { name: 'LE DIABLE !', src: 'le Diable', wakeTxt: 'Abats le Diable', armEvery: 4.2, lineDmg: 20, headEvery: 4, headN: 9, orbDmg: 6, heartEvery: 5, heartN: 6,
+          body: ['#120404', '#0a0202', '#2a0808', '#1a0606'],
+          phase2: { txt: 'Le Diable s\'enrage !', speed: 1.5, ring: 12, lava: [[4, 16, 7, 18], [32, 16, 35, 18], [6, 26, 9, 28], [30, 26, 33, 28], [13, 35, 16, 37], [23, 35, 26, 37]] } },
+        lava: { every: 0.5, dmg: 6, edps: 25, name: 'lave' },
+        triggers: [], items: { colossus: 'pacte' },
+        map: [
+          '########################################',
+          '########################################',
+          '########################################',
+          '########################################',
+          '########################################',
+          '#......................................#',
+          '#..................h...................#',
+          '#......................................#',
+          '#......a........................a......#',
+          '#......................................#',
+          '#......................................#',
+          '#..................o...................#',
+          '#####..............,,..............#####',
+          '#####..............,,..............#####',
+          '###c...............,,...............c###',
+          '###................,,................###',
+          '###................,,................###',
+          '###................,,................###',
+          '##.................,,.................##',
+          '##.................,,.................##',
+          '##.......##........,,.........##......##',
+          '##.......##........,,.........##......##',
+          '#..................,,..................#',
+          '#..................,,..................#',
+          '#..................,,..................#',
+          '#..................,,..................#',
+          '#..................,,..................#',
+          '##.................,,.................##',
+          '##.................,,.................##',
+          '##.................,,.................##',
+          '##.................,,.................##',
+          '###................,,................###',
+          '###......##........,,.........##.....###',
+          '###......##........,,.........##.....###',
+          '####...............,,...............####',
+          '#####..............,,..............#####',
+          '#####..............,,..............#####',
+          '######.............,,.............######',
+          '#######............,,............#######',
+          '########...........,,...........########',
+          '#########..........S,..........#########',
+          '###########........,,........###########',
+          '#############..............#############',
+          '########################################'
+        ] },
+      name: 'Le cœur de la Terre', diff: 'Campagne', hp: 1.6, dmg: 1.3, spawn: 1, xp: 1.6, best: ['chargeur', 'scindeur', 'cracheur'], bossSprite: 0,
+      boss: { name: 'Le Diable', hpMul: 0.1 },
+      pal: { base: '#3a1614', blot: [70, 30, 26, 10, 8, 8], crack: 'rgba(0,0,0,.25)', grid: 'rgba(0,0,0,.18)', wall: '#4a1a16', dais: 'rgba(0,0,0,0)', rune: 'rgba(0,0,0,0)', void: '#120806',
+        path: '#5a2a1a', pathDark: '#4a2016', roof: '#5a2a22', roofDark: '#4a2018', roofEdge: '#1e0a08', tree: '#2e2a24', treeLight: '#4a4034', rubble: '#6a4a3a', well: '#7a7468',
+        lava: '#e85a10', lavaLight: '#ffb030', lavaDark: '#8a2a08' } },
   ],
   weapons: {
     lame:    { name: 'Grande lame', ult: 'Couperet', alt: { name: 'Onde tranchante', desc: 'Chaque coup lance une onde qui traverse tout (portée 400, 60 dégâts).', dmg: 60, sp: 500, life: 0.8, w: 20 }, dmg: [16,21,26,31,36,80], cd: [1.0,0.92,0.85,0.77,0.7,0.6], range: [75,84,92,101,110,150], arc: 150,
@@ -1407,6 +1467,7 @@ const ITEMS = {
   carquois: { name: 'Carquois sans fond', rare: 'rare', desc: '+1 projectile pour le Fusil, l\'Arc électrique, les Drones et le Rayon.' },
   sceau: { name: 'Sceau du bûcher', rare: 'legendaire', desc: 'Un ennemi qui meurt en brûlant enflamme les ennemis autour de lui (80 px).', r: 80 },
   givre: { name: 'Cœur de givre', rare: 'rare', desc: 'Les ennemis gelés se brisent en éclats. Sans effet pour l\'instant : aucune arme ne gèle encore.' },
+  pacte: { name: 'Pacte infernal', rare: 'legendaire', desc: '+40 % de dégâts, mais −25 % de PV max.', dmg: 1.4, hp: 0.75 },
   medaille: { name: 'Médaille du lieutenant', rare: 'rare', desc: '+25 % de dégâts contre les élites, les lieutenants et les prêtres démoniaques.', mul: 1.25 },
 };
 const CAMP = () => CONFIG.levels.map((l, i) => ({ l, i })).filter(o => o.l.camp).sort((a, b) => a.l.camp.num - b.l.camp.num);
@@ -1561,10 +1622,10 @@ const pl = (id) => (S.passives[id] || 0);
 function pStats() {
   const m = S.mods;
   return {
-    dmg: 1 + 0.1 * pl('puissance') + m.dmg,
+    dmg: (1 + 0.1 * pl('puissance') + m.dmg) * (S.items && S.items.includes('pacte') ? ITEMS.pacte.dmg : 1),
     cd: (1 - 0.08 * pl('cadence')) * (1 - m.cd),
     speed: CONFIG.player.speed * (1 + 0.08 * pl('servos') + m.speed + (S.items && S.items.includes('bottes') ? ITEMS.bottes.speed : 0)) * ((S.chillT > S.t && !(S.items && S.items.includes('bottes'))) ? 1 - TRAITS.gel.slow : 1),
-    maxhp: CONFIG.player.hp + 20 * pl('blindage') + m.hp,
+    maxhp: (CONFIG.player.hp + 20 * pl('blindage') + m.hp) * (S.items && S.items.includes('pacte') ? ITEMS.pacte.hp : 1),
     regen: 0.4 * pl('regen') + m.regen,
     magnet: CONFIG.player.magnet * (1 + 0.35 * pl('aimant') + m.magnet),
     area: 1 + 0.1 * pl('amplitude') + m.area,
@@ -1642,6 +1703,8 @@ function buildRuntimeMap() {
   if (!S || !LV().camp) { MAP = null; return; }
   const m = parseMap(LV());
   for (const i of (S.broken || [])) m.t[i] = 0;
+  const P2 = LV().camp.colo && LV().camp.colo.phase2;   // seconde phase déjà atteinte : la lave reste après une reprise
+  if (P2 && S.colossus && S.colossus.ph2) for (const r of P2.lava || []) for (let y = r[1]; y <= r[3]; y++) for (let x = r[0]; x <= r[2]; x++) { const i = y * m.C + x; if (m.t[i] < 2) m.t[i] = 8; }
   const n = m.C * m.R;
   MAP = { C: m.C, R: m.R, t: m.t, w: m.w, h: m.h, dist: new Int16Array(n), fx: new Float32Array(n), fy: new Float32Array(n),
     gdist: new Int16Array(n), gfx: new Float32Array(n), gfy: new Float32Array(n), flowT: 0, goalT: 0, goalKey: '', mini: null, miniDirty: true };
@@ -1796,12 +1859,7 @@ function campSpawning(dt) {
     return;
   }
   if (K.objective === 'hold') {
-    // vagues écrites : elles arrivent par le nord, au bord de l'écran
-    while (K.waves && S.wavesDone < K.waves.length && t >= K.waves[S.wavesDone].t) {
-      const w = K.waves[S.wavesDone++], h = viewHalf(); let n = 0;
-      for (let k = 0; k < w.n * 6 && n < w.n; k++) { const [ex, ey] = edgePoint(), x = K.ring ? ex : p.x + (rnd() - 0.5) * h.w * 2, y = K.ring ? ey : p.y - h.h - 30 - rnd() * 80; if (y > MAP.h - 20) continue; if (x < 20 || y < 20 || x > MAP.w - 20 || pathBlockedAt(x, y)) continue; spawnEnemy(w.kind, x, y); n++; }
-      showAlert(K.waveTxt || 'L\'armée avance !');
-    }
+    runWaves(K, t);
     // le mage noir : intouchable ; trop près, il fait déferler ses légions entre lui et le joueur
     const M = S.mage;
     if (M) { const dx = M.x - p.x, dy = M.y - p.y, d = Math.hypot(dx, dy) || 1;
@@ -1911,21 +1969,38 @@ function updateAllies(dt) {
 /* ================= Démon colossal à membres (niveau 6) ================= */
 // bras : coups au sol en ligne (alternés) ; tête : salves d'orbes ; cœur : invocations, protégé tant qu'un bras vit
 const COLO = { armEvery: 4.2, lineWarn: 1.0, lineLen: 560, lineW: 70, lineDmg: 22, headEvery: 4, headN: 9, orbDmg: 7, heartEvery: 6, heartN: 6 };
+// vagues écrites : au bord de l'écran, par le nord ou de tous côtés (ring)
+function runWaves(K, t) {
+  const p = S.player;
+  while (K.waves && S.wavesDone < K.waves.length && t >= K.waves[S.wavesDone].t) {
+    const w = K.waves[S.wavesDone++], h = viewHalf(); let n = 0;
+    for (let k = 0; k < w.n * 6 && n < w.n; k++) { const [ex, ey] = edgePoint(), x = K.ring ? ex : p.x + (rnd() - 0.5) * h.w * 2, y = K.ring ? ey : p.y - h.h - 30 - rnd() * 80; if (y > MAP.h - 20) continue; if (x < 20 || y < 20 || x > MAP.w - 20 || pathBlockedAt(x, y)) continue; spawnEnemy(w.kind, x, y); n++; }
+    showAlert(K.waveTxt || 'L\'armée avance !');
+  }
+}
 function updateColossus(dt) {
-  const C = S.colossus; if (!C) return; const p = S.player, K = LV().camp;
-  if (!C.awake) { if (Math.floor(p.y / TILE) <= K.wakeRow) { C.awake = true; S.boss.awokeAt = S.t; showAlert('LE DÉMON MONSTRUEUX !'); sfx('roar'); } else return; }
+  const C = S.colossus; if (!C) return; const p = S.player, K = LV().camp, CO = Object.assign({}, COLO, K.colo || {});
+  if (!C.awake) { if (Math.floor(p.y / TILE) <= K.wakeRow) { C.awake = true; S.boss.awokeAt = S.t; showAlert(CO.name || 'LE DÉMON MONSTRUEUX !'); sfx('roar'); } else return; }
+  if (K.waves) runWaves(K, S.t - S.boss.awokeAt);
   const part = (k) => S.enemies.filter(e => e.k === k && e.hp > 0);
   const arms = part('bras'), head = part('tete')[0], heart = part('coeur')[0];
-  if (arms.length) { C.armT -= dt; if (C.armT <= 0) { C.armT = COLO.armEvery / (arms.length === 1 ? 1.3 : 1); const a = arms[C.side++ % arms.length];
+  // seconde phase (si le niveau en prévoit une) : bras détruits → 2 s d'invulnérabilité, onde qui repousse, lave, attaques plus rapides
+  if (CO.phase2 && !C.ph2 && !arms.length && heart) { C.ph2 = true; C.invT = S.t + 2; showAlert(CO.phase2.txt); sfx('roar');
+    for (const e of S.enemies) { if (CONFIG.enemies[e.k].static) continue; const dx = e.x - p.x, dy = e.y - p.y, d = Math.hypot(dx, dy) || 1; if (d < 320) { e.kx += dx / d * 520; e.ky += dy / d * 520; } }
+    for (const r of CO.phase2.lava || []) for (let y = r[1]; y <= r[3]; y++) for (let x = r[0]; x <= r[2]; x++) { const i = y * MAP.C + x; if (MAP.t[i] < 2) MAP.t[i] = 8; }
+    MAP.miniDirty = true; if (RENDER) FX.booms.push({ x: p.x, y: p.y, R: 320, t: 0.6, T: 0.6, nova: 1 }); }
+  const sp = C.ph2 ? CO.phase2.speed : 1;
+  if (arms.length) { C.armT -= dt; if (C.armT <= 0) { C.armT = CO.armEvery / (arms.length === 1 ? 1.3 : 1); const a = arms[C.side++ % arms.length];
       const dx = p.x - a.x, dy = p.y - a.y, d = Math.hypot(dx, dy) || 1; S.lines.push({ x: a.x, y: a.y, ux: dx / d, uy: dy / d, t: 0 }); } }
   for (const L of S.lines) { L.t += dt; if (L.t >= COLO.lineWarn && !L.done) { L.done = true; sfx('boom');
       const qx = p.x - L.x, qy = p.y - L.y, along = qx * L.ux + qy * L.uy, side = Math.abs(qx * L.uy - qy * L.ux);
-      if (along > 0 && along < COLO.lineLen && side < COLO.lineW / 2 + CONFIG.player.r) hurtPlayer(COLO.lineDmg * LV().dmg, true, 'coup du colosse');
+      if (along > 0 && along < COLO.lineLen && side < COLO.lineW / 2 + CONFIG.player.r) hurtPlayer(CO.lineDmg * LV().dmg, true, CO.src || 'coup du colosse');
       if (RENDER) for (let k = 1; k <= 6; k++) FX.booms.push({ x: L.x + L.ux * COLO.lineLen * k / 6, y: L.y + L.uy * COLO.lineLen * k / 6, R: 40, t: 0.3, T: 0.3, big: 1 }); } }
   S.lines = S.lines.filter(L => L.t < COLO.lineWarn + 0.3);
-  if (head) { C.headT -= dt; if (C.headT <= 0) { C.headT = COLO.headEvery; const a0 = Math.atan2(p.y - head.y, p.x - head.x);
-      for (let k = 0; k < COLO.headN; k++) { const a = a0 + (k - (COLO.headN - 1) / 2) * 0.16; S.orbs.push({ x: head.x, y: head.y + 20, vx: Math.cos(a) * 150, vy: Math.sin(a) * 150, life: 5, d: COLO.orbDmg * LV().dmg, r: 7, c: 0 }); } } }
-  if (heart) { C.heartT -= dt; if (C.heartT <= 0) { C.heartT = COLO.heartEvery; for (let k = 0; k < COLO.heartN; k++) { const a = Math.PI / 2 + (k - COLO.heartN / 2) * 0.35; spawnEnemy(k === 0 ? 'brute' : 'imp', heart.x + Math.cos(a) * 70, heart.y + Math.sin(a) * 70); } } }
+  if (head) { C.headT -= dt * sp; if (C.headT <= 0) { C.headT = CO.headEvery; const a0 = Math.atan2(p.y - head.y, p.x - head.x), ring = C.ph2 && CO.phase2.ring;
+      const n = ring ? CO.phase2.ring : CO.headN;
+      for (let k = 0; k < n; k++) { const a = ring ? a0 + k / n * 6.2832 : a0 + (k - (n - 1) / 2) * 0.16; S.orbs.push({ x: head.x, y: head.y + 20, vx: Math.cos(a) * 150, vy: Math.sin(a) * 150, life: 5, d: CO.orbDmg * LV().dmg, r: 7, c: 0, src: CO.src }); } } }
+  if (heart) { C.heartT -= dt * sp; if (C.heartT <= 0) { C.heartT = CO.heartEvery; for (let k = 0; k < CO.heartN; k++) { const a = Math.PI / 2 + (k - CO.heartN / 2) * 0.35; spawnEnemy(k === 0 ? 'brute' : 'imp', heart.x + Math.cos(a) * 70, heart.y + Math.sin(a) * 70); } } }
   else if (!S.over) { // cœur détruit : le colosse s'effondre
     for (const e of S.enemies) if (CONFIG.enemies[e.k].limb) e.hp = 0;
     const it = K.items && K.items.colossus; if (it) grantItem(it, p.x, p.y);
@@ -2073,7 +2148,7 @@ function damageEnemy(e, dmg, kx, ky, soft) {
   if (e.arm) dmg = Math.max(1, dmg - e.arm);                                                // élite « blindé »
   if (e.shT > S.t) dmg *= CONFIG.enemies.bouclier.aura.mul;
   if ((e.k === 'elite' || D.lieut) && S.items && S.items.includes('medaille')) dmg *= ITEMS.medaille.mul;
-  if (D.limb && (!S.colossus || !S.colossus.awake || (e.k === 'coeur' && S.enemies.some(o => o.k === 'bras' && o.hp > 0)))) return;
+  if (D.limb && (!S.colossus || !S.colossus.awake || S.colossus.invT > S.t || (e.k === 'coeur' && S.enemies.some(o => o.k === 'bras' && o.hp > 0)))) return;
   e.hp -= dmg; if (!soft) e.fl = 0.08;
   if (kx || ky) { const m = D.mass; e.kx += kx / m; e.ky += ky / m; }
   if (e.hp <= 0) {
@@ -2281,7 +2356,7 @@ function updateProjectiles(dt) {
   const p = S.player, oD = CONFIG.boss.orbDmg * LV().dmg;
   for (let i = S.orbs.length - 1; i >= 0; i--) {
     const o = S.orbs[i]; o.x += o.vx * dt; o.y += o.vy * dt; o.life -= dt;
-    if (Math.hypot(o.x - p.x, o.y - p.y) < (o.r || CONFIG.boss.orbR) + CONFIG.player.r) { hurtPlayer(o.d != null ? o.d : oD, false, o.c === 2 ? (o.src || 'lieutenant') : o.c ? 'cracheur' : 'orbe'); o.life = 0; }
+    if (Math.hypot(o.x - p.x, o.y - p.y) < (o.r || CONFIG.boss.orbR) + CONFIG.player.r) { hurtPlayer(o.d != null ? o.d : oD, false, o.c === 2 ? (o.src || 'lieutenant') : o.src ? o.src : o.c ? 'cracheur' : 'orbe'); o.life = 0; }
     if (MAP && solidAt(o.x, o.y)) o.life = 0;
     if (o.life <= 0 || o.x < 0 || o.y < 0 || o.x > A || o.y > A) S.orbs.splice(i, 1);
   }
@@ -2880,6 +2955,19 @@ function buildSprites() {
     g.fillStyle = f ? '#ddd' : '#3a0806'; g.beginPath(); g.arc(0, 0, 32, 0, 7); g.fill();
     g.fillStyle = c; g.beginPath(); g.moveTo(0, 22); g.bezierCurveTo(-34, -2, -18, -28, 0, -12); g.bezierCurveTo(18, -28, 34, -2, 0, 22); g.fill();
     g.fillStyle = l; g.beginPath(); g.ellipse(-8, -8, 5, 3, -0.6, 0, 7); g.fill(); });
+  // le Diable : membres noirs, cornes d'or
+  sprite('bras_d', 40, (g, f) => { const c = f ? '#fff' : '#1a0606', d = f ? '#ddd' : '#0a0202', cl = f ? '#fff' : '#ffc040';
+    g.fillStyle = d; g.beginPath(); g.ellipse(0, -6, 30, 34, 0, 0, 7); g.fill(); g.fillStyle = c; g.beginPath(); g.ellipse(0, -4, 26, 30, 0, 0, 7); g.fill();
+    g.fillStyle = cl; for (let k = -2; k <= 2; k++) { g.beginPath(); g.moveTo(k * 10 - 4, 20); g.lineTo(k * 10, 40); g.lineTo(k * 10 + 4, 20); g.fill(); } });
+  sprite('tete_d', 44, (g, f) => { const c = f ? '#fff' : '#1a0606', cl = f ? '#fff' : '#ffc040';
+    horn(g, -22, -24, -40, -46, 8, cl); horn(g, 22, -24, 40, -46, 8, cl);
+    g.fillStyle = c; g.beginPath(); g.ellipse(0, 0, 40, 36, 0, 0, 7); g.fill();
+    g.fillStyle = f ? '#fff' : '#ff3a1a'; g.beginPath(); g.ellipse(-14, -6, 8, 4, -0.3, 0, 7); g.ellipse(14, -6, 8, 4, 0.3, 0, 7); g.fill();
+    g.strokeStyle = f ? '#fff' : '#ffc040'; g.lineWidth = 3; g.beginPath(); g.arc(0, 10, 16, 0.3, 2.84); g.stroke(); });
+  sprite('coeur_d', 34, (g, f) => { const c = f ? '#fff' : '#6a0a40', l = f ? '#fff' : '#ff6ac0';
+    g.fillStyle = f ? '#ddd' : '#0a0202'; g.beginPath(); g.arc(0, 0, 32, 0, 7); g.fill();
+    g.fillStyle = c; g.beginPath(); g.moveTo(0, 22); g.bezierCurveTo(-34, -2, -18, -28, 0, -12); g.bezierCurveTo(18, -28, 34, -2, 0, 22); g.fill();
+    g.fillStyle = l; g.beginPath(); g.ellipse(-8, -8, 5, 3, -0.6, 0, 7); g.fill(); });
   sprite('pretre', 20, (g, f) => {
     g.fillStyle = f ? '#ddd' : '#100a14'; g.beginPath(); g.moveTo(-18, 18); g.quadraticCurveTo(-16, -4, -9, -16); g.lineTo(9, -16); g.quadraticCurveTo(16, -4, 18, 18); g.closePath(); g.fill();
     g.beginPath(); g.moveTo(-11, -8); g.quadraticCurveTo(0, -30, 11, -8); g.fill();
@@ -2987,7 +3075,7 @@ function objTarget() {
 function objText() {
   if (!LV().camp) return '';
   if (LV().camp.objective === 'exit') return exitOpen() ? (LV().camp.exitTxt || 'Rejoins la sortie !') : 'Trouve la sortie : derrière un mur fissuré';
-  if (LV().camp.objective === 'colossus') { if (!S.colossus.awake) return 'Remonte la nef';
+  if (LV().camp.objective === 'colossus') { if (!S.colossus.awake) return LV().camp.colo && LV().camp.colo.wakeTxt || 'Remonte la nef';
     const a = S.enemies.filter(e => e.k === 'bras' && e.hp > 0).length;
     return a ? `Bras ${a}/2 · cœur protégé` : 'Frappe le cœur !'; }
   if (LV().camp.objective === 'elites') return `Élites ${S.enemies.filter(e => e.post && e.hp > 0).length}/${S.postTotal}`;
@@ -3071,9 +3159,9 @@ function drawCampMap(vx0, vy0, vx1, vy1, pal) {
     }
   }
   // corps du démon colossal : il bouche le haut de la nef
-  if (S.colossus) { const W = MAP.w, Y = 5 * TILE, aw = S.colossus.awake, br = Math.sin(S.t * 1.5) * 4;
-    ctx.fillStyle = aw ? '#3a0c0a' : '#2a1412'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(W, 0); ctx.lineTo(W, Y + 30); ctx.quadraticCurveTo(W * 0.75, Y + 140 + br, W / 2, Y + 150 + br); ctx.quadraticCurveTo(W * 0.25, Y + 140 + br, 0, Y + 30); ctx.fill();
-    ctx.fillStyle = aw ? '#5a1410' : '#3a1c18'; for (const sx of [0.25, 0.75]) { ctx.beginPath(); ctx.ellipse(W * sx, Y + 40, 150, 70 + br, 0, 0, 7); ctx.fill(); }
+  if (S.colossus) { const W = MAP.w, Y = 5 * TILE, aw = S.colossus.awake, br = Math.sin(S.t * 1.5) * 4, BC = (LV().camp.colo && LV().camp.colo.body) || ['#3a0c0a', '#2a1412', '#5a1410', '#3a1c18'];
+    ctx.fillStyle = aw ? BC[0] : BC[1]; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(W, 0); ctx.lineTo(W, Y + 30); ctx.quadraticCurveTo(W * 0.75, Y + 140 + br, W / 2, Y + 150 + br); ctx.quadraticCurveTo(W * 0.25, Y + 140 + br, 0, Y + 30); ctx.fill();
+    ctx.fillStyle = aw ? BC[2] : BC[3]; for (const sx of [0.25, 0.75]) { ctx.beginPath(); ctx.ellipse(W * sx, Y + 40, 150, 70 + br, 0, 0, 7); ctx.fill(); }
     ctx.strokeStyle = aw ? '#ff5a1a' : '#5a2a14'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(W * 0.3, Y + 60); ctx.lineTo(W * 0.45, Y + 110); ctx.moveTo(W * 0.7, Y + 60); ctx.lineTo(W * 0.55, Y + 110); ctx.stroke();
     for (const L of S.lines) { const a = Math.min(1, L.t / COLO.lineWarn); ctx.save(); ctx.translate(L.x, L.y); ctx.rotate(Math.atan2(L.uy, L.ux));
       ctx.fillStyle = L.done ? 'rgba(255,140,40,.6)' : `rgba(255,40,20,${0.15 + 0.3 * a})`; ctx.fillRect(0, -COLO.lineW / 2, COLO.lineLen, COLO.lineW); ctx.restore(); } }
@@ -3221,7 +3309,7 @@ function draw(dtReal) {
     if (e.fz != null) { ctx.strokeStyle = `rgba(255,${Math.floor(S.t * 10) % 2 ? 220 : 60},20,.8)`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(e.x, e.y, CONFIG.enemies.boutefeu.boom.r, 0, 7); ctx.stroke(); }
     if (e.cs === 1) { ctx.strokeStyle = 'rgba(255,40,20,.7)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(e.x + e.cdx * 190, e.y + e.cdy * 190); ctx.stroke(); }
     if (e.shT > tt) { ctx.fillStyle = 'rgba(140,190,255,.35)'; ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 3, 0, 7); ctx.fill(); }
-    const s = SPR[e.k], img = e.fl > 0 ? s.flash : s.img;
+    const sk = LV().camp && LV().camp.skin, s = (sk && SPR[e.k + sk]) || SPR[e.k], img = e.fl > 0 ? s.flash : s.img;
     if (e.k === 'portail') {
       ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(tt * 1.6 + e.ph); ctx.drawImage(img, -s.half, -s.half, s.half * 2, s.half * 2); ctx.restore();
       ctx.fillStyle = '#300'; ctx.fillRect(e.x - 24, e.y - 38, 48, 5); ctx.fillStyle = '#ff5a3a'; ctx.fillRect(e.x - 24, e.y - 38, 48 * Math.max(0, e.hp) / e.mhp, 5);
@@ -3795,6 +3883,18 @@ const CINES = {
         CG.chair(g, 300, 470, 1.6); g.fillStyle = '#1a0606'; g.beginPath(); g.arc(300, 300, 70, 0, 7); g.fill(); g.fillRect(230, 300, 140, 140); horn(g, 260, 250, -40, -80, 14, '#3a1a10'); horn(g, 340, 250, 40, -80, 14, '#3a1a10');
         g.fillStyle = '#ffb030'; g.fillRect(270, 290, 14, 8); g.fillRect(316, 290, 14, 8); },
       txt: 'Trop tard : le Diable est déjà là. Il a apporté une chaise. Il attendait.' },
+  ],
+  after12: [
+    { d(g) { CG.sky(g, '#2a0a06', '#6a1a0a'); g.fillStyle = '#1a0606'; g.beginPath(); g.ellipse(300, 420, 120, 90, 0, 0, 7); g.fill(); g.beginPath(); g.arc(300, 300, 64, 0, 7); g.fill();
+        horn(g, 260, 260, -36, -60, 12, '#ffc040'); horn(g, 340, 260, 36, -60, 12, '#ffc040'); CG.smoke(g, 250, 250, 160); CG.smoke(g, 360, 240, 180); g.fillStyle = '#ff3a1a'; g.fillRect(272, 292, 14, 6); g.fillRect(314, 292, 14, 6); },
+      txt: 'Le Diable s\'effondre. Il lui reste assez de souffle pour une dernière réplique.' },
+    { d(g) { CG.sky(g, '#2a0a06', '#6a1a0a'); g.fillStyle = '#1a0606'; g.beginPath(); g.arc(160, 420, 64, 0, 7); g.fill(); horn(g, 120, 380, -30, -50, 10, '#ffc040'); horn(g, 200, 380, 30, -50, 10, '#ffc040');
+        CG.bubble(g, 390, 190, 180, 110, 220, 330); g.fillStyle = '#1a1010'; g.textAlign = 'center'; g.font = 'bold 28px serif'; g.fillText('Pauvres fous.', 390, 175); g.font = '22px serif'; g.fillText('Je protégeais ce cœur.', 390, 215); g.textAlign = 'left'; },
+      txt: '“Pauvres fous. Je protégeais ce cœur. Les anges veulent s\'emparer de l\'univers. Vous venez de leur tenir la porte.”' },
+    { d(g) { CG.sky(g, '#fffbe8', '#fff4d0'); const gr = g.createRadialGradient(300, 260, 20, 300, 260, 300); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,240,190,0)'); g.fillStyle = gr; g.fillRect(0, 0, 600, 600);
+        CG.hunter(g, 300, 470, 0.9); g.strokeStyle = '#e8b830'; g.lineWidth = 8; for (const x of [262, 338]) { g.beginPath(); g.arc(x, 380, 16, 0, 7); g.stroke(); } g.beginPath(); g.moveTo(278, 380); g.lineTo(322, 380); g.stroke();
+        CG.angel(g, 140, 200, 0.8); CG.angel(g, 460, 200, 0.8); },
+      txt: 'Le chasseur aimerait en discuter. Les anges, eux, préfèrent les menottes.' },
   ],
   faille_in: [
     { d(g) { CG.sky(g, '#1a1418', '#0c0a0c'); g.fillStyle = '#3a3438'; g.fillRect(100, 40, 400, 520);

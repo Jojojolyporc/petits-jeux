@@ -1,5 +1,14 @@
 # Brèche — rapports de test
 
+## 19/12/2026 — version 17 (campagne, niveau 12)
+Verdict : livrable avec réserves (robot uniquement, rien de vérifié sur iPhone).
+Script : `breche_campagne12.py` (reprise au niveau 12, Diable réveillé dès l'arrivée, « Bras 2/2 · cœur protégé » ; première horde à 0:35 : 6 brutes ; bras détruits → seconde phase : 72 cases de lave, 2 s d'invulnérabilité ; cœur abattu → Pacte infernal → cinématique de 3 images → écran de fin, campagne au niveau 13 ; 0 erreur).
+| Sévérité | Constat | Mesure | Piste |
+|---|---|---|---|
+| gênant (corrigé) | Premiers réglages trop durs | 21 % de victoires | dégâts ×1,3, attaques plus lentes |
+| mineur | La tête du Diable est collée au bandeau du haut au départ | capture `01_diable.png` | comme au niveau 6 |
+À vérifier sur l'iPhone : on voit venir les coups en ligne des bras ; l'enragement se comprend ; durée réelle du combat.
+
 ## 19/12/2026 — version 16 (campagne, niveau 11, correctifs du moteur)
 Verdict : livrable avec réserves (robot uniquement, rien de vérifié sur iPhone).
 Scripts : `breche_campagne11.py` (reprise au niveau 11, « Atteins le cœur de la Terre », flèche présente, 208 démons postés ; les deux niches ouvertes → Cœur de givre et Sceau du bûcher équipés ; Sceau : un diablotin qui meurt en brûlant enflamme les 4 voisins ; cœur atteint → cinématique de 2 images → écran de fin, campagne au niveau 12 ; 0 erreur) ; `breche_fps_niveau.py 11 80` (60 images/s, pire seconde 53 ; 15 avec le processeur ralenti ×4 et 310 ennemis).
