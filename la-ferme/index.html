@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>La Ferme</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="La Ferme">
+<meta name="theme-color" content="#1e2f38">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+@font-face{font-family:AS;src:url(fonts/alegreya-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:AS;src:url(fonts/alegreya-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:AS;src:url(fonts/alegreya-sans-latin-800-normal.woff2);font-weight:800}
+:root{--fond:#1e2f38;--fond2:#294250;--pap:#f3f0e6;--enc:#1d2a30;--gris:#5d6b70;--ocre:#e9a93a;--rouge:#c4452d;--vert:#4f8a4b;--bleu:#3d7ea6}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--fond);overflow:hidden;overscroll-behavior:none}
+body{font:16px/1.25 AS,system-ui,sans-serif;color:var(--pap);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#app{position:fixed;inset:0;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:flex;flex-direction:column}
+button{font:700 17px/1.15 AS,sans-serif;color:inherit;background:none;border:0;padding:0;min-height:44px;min-width:44px;border-radius:8px;touch-action:manipulation}
+button:active{transform:scale(.97)}button:disabled{opacity:.4}
+.b{background:var(--ocre);color:var(--enc);padding:8px 18px}.b2{background:#ffffff1f;padding:8px 14px}.b3{background:var(--rouge);color:#fff;padding:8px 16px}
+h1{font:800 46px/1 AS}h2{font:800 23px/1.1 AS}
+#haut{display:flex;align-items:center;height:46px;padding:0 8px;gap:4px;background:#17252d;flex:none}
+#haut .r{display:flex;align-items:center;gap:5px;font-weight:700;padding:0 7px;white-space:nowrap;min-height:44px}#haut .r small{font-weight:400;font-size:14px;color:#a9bcc4}
+#haut .sem{font-weight:800;font-size:18px;margin-right:auto;padding-left:6px;white-space:nowrap}
+.al{color:#ff9b80}
+svg.i{width:20px;height:20px;flex:none}
+#corps{flex:1;min-height:0;display:flex}
+/* conseil */
+#cons{flex:1;display:grid;gap:8px;padding:8px;grid-template-columns:repeat(var(--c),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);min-height:0}
+.card{background:var(--pap);color:var(--enc);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;text-align:left;font-weight:400;font-size:17px;line-height:1.2;overflow:hidden;position:relative;justify-content:flex-start;align-items:stretch}
+.card .n{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px}.card .n svg{width:50px;height:50px;flex:none}#cons:not(.gd){gap:7px;padding:6px 8px}#cons:not(.gd) .card{padding:5px 9px;gap:3px;font-size:16px;line-height:1.16}#cons:not(.gd) .n svg{width:36px;height:36px}#cons:not(.gd) .tx{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.n em{margin-left:auto;font:700 14px AS;color:#9a6410}#cons.gd .card{font-size:19px;gap:8px}#cons.gd .n{flex-direction:column;align-items:flex-start;gap:4px;font-size:20px}#cons.gd .n svg{width:96px;height:96px}
+.card.dem{box-shadow:0 0 0 3px var(--ocre)}.card.indice{background:#dfe6e4}.card.aveu{background:#ffe7b8}.card.ab{background:#b9bcb8}
+.card .q{margin-top:auto;font-weight:700;color:#9a6410;font-size:15px}
+.card .fait{margin-top:auto;color:var(--gris);font-size:15px}
+.didas{font-style:italic;color:#44545a}
+#bas{display:flex;align-items:center;gap:8px;height:54px;padding:0 8px 6px;flex:none}#bas .g{margin-right:auto}
+/* ferme */
+#carte{flex:none;touch-action:none}#cote{flex:1;display:flex;flex-direction:column;min-width:0;padding:6px 8px;gap:6px}
+#liste{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:5px;-webkit-overflow-scrolling:touch}
+.pl{display:flex;align-items:center;gap:8px;background:var(--fond2);border-radius:8px;padding:2px 8px 2px 4px;text-align:left;min-height:46px;flex:none;width:100%}.pl svg{width:42px;height:42px;flex:none}
+.pl b{display:block;font-size:17px}.pl span{font-weight:400;font-size:15px;color:#c6d6dc}.pl .c{color:var(--ocre)}
+/* feuilles */
+#voile{position:fixed;inset:0;background:#0b1418b8;display:none;align-items:center;justify-content:center;z-index:5;padding:10px max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+#voile.on{display:flex}
+.f{background:var(--pap);color:var(--enc);border-radius:14px;padding:14px 16px;max-width:680px;width:100%;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.f .b2{background:#1d2a3014}.f h2{margin-bottom:6px}.f p{margin:5px 0;font-size:17px}
+.dl{display:flex;gap:14px}.dl>svg{width:88px;height:88px;flex:none}.dl .x{flex:1;min-width:0}
+.dit{font-size:19px;line-height:1.2;margin:3px 0 6px}
+.rep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.rep button{padding:7px 10px;background:#1d2a3014;text-align:left}.rep button small{display:block;font-weight:400;font-size:14.5px;color:var(--gris)}.rep button.on{background:var(--ocre)}
+.jg{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;font-size:16px}.jg i{display:block;height:10px;border-radius:5px;background:#1d2a301c;overflow:hidden}.jg i u{display:block;height:100%;background:var(--vert)}.jg i u.m{background:var(--ocre)}.jg i u.l{background:var(--rouge)}.jg i.e u{opacity:.45}
+.li{padding:4px 0;border-bottom:1px solid #1d2a3018;font-size:17px}.li.mal{color:#a33a24}.li.bien{color:#35703a}.li.lien{color:#8a5a0e}.li.mort{font-weight:800}.li.info{color:#2d6486}.li.indice{font-style:italic}
+.rg{display:flex;gap:8px;align-items:center;margin:10px -16px -14px;padding:6px 16px 10px;flex-wrap:wrap;position:sticky;bottom:-14px;background:var(--pap)}.rg .fin{margin-left:auto}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px}
+textarea{width:100%;height:84px;font:15px monospace;border-radius:8px;border:1px solid #999;padding:6px;user-select:text;-webkit-user-select:text}
+/* titre */
+#titre{position:fixed;inset:0;background:#1e2f38;display:flex}#titre>svg{position:absolute;inset:0;width:100%;height:100%}#titre .t{position:relative;padding:22px max(26px,calc(env(safe-area-inset-left) + 12px));display:flex;flex-direction:column;gap:9px;width:min(380px,55%)}#titre p{font-size:18px}
+#titre .v{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:8px;font-size:14px;color:#cfe0e6}
+#tourne{display:none;position:fixed;inset:0;z-index:20;background:var(--fond);align-items:center;justify-content:center;text-align:center;font:800 24px AS;padding:30px}
+@media (orientation:portrait){#tourne{display:flex}}
+#bulle{position:fixed;left:50%;top:56px;transform:translateX(-50%);background:var(--enc);border:1px solid #ffffff40;color:#fff;border-radius:8px;padding:10px 16px;font-size:17px;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s;max-width:86%}#bulle.on{opacity:1}
+.nuit{background:#0d161b}
+@media (max-height:360px){.card{font-size:16px;padding:6px 8px}.card .n svg{width:40px;height:40px}#cons.gd .n svg{width:74px;height:74px}}
+</style>
+</head>
+<body>
+<div id="app"><div id="haut"></div><div id="corps"></div><div id="bas"></div></div>
+<div id="voile"></div><div id="bulle"></div><div id="titre"></div><div id="tourne">Tourne ton téléphone.<br>La ferme se tient en largeur.</div>
+<script>
+/*TEXTES — {e} s'accorde, {il|elle} choisit, $ = un nom ou une tâche */
+const TXT={
+bon:{
+min:['Ça va.','On fait aller.','Rien à signaler.','J’ai connu pire. Là, c’est même plutôt bien.','Pas à me plaindre.','Ça roule. Enfin, ça avance.'],
+exa:['Je me sens capable de tout. Demandez-moi n’importe quoi.','La meilleure nuit depuis la fin du monde !','Vous avez vu cette lumière ? C’est presque indécent.','Je pourrais soulever la maison.','Franchement, on est les rois, ici.','J’ai rêvé d’une boulangerie. Même ça, ça ne m’a pas déprimé{e}.'],
+franc:['Je suis en forme. On peut y aller.','Bien dormi, bien mangé. Dites-moi où je sers.','Tout va bien de mon côté.','Prêt{e}. On commence par quoi ?','Bonne nuit. Profitons-en, ça ne durera pas.','Je vais bien. Regardez plutôt les autres.'],
+tait:['…','(Un hochement de tête.)','(Déjà debout, déjà ses bottes aux pieds.)','Hm. Bonjour.','(Un presque sourire.)','Il reste du café ? … Je sais. Je demandais.']},
+etat:{
+en:{moy:{
+min:['Un peu lourd, les jambes. Ça passera.','J’ai dormi. Un peu.','Je me réveille, c’est tout.'],
+exa:['Je suis vidé{e}. Complètement vidé{e}.','Une nuit pareille, ça devrait être interdit.','Je dors debout, là, vous me voyez dormir debout.'],
+franc:['Fatigué{e}. Pas à plat, mais fatigué{e}.','Je peux travailler. Pas toute la journée.','Une tâche légère, aujourd’hui, ça m’irait.'],
+tait:['(Un bâillement, vite caché.)','(Les deux mains autour de sa tasse.)','Mal dormi.']},bas:{
+min:['Ça va. J’ai dormi.','Je tiens. C’est l’essentiel.','Un petit coup de mou.'],
+exa:['Je vais mourir. Là, sur cette chaise.','Je ne sens plus mes bras. Je n’ai plus de bras.','Enterrez-moi près du puits, au moins j’aurai de l’eau.'],
+franc:['Je n’en peux plus. Je vous le dis avant de tomber.','Si je travaille aujourd’hui, je ferai une bêtise.','Il faut que je dorme. Vraiment.'],
+tait:['(Assis{e}. Les yeux fermés. Pas endormi{e}.)','(Rate la chaise en s’asseyant. Personne ne rit.)','Non. … Rien.']}},
+mor:{moy:{
+min:['Bof. Le temps, sûrement.','Un jour comme un autre.','Ça va, ça va.'],
+exa:['Rien n’a de goût, ici. Même la pluie.','Je me demande si on sert à quelque chose.','Encore un lundi. C’est toujours lundi.'],
+franc:['Le moral n’est pas terrible.','J’ai besoin que quelque chose marche, cette semaine.','Je pense trop, en ce moment.'],
+tait:['(Regarde par la fenêtre. Il n’y a rien par la fenêtre.)','(Remue sa soupe sans la manger.)','Hm.']},bas:{
+min:['Faites sans moi, pour une fois. Non, je plaisante.','Ça va passer. Ça finit par passer.','Ne vous occupez pas de moi.'],
+exa:['À quoi bon ? Sérieusement. À quoi bon ?','On est déjà morts, on est juste en retard.','Tout ça pour des navets.'],
+franc:['Je n’y crois plus beaucoup.','Je me lève parce que les autres se lèvent.','Je ne sais pas combien de temps je vais tenir comme ça.'],
+tait:['(N’a pas touché à son bol.)','(Ne lève pas les yeux.)','(Range ses affaires. Les ressort. Les range.)']}},
+sat:{moy:{
+min:['On mangera mieux demain.','J’ai pas très faim.','Un petit creux.'],
+exa:['Je rêve de fromage. Toutes les nuits. De fromage.','J’ai mangé trois haricots. Je les ai comptés.','Mon ventre fait plus de bruit que la radio.'],
+franc:['J’ai faim.','Les portions sont justes.','On mange trop peu pour ce qu’on travaille.'],
+tait:['(Racle le fond du bol.)','(Regarde l’assiette des autres.)','Il en reste ?']},bas:{
+min:['Donnez ma part au petit monde. Moi, ça va.','On s’habitue.','J’ai la tête qui tourne un peu. Ça doit être le vent.'],
+exa:['Je mangerais ma ceinture. J’y ai goûté.','Je vois des poulets. Partout.','La faim, ça rend fou, et je suis bien parti{e}.'],
+franc:['Je n’ai plus de force. Il faut manger.','Je ne peux pas travailler le ventre vide.','C’est la troisième fois que je serre ma ceinture.'],
+tait:['(Mâche. Il n’y a rien dans sa bouche.)','(Les mains tremblent un peu.)','Faim.']}},
+hyd:{moy:{
+min:['La gorge un peu sèche.','Un verre d’eau et ça ira.','Il fait chaud, non ?'],
+exa:['Je pourrais boire la mare.','Ma langue, c’est du carton.','De l’eau ! Un royaume contre de l’eau !'],
+franc:['On manque d’eau.','Il faudrait une autre citerne.','J’ai soif depuis hier.'],
+tait:['(Se passe la langue sur les lèvres.)','(Retourne la gourde. Une goutte.)','Soif.']},bas:{
+min:['Ça tourne un peu. Rien de grave.','Je bois quand les autres ont bu.','Deux gorgées, ça suffit.'],
+exa:['Je sèche sur place, regardez, je sèche !','J’entends des rivières.','C’est comme ça qu’on finit. En raisin sec.'],
+franc:['Sans eau, je ne passe pas la semaine.','L’eau d’abord. Le reste, on verra.','J’ai des crampes partout. C’est la soif.'],
+tait:['(Lèvres fendues.)','(Ne parle plus pour économiser sa salive.)','De l’eau.']}},
+san:{moy:{
+min:['Une égratignure.','Ça tire un peu, c’est tout.','J’ai toussé ? Non.'],
+exa:['Je crois que c’est infecté. Je crois que tout est infecté.','C’est la fin, touchez mon front.','Je sens chaque os. Un par un.'],
+franc:['Je ne suis pas au mieux. Il faudrait regarder ça.','La blessure se referme, doucement.','Je peux aider, mais rien de lourd.'],
+tait:['(Se tient le côté.)','(Tousse dans sa manche.)','Ça va. (Ça ne va pas.)']},bas:{
+min:['J’ai vu pire. Sur quelqu’un d’autre.','Laissez-moi juste m’asseoir.','C’est moins moche que ça en a l’air.'],
+exa:['Cette fois c’est vrai. Cette fois je ne joue pas.','Dites à tout le monde que j’étais formidable.','Je vois la lumière. C’est peut-être la lampe.'],
+franc:['Je vais mal. J’ai besoin de soins, aujourd’hui.','Si personne ne s’en occupe, je ne passe pas la semaine.','Je ne me relève plus tout seul{e}.'.replace('tout seul{e}','sans aide')],
+tait:['(Blanc comme la nappe.)','(Répond avec les yeux.)','Mal.']}}},
+aband:['(Couché{e}, face au mur.)','(N’a pas répondu. N’a pas bougé.)','(Quelqu’un a posé un bol à côté. Il est encore plein.)'],
+potin:{
+en:['$ ne dort plus. {Il|Elle} vous dira le contraire.','Regardez les mains de $. Et donnez-lui sa journée.','$ s’est endormi{e} en me parlant. Au milieu d’un mot.'],
+mor:['$ ne chante plus. Vous aviez remarqué que $ chantait ?','Demandez à $ quand on l’a vu manger assis pour la dernière fois.','$ parle dans le noir, la nuit. Moi, j’irais voir.'],
+sat:['$ donne sa part. En douce. Vous ne l’avez pas su par moi.','$ a encore sauté un repas.'],
+hyd:['$ fait boire les autres d’abord. À force…'],
+san:['$ cache quelque chose sous sa manche. Ce n’est pas une montre.','La toux de $, ce n’est pas la poussière.']},
+enf:{
+bon:['J’ai compté les corbeaux. Il y en a onze.','On peut avoir un chien ? Même un moche ?','J’ai fait un dessin de la maison. J’ai mis des fenêtres en plus.','Aujourd’hui je suis le chef. Vous, vous êtes des vaches.','J’ai trouvé un caillou qui ressemble à un caillou.'],
+moy:['C’est quand, qu’on rentre ?','J’ai pas pleuré. J’ai juste eu de l’eau dans l’œil.','Pourquoi vous parlez tout bas quand j’arrive ?','Ça fait longtemps qu’on n’a pas joué.'],
+mal:['J’ai froid. Même sous la couverture.','(Ne dessine plus.)','Je veux pas de histoire, ce soir.'.replace('pas de histoire','pas d’histoire'),'Ça va aller, hein ?'],
+neuf:['Vous avez un chien ?','C’est ici qu’on habite, maintenant ?']},
+neuf:['Merci. Je ne sais pas encore où poser mes affaires.','Dites-moi ce que je peux faire. N’importe quoi.','On nous avait dit qu’il n’y avait plus personne.','(Compte les sorties avant de s’asseoir.)','Je ne resterai pas dans vos pattes.'],
+dem:{
+repos:{q:['Je voudrais ma journée. Juste une.','Quelqu’un peut me remplacer aujourd’hui ?','Laissez-moi dormir. Je vous revaudrai ça.'],oui:['Merci. Réveillez-moi si ça brûle.','(Déjà parti{e} se coucher.)'],non:['Bon. J’y vais.','D’accord. C’est vous qui voyez.']},
+manger:{q:['Il y aurait moyen d’avoir un peu plus, ce matin ?','Je travaille le ventre vide. Ça se voit, non ?'],oui:['(Mange sans parler. Finit le pain des autres du regard.)','Je ne le dirai pas aux autres. … Ils ont vu.'],non:['C’est pareil pour tout le monde. Je sais.','(Repousse le bol vide.)']},
+pasgarde:{q:['Pas la garde ce soir. Pas encore moi.','Trois nuits que je regarde du noir. Ça suffit.','Mettez quelqu’un d’autre là-haut. Je commence à voir des choses.'],oui:['Ce soir, je dors. Le mot est beau.','Merci. Vraiment.'],non:['Alors j’irai. Comme d’habitude.','(Prend sa lampe sans un mot.)']},
+proches:{q:['Je voudrais passer la journée avec les miens.','On vit dans la même maison et on ne se voit plus.','Une journée en famille. Vous vous souvenez de ce que c’est ?'],oui:['(On les entend rire, dans la pièce d’à côté. Tout le monde écoute.)','Merci. On n’en demandait pas plus.'],non:['Je comprends. (Non.)','Demain, alors. C’est toujours demain.']},
+secu:{q:['Qui monte la garde, cette nuit ? Ne me dites pas personne.','J’ai entendu marcher, hier. Il faut quelqu’un dehors.','Je ne ferme pas l’œil si personne ne veille.'],oui:['Bien. Je vais peut-être dormir, alors.','(Vérifie quand même la porte. Deux fois.)'],non:['Très bien. Je veillerai tout{e} seul{e}.'.replace('tout{e} seul{e}','sans vous'),'On en reparlera. S’il y a quelqu’un pour en reparler.']},
+utile:{q:['Mettez-moi sur autre chose. Je serais mieux là : $.','Je sais faire. Laissez-moi faire. ($)','Vous me gâchez, là. Donnez-moi ça : $.'],oui:['Vous allez voir.','Enfin.'],non:['Comme vous voulez. C’est dommage, c’est tout.','D’accord. Je vais faire mal ce que les autres font bien.']},
+reco:{q:['Personne n’a rien dit, pour hier. J’ai fini tard, hier.','Je ne demande pas une médaille. Un merci, ça irait.','Vous savez qui a réparé la porte ? Non. Voilà.'],oui:['(Hausse les épaules. Mais se tient plus droit{e}.)','Bon. Ce n’était pas grand-chose. … C’était quand même toute la nuit.'],non:['J’ai compris.','Oubliez. Moi, je n’oublierai pas.']},
+enfant:{q:['Ce soir, tu nous racontes une histoire ? Une vraie, avec une fin ?','Tu viens voir ma cabane ? Elle est secrète. Elle est là.','On joue ? Tu fais le zombie. Tu le fais bien.'],oui:['(Tu as perdu trois fois. Il paraît que tu triches mal.)','(L’histoire a duré une heure. Les adultes ont fait semblant de ne pas écouter.)'],non:['T’es toujours occupé{e}, toi.'.replace('occupé{e}','en train de travailler'),'D’accord. Demain. Tu dis toujours demain.']}},
+promis:['Je m’en souviendrai.','D’accord. Vous avez dit cette semaine… ou la prochaine.','Une promesse. Bon. Ça change.','(Vous regarde un peu plus longtemps que d’habitude.)'],
+trahi:['$ n’a rien dit. {Il|Elle} attendait. Tu avais promis.','« Vous aviez dit. » $ ne finit pas sa phrase.','$ a cessé d’attendre ce que tu lui avais promis.'],
+creuse:{oui:{
+en:['… Je n’ai pas dormi depuis je ne sais plus quand. Je ferme les yeux et j’écoute.','Bon. Je suis à bout. Je ne voulais pas que ça se voie.'],
+mor:['Je fais semblant. Tous les matins. Voilà, vous savez.','Je n’arrive plus à me rappeler sa voix. C’est bête, hein.'],
+sat:['Je saute des repas. On est nombreux. Je sais compter.','J’ai faim tout le temps. Ça prend toute la place.'],
+hyd:['Je n’ai presque pas bu. Je laisse la place.','J’ai la tête dans un étau. C’est l’eau.'],
+san:['Regardez. … Oui. Je sais. Je comptais le dire.','Ça ne guérit pas. J’ai peur de demander pourquoi.']},
+non:['Rien. Pourquoi ?','Vous me demandez ça à moi ? Tiens.','(Un haussement d’épaules. La porte est refermée.)','Ça vous intéresse vraiment, ou c’est votre tour de passer ?']},
+vote:{non:['$ secoue la tête. Les autres ne disent rien, ce qui veut dire non aussi.','« On en a parlé hier. » $ ne bouge pas.','$ t’écoute jusqu’au bout, puis retourne à ce qui était prévu.']},
+laisse:['$ ne se lève pas. Ce n’est pas la fatigue.','$ a rendu ses outils, propres, bien rangés. Puis s’est couché{e}.','On a parlé à $. On aurait aussi bien pu parler au mur.'],
+nego:{rancune:['$ a craché par terre avant que tu ouvres la bouche. Fin de la négociation.']},
+att:{ok:['Ils ont tourné un moment. Puis plus rien. Vous avez tenu.','Au matin, il n’y a que des traces. Elles s’éloignent.','Ça a duré dix minutes. Tout le monde jure que c’était une heure.'],ko:['Ils sont passés.','La ligne a cédé au milieu. Toujours au milieu.','On a tenu longtemps. Pas assez.']},
+mort:{ad:['$ est mort{e}. On a creusé avant le petit déjeuner. Personne n’a déjeuné.','$ n’a pas passé la nuit. Son bol est encore sur la table.','On a enterré $ près des arbres. Quelqu’un a dit trois mots. C’était bien.'],
+enf:['$ ne se réveillera pas. Personne n’a rien dit de toute la journée.','On a perdu $. Le dessin est resté au mur. Personne n’ose y toucher.']},
+arr:{seul:['Quelqu’un attend à la limite des arbres, les mains bien visibles.','On frappe. Trois coups polis. Plus personne ne frappe poliment.'],couple:['Ils sont deux. Ils se tiennent par la manche.','Un couple, un sac pour deux, et des chaussures qui ne tiendront pas.'],fam:['Trois silhouettes. La plus petite est portée.','Une famille. Le père demande de l’eau. Pas pour lui.']},
+radio:['… reste-t-il quelqu’un sur cette fréquence … quelqu’un …','De la musique. Quarante secondes. Personne ne parle avant longtemps.','Une voix lit une liste de prénoms. Aucun des vôtres.']};
+const SECR={
+pillards:{n:'A vécu avec des pillards',i:['« Quand ils sifflent deux fois, c’est qu’ils sont trois. » … J’ai lu ça quelque part.','Ne laissez pas la corde là. C’est la première chose qu’ils cherchent. Enfin, j’imagine.','(A effacé une marque sur la barrière. Sans demander ce que c’était.)'],aveu:'J’ai mangé à leur table. Un hiver. Je sais comment ils comptent, comment ils marchandent. Servez-vous de ça, ou mettez-moi dehors.',fait:'Tout le monde a compris. {Il|Elle} a été des leurs.',eff:'Négocier avec des pillards devient bien plus sûr.'},
+surestime:{n:'A menti sur ses aptitudes',i:['Les plans ? Je travaille à l’instinct, moi.','(Tient l’outil à l’envers. Le retourne en toussant.)','Où j’ai appris ? Oh. Un peu partout.'],aveu:'Je n’ai jamais fait ça de ma vie. J’avais peur que vous ne me gardiez pas. Montrez-moi, j’apprendrai.',fait:'{Il|Elle} n’a jamais su faire ça. {Il|Elle} le disait, c’est tout.',eff:'Tu connais ses vraies aptitudes. On peut les former.'},
+fige:{n:'Se fige au combat',i:['Je préfère m’occuper de l’arrière. Il faut bien quelqu’un.','(Quand la porte claque, met du temps à revenir parmi nous.)','La garde, oui. Se battre… on verra, hein. On verra.'],aveu:'La dernière fois, je n’ai pas bougé. J’ai tout regardé et je n’ai pas bougé. Ne me mettez pas devant. S’il vous plaît.',fait:'Maintenant on sait : {il|elle} se fige.',eff:'Au combat, donnera ce qu’{il|elle} peut. Mieux vaut un autre poste.'},
+soin:{n:'Était dans la médecine',i:['(Regarde ton pansement. Trop longtemps. Ne dit rien.)','Il ne faut pas serrer comme ça. … Je dis ça comme ça.','(A les ongles coupés court, toujours. Et se lave les mains deux fois.)'],aveu:'J’étais médecin. J’ai arrêté le jour où ça n’a pas suffi. Mais je sais encore faire. Amenez-moi vos blessés.',fait:'{Il|Elle} savait soigner, depuis le début.',eff:'Médecine 7, enfin utilisable.'},
+laisse:{n:'A laissé quelqu’un derrière',i:['Je ne vais pas aux ruines. C’est tout.','(Garde deux couvertures. N’en utilise qu’une.)','On ne laisse personne. D’accord ? … D’accord ?'],aveu:'J’ai dit « je reviens ». Je ne suis pas revenu{e}. Voilà. Vous êtes la première personne à qui je le dis.',fait:'{Il|Elle} répétait un prénom que personne ne connaît.',eff:'Peut de nouveau aller aux ruines.'},
+vivres:{n:'Cache des vivres',i:['(Les comptes de la réserve ne tombent pas juste.)','Moi ? Je n’ai plus faim. Je mange peu, vous savez.','(Des miettes, sous une latte du plancher.)'],aveu:'Venez. Sous la latte. … J’ai eu trop faim, l’hiver dernier. Reprenez tout. Je préfère que ce soit vous qui le sachiez.',fait:'On a soulevé la latte. Tout le monde était là.',eff:'La réserve ne fuit plus.'}};
+/*FIN TEXTES*/
+/*MOTEUR — règles sans affichage. Valeurs d'équilibrage : CFG, reprises de DESIGN.md */
+const APP_VERSION=1;
+const CFG={tours:26,maxGens:8,vivres:300,mat:16,pie:8,puits:5,fouilles:3,
+ ration:{h:6,f:5,e:2},recolte1:13,rend1:120,rend2:240,
+ nuit:{calme:3,garde:1,attaque:0},risque:2,arrivee:1.3,epuise:.12,regen:.07,
+ modes:{egal:{n:'Égalitaire',cout:1.5,refus:-2,def:.9,usure:.3},equi:{n:'Équilibre',cout:1,refus:-1,def:.75,usure:.27},auto:{n:'Autoritaire',cout:0,refus:0,def:.5,usure:.25}},
+ horde:{min:17,max:22,f:12},hordePasse:6};
+const APT={construction:'Construction',paysannerie:'Paysannerie',elec:'Ingénierie électrique',aqua:'Ingénierie aquatique',cac:'Combat rapproché',tir:'Combat distant',chasse:'Chasse',peche:'Pêche',guet:'Surveillance',social:'Social',discretion:'Discrétion',medecine:'Médecine'};
+const JAU={en:'Énergie',mor:'Moral',sat:'Satiété',hyd:'Hydratation',san:'Santé'};
+const EL={
+ champ:{n:'Champ',mat:2,pie:0,w:1,apt:'paysannerie',min:2,def:0,vis:2,t:'120 portions à la semaine 13, 240 à la 26, si on s’en occupe.'},
+ serre:{n:'Serre',mat:6,pie:2,w:3,apt:'paysannerie',min:5,def:0,vis:1,t:'6 portions par semaine, sans y toucher.'},
+ citerne:{n:'Citerne',mat:6,pie:0,w:3,apt:'aqua',min:2,def:0,vis:0,t:'De l’eau pour 4 de plus. Champs voisins +20 %.'},
+ logement:{n:'Logement',mat:8,pie:0,w:4,apt:'construction',min:2,def:0,vis:1,t:'4 lits. Sans lit, on récupère moins.'},
+ palissade:{n:'Palissade',mat:4,pie:0,w:2,apt:'construction',min:2,def:2,vis:1,t:'Défense 2. Un talus collé contre elle sert de rampe et l’annule.'},
+ douve:{n:'Douve',mat:0,pie:0,w:4,apt:'aqua',min:5,def:3,vis:0,t:'Défense 3. Arrose les champs voisins : +20 %.'},
+ tourelle:{n:'Tourelle',mat:10,pie:3,w:5,apt:'construction',min:5,def:0,vis:3,t:'Défense +3 à deux cases, si quelqu’un monte la garde.'},
+ talus:{n:'Talus',mat:0,pie:0,w:3,apt:'construction',min:2,def:1,vis:0,t:'Défense 1. Cache ses voisins : visibilité −1 chacun.'},
+ radio:{n:'Radio',mat:2,pie:4,w:3,apt:'elec',min:5,def:0,vis:0,t:'Des rumeurs sur ce qui approche. Pas toutes vraies.'},
+ salle:{n:'Salle commune',mat:6,pie:0,w:3,apt:'construction',min:2,def:0,vis:0,t:'Moral. Permet d’organiser des soirées.'}};
+const TA={repos:{n:'Repos',c:0,d:'Récupère mieux'},champ:{n:'Champs',c:4,a:'paysannerie',d:'S’occupe de 3 champs environ'},chantier:{n:'Chantier',c:4,a:'construction',d:'Avance le chantier en cours'},bois:{n:'Matériaux',c:4,a:'construction',d:'3 à 5 matériaux'},ruines:{n:'Ruines',c:4,a:'discretion',d:'Pièces et vivres, risqué'},chasse:{n:'Chasse',c:2,a:'chasse',d:'Vivres, discret'},peche:{n:'Pêche',c:2,a:'peche',d:'Vivres, régulier'},garde:{n:'Garde',c:2,a:'guet',d:'Évite la surprise, dort mal'},soin:{n:'Soins',c:2,a:'medecine',d:'Soigne le plus mal en point'},apprendre:{n:'Apprendre',c:2,d:'+1 dans une aptitude'},parler:{n:'Passer du temps',c:1,a:'social',d:'Avec quelqu’un, seul à seul'}};
+const BES={utile:'être utile',secu:'être en sécurité',siens:'être avec les siens',reco:'être reconnu'};
+const TRA={froid:'Sang-froid',mangeur:'Gros appétit',peda:'Pédagogue',insom:'Insomniaque',aguerri:'Aguerri',endeuille:'En deuil',econome:'Économe',rancune:'Rancunier'};
+const W=11,H=7,HOME=38;
+const MAT={h:['Marc','Karim','Paul','Yann','Moussa','Étienne','Luan','Bruno'],f:['Nadia','Claire','Inès','Solène','Fatou','Judith','Mei','Hélène'],e:['Lila','Tom','Noé','Anouk','Sami']};
+let S=null;
+function rnd(){S.r=(S.r+0x6D2B79F5)|0;let t=Math.imul(S.r^S.r>>>15,1|S.r);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1)),pick=a=>a[Math.floor(rnd()*a.length)],cl=(v,a=0,b=10)=>Math.max(a,Math.min(b,v));
+const viv=()=>S.gens.filter(p=>!p.mort&&!p.parti),adu=()=>viv().filter(p=>p.sx!='e'),P=id=>S.gens.find(p=>p.id==id),chef=()=>P(S.chef);
+const M=()=>CFG.modes[S.mode],acc=(p,s)=>s.replace(/\{e\}/g,p.sx=='f'||p.fille?'e':'').replace(/\{([^|}]*)\|([^}]*)\}/g,(_,a,b)=>p.sx=='f'||p.fille?b:a);
+const xy=i=>[i%W,Math.floor(i/W)],vois=i=>{const[x,y]=xy(i);return[[x-1,y],[x+1,y],[x,y-1],[x,y+1]].filter(([a,b])=>a>=0&&b>=0&&a<W&&b<H).map(([a,b])=>b*W+a)};
+const nb=k=>S.map.filter(c=>c.el==k).length,has=k=>nb(k)>0;
+const say=(t,k='')=>S.jour.push({t,k});
+
+const vis=(p,n)=>Math.floor(Math.abs(Math.sin(p.look+n*77.7))*1e4)%[0,5,6,6,4][n];
+function perso(sx,o={}){const used=S.gens.map(p=>p.nom),noms=MAT[sx].filter(n=>!used.includes(n)),nom=pick(noms.length?noms:MAT[sx].map(n=>n+' B.'));
+ const p={id:S.nid++,nom,sx,fille:sx=='e'&&['Lila','Anouk'].includes(nom),look:ri(0,1e6),apt:{},ann:{},enMax:sx=='e'?8:ri(7,10),mor:7,sat:8,hyd:9,san:sx=='e'?9:ri(8,10),conf:3,parle:pick(['min','exa','franc','tait']),besoin:pick(['utile','secu','siens','reco']),pref:pick(['egal','equi','equi','auto']),trait:pick(['froid','mangeur','peda','insom']),secret:null,acq:[],su:{},ind:0,tache:'repos',arg:null,prat:{},conj:null,parents:[],garde:0,batt:0,faim:0,...o};
+ for(let k=0;k<40&&S.gens.some(q=>q.sx==sx&&[1,2,4].filter(n=>vis(q,n)==vis(p,n)).length>=2);k++)p.look=ri(0,1e6);p.en=p.enMax;const ks=Object.keys(APT);ks.forEach(k=>p.apt[k]=ri(1,3));
+ if(sx!='e'){const s=[...ks].sort(()=>rnd()-.5);p.apt[s[0]]=ri(6,8);p.apt[s[1]]=ri(6,7);p.apt[s[2]]=ri(4,5);p.apt[s[3]]=ri(4,5)}
+ if(p.trait=='insom')p.apt.guet=cl(p.apt.guet+2,1);S.gens.push(p);return p}
+function secret(p,k){p.secret=k;p.ann={};if(k=='surestime'){const ks=Object.keys(APT).filter(a=>p.apt[a]<4&&['construction','elec','aqua','paysannerie'].includes(a)).slice(0,2);ks.forEach(a=>p.ann[a]=p.apt[a]+5)}
+ if(k=='soin'){p.apt.medecine=7;p.ann.medecine=1}}
+const aptV=(p,a)=>p.ann[a]??p.apt[a];                                   // ce qu'on croit
+const aptR=(p,a)=>p.secret=='soin'&&a=='medecine'&&!p.su.secret?1:p.apt[a]; // ce qu'elle fait vraiment
+const best=(a,vu=false)=>Math.max(0,...adu().filter(p=>!p.aband).map(p=>vu?aptV(p,a):aptR(p,a)));
+const tier=p=>p.en>=7?1:p.en>=4?.75:.5,effi=(p,a)=>aptR(p,a)*tier(p);
+
+function start(mode='equi',seed=Date.now()){S={v:1,r:seed|0,t:1,mode,vers:null,viv:CFG.vivres,mat:CFG.mat,pie:CFG.pie,map:[],gens:[],nid:1,chef:0,jour:[],chant:[],prom:[],rum:[],paye:0,phase:'conseil',conseil:[],arr:null,att:null,gib:1,poi:1,soiree:0,morts:[],hist:{att:0,perc:0,partis:0,soirees:0},libre:0,fin:null,indices:[],lastAtt:0};
+ for(let i=0;i<W*H;i++)S.map.push({s:'pre',el:null});
+ const near=i=>{const[x,y]=xy(i);return Math.max(Math.abs(x-5),Math.abs(y-3))};S.map[HOME].s='maison';
+ const eauC=pick([0,W-W+W-1]),sx0=eauC==0?0:W-1;for(let y=0;y<H;y++)if(rnd()<.8||y==3)S.map[y*W+sx0].s='eau';
+ let f=15;while(f){const i=ri(0,W*H-1);if(S.map[i].s=='pre'&&near(i)>=3-(rnd()<.15)){S.map[i].s='foret';f--}}
+ let r=5;while(r){const i=ri(0,W*H-1);if(S.map[i].s!='eau'&&S.map[i].s!='maison'&&S.map[i].s!='ruine'&&near(i)>=2){S.map[i]={s:'ruine',el:null,q:CFG.fouilles};r--}}
+ const C=perso(pick(['h','f']),{nom:'Toi',conf:10});S.chef=C.id;C.apt.social=Math.max(C.apt.social,ri(4,6));
+ const so=C.sx=='h'?'f':'h',a=perso('h'),b=perso('f');a.conj=b.id;b.conj=a.id;const e=perso('e',{parents:[a.id,b.id]});const d=C.sx=='h'?perso('f',{conf:4}):perso('h',{conf:4});
+ const tous=[C,a,b,d];for(const[k,v]of[['construction',5],['paysannerie',5],['chasse',5]])if(!tous.some(p=>p.apt[k]>=v))pick(tous).apt[k]=ri(5,6);
+ if(!tous.some(p=>p.apt.elec>=5||p.apt.aqua>=5))pick(tous).apt[pick(['elec','aqua'])]=5;
+ if(!tous.some(p=>p.apt.cac>=5||p.apt.tir>=5))pick(tous).apt[pick(['cac','tir'])]=6;
+ const ss=Object.keys(SECR).sort(()=>rnd()-.5);S.libreS=ss;secret(a,S.libreS.pop());if(rnd()<.7)secret(b,S.libreS.pop());secret(d,S.libreS.pop());
+ [a,b,d].forEach(p=>{if(p.secret=='laisse'&&p.tache=='ruines')p.tache='repos'});
+ S.horde={t:ri(CFG.horde.min,CFG.horde.max),c:ri(0,3)};S.map[HOME-W].el='champ';S.map[HOME-W].soin=0;
+ matin();return S}
+
+/* --- lecture --- */
+const besoinV=()=>viv().reduce((s,p)=>s+ration(p),0),ration=p=>Math.max(1,CFG.ration[p.sx]+(p.trait=='mangeur'?2:0)-(p.acq.includes('econome')?1:0));
+const eauDispo=()=>CFG.puits+4*nb('citerne'),lits=()=>5+4*nb('logement');
+function visi(){let v=Math.ceil(viv().length/2);S.map.forEach((c,i)=>{if(!c.el)return;let e=EL[c.el].vis;const cache=vois(i).filter(j=>S.map[j].s=='foret'||S.map[j].el=='talus').length;v+=Math.max(0,e-cache)});return Math.max(1,v+(S.fete?2:0))}
+const seuilC=()=>S.mode=='egal'?-1:S.mode=='auto'?1:0;
+function vu(p,g){if(p.id==S.chef||p.ouvert==S.t||p.conf>=7+seuilC())return{v:p[g],x:true};if(p.conf>=4+seuilC()){const h=Math.abs(Math.sin(p.id*31+S.t*7+g.charCodeAt(0)*13+g.charCodeAt(1)))*5|0;return{v:cl(p[g]+h-2),x:false}}return null}
+const pire=p=>{const o=['san','hyd','sat','en','mor'].map(g=>[g,p[g]-(g=='san'||g=='hyd'?.5:0)]).sort((a,b)=>a[1]-b[1]);return o[0][0]};
+const niv=v=>v>=7?2:v>=4?1:0;
+
+/* --- matin --- */
+function envie(p){const T=[];if(p.en<=5)T.push('repos','repos');if(p.sat<=5)T.push('manger');if(p.garde>=2)T.push('pasgarde','pasgarde');if((p.conj&&P(p.conj)&&!P(p.conj).mort)||viv().some(e=>e.parents.includes(p.id)))T.push('proches');
+ if(p.besoin=='secu')T.push('secu','secu');if(p.besoin=='utile')T.push('utile','utile');if(p.besoin=='reco')T.push('reco','reco');if(p.besoin=='siens'&&T.includes('proches'))T.push('proches');if(!T.length)T.push(pick(['utile','reco','secu']));return pick(T)}
+const forte=p=>Object.keys(TA).filter(t=>TA[t].a&&t!='parler'&&possible(p,t)&&!(t=='chantier'&&!S.chant.length)).sort((a,b)=>aptV(p,TA[b].a)-aptV(p,TA[a].a))[0]||'repos';
+function possible(p,t){if(t=='champ')return has('champ');if(t=='ruines')return S.map.some(c=>c.s=='ruine'&&c.q>0)&&!(p.secret=='laisse'&&!p.su.secret);if(t=='chantier')return S.chant.length>0;if(t=='parler')return p.id==S.chef&&viv().length>1;if(t=='soin')return true;return true}
+function souhait(p){if(p.en<=3)return'repos';if(p.san<=4)return'repos';if(possible(p,p.tache)&&p.tache!='repos'&&p.tache!='parler'&&rnd()<.7)return p.tache;const o={};for(const t in TA)if(TA[t].a&&t!='parler'&&possible(p,t)){let s=aptV(p,TA[t].a)+rnd()*2;if(p.besoin=='secu'&&t=='ruines')s-=4;if(p.besoin=='secu'&&t=='garde')s+=1;if(p.besoin=='siens'&&t=='ruines')s-=2;if(t=='soin'&&!viv().some(q=>q.san<=6))s-=9;if(t=='champ'&&nb('champ')&&adu().filter(q=>q.id!=p.id&&q.wish=='champ').length*2>=nb('champ'))s-=6;o[t]=s}return Object.keys(o).sort((a,b)=>o[b]-o[a])[0]||'repos'}
+function phrase(p){ // [texte, type]
+ if(p.aband)return[pick(TXT.aband),'aband'];
+ if(p.sx=='e'){const g=pire(p);return[pick(p[g]<=3?TXT.enf.mal:p[g]<=6?TXT.enf.moy:TXT.enf.bon),'']}
+ if(p.secret&&!p.su.secret&&p.ind<3&&S.t>1&&rnd()<(p.conf>=3?.3:.2)){const x=SECR[p.secret].i[p.ind++];return[x,'indice']}
+ const autres=adu().filter(q=>q.id!=p.id&&q.id!=S.chef&&!q.aband&&Math.min(q.en,q.mor,q.sat)<=4);
+ if(p.conf>=4&&autres.length&&rnd()<.16){const q=pick(autres);p.potin=q.id;return[acc(q,pick(TXT.potin[pire(q)]||TXT.potin.mor)).split('$').join(q.nom),'potin']}
+ let g=pire(p),n=niv(p[g]),st=p.parle;if(st=='franc'&&S.mode=='auto'&&p.conf<4)st='min';if(st=='min'&&S.mode=='egal'&&rnd()<.4)st='franc';
+ if(n==2)return[pick(TXT.bon[st]),''];return[pick(TXT.etat[g][n?'moy':'bas'][st]),'']}
+function matin(){S.phase='conseil';S.fete=false;const C=chef();if(S.vers&&--S.vers.n<=0){S.mode=S.vers.m;S.vers=null;S.jour.push({t:`Le groupe fonctionne maintenant en mode ${M().n.toLowerCase()}.`,k:'info'})}
+ C.en=cl(C.en-(S.mode=='egal'?1+S.t%2:M().cout));
+ viv().forEach(p=>{p.lock=null;p.no=null;p.conv=null;p.ouvert=p.ouvert==S.t?S.t:0;p.wish=null});
+ adu().forEach(p=>{if(p.id!=S.chef&&!p.aband)p.wish=souhait(p)});
+ S.conseil=viv().filter(p=>p.id!=S.chef).map(p=>{const[t,k]=phrase(p);return{id:p.id,t:acc(p,t),k}});
+ // aveux
+ for(const p of adu())if(p.id!=S.chef&&p.secret&&!p.su.secret&&p.ind>=2&&p.conf>=7){const c=S.conseil.find(c=>c.id==p.id);c.t=acc(p,SECR[p.secret].aveu);c.k='aveu';reveler(p,'aveu');break}
+ const cand=S.conseil.filter(c=>{const p=P(c.id);return!p.aband&&c.k!='aveu'&&c.k!='indice'&&!S.prom.some(x=>x.id==p.id)}).sort(()=>rnd()-.5).sort((a,b)=>Math.min(P(a.id).en,P(a.id).mor)-Math.min(P(b.id).en,P(b.id).mor)+(rnd()-.5)*5);
+ const n=viv().length>=6||rnd()<.4?2:1;for(const c of cand.slice(0,n)){const p=P(c.id);if(p.sx=='e'){if(rnd()<.5)c.d={k:'enfant'}}else c.d={k:envie(p)};if(c.d){c.t=acc(p,pick(TXT.dem[c.d.k].q).replace('$',TA[forte(p)].n.toLowerCase()));if(c.d.k=='utile')c.d.t=forte(p)}}
+ // préremplissage
+ adu().forEach(p=>{if(p.id==S.chef){if(p.en<=2||!possible(p,p.tache))p.tache='repos';return}if(p.aband){p.tache='repos';return}if(S.mode!='auto'||p.en<=2||!possible(p,p.tache)||p.tache=='repos'&&p.en>=5)p.tache=p.wish;p.arg=null});
+ rumeur()}
+const lien={repos:'',manger:'',pasgarde:'secu',proches:'siens',secu:'secu',utile:'utile',reco:'reco'};
+const conf=(p,n)=>{if(p.id==S.chef)return;if(n>0&&S.mode=='auto'&&rnd()<.5)n-=1;const a=p.conf;p.conf=cl(p.conf+n);if(a<4&&p.conf>=4&&!p.su.carac&&p.sx!='e'){p.su.carac=true;say(acc(p,`Tu commences à cerner ${p.nom} : ${p.sx=='f'?'elle':'il'} a besoin d’${BES[p.besoin]}.`),'lien')}};
+const mor=(p,n)=>{p.mor=cl(p.mor+n,0,p.deuil>0?6:10)};
+function repondre(id,o){const c=S.conseil.find(c=>c.id==id),p=P(id),d=c&&c.d,C=chef();if(!d||d.r&&o!='creuser')return null;const D=TXT.dem[d.k],juste=lien[d.k]&&lien[d.k]==p.besoin;let r;
+ if(o=='creuser'){if(d.creuse||C.en<1)return null;d.creuse=true;C.en=cl(C.en-1);if(p.conf>=3||rnd()<.35){p.ouvert=S.t;conf(p,1);const g=pire(p);r=TXT.creuse.oui[g]?pick(TXT.creuse.oui[g]):pick(TXT.creuse.oui.mor);if(p.secret&&!p.su.secret&&p.ind<3&&p.conf>=4&&rnd()<.6)r+=' '+SECR[p.secret].i[p.ind++]}else r=pick(TXT.creuse.non);r=acc(p,r);c.t=r;return r}
+ d.r=o;
+ if(o=='accorder'){conf(p,1+(juste?1:0));mor(p,1);r=pick(D.oui);if(d.k=='repos'||d.k=='proches'){p.lock='repos';p.tache='repos';if(d.k=='proches')mor(p,1)}if(d.k=='manger'){S.viv=Math.max(0,S.viv-6);p.sat=cl(p.sat+3)}if(d.k=='pasgarde'){p.no='garde';if(p.tache=='garde')p.tache=p.en<=4?'repos':forte(p)=='garde'?'repos':forte(p)}if(d.k=='utile'){p.lock=d.t;p.tache=d.t}if(d.k=='secu')S.prom.push({id,k:'secu',due:S.t,now:true});if(d.k=='reco')C.en=cl(C.en-1);if(d.k=='enfant'){C.en=cl(C.en-1);viv().filter(q=>p.parents.includes(q.id)).forEach(q=>{mor(q,1);conf(q,1)})}}
+ if(o=='refuser'){const doux=d.creuse&&p.conf>=4;if(M().refus)mor(p,M().refus+(doux?1:0));else conf(p,-1);if(juste&&!doux)conf(p,-1);r=pick(D.non)}
+ if(o=='promettre'){S.prom.push({id,k:d.k,due:S.t+4,t:d.t});r=pick(TXT.promis)}
+ c.t=acc(p,r);return c.t}
+/* --- tâches --- */
+const chance=p=>cl(.3+chef().apt.social*.05+p.conf*.05,.1,.95);
+function affecter(id,t,arg=null){const p=P(id);if(p.aband||!possible(p,t))return{ok:false,m:acc(p,p.aband?`${p.nom} ne répond pas.`:p.secret=='laisse'&&t=='ruines'?`${p.nom} refuse d’y aller. Sans explication.`:'Impossible pour l’instant.')};
+ if(p.lock&&p.lock!=t)return{ok:false,m:`Tu lui as donné ta parole ce matin.`};if(p.no==t)return{ok:false,m:'Tu as promis : pas de garde ce soir.'};
+ if(S.mode=='egal'&&id!=S.chef&&t!=p.wish&&t!='repos'&&p.conv!=t){if(p.essai==S.t)return{ok:false,m:acc(p,`${p.nom} a déjà dit non aujourd’hui.`)};p.essai=S.t;if(rnd()>chance(p)){return{ok:false,m:acc(p,pick(TXT.vote.non).replace('$',p.nom))}}p.conv=t}
+ p.tache=t;p.arg=arg;return{ok:true}}
+const peutBatir=(k,i)=>{const e=EL[k],c=S.map[i];if(c.s!='pre'||c.el||c.ch||c.vide>=S.t)return'Case occupée';if(best(e.apt,true)<e.min)return`Il faut quelqu’un à ${e.min} en ${APT[e.apt].toLowerCase()}`;if(S.mat<e.mat)return`Il manque ${e.mat-S.mat} matériaux`;if(S.pie<e.pie)return`Il manque ${e.pie-S.pie} pièces`;return null};
+function batir(k,i){if(peutBatir(k,i))return false;S.mat-=EL[k].mat;S.pie-=EL[k].pie;S.map[i].ch=k;S.chant.push({i,k,f:0,w:EL[k].w});return true}
+function annuler(i){const n=S.chant.findIndex(c=>c.i==i);if(n<0)return;const c=S.chant[n];if(c.k!='demolir'){S.mat+=EL[c.k].mat;S.pie+=EL[c.k].pie}S.map[i].ch=null;S.chant.splice(n,1)}
+function demolir(i){const c=S.map[i];if(!c.el||c.ch)return false;c.ch='demolir';S.chant.push({i,k:'demolir',f:0,w:1});return true}
+function soiree(){if(!has('salle')||S.t<S.soiree||S.viv<30)return false;S.viv-=12;S.soiree=S.t+4;S.fete=true;S.hist.soirees++;viv().forEach(p=>{if(!p.aband)mor(p,2)});return true}
+function changerMode(m){const o=['egal','equi','auto'],a=o.indexOf(S.mode),b=o.indexOf(m);if(a==b){S.vers=null;return}if(b>a){S.mode=m;S.vers=null;viv().forEach(p=>conf(p,-1))}else S.vers={m,n:4}}
+
+/* --- journée --- */
+function pratique(p,a,n=1){if(p.apt[a]>=10)return;p.prat[a]=(p.prat[a]||0)+n;if(p.prat[a]>=8){p.prat[a]=0;p.apt[a]++;if(p.ann[a]&&p.ann[a]<=p.apt[a])delete p.ann[a];say(`${p.id==S.chef?'Tu progresses':p.nom+' progresse'} : ${APT[a].toLowerCase()} ${aptV(p,a)}.`,'bien')}}
+function journee(){S.jour=[];S.nuit=[];let soinCh=0,g=[];const V0=S.viv;
+ adu().forEach(p=>{if(p.aband)return;let t=p.tache;if(t=='chantier'&&!S.chant.length)t=p.tache='bois';if(!possible(p,t))t=p.tache='repos';const A=TA[t].a;p.garde=t=='garde'?p.garde+1:0;
+  if(t=='champ')soinCh+=effi(p,A)*.55+.4;
+  if(t=='chantier'){const c=S.chant[0],a=c.k=='demolir'?'construction':EL[c.k].apt;let f=Math.max(.5,Math.max(effi(p,a),effi(p,'construction')*.7)/2.5);if(p.secret=='surestime'&&!p.su.secret&&p.ann[a]){f=0;c.f=Math.max(0,c.f-1);say(acc(p,`Le chantier recule. ${p.nom} dit que c’est le terrain.`),'mal');p.rate=(p.rate||0)+1;if(p.ind>=2&&p.rate>=2)reveler(p,'fait')}c.f+=f;pratique(p,a);if(c.f>=c.w)finChantier()}
+  if(t=='bois'){S.mat+=2+Math.round(effi(p,A)/3)}
+  if(t=='ruines'){const i=S.map.findIndex(c=>c.s=='ruine'&&c.q>0);S.map[i].q--;const e=effi(p,A),pc=ri(1,3)+(e>=6?1:0),v=ri(4,10)+Math.round(e);S.pie+=pc;S.viv+=v;S.mat+=2;let m=`${p.id==S.chef?'Tu rapportes':p.nom+' rapporte'} ${pc} pièce${pc>1?'s':''} et ${v} portions des ruines.`;if(rnd()<.28-e*.025){p.san=cl(p.san-3);m+=acc(p,p.id==S.chef?' Et une blessure.':` {Il|Elle} est revenu{e} blessé{e}.`)}say(m)}
+  if(t=='chasse'){S.viv+=Math.round((effi(p,A)*1.3+1)*(.6+rnd()*.8)*S.gib);S.gib=Math.max(.2,S.gib-CFG.epuise)}if(t=='peche'){S.viv+=Math.round((effi(p,A)*1.2+1)*S.poi);S.poi=Math.max(.2,S.poi-CFG.epuise)}
+  if(t=='garde')g.push(p);
+  if(t=='soin'){const m=viv().filter(q=>q.id!=p.id||viv().length==1).sort((a,b)=>a.san-b.san)[0];if(m&&m.san<10){m.san=cl(m.san+1+Math.round(effi(p,A)/3));conf(m,rnd()<.3?1:0)}}
+  if(t=='apprendre'&&p.arg){const f=adu().some(q=>q.id!=p.id&&aptR(q,p.arg)>=p.apt[p.arg]+2);const pe=adu().some(q=>q.id!=p.id&&q.trait=='peda'&&aptR(q,p.arg)>=p.apt[p.arg]+2);pratique(p,p.arg,pe?4:f?2.7:1.6)}
+  else if(A&&t!='chantier')pratique(p,A);
+  if(t=='parler'&&p.arg){const q=P(p.arg);if(q&&!q.mort&&!q.parti){if(q.aband){q.aband=false;q.mor=2;q.grace=0;say(acc(q,`Tu es resté près de ${q.nom} toute la journée. Le soir, {il|elle} a mangé.`).replace('resté',chef().sx=='f'?'restée':'resté'),'lien')}else{conf(q,1);mor(q,1);if(q.secret&&!q.su.secret&&q.ind<3&&rnd()<.6)say(`${q.nom}. ${acc(q,SECR[q.secret].i[q.ind++])}`,'indice');else say(`Tu as passé du temps avec ${q.nom}.`,'lien')}}}
+  p.en=cl(p.en-TA[t].c);if(t=='repos'&&rnd()<.5)mor(p,1)});
+ // cultures
+ const ch=S.map.map((c,i)=>[c,i]).filter(([c])=>c.el=='champ');ch.forEach(([c],n)=>{c.soin=(c.soin||0)+cl(soinCh-n,0,1)});S.viv+=6*nb('serre');
+ for(const[tt,rd,dep]of[[CFG.recolte1,CFG.rend1,0],[26,CFG.rend2,13]])if(S.t==tt&&ch.length){let tot=0;ch.forEach(([c,i])=>{const b=vois(i).some(j=>['douve','citerne'].includes(S.map[j].el))?1.2:1;tot+=rd*Math.min(1,c.soin/13)*b;c.soin=0});tot=Math.round(tot);S.viv+=tot;S.rec=(S.rec||0)+tot;say(`Récolte : ${tot} portions.`,'bien')}
+ viv().forEach(p=>{if(p.secret=='vivres'&&!p.su.secret&&S.viv>10)S.viv-=2});
+ // repas, eau
+ const bv=besoinV(),be=viv().filter(p=>p.sx=='e').reduce((s,p)=>s+ration(p),0),qe=be?Math.min(1,S.viv/be):1,q=Math.min(1,Math.max(0,S.viv-be)/Math.max(1,bv-be));S.viv=Math.max(0,Math.round(S.viv-bv));const eq=Math.min(1,eauDispo()/viv().length);
+ viv().forEach(p=>{const k=p.sx=='e'?qe:q;p.sat=cl(p.sat+(k>=1?2:-Math.ceil(3*(1-k))));p.hyd=cl(p.hyd+(eq>=1||p.sx=='e'?4:-Math.ceil(5*(1-eq))));if(k<.7){p.faim++;if(p.faim==3&&!p.acq.includes('econome')&&p.acq.length<2&&p.sx!='e')p.acq.push('econome')}});
+ if(q<1)say(q<.3?'Il n’y a presque plus rien à manger.':'Les rations sont incomplètes.','mal');if(eq<1)say('Il n’y a pas assez d’eau pour tout le monde.','mal');
+ S.gib=Math.min(1,S.gib+CFG.regen);S.poi=Math.min(1,S.poi+CFG.regen);S.bil={viv:S.viv-V0};
+ // la nuit
+ const v=visi();S.arr=null;S.att=null;
+ if(S.t==S.horde.t){if(v<=CFG.hordePasse)say('Dans la nuit, la horde est passée au loin. Personne n’a respiré pendant une heure.','bien');else S.att={k:'horde',c:S.horde.c,f:CFG.horde.f+ri(0,3)}}
+ else if(S.t>2&&S.t-S.lastAtt>1&&(rnd()*100<v*CFG.risque||(S.t==11&&S.hist.raid!=1&&v>7))){const pil=S.t>=6&&(S.t==11&&S.hist.raid!=1||rnd()<.35+S.viv/2000+S.paye*.1);S.att=pil?{k:'pillards',f:ri(4,7)+Math.floor(S.t/8)}:{k:'rodeurs',f:ri(1,3)+Math.floor(S.t/7)};if(pil)S.hist.raid=1}
+ if(S.att){S.lastAtt=S.t;prepAtt(g)}else nuit(false)}
+const detruit=i=>{const c=S.map[i];c.el=null;c.vide=S.t;if(c.ch){c.ch=null;S.chant=S.chant.filter(x=>x.i!=i)}};
+function finChantier(){const c=S.chant.shift(),m=S.map[c.i];m.ch=null;if(c.k=='demolir'){const e=EL[m.el];S.mat+=Math.floor(e.mat/2);S.pie+=Math.floor(e.pie/2);say(`${e.n} démoli${m.el=='champ'||m.el=='logement'||m.el=='talus'?'':'e'}. La case sera libre dans une semaine.`);m.el=null;m.vide=S.t+1}else{m.el=c.k;if(c.k=='champ')m.soin=0;say(`Terminé : ${EL[c.k].n.toLowerCase()}.`,'bien')}}
+
+/* --- attaque --- */
+const COT=['nord','est','sud','ouest'],defC=i=>{const c=S.map[i];if(c.s=='eau')return 3;if(!c.el)return 0;if(c.el=='palissade'&&vois(i).some(j=>S.map[j].el=='talus'))return 0;return EL[c.el].def};
+function chemin(cote){const dist=Array(W*H).fill(1e9),prev=Array(W*H).fill(-1),q=[];for(let i=0;i<W*H;i++){const[x,y]=xy(i);if([y==0,x==W-1,y==H-1,x==0][cote]){dist[i]=defC(i)+.01;q.push(i)}}
+ while(q.length){q.sort((a,b)=>dist[a]-dist[b]);const i=q.shift();if(i==HOME)break;for(const j of vois(i)){const d=dist[i]+defC(j)+.01;if(d<dist[j]-1e-9){dist[j]=d;prev[j]=i;if(!q.includes(j))q.push(j)}}}
+ const p=[];for(let i=HOME;i>=0;i=prev[i])p.push(i);p.reverse();return{p,d:Math.floor(dist[HOME]+.001)}}
+const combat=p=>{if(p.secret=='fige'&&!p.su.secret)return 0;const b=Math.max(p.apt.cac,p.apt.tir)+(p.acq.includes('aguerri')?2:0)+(p.acq.includes('rancune')&&S.att&&S.att.k=='pillards'?2:0);return b/2*tier(p)*(p.mor<=3?M().def:1)};
+function defense(a,tous){const g=a.g.map(P).filter(p=>!p.mort);let d=a.d+1;const t=S.map.some((c,i)=>c.el=='tourelle'&&a.p.some(j=>{const[x,y]=xy(i),[u,v]=xy(j);return Math.max(Math.abs(x-u),Math.abs(y-v))<=2}));if(t&&g.length)d+=3;g.forEach(p=>d+=combat(p));if(tous)adu().filter(p=>!a.g.includes(p.id)&&!p.aband&&p.san>3).forEach(p=>d+=combat(p)*.6);return Math.round(d)}
+function prepAtt(g){const a=S.att;S.phase='attaque';S.hist.att++;a.g=g.map(p=>p.id);const all=[0,1,2,3].map(c=>({c,...chemin(c)}));let w;if(a.k=='horde')w=all[a.c];else if(a.k=='rodeurs')w=all.sort((x,y)=>x.d-y.d)[0];else w=pick(all);Object.assign(a,{c:w.c,p:w.p,d:w.d,surprise:!g.length,ord:[],max:g.length?2:1});if(a.surprise)a.f+=3;
+ const s=Math.max(0,...g.map(p=>effi(p,'guet')));const m=s>=6?0:s>=3?1:2;a.est=[Math.max(1,a.f-m),a.f+m];a.nom={horde:'La horde',rodeurs:'Des rôdeurs',pillards:'Des pillards'}[a.k]}
+function ordre(o){const a=S.att;if(a.ord.includes(o)||a.ord.length>=a.max)return null;a.ord.push(o);
+ if(o=='renforcer'){a.tous=true;return'Tout le monde se lève. Ceux qui dormaient aussi.'}
+ if(o=='sacrifier'){const i=a.p.find(i=>S.map[i].el);if(i==null){a.ord.pop();return null}const n=EL[S.map[i].el].n;detruit(i);a.f-=3;return`${n} : on laisse brûler. Ils s’y arrêtent.`}
+ if(o=='replier'){a.repli=true;return'Tout le monde à l’intérieur. On écoute la porte.'}
+ if(o=='negocier'){if(a.g.some(id=>P(id).acq.includes('rancune'))){a.f+=1;return pick(TXT.nego.rancune).replace('$',P(a.g.find(id=>P(id).acq.includes('rancune'))).nom)}const n=adu().sort((x,y)=>(y.aband?-9:y.apt.social)-(x.aband?-9:x.apt.social))[0],ex=adu().some(p=>p.secret=='pillards'&&p.su.secret);if(rnd()<.2+n.apt.social*.06+(ex?.3:0)){const v=Math.max(15,Math.round(S.viv*.15));S.viv=Math.max(0,S.viv-v);S.paye++;a.paix=true;return`${n.id==S.chef?'Tu parles':n.nom+' parle'} longtemps. Ils repartent avec ${v} portions.`}a.f+=1;return'Ils écoutent jusqu’au bout. Puis ils rient.'}}
+function resoudre(){const a=S.att,L=[];const D=defense(a,a.tous),m=a.paix?0:a.f-D;const def=[...new Set([...a.g,...(a.tous?adu().filter(p=>!p.aband&&p.san>3).map(p=>p.id):[])])].map(P);a.D=D;a.m=m;
+ a.g.map(P).filter(p=>p.secret=='fige'&&!p.su.secret).forEach(p=>{L.push({t:acc(p,`${p.nom} n’a pas bougé. {Il|Elle} regardait. {Il|Elle} n’a pas bougé.`),k:'mal'});reveler(p,'fait')});
+ if(a.k=='pillards'){const p=adu().find(p=>p.secret=='pillards'&&!p.su.secret&&p.ind>=2);if(p){L.push({t:`Un des pillards a appelé ${p.nom} par son prénom.`,k:'mal'});reveler(p,'fait')}}
+ if(a.paix)L.push({t:'Personne n’est blessé. Personne n’est fier.',k:''});
+ else if(m<=0){L.push({t:pick(TXT.att.ok),k:'bien'});viv().forEach(p=>mor(p,1))}
+ else{S.hist.perc++;const casse=n=>{for(let i=0;i<n;i++){const j=a.p.filter(i=>S.map[i].el);if(!j.length)break;const c=j[0];L.push({t:`Perdu : ${EL[S.map[c].el].n.toLowerCase()}.`,k:'mal'});detruit(c)}};
+  const perte=n=>{n=Math.min(S.viv,n);if(n){S.viv-=n;L.push({t:`${n} portions emportées ou gâchées.`,k:'mal'})}};
+  if(a.repli){casse(2);perte(Math.round(S.viv*.12)+m*3)}
+  else{L.push({t:pick(TXT.att.ko),k:'mal'});casse(m>=7?3:m>=4?2:1);perte(a.k=='pillards'?m*9:m*5);const cib=def.length?def:adu();const bl=m>=7?2:m>=4||rnd()<.35?1:0;for(let i=0;i<bl;i++){const p=pick(cib.filter(p=>!p.mort));if(!p)break;p.san=cl(p.san-(m>=7?ri(4,7):ri(2,4)));L.push({t:acc(p,`${p.id==S.chef?'Tu es':p.nom+' est'} blessé{e}.`),k:'mal'});if(p.san<=0)meurt(p,a.k,L)}
+   if(m>=7)viv().filter(p=>p.sx=='e').forEach(p=>{if(rnd()<.12)meurt(p,'maison',L)})}}
+ def.forEach(p=>{p.en=cl(p.en-3);if(!p.mort&&++p.batt==3&&p.acq.length<2){p.acq.push('aguerri');L.push({t:acc(p,`${p.id==S.chef?'Tu ne trembles':p.nom+' ne tremble'} plus. C’est peut-être ça le pire.`),k:'lien'})}});
+ S.att.L=L;S.jour.push(...L);return{D,m,L}}
+/* --- nuit, moral, morts --- */
+function reveler(p,how){if(p.su.secret)return;p.su.secret=true;p.su.carac=true;p.ind=3;const k=p.secret;S.hist.sec=(S.hist.sec||0)+1;
+ if(how=='aveu'){if(k=='laisse')mor(p,2);if(k=='vivres'){S.viv+=30;conf(p,1)}}
+ else{S.jour.push({t:acc(p,SECR[k].fait),k:'mal'});if(k=='pillards'||k=='vivres'||k=='surestime')viv().forEach(q=>{if(q.id!=p.id)mor(q,-1)});mor(p,-2);conf(p,-1)}p.ann={}}
+function meurt(p,cause,L=S.jour){if(p.mort)return;p.mort=S.t;S.morts.push({nom:p.nom,t:S.t,cause});S.prom=S.prom.filter(x=>x.id!=p.id);const enf=p.sx=='e';
+ L.push({t:acc(p,p.id==S.chef?'Tu ne te relèves pas.':pick(enf?TXT.mort.enf:TXT.mort.ad).replace('$',p.nom)),k:'mort'});
+ viv().forEach(q=>{const pr=q.conj==p.id||p.parents.includes(q.id)||q.parents.includes(p.id);let d=enf?(pr?-7:-4):(pr?-5:-2);if(q.trait=='froid')d=Math.ceil(d/2);if(q.secret=='laisse'&&!q.su.secret){d-=2;q.brise=true}mor(q,d);if(pr&&q.sx!='e'){q.deuil=12;if(!q.acq.includes('endeuille'))q.acq.push('endeuille');if(cause=='pillards'&&!q.acq.includes('rancune'))q.acq.push('rancune')}if(q.conj==p.id)q.conj=null});
+ viv().filter(q=>q.brise&&!q.su.secret).forEach(q=>reveler(q,'fait'));
+ if(p.id==S.chef&&adu().length){const n=adu().sort((a,b)=>b.apt.social+b.conf-a.apt.social-a.conf)[0];S.chef=n.id;n.lock=null;viv().forEach(q=>{if(q.id!=n.id)q.conf=cl(q.conf-3,1)});n.su={carac:true,secret:true};n.ann={};n.conf=10;n.promu=true;L.push({t:acc(n,`${n.nom} prend ta place, sans qu’on le lui demande. Tu es ${n.nom}, maintenant.`),k:'lien'})}
+ if(enf)rupture(L)}
+function rupture(L){const go=adu().filter(p=>p.id!=S.chef&&rnd()<cl((20-p.conf-p.mor)/24,.05,.85));if(!go.length)return;go.forEach(p=>partir(p));viv().filter(e=>e.sx=='e'&&e.parents.length&&e.parents.every(id=>!P(id)||P(id).parti||P(id).mort)&&e.parents.some(id=>P(id)&&P(id).parti)).forEach(p=>partir(p));const n=go.map(p=>p.nom);const v=Math.min(S.viv,go.length*15);S.viv-=v;L.push({t:`${n.join(' et ')} ${n.length>1?'sont partis':acc(go[0],'est parti{e}')} avant l’aube, avec ${v} portions. Personne n’a essayé de ${n.length>1?'les':acc(go[0],'{le|la}')} retenir.`,k:'mort'})}
+const partir=p=>{p.parti=S.t;S.hist.partis++;S.prom=S.prom.filter(x=>x.id!=p.id);viv().forEach(q=>{if(q.conj==p.id){mor(q,-3);q.conj=null}})};
+function nuit(att){const surp=viv().length>lits(),enf=viv().some(p=>p.sx=='e');
+ viv().forEach(p=>{const g=p.tache=='garde'&&!p.aband;let r=att&&p.sx!='e'?0:g?1:p.tache=='repos'?5:3;if(!att&&surp&&r>1)r--;p.en=cl(p.en+r,0,p.enMax);
+  if(p.san<10&&p.sat>=4&&p.en>=3&&!p.aband&&rnd()<(p.tache=='repos'?.95:.55))p.san++;
+  if(rnd()<.02){p.san=cl(p.san-(p.sx=='e'?2:3));say(acc(p,p.id==S.chef?'Tu as de la fièvre.':`${p.nom} a de la fièvre.`),'mal')}
+  if(p.en<=0)p.san=cl(p.san-2);if(p.sat<=0)p.san=cl(p.san-2);if(p.hyd<=0)p.san=cl(p.san-4);if(p.aband)p.san=cl(p.san-1);
+  let u=M().usure;if(p.conj||viv().some(e=>e.parents.includes(p.id)))u*=.6;if(p.sx=='e')u*=.6;if(rnd()<u)mor(p,-1);if(p.sat<=3)mor(p,-1);if(p.hyd<=3)mor(p,-1);
+  if(enf&&S.t%4==0)mor(p,1);if(has('salle')&&S.t%3==0)mor(p,1);if(S.t%4==2&&p.id!=S.chef&&p.sx!='e'){if(p.pref==S.mode)mor(p,1),conf(p,1);else if((p.pref=='auto'&&S.mode=='egal')||(p.pref=='egal'&&S.mode=='auto'))mor(p,-1)}
+  if(p.deuil>0&&--p.deuil==0)p.acq=p.acq.filter(a=>a!='endeuille');
+  if(p.mor<=0&&!p.aband&&p.sx!='e'&&p.id!=S.chef){p.grace=(p.grace||0)+1;if(S.mode!='egal'||p.grace>3){p.aband=true;say(acc(p,pick(TXT.laisse).replace('$',p.nom)),'mort');if(S.mode=='auto')viv().forEach(q=>{if(q.id!=p.id)mor(q,-1)})}else if(p.grace==1)say(acc(p,`Les autres se relaient auprès de ${p.nom}. {Il|Elle} tient.`),'lien')}else if(p.mor>0)p.grace=0});
+ // promesses
+ const garde=adu().some(p=>p.tache=='garde');S.prom=S.prom.filter(x=>{const p=P(x.id);if(!p||p.mort||p.parti)return false;let ok=false;if(x.k=='repos'||x.k=='proches')ok=p.tache=='repos';if(x.k=='secu')ok=garde;if(x.k=='manger')ok=p.sat>=9;if(x.k=='utile')ok=p.tache==x.t;if(x.k=='pasgarde')ok=p.garde==0&&S.t>=x.due;if(x.k=='reco'||x.k=='enfant')ok=chef().tache=='parler'&&chef().arg==p.id||S.fete;
+  if(ok){if(!x.now){conf(p,2);mor(p,1);say(`Tu as tenu parole envers ${p.nom}.`,'lien')}return false}if(S.t>=x.due){conf(p,x.now?-2:-3);mor(p,-2);say(acc(p,pick(TXT.trahi).replace('$',p.nom)),'mal');return false}return true});
+ viv().filter(p=>p.san<=0).forEach(p=>meurt(p,'sante'));
+ if(!adu().length){S.fin={g:false};S.phase='fin';return}
+ if(S.t>=CFG.tours){S.fin={g:true,hiver:S.viv>=besoinV()*20};S.phase='fin';return}
+ S.t++;arrivee();matin()}
+function arrivee(){if(S.arr||viv().length>=CFG.maxGens||S.t<4)return;if(rnd()*100>visi()*CFG.arrivee)return;const pl=CFG.maxGens-viv().length,k=pl>=3&&rnd()<.25?'fam':pl>=2&&rnd()<.35?'couple':'seul',L=[];const mk=(sx,o)=>{const p=perso(sx,{conf:ri(1,2),mor:ri(4,7),sat:ri(3,6),hyd:ri(4,7),en:5,...o});p.en=ri(3,6);if(sx!='e'&&S.libreS.length&&rnd()<.6)secret(p,S.libreS.pop());L.push(p);return p};
+ if(k=='seul')mk(pick(['h','f']));else{const a=mk('h'),b=mk('f');a.conj=b.id;b.conj=a.id;if(k=='fam')mk('e',{parents:[a.id,b.id]})}S.gens=S.gens.filter(p=>!L.includes(p));S.arr={k,L,txt:pick(TXT.arr[k])}}
+const votes=()=>adu().filter(p=>p.id!=S.chef&&!p.aband).map(p=>({id:p.id,o:S.viv/besoinV()>7-(p.besoin=='siens'?2:0)+(p.besoin=='secu'?3:0)}));
+function accueillir(oui){const a=S.arr;if(!a)return;S.arr=null;if(oui){a.L.forEach(p=>{S.gens.push(p);S.conseil.push({id:p.id,t:pick(p.sx=='e'?TXT.enf.neuf:TXT.neuf),k:''});p.tache='repos';p.wish=p.sx=='e'?null:p.en<=3?'repos':forte(p)})}else{viv().forEach(p=>{if(p.besoin=='siens')mor(p,-1)});a.L.forEach(p=>p.secret&&S.libreS.unshift(p.secret))}}
+function rumeur(){if(!has('radio')||S.t%3!=1&&S.rum.length)return;const e=best('elec'),j=e>=8?.9:e>=6?.7:.5,vrai=rnd()<j,h=S.horde;let r;if(S.t<h.t){const d=h.t-S.t;r=vrai?{c:h.c,a:Math.max(1,d-ri(0,2)),b:d+ri(0,2)}:{c:(h.c+ri(1,3))%4,a:Math.max(1,d+ri(-5,-2)),b:Math.max(3,d+ri(1,5))};r.t=`Horde au ${COT[r.c]}. Entre ${r.a} et ${r.b} semaine${r.b>1?'s':''}.`}else r={t:pick(TXT.radio)};r.q=S.t;S.rum.unshift(r);S.rum.length=Math.min(4,S.rum.length);S.jour.push({t:'Radio : « '+r.t+' »',k:'info'})}
+/*FIN MOTEUR*/
+/*INTERFACE*/
+const $=i=>document.getElementById(i),SAVE='la-ferme:save';let vue='conseil',sel=null,cell=0;
+const IC={viv:'<path d="M4 9h12l-1.5 8h-9zM6 9c0-4 8-4 8 0" fill="#e9a93a"/>',eau:'<path d="M10 2c4 6 6 8 6 11a6 6 0 0 1-12 0c0-3 2-5 6-11z" fill="#5fb0dd"/>',mat:'<path d="M2 12l12-8 4 3-12 8zM2 12v3l4 3v-3z" fill="#b98a55"/>',pie:'<circle cx="10" cy="10" r="7" fill="none" stroke="#b9c7cc" stroke-width="4" stroke-dasharray="3.4 2"/><circle cx="10" cy="10" r="4.5" fill="none" stroke="#b9c7cc" stroke-width="2.5"/>',vis:'<path d="M1 10c5-8 13-8 18 0-5 8-13 8-18 0z" fill="#f3f0e6"/><circle cx="10" cy="10" r="3.4" fill="#1d2a30"/>'};
+const ic=k=>`<svg class="i" viewBox="0 0 20 20">${IC[k]}</svg>`;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/ ([?!:;»%])/g,'\u00a0$1').replace(/« /g,'«\u00a0');
+const did=t=>/^\([^()]*\)$/.test(t)?`<span class="didas">${esc(t.slice(1,-1))}</span>`:esc(t);
+/* visage : la peau, les cheveux, et surtout ce qu'il ne dit pas */
+function visage(p){const r=n=>Math.floor(Math.abs(Math.sin(p.look+n*77.7))*1e4),en=p.sx=='e',f=p.sx=='f'||p.fille,mort=p.mort||p.aband;const peau=['#f1c9a5','#e3ae83','#c98d61','#9a6540','#6f452b'][r(1)%5],ch=(r(1)%5>=3?['#1c1c22','#2b211c','#241a18','#3a2a22',en?'#2b211c':'#8f8b85']:r(1)%5==2?['#1c1c22','#2b211c','#4a3020','#33231a',en?'#2b211c':'#a19c94']:['#2b211c','#5a3b24','#8c5a2b',en?'#a9743a':'#b9b4ab','#c9973f','#7a3b1e'])[r(2)%(r(1)%5>=2?5:6)],hab=['#4d7a8c','#8a5a44','#5f7a4a','#7a5a86','#a4783a','#44566b'][r(3)%6],st=r(4)%4;
+ const e=p.en/10,m=p.mor/10,s=p.san/10,ou=mort?0:Math.max(.12,Math.min(.86,e*1.1)),y=en?35:33,ec=en?8.5:8,tail=en?3.1:2.7,mo=(m-.45)*9,so=(1-m)*3.2;
+ const chv=f?[`<path d="M13 34c-3-26 41-26 38 0 2 10 2 16-1 20l-5-2 1-22c-9 0-16-3-20-8-2 5-4 8-8 9l1 21-5 2c-3-4-3-10-1-20z"/>`,`<path d="M14 32c-2-24 38-24 36 0l-4 0c-2-6-6-9-14-9s-12 3-14 9z"/><circle cx="32" cy="9" r="6.5"/>`,`<path d="M12 38c-3-30 43-30 40 0l-5 3c1-10-2-16-15-16s-16 6-15 16z"/>`,`<path d="M14 31c-1-24 37-24 36 0-3-4-8-7-12-8-6 5-16 6-24 8zM48 30c5 8 5 16 2 26l-5-3c2-8 2-15 0-22z"/>`][st]:[`<path d="M14 29c-1-22 37-22 36 0-3-5-8-8-18-8s-15 3-18 8z"/>`,`<path d="M15 27c0-14 34-14 34 0-6-4-11-5-17-5s-11 1-17 5z"/>`,`<path d="M13 30c-2-25 40-25 38 0-2-3-4-5-6-9-6 3-18 3-26 0-2 4-4 6-6 9z"/>`,en?`<path d="M14 29c-1-22 37-22 36 0-3-5-8-8-18-8s-15 3-18 8z"/>`:`<path d="M14 31c-1-3-1-6 0-9l3 1c-1 3-1 6-1 9zM50 31c1-3 1-6 0-9l-3 1c1 3 1 6 1 9z"/>`][st];
+ const barbe=!f&&!en&&r(5)%3?`<path d="M17 38c1 15 8 19 15 19s14-4 15-19c-3 6-7 7-9 6-3-2-9-2-12 0-2 1-6 0-9-6z" fill="${ch}" opacity="${r(5)%3==1?1:.35}"/>`:'';
+ const oeil=x=>`<ellipse cx="${x}" cy="${y}" rx="${tail+.5}" ry="${(tail+.4)*ou}" fill="#fff"/><circle cx="${x}" cy="${y+(m<.4?.9:0)}" r="${Math.min(1.7,(tail)*ou)}" fill="#1d2a30"/><path d="M${x-4} ${y-tail*ou-.3}q4 ${-1.6*ou} 8 0" stroke="#1d2a30" stroke-width="1.3" fill="none"/>${e<.5?`<path d="M${x-3} ${y+4}q3 ${2.4} 6 0" stroke="#6b3b52" stroke-width="1.3" opacity="${.8-e}" fill="none"/>`:''}`;
+ return`<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="${mort?'#7b8285':'#a9c2c4'}"/><path d="M8 66c2-13 12-14 24-14s22 1 24 14z" fill="${hab}"/><rect x="27" y="46" width="10" height="11" fill="${peau}"/><ellipse cx="32" cy="${en?35:34}" rx="${en?16.5:16}" ry="${en?17:19}" fill="${peau}"/>${s<.6?`<ellipse cx="32" cy="34" rx="16" ry="19" fill="#cfd8c4" opacity="${.65-s}"/>`:''}${barbe}<g fill="${ch}">${chv}</g>${oeil(32-ec)}${oeil(32+ec)}<path d="M${32-ec-4} ${y-7.5+so*.2}l8 ${-so*.9+.6}M${32+ec+4} ${y-7.5+so*.2}l-8 ${-so*.9+.6}" stroke="${ch=='#b9b4ab'?'#8d887f':ch}" stroke-width="2" stroke-linecap="round"/><path d="M32 ${y+2}l-1.6 5.5h3" stroke="#0003" stroke-width="1.4" fill="none"/><path d="M${32-5.5} ${46-mo*.25}q5.5 ${mo} 11 0" stroke="#7a2f28" stroke-width="2" stroke-linecap="round" fill="none"/>${s<.45?`<path d="M18 24l10-5 1.6 4-10 5z" fill="#f5efe2" stroke="#c4452d66"/>`:''}</svg>`}
+/* --- carte --- */
+function dessine(cv,c,o={}){const d=Math.min(3,devicePixelRatio||1);cv.width=W*c*d;cv.height=H*c*d;cv.style.width=W*c+'px';cv.style.height=H*c+'px';const g=cv.getContext('2d');g.scale(d,d);const R=(i,n)=>Math.abs(Math.sin(i*12.9+n*78.2))*1e4%1,re=(x,y,w,h,f,r=0)=>{g.fillStyle=f;g.beginPath();r?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fill()},ce=(x,y,r,f)=>{g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()},po=(p,f)=>{g.fillStyle=f;g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.fill()};
+ S.map.forEach((m,i)=>{const[X,Y]=xy(i),x=X*c,y=Y*c,u=c/10;re(x,y,c+.5,c+.5,m.s=='eau'?'#3b7ea1':(X+Y)%2?'#7d9a5b':'#84a161');
+  if(m.s=='eau'){g.strokeStyle='#8cc3dc';g.lineWidth=1.5;for(let n=0;n<3;n++){g.beginPath();const a=x+R(i,n)*c*.5+4,b=y+u*(2+n*3);g.moveTo(a,b);g.quadraticCurveTo(a+u*1.5,b-u,a+u*3,b);g.stroke()}}
+  else for(let n=0;n<4;n++){g.fillStyle='#6b8a4c';g.fillRect(x+R(i,n)*c*.9,y+R(i,n+9)*c*.9,2,4)}
+  if(m.s=='foret')for(const[a,b,r]of[[3,4,2.6],[7,3.4,2.3],[5.4,7,2.8]]){ce(x+a*u+1.5,y+b*u+2.5,r*u,'#3b542f');ce(x+a*u,y+b*u,r*u,'#4c7340');ce(x+a*u-u*.7,y+b*u-u*.7,r*u*.55,'#66904f')}
+  if(m.s=='ruine'){re(x+1.4*u,y+2*u,7.4*u,6.6*u,'#6e6a61');re(x+2.2*u,y+2.8*u,5.8*u,5*u,'#4a4740');re(x+4*u,y+1.5*u,2*u,2*u,'#4a4740');ce(x+7.6*u,y+8*u,1.2*u,'#8d887c');ce(x+2.3*u,y+7.8*u,1*u,'#8d887c');for(let n=0;n<m.q;n++)ce(x+(3.5+n*1.5)*u,y+5.3*u,.55*u,'#e9a93a')}
+  if(m.s=='maison'){re(x+.6*u,y+1.6*u,9.2*u,8*u,'#0004',2);po([[x+.5*u,y+5*u],[x+.5*u,y+1*u],[x+9.5*u,y+1*u],[x+9.5*u,y+5*u]],'#c0593f');po([[x+.5*u,y+5*u],[x+.5*u,y+9*u],[x+9.5*u,y+9*u],[x+9.5*u,y+5*u]],'#9a4330');re(x+7*u,y+2*u,1.3*u,1.5*u,'#e4dccb');g.strokeStyle='#7f3524';g.lineWidth=1;for(let n=1;n<6;n++){g.beginPath();g.moveTo(x+(.5+n*1.5)*u,y+u);g.lineTo(x+(.5+n*1.5)*u,y+9*u);g.stroke()}}
+  const el=m.el,sh=()=>re(x+1.2*u,y+1.8*u,8.2*u,7.8*u,'#0003',2);
+  if(el=='champ'){re(x+.4*u,y+.4*u,9.2*u,9.2*u,'#8b6742',2);const p=Math.min(1,(m.soin||0)/13);for(let n=0;n<4;n++){re(x+u,y+(1.1+n*2.2)*u,8*u,1.1*u,'#6f4f31');for(let k=0;k<5;k++)ce(x+(1.8+k*1.6)*u,y+(1.6+n*2.2)*u,(.35+p*.55)*u,p>.6?'#e0b43c':'#7cb04e')}}
+  if(el=='serre'){sh();re(x+1*u,y+1.4*u,8*u,7*u,'#bfe3e6',2);g.strokeStyle='#fff';g.lineWidth=1.4;for(let n=0;n<4;n++){g.beginPath();g.moveTo(x+(2.6+n*1.6)*u,y+1.4*u);g.lineTo(x+(2.6+n*1.6)*u,y+8.4*u);g.stroke()}re(x+1.6*u,y+4.4*u,6.8*u,1*u,'#5f9a4a')}
+  if(el=='citerne'){ce(x+5.4*u,y+5.8*u,3.8*u,'#0003');ce(x+5*u,y+5*u,3.8*u,'#8fa3ab');ce(x+5*u,y+5*u,2.9*u,'#4a9cc7');ce(x+4*u,y+4*u,.8*u,'#bfe6f5')}
+  if(el=='logement'){sh();re(x+1*u,y+1.6*u,8*u,3.4*u,'#5d7f8f');re(x+1*u,y+5*u,8*u,3.4*u,'#48687a');re(x+2.2*u,y+2.4*u,1.4*u,1.4*u,'#f6e3a0');re(x+6*u,y+2.4*u,1.4*u,1.4*u,'#f6e3a0')}
+  if(el=='palissade'){for(let n=0;n<5;n++){re(x+(.7+n*1.8)*u,y+2*u,1.6*u,7*u,n%2?'#8a6238':'#9b7044',1);po([[x+(.7+n*1.8)*u,y+2.2*u],[x+(1.5+n*1.8)*u,y+.7*u],[x+(2.3+n*1.8)*u,y+2.2*u]],'#b78a58')}re(x+.6*u,y+5*u,8.9*u,.9*u,'#5f4225')}
+  if(el=='douve'){re(x,y,c,c,'#6d5b43');re(x+.9*u,y+.9*u,8.2*u,8.2*u,'#2f6b8c',3);re(x+2*u,y+3*u,4*u,.6*u,'#7db9d5');re(x+4*u,y+6*u,4*u,.6*u,'#7db9d5')}
+  if(el=='tourelle'){sh();re(x+2*u,y+2*u,6*u,6*u,'#6b4a2b');re(x+1.4*u,y+1.4*u,7.2*u,5.4*u,'#a77f50',2);re(x+2.6*u,y+2.6*u,4.8*u,3*u,'#3b2b1c');ce(x+5*u,y+4*u,1.1*u,'#f1c9a5');g.strokeStyle='#1d2a30';g.lineWidth=2;g.beginPath();g.moveTo(x+5*u,y+4.4*u);g.lineTo(x+8.8*u,y+2.6*u);g.stroke()}
+  if(el=='talus'){ce(x+5*u,y+6*u,4.3*u,'#4f6b38');g.fillStyle='#8fb067';g.beginPath();g.ellipse(x+4.8*u,y+4.8*u,3.8*u,2.8*u,0,0,7);g.fill();g.fillStyle='#a9c67e';g.beginPath();g.ellipse(x+4*u,y+4*u,1.9*u,1.1*u,0,0,7);g.fill()}
+  if(el=='radio'){sh();re(x+2*u,y+5*u,6*u,3.6*u,'#7d6a55',2);g.strokeStyle='#e7edf0';g.lineWidth=2;g.beginPath();g.moveTo(x+5*u,y+5*u);g.lineTo(x+5*u,y+.8*u);g.stroke();ce(x+5*u,y+1.2*u,.8*u,'#c4452d');g.lineWidth=1.3;for(const r of[2,3.2]){g.beginPath();g.arc(x+5*u,y+1.2*u,r*u,-.7,.7);g.stroke();g.beginPath();g.arc(x+5*u,y+1.2*u,r*u,2.44,3.84);g.stroke()}}
+  if(el=='salle'){sh();re(x+.9*u,y+1.4*u,8.2*u,7.2*u,'#a4673d',2);re(x+.9*u,y+1.4*u,8.2*u,3.6*u,'#c07d4b',2);ce(x+5*u,y+5*u,1.5*u,'#ffd977');ce(x+5*u,y+5*u,.8*u,'#fff3c9')}
+  if(m.ch){re(x+.5*u,y+.5*u,9*u,9*u,'#f3f0e655',2);g.setLineDash([4,3]);g.strokeStyle=m.ch=='demolir'?'#c4452d':'#fff';g.lineWidth=2;g.strokeRect(x+u,y+u,8*u,8*u);g.setLineDash([]);const k=S.chant.find(k=>k.i==i);if(k){re(x+1.5*u,y+7*u,7*u,1.2*u,'#0006');re(x+1.5*u,y+7*u,7*u*Math.min(1,k.f/k.w),1.2*u,'#e9a93a')}}
+  if(m.vide>=S.t&&!el)re(x+2*u,y+3*u,6*u,4*u,'#4b3f34aa',4)});
+ if(o.nuit){g.fillStyle='#08121bb0';g.fillRect(0,0,W*c,H*c);const[hx,hy]=xy(HOME);const gr=g.createRadialGradient((hx+.5)*c,(hy+.5)*c,2,(hx+.5)*c,(hy+.5)*c,c*1.8);gr.addColorStop(0,'#ffce6b99');gr.addColorStop(1,'#ffce6b00');g.fillStyle=gr;g.fillRect(0,0,W*c,H*c)}
+ if(o.ch){g.strokeStyle='#ff6a4a';g.lineWidth=4;g.lineJoin='round';g.setLineDash([9,6]);g.beginPath();o.ch.forEach((i,n)=>{const[a,b]=xy(i);n?g.lineTo((a+.5)*c,(b+.5)*c):g.moveTo((a+.5)*c,(b+.5)*c)});g.stroke();g.setLineDash([]);const[a,b]=xy(o.ch[0]);for(const[dx,dy]of[[.3,.35],[.7,.3],[.5,.7]]){ce((a+dx)*c,(b+dy)*c,c*.13,'#c4452d');ce((a+dx)*c,(b+dy)*c-c*.02,c*.06,'#ffd2c4')}}
+ if(o.sel!=null){const[a,b]=xy(o.sel);g.strokeStyle='#fff';g.lineWidth=3;g.strokeRect(a*c+1.5,b*c+1.5,c-3,c-3)}}
+/* --- écrans --- */
+let btm;const bulle=t=>{$('bulle').textContent=t;$('bulle').classList.add('on');clearTimeout(btm);btm=setTimeout(()=>$('bulle').classList.remove('on'),2200)};
+const ouvre=h=>{$('voile').innerHTML=`<div class="f">${h}</div>`;$('voile').classList.add('on')},ferme=()=>{$('voile').classList.remove('on');$('voile').innerHTML=''};
+const nomP=p=>p.id==S.chef?(p.nom=='Toi'?'Toi':p.nom+' (toi)'):p.nom;
+function haut(){const b=besoinV(),s=Math.floor(S.viv/b),n=viv().length,e=eauDispo(),v=visi();$('haut').innerHTML=`<span class="sem">Semaine ${S.t}<small style="font-weight:400;font-size:15px;color:#a9bcc4"> / ${CFG.tours}</small></span><button class="r ${s<4?'al':''}" data-a="aide-viv">${ic('viv')}${S.viv}<small>${s} sem.</small></button><button class="r ${n>e?'al':''}" data-a="aide-eau">${ic('eau')}${n}/${e}</button><button class="r" data-a="aide-mat">${ic('mat')}${S.mat}</button><button class="r" data-a="aide-pie">${ic('pie')}${S.pie}</button><button class="r ${v>12?'al':''}" data-a="aide-vis">${ic('vis')}${v}</button><button data-a="menu" class="r" aria-label="Menu"><svg class="i" viewBox="0 0 20 20"><path d="M2 5h16M2 10h16M2 15h16" stroke="#f3f0e6" stroke-width="2.4"/></svg></button>`}
+function rendre(){if(!S)return;sauve();if(S.phase=='attaque')return attaqueV();if(S.phase=='fin')return finV();$('app').className='';haut();vue=='ferme'?fermeV():conseilV()}
+function conseilV(){const L=S.conseil.filter(c=>{const p=P(c.id);return p&&!p.mort&&!p.parti}),n=L.length;$('corps').innerHTML=`<div id="cons" class="${n<=4?'gd':''}" style="--c:${n<=4?Math.max(2,n):4}">${L.map(c=>{const p=P(c.id),a=c.d&&!c.d.r;return`<button class="card ${a?'dem':''} ${c.k=='indice'?'indice':c.k=='aveu'?'aveu':''} ${p.aband?'ab':''}" data-a="pers" data-i="${p.id}"><span class="n">${visage(p)}<span>${p.nom}</span>${n>4&&a?'<em>à toi</em>':c.k=='aveu'?'<em>lire</em>':''}</span><span class="tx">${did(c.t)}</span>${n>4?'':a?'<span class="q">Attend ta réponse</span>':c.d?`<span class="fait">${{accorder:'Accordé',refuser:'Refusé',promettre:'Promis'}[c.d.r]}</span>`:''}</button>`}).join('')}</div>`;
+ $('bas').innerHTML=`<button class="b2 g" data-a="mode">${M().n}${S.vers?' → '+CFG.modes[S.vers.m].n.toLowerCase()+` (${S.vers.n})`:''}</button>${S.jour.length?`<button class="b2" data-a="nuitv">Ce qui s’est passé</button>`:''}<button class="b2" data-a="moi">Toi</button><button class="b" data-a="ferme">Répartir les tâches</button>`}
+const nomT=p=>p.tache=='parler'?`Avec ${P(p.arg)?.nom||'?'}`:p.tache=='apprendre'?`Apprend : ${APT[p.arg].toLowerCase()}`:TA[p.tache].n;
+function fermeV(){$('corps').innerHTML=`<canvas id="carte"></canvas><div id="cote"><div id="liste">${adu().map(p=>`<button class="pl" data-a="tache" data-i="${p.id}">${visage(p)}<span><b>${nomP(p)}</b><span class="${p.lock?'c':''}">${p.aband?'Ne répond plus':nomT(p)}${p.lock?' (promis)':''}</span></span></button>`).join('')}</div></div>`;
+ $('bas').innerHTML=`<button class="b2" data-a="conseil">Conseil</button><span class="g" style="font-size:16px;color:#c6d6dc">${S.chant.length?`Chantier : ${S.chant[0].k=='demolir'?'démolition':EL[S.chant[0].k].n.toLowerCase()}${S.chant.length>1?` +${S.chant.length-1}`:''}`:'Touche une case pour bâtir'}</span>${has('salle')?`<button class="b2" data-a="soiree" ${S.t<S.soiree||S.viv<30||S.fete?'disabled':''}>Soirée</button>`:''}<button class="b" data-a="finir">Finir la semaine</button>`;
+ taille()}
+function taille(o={}){const cv=$('carte');if(!cv)return;const r=$('corps').getBoundingClientRect();cell=Math.floor(Math.min(r.height/H,(r.width-(r.width<700?200:230))/W));dessine(cv,cell,o)}
+function reveilV(){const J=S.jour.concat(S.arr?[]:[]);if(!S.jour.length){return S.arr?arriveeV():null}ouvre(`<h2>${S.t==1?'Premier matin':'Semaine '+S.t}</h2>${J.map(l=>`<div class="li ${l.k}">${esc(l.t)}</div>`).join('')}<div class="rg"><button class="b fin" data-a="reveilok">Continuer</button></div>`)}
+function arriveeV(){const a=S.arr,eg=S.mode=='egal';ouvre(`<h2>On demande à entrer</h2><p>${a.txt}</p><div class="dl" style="flex-wrap:wrap">${a.L.map(p=>`<div style="width:190px"><span style="display:block;width:70px">${visage(p)}</span><b>${p.nom}</b>${p.sx=='e'?', un enfant'.replace('un enfant',p.fille?'une enfant':'un enfant'):''}<br>${p.sx=='e'?'':'Dit savoir : '+top3(p).slice(0,2).map(k=>APT[k].toLowerCase()).join(', ')}</div>`).join('')}</div><p>${a.L.reduce((s,p)=>s+ration(p),0)} portions de plus par semaine. ${viv().length+a.L.length>eauDispo()?'Il n’y aura pas assez d’eau sans nouvelle citerne. ':''}${viv().length+a.L.length>lits()?'Il manquera des lits.':''}</p><div class="rg">${eg?'<button class="b" data-a="arr" data-o="1">Voter pour</button><button class="b2" data-a="arr" data-o="0">Voter contre</button>':'<button class="b" data-a="arr" data-o="1">Ouvrir la porte</button><button class="b2" data-a="arr" data-o="0">Refuser</button>'}</div>`)}
+const top3=p=>Object.keys(APT).sort((a,b)=>aptV(p,b)-aptV(p,a)).slice(0,3);
+function jauges(p){return`<div class="jg">${Object.keys(JAU).map(g=>{const x=vu(p,g);return`<span>${JAU[g]}</span><i class="${x&&!x.x?'e':''}">${x?`<u class="${x.v<=3?'l':x.v<=6?'m':''}" style="width:${x.v*10}%"></u>`:''}</i><b>${x?(x.x?x.v:'≈ '+x.v):'?'}</b>`}).join('')}</div>`}
+function persV(id){sel=id;const p=P(id),c=S.conseil.find(c=>c.id==id),d=c&&c.d,moi=id==S.chef;const R=[];
+ if(d&&!d.r){const h={accorder:{repos:'Repos aujourd’hui',manger:'6 portions',proches:'Repos en famille',secu:'Il faudra quelqu’un de garde',pasgarde:'Pas de garde ce soir',utile:'Tâche : '+(d.t?TA[d.t].n.toLowerCase():''),reco:'Prendre le temps. −1 énergie',enfant:'Y aller. −1 énergie'}[d.k],promettre:'À tenir sous 4 semaines',refuser:{egal:'Moral −2',equi:'Moral −1',auto:'Confiance −1'}[S.mode]};R.push(['accorder','D’accord',h.accorder],['promettre','Bientôt, promis',h.promettre],['refuser','Pas maintenant',h.refuser]);if(!d.creuse)R.push(['creuser','Qu’est-ce qui ne va pas ?','−1 énergie'])}
+ const pr=S.prom.filter(x=>x.id==id&&!x.now);
+ ouvre(`<div class="dl">${visage(p)}<div class="x"><h2>${nomP(p)}</h2>${moi?'':`<div class="dit">${did(c?c.t:'…')}</div>`}${R.length?`<div class="rep">${R.map(([o,t,s])=>`<button data-a="rep" data-o="${o}"><span>${t}</span><small>${s}</small></button>`).join('')}</div>`:''}</div></div>
+ <div class="cols" style="margin-top:12px"><div>${jauges(p)}</div><div style="font-size:16px">${p.sx=='e'?`<p>${p.parents.map(i=>P(i)).filter(q=>q&&!q.mort&&!q.parti).map(q=>q.nom).join(' et ')||'Plus personne'} ${p.parents.some(i=>P(i)&&!P(i).mort&&!P(i).parti)?'veille sur '+(p.fille?'elle':'lui'):'pour veiller sur '+(p.fille?'elle':'lui')}.</p>`:`<p>${moi?'Tu sais':'Dit savoir'} : ${top3(p).map(k=>`${APT[k].toLowerCase()} <b>${aptV(p,k)}</b>`).join(', ')}</p>`}${p.conj&&P(p.conj)?`<p>En couple avec ${nomP(P(p.conj))}.</p>`:''}${!moi&&p.sx!='e'?`<p>${p.su.carac?`A besoin d’${BES[p.besoin]}. ${{egal:'Aime décider à plusieurs.',equi:'Aime qu’on l’écoute, puis qu’on tranche.',auto:'Préfère un chef qui commande.'}[p.pref]} ${TRA[p.trait]}.`:'Tu ne sais pas encore à qui tu as affaire.'}</p>`:''}${p.acq.length?`<p><b>${p.acq.map(a=>TRA[a]).join(', ')}</b></p>`:''}${p.secret&&p.su.secret&&SECR[p.secret]?`<p><b>${SECR[p.secret].n}.</b> ${acc(p,SECR[p.secret].eff)}</p>`:''}${pr.length?`<p style="color:#8a5a0e">Tu lui as fait une promesse, à tenir avant la semaine ${pr[0].due+1}.</p>`:''}</div></div>
+ <div class="rg">${!moi&&S.phase=='conseil'&&chef().en>0?`<button class="b2" data-a="avec" data-i="${id}">Passer la journée avec ${p.sx=='f'||p.fille?'elle':'lui'}</button>`:''}<button class="b fin" data-a="fermer">Fermer</button></div>`)}
+const aise=v=>v>=6?'très à l’aise':v>=4?'correct':'pas son fort';
+function tacheV(id){sel=id;const p=P(id);if(p.aband)return persV(id);const x=vu(p,'en'),eg=S.mode=='egal'&&id!=S.chef;ouvre(`<h2 style="display:flex;align-items:center;gap:10px"><span style="width:48px">${visage(p)}</span>${nomP(p)}<span style="font:400 16px AS;color:var(--gris)">énergie ${x?(x.x?x.v:'≈ '+x.v):'inconnue'}${eg?` · te suit ${Math.round(chance(p)*100)} %`:''}</span></h2><div class="rep" style="grid-template-columns:repeat(3,minmax(0,1fr))">${Object.keys(TA).filter(t=>t!='parler'||id==S.chef).map(t=>`<button data-a="aff" data-o="${t}" class="${p.tache==t?'on':''}" ${possible(p,t)||t=='ruines'?'':'disabled'}><span>${TA[t].n}${p.wish==t?' ♥':''}</span><small>${TA[t].a&&t!='parler'?aise(aptV(p,t=='chantier'&&S.chant.length&&S.chant[0].k!='demolir'?EL[S.chant[0].k].apt:TA[t].a))+' · ':''}${TA[t].c?'−'+TA[t].c:'+5'}</small></button>`).join('')}</div><div class="rg"><span style="font-size:15px;color:var(--gris)">♥ ce que ${p.sx=='f'?'elle':'il'} ferait. Le chiffre : l’énergie que ça coûte.</span><button class="b fin" data-a="fermer">Fermer</button></div>`)}
+function choixV(t){const p=P(sel);if(t=='parler')ouvre(`<h2>Passer la journée avec qui ?</h2><div class="rep" style="grid-template-columns:repeat(3,1fr)">${viv().filter(q=>q.id!=p.id).map(q=>`<button data-a="arg" data-o="parler" data-i="${q.id}" style="display:flex;gap:8px;align-items:center"><span style="width:42px">${visage(q)}</span>${q.nom}</button>`).join('')}</div>`);else ouvre(`<h2>Apprendre quoi ?</h2><div class="rep" style="grid-template-columns:repeat(3,1fr)">${Object.keys(APT).map(a=>`<button data-a="arg" data-o="apprendre" data-i="${a}">${APT[a]}<small>${aptV(p,a)}${adu().some(q=>q.id!=p.id&&aptV(q,a)>=aptV(p,a)+2)?' · quelqu’un peut montrer':''}</small></button>`).join('')}</div>`)}
+function caseV(i){const c=S.map[i];sel=i;taille({sel:i});const sol={pre:'Prairie',foret:'Forêt',ruine:'Ruines',eau:'Eau',maison:'La maison'}[c.s];
+ if(c.ch)return ouvre(`<h2>${c.ch=='demolir'?'Démolition en cours':EL[c.ch].n+' en chantier'}</h2><p>Il faut quelqu’un sur la tâche Chantier.</p><div class="rg"><button class="b2" data-a="annuler">Annuler</button><button class="b fin" data-a="fermer">Fermer</button></div>`);
+ if(c.el)return ouvre(`<h2>${EL[c.el].n}</h2><p>${EL[c.el].t}</p>${c.el=='champ'?`<p>Soins : ${Math.round(Math.min(1,(c.soin||0)/13)*100)} % de la récolte prévue.</p>`:''}<div class="rg"><button class="b3" data-a="demolir">Démolir (+${Math.floor(EL[c.el].mat/2)} mat., +${Math.floor(EL[c.el].pie/2)} p.)</button><button class="b fin" data-a="fermer">Fermer</button></div>`);
+ if(c.s!='pre')return ouvre(`<h2>${sol}</h2><p>${{foret:'Matériaux et gibier. Cache ce qui la touche : visibilité −1 par voisin.',ruine:c.q?`Encore ${c.q} fouille${c.q>1?'s':''}. Les pièces ne viennent que de là.`:'Il n’y a plus rien.',eau:'On y pêche. Ralentit une attaque : défense 3.',maison:`${lits()} lits, de l’eau pour ${eauDispo()}. Si elle tombe, tout le monde est en danger.`}[c.s]}</p><div class="rg"><button class="b fin" data-a="fermer">Fermer</button></div>`);
+ ouvre(`<h2>Bâtir ici</h2><div class="rep">${Object.keys(EL).map(k=>{const e=EL[k],r=peutBatir(k,i);return`<button data-a="batir" data-o="${k}" ${r?'disabled':''}><span>${e.n}</span><small>${[e.mat?e.mat+' mat.':'',e.pie?e.pie+' p.':'',e.w+' trav.',e.vis?'vis. +'+e.vis:''].filter(Boolean).join(' · ')}<br>${r||e.t}</small></button>`}).join('')}</div><div class="rg"><button class="b fin" data-a="fermer">Fermer</button></div>`)}
+function modeV(){const D={egal:'Le groupe propose, tu convaincs. Ton énergie : −1 ou −2 par semaine. Un refus coûte 2 de moral, mais quand le moral tombe, les autres rattrapent.',equi:'Chacun demande, tu tranches. Ton énergie : −1. Un refus coûte 1 de moral.',auto:'Tu décides. Aucun coût pour toi. La confiance monte deux fois moins vite, et quand le moral tombe, tout tombe.'};ouvre(`<h2>Ta façon de mener</h2>${Object.keys(D).map(m=>`<button data-a="setmode" data-o="${m}" style="display:block;width:100%;text-align:left;padding:8px 12px;margin:6px 0;background:${S.mode==m?'var(--ocre)':S.vers&&S.vers.m==m?'#e9a93a55':'#1d2a3012'}">${CFG.modes[m].n}<span style="display:block;font-weight:400;font-size:16px">${D[m]}</span></button>`).join('')}<p style="font-size:16px;color:var(--gris)">Durcir prend effet tout de suite et coûte 1 de confiance avec chacun. Assouplir prend 4 semaines.</p><div class="rg"><button class="b fin" data-a="fermer">Fermer</button></div>`)}
+function attaqueV(){const a=S.att;$('app').className='nuit';haut();const def=defense(a,a.tous),fin=!!a.L;$('corps').innerHTML=`<canvas id="carte"></canvas><div id="cote"><div id="liste" style="gap:7px"><h2>${a.nom}${a.k=='horde'?'':', de nuit'}</h2>${fin?a.L.map(l=>`<div class="li ${l.k}" style="border-color:#ffffff22;color:${{mal:'#ff9b80',bien:'#a5d69a',mort:'#fff',lien:'#f3c878'}[l.k]||'#f3f0e6'}">${esc(l.t)}</div>`).join(''):`<div>Par le ${COT[a.c]}. ${a.surprise?'<b class="al">Personne ne veillait.</b>':'Garde : '+a.g.map(i=>nomP(P(i))).join(', ')+'.'}</div><div style="font-size:18px">Leur force : <b>${a.est[0]} à ${a.est[1]}</b><br>Notre défense : <b>${def}</b></div>${(a.msg||[]).map(m=>`<div class="didas" style="color:#f3c878">${esc(m)}</div>`).join('')}${a.paix?'':[['renforcer','Tout le monde debout','−3 énergie pour chacun'],['sacrifier','Sacrifier la première ligne','Force −3, un élément perdu'],['replier','Se replier','Personne blessé, des pertes']].concat(a.k=='pillards'?[['negocier','Négocier','Une part des vivres, s’ils acceptent']]:[]).map(([o,t,s])=>`<button class="pl" data-a="ordre" data-o="${o}" ${a.ord.includes(o)||a.ord.length>=a.max||(o=='sacrifier'&&!a.p.some(i=>S.map[i].el))?'disabled':''} style="padding:5px 10px"><span><b>${t}</b><span>${s}</span></span></button>`).join('')}`}</div></div>`;
+ $('bas').innerHTML=fin?`<span class="g"></span><button class="b" data-a="matin">Attendre le jour</button>`:`<span class="g" style="color:#c6d6dc">${a.paix?'':`Encore ${a.max-a.ord.length} ordre${a.max-a.ord.length>1?'s':''}`}</span><button class="b" data-a="tenir">${a.paix?'Les regarder partir':'Tenir'}</button>`;taille({nuit:1,ch:a.p})}
+function finV(){const f=S.fin,v=viv();haut();$('corps').innerHTML='';$('bas').innerHTML='';ouvre(`<h2 style="font-size:28px">${f.g?(f.hiver?'L’hiver peut venir':'Vous êtes encore là'):(v.length?'Il ne reste plus d’adulte':'Il n’y a plus personne')}</h2><p>${f.g?(f.hiver?`${S.viv} portions en réserve : de quoi tenir jusqu’au printemps.`:`${S.viv} portions en réserve. L’hiver en demandera ${besoinV()*20}. Ça ne suffira pas.`):`La ferme a tenu ${S.t} semaines.${v.length?` Des voisins venus du nord ont pris ${v.map(p=>p.nom).join(' et ')} avec eux. C’est ce qu’on raconte.`:''}`}</p><div style="display:flex;gap:10px;flex-wrap:wrap">${v.map(p=>`<div style="width:66px;text-align:center;font-weight:700">${visage(p)}${p.nom}</div>`).join('')}</div>${S.morts.length?`<p>Morts : ${S.morts.map(m=>m.nom+' (sem. '+m.t+')').join(', ')}.</p>`:'<p>Personne n’est mort. C’est rare.</p>'}<p>${S.hist.att} attaque${S.hist.att>1?'s':''}, ${S.hist.perc} percée${S.hist.perc>1?'s':''}. ${S.hist.sec||0} secret${(S.hist.sec||0)>1?'s':''} découvert${(S.hist.sec||0)>1?'s':''}. ${S.hist.partis?S.hist.partis+' parti'+(S.hist.partis>1?'s':'')+'.':''}</p><p>Secrets restés dans l’ombre : ${S.gens.filter(p=>p.secret&&!p.su.secret).map(p=>`${p.nom} (${SECR[p.secret].n.toLowerCase()})`).join(', ')||'aucun'}.</p><div class="rg"><button class="b fin" data-a="titre">Retour au titre</button></div>`)}
+const AIDE={'aide-viv':()=>`${S.viv} portions. Le groupe en mange ${besoinV()} par semaine. Récoltes aux semaines 13 et 26.`,'aide-eau':()=>`${viv().length} personnes pour ${eauDispo()} rations d’eau. Une citerne en ajoute 4.`,'aide-mat':()=>`${S.mat} matériaux. Forêt, ou démolition.`,'aide-pie':()=>`${S.pie} pièces. Seulement dans les ruines.`,'aide-vis':()=>`Visibilité ${visi()} : environ ${visi()*CFG.risque} % de risque d’attaque par semaine. Elle attire aussi des survivants.`};
+function menuV(){ouvre(`<h2>Menu</h2><div class="rep"><button data-a="regles">Comment jouer</button><button data-a="mode">Ta façon de mener</button><button data-a="radio" ${has('radio')?'':'disabled'}>Radio<small>${has('radio')?S.rum.length+' message(s)':'à construire'}</small></button><button data-a="sauv">Sauvegarde</button><button data-a="titre">Retour au titre</button></div><div class="rg"><span style="color:var(--gris)">La Ferme, version ${APP_VERSION}</span><button class="b fin" data-a="fermer">Fermer</button></div>`)}
+const REGLES=`<h2>Comment jouer</h2><div class="cols"><p><b>Tu mènes un groupe.</b> Il faut passer 26 semaines, et si possible remplir la réserve pour l’hiver.</p><p><b>Le matin, écoute.</b> Certains minimisent, d’autres exagèrent. Les visages mentent moins que les phrases. Les chiffres viennent avec la confiance.</p><p><b>Répartis les tâches.</b> Un gros travail coûte 4 d’énergie, une nuit en rend 3. Fais tourner.</p><p><b>Tiens tes promesses.</b> En trahir une coûte plus cher que refuser.</p><p><b>Plus on te voit, plus on vient.</b> Des survivants, et le reste.</p><p><b>Le moral, c’est la défense.</b> À zéro, on lâche. Reste avec la personne une journée pour la ramener.</p></div><div class="rg"><button class="b fin" data-a="fermer">Compris</button></div>`;
+/* --- sauvegarde --- */
+function sauve(){try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}
+function charge(){try{const s=JSON.parse(localStorage.getItem(SAVE));return s&&s.v==1?s:null}catch(e){return null}}
+async function code(s){const b=new Blob([s]).stream().pipeThrough(new CompressionStream('gzip')),u=new Uint8Array(await new Response(b).arrayBuffer());let t='';u.forEach(c=>t+=String.fromCharCode(c));return'FERME1.'+btoa(t)}
+async function decode(t){t=t.trim();if(!t.startsWith('FERME1.'))throw 0;const u=Uint8Array.from(atob(t.slice(7)),c=>c.charCodeAt(0));return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
+async function sauvV(){const s=localStorage.getItem(SAVE),c=s?await code(s):'';ouvre(`<h2>Sauvegarde</h2><p>La partie s’enregistre toute seule. Ce code permet de la remettre après une réinstallation.</p><textarea id="cd" spellcheck="false">${c}</textarea><div class="rg"><button class="b2" id="cop">Copier le code</button><button class="b2" data-a="importer">Charger le code collé</button><button class="b fin" data-a="fermer">Fermer</button></div>`);$('cop').addEventListener('click',()=>{navigator.clipboard?.writeText($('cd').value).then(()=>bulle('Copié.'),()=>{$('cd').select();bulle('Sélectionné : copie à la main.')})})}
+/* --- titre --- */
+function titreV(){ferme();$('titre').style.display='flex';const s=charge(),ok=s&&s.phase!='fin';$('titre').innerHTML=`<svg viewBox="0 0 844 390" preserveAspectRatio="xMaxYMid slice"><defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24424f"/><stop offset=".62" stop-color="#7d8f86"/><stop offset="1" stop-color="#e2a864"/></linearGradient></defs><rect width="844" height="390" fill="url(#c)"/><circle cx="700" cy="236" r="34" fill="#ffdf9c"/><path d="M0 262q120-46 260-20t260-14 324 8v154H0z" fill="#52675a"/><path d="M0 300q180-40 400-16t444-18v124H0z" fill="#33483c"/><g fill="#263a30">${[330,352,380,780,806,826].map((x,i)=>`<path d="M${x} ${296-i%3*6}l-15 0 9-20-6 0 12-30 12 30-6 0 9 20z"/>`).join('')}</g><path d="M520 292v-46l50-30 50 30v46z" fill="#1c2a26"/><path d="M620 292v-34h96v34zM612 258l14-20h84l14 20z" fill="#22332d"/><rect x="560" y="254" width="18" height="18" fill="#ffd06a"/><rect x="650" y="268" width="13" height="12" fill="#ffd06a"/><rect x="592" y="206" width="9" height="22" fill="#1c2a26"/><path d="M0 334q300-34 844-10v66H0z" fill="#1b2a24"/><g fill="#101a17">${[[452,322,1],[470,326,.9],[760,324,1.05],[488,330,.62]].map(([x,y,k])=>`<g transform="translate(${x} ${y})scale(${k})"><circle cx="0" cy="-41" r="5.5"/><path d="M-7-34h14l2 20h-4v16h-4V-13h-2V2h-4v-16h-4z"/></g>`).join('')}</g></svg><div class="t"><h1>La Ferme</h1><p>Vingt-six semaines à tenir.<br>Ce ne sont pas les murs qui lâchent.</p>${ok?`<button class="b" data-a="continuer">Continuer, semaine ${s.t}</button>`:''}<button class="${ok?'b2':'b'}" data-a="nouvelle">Nouvelle partie</button><div style="display:flex;gap:9px"><button class="b2" data-a="regles" style="flex:1">Comment jouer</button><button class="b2" data-a="sauv" style="flex:1">Sauvegarde</button></div></div><div class="v">Version ${APP_VERSION}</div>`}
+function nouvelleV(){ouvre(`<h2>Comment veux-tu mener ?</h2>${[['egal','Le groupe décide, tu animes. Le moral est dur à tenir, mais personne ne tombe seul.'],['equi','Tu écoutes, puis tu tranches.'],['auto','Tu commandes. C’est calme, jusqu’au jour où ça ne l’est plus.']].map(([m,t])=>`<button data-a="lancer" data-o="${m}" style="display:block;width:100%;text-align:left;padding:10px 14px;margin:7px 0;background:#1d2a3014">${CFG.modes[m].n}<span style="display:block;font-weight:400">${t}</span></button>`).join('')}<div class="rg"><span style="color:var(--gris);font-size:16px">${charge()&&charge().phase!='fin'?'La partie en cours sera effacée. ':''}On peut changer en cours de route.</span><button class="b2 fin" data-a="fermer">Retour</button></div>`)}
+function entre(){$('titre').style.display='none';ferme();vue='conseil';rendre();if(S.phase=='conseil'&&(S.jour.length||S.arr)&&!S.vuR)reveilV()}
+/* --- gestes --- */
+const ACT={
+ fermer(){ferme();if(S&&$('titre').style.display=='none')rendre()},conseil(){vue='conseil';rendre()},ferme(){const n=S.conseil.filter(c=>c.d&&!c.d.r).length;if(n&&!S.libre){S.libre=1;return bulle(n>1?`${n} personnes attendent. Passer sans répondre, c’est refuser.`:'Quelqu’un attend. Passer sans répondre, c’est refuser.')}S.libre=0;S.conseil.forEach(c=>{if(c.d&&!c.d.r)repondre(c.id,'refuser')});vue='ferme';rendre()},
+ pers(d){persV(+d.i)},moi(){persV(S.chef)},rep(d){const r=repondre(sel,d.o);if(r==null)return bulle('Tu n’as plus l’énergie.');sauve();persV(sel);haut()},
+ avec(d){const C=chef();if(C.en<1)return bulle('Tu n’as plus l’énergie.');affecter(C.id,'parler',+d.i);bulle(`Tu passeras la journée avec ${P(+d.i).nom}.`);ferme();rendre()},
+ mode(){modeV()},setmode(d){changerMode(d.o);ferme();rendre()},nuitv(){reveilV()},reveilok(){S.vuR=true;ferme();S.arr?arriveeV():rendre()},
+ arr(d){const oui=d.o=='1';if(S.mode=='egal'){const v=votes(),p=v.filter(x=>x.o).length+(oui?1:0),c=v.length+1-p,ok=p>c||p==c&&oui;accueillir(ok);bulle(`${p} pour, ${c} contre. ${ok?'La porte s’ouvre.':'La porte reste fermée.'}`)}else accueillir(oui);ferme();rendre()},
+ tache(d){tacheV(+d.i)},aff(d){const t=d.o;if(t=='parler'||t=='apprendre')return choixV(t);const r=affecter(sel,t);if(!r.ok){bulle(r.m);return tacheV(sel)}ferme();rendre()},
+ arg(d){const r=affecter(sel,d.o,d.o=='parler'?+d.i:d.i);if(!r.ok)bulle(r.m);ferme();rendre()},
+ batir(d){batir(d.o,sel);const l=adu().some(p=>p.tache=='chantier');ferme();rendre();if(!l)bulle('Il faut maintenant mettre quelqu’un sur le chantier.')},annuler(){annuler(sel);ferme();rendre()},demolir(){demolir(sel);ferme();rendre()},soiree(){if(soiree()){bulle('Ce soir, on ouvre la salle. Quelqu’un a retrouvé un accordéon.');rendre()}},
+ finir(){$('bulle').classList.remove('on');S.libre=0;S.vuR=false;journee();vue='conseil';rendre();if(S.phase=='conseil')reveilV()},
+ ordre(d){const m=ordre(d.o);if(m){(S.att.msg??=[]).push(m)}rendre()},tenir(){resoudre();rendre()},matin(){S.vuR=false;const L=S.jour;nuit(true);vue='conseil';S.jour=S.jour.filter(l=>!S.att.L.includes(l));rendre();if(S.phase=='conseil')reveilV()},
+ menu(){menuV()},regles(){ouvre(REGLES)},radio(){ouvre(`<h2>Radio</h2>${S.rum.map(r=>`<div class="li"><b>Sem. ${r.q}</b> « ${esc(r.t)} »</div>`).join('')||'<p>Du souffle.</p>'}<div class="rg"><button class="b fin" data-a="fermer">Fermer</button></div>`)},
+ sauv(){sauvV()},async importer(){try{const t=await decode($('cd').value),s=JSON.parse(t);if(s.v!=1||!s.gens)throw 0;localStorage.setItem(SAVE,t);location.reload()}catch(e){bulle('Ce code n’est pas valable.')}},
+ titre(){ferme();titreV()},continuer(){S=charge();entre()},nouvelle(){nouvelleV()},lancer(d){start(d.o);S.vuR=true;entre();ouvre(REGLES)}};
+for(const k in AIDE)ACT[k]=()=>bulle(AIDE[k]());
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&ACT[b.dataset.a]){ACT[b.dataset.a](b.dataset);return}
+ if(e.target.id=='voile'&&S&&$('titre').style.display=='none'&&S.phase!='fin'&&!S.arr){ferme();rendre()}
+ if(e.target.id=='carte'&&S.phase=='conseil'){const r=e.target.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/cell),y=Math.floor((e.clientY-r.top)/cell);if(x>=0&&y>=0&&x<W&&y<H)caseV(y*W+x)}});
+addEventListener('resize',()=>{if(S&&$('titre').style.display=='none'&&!$('voile').classList.contains('on'))rendre();else if($('carte'))taille()});
+document.addEventListener('gesturestart',e=>e.preventDefault());
+window.__game={get S(){return S},set S(s){S=s},start,journee,resoudre,nuit,ordre,repondre,affecter,batir,visi,ex:c=>eval(c)};
+titreV();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
