@@ -5,3 +5,4 @@ Petits jeux perso pour iPhone, installables depuis Safari (Partager → « Sur l
 - [Brèche](https://jojojolyporc.github.io/petits-jeux/breche/)
 - [Camemberts](https://jojojolyporc.github.io/petits-jeux/camemberts/)
 - [La Ferme](https://jojojolyporc.github.io/petits-jeux/la-ferme/)
+- [La Ferme 3D](https://jojojolyporc.github.io/petits-jeux/la-ferme-3d/) (extrait jouable)

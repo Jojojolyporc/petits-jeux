@@ -1,0 +1,11 @@
+// joueur automatique : se bat, relève, calme, répare. exécuté dans la page
+window.__bot=(plan,seed)=>{const X=__g.ex;return X(`(()=>{const PL=${JSON.stringify(plan)};nouveau();G.sur[1]=1;G.mat=PL.mat;G.pie=PL.pie;G.bal=PL.bal;G.gens[1].en=5;phase='plan';W=D;plan();
+ const cote=k=>COTES[G.cotes[k]];const mur=(c,n,k,dst)=>{const h=c.x?1:0;for(let j=-n;j<=n;j++){const x=h?Math.sign(c.x)*dst:j*2+1,z=h?j*2+1:Math.sign(c.z)*dst;const i=ci(x,z,D);if(i>=0)pose(i,k)}};
+ if(PL.mur){const r=route(0,'marcheur');const q=r.P.slice(-PL.dst)[0];const i=ci(q[0],q[1],D);const a=r.P.slice(-PL.dst-1)[0];const vert=Math.abs(a[0]-q[0])>Math.abs(a[1]-q[1]);for(let j=0;j<=PL.mur;j++)for(const s of j?[-j,j]:[0]){const c=i+(vert?s*D.w:s);if(c>=0&&c<D.bl.length)pose(c,'pal')}for(let j=0;j<2;j++){const p=r.P.slice(-PL.dst-3-j)[0];pose(ci(p[0],p[1],D),'bar')}
+  const f=r.P.slice(-3)[0];for(const d of[[0,0],[2,0],[-2,0],[0,2],[0,-2],[4,2],[-4,2]]){const c=ci(f[0]+d[0],f[1]+d[1],D);if(pose(c,'tour')){redessine();posteA(G.gens[2],{x:cx(c,D),z:cz(c,D)});break}}G.gens.slice(3).concat(G.gens[1]).forEach((p,n)=>{const g=r.P.slice(-PL.dst+1)[0];posteA(p,{x:g[0]+n*1.2-1.2,z:g[1]+.5})})}
+ redessine();previs();const T0=RT[0].t;G.avert=1;nuit();let t=0,cal=0,rel=0,rep=0;const m0=moi();while(phase=='nuit'&&t<240){const m=moi();
+  J.x=J.z=J.a=0;tenu=false;frapTenu=false;if(PL.joue){const L=G.mut.filter(e=>!e.mort);const S=vifs().find(p=>p!=m&&(p.sol||p.fige)&&dist(p,m)<14);let c=null;const n=L.filter(e=>!(e.toit>2.4)).sort((a,b)=>dist(a,m)-dist(b,m))[0];if(n&&dist(n,m)<2.4){coupMoi();if(m.pv<4)c={x:2*m.x-n.x,z:2*m.z-n.z}}else if(S){c=S;if(dist(S,m)<2){c=null;tenu=true}}else if(n&&m.pv>2)c=n;
+   if(c){const k=champB(c);let a=k.x-m.x,b=k.z-m.z,l=hyp(a,b)||1;J.x=a/l;J.z=b/l;J.a=1}}
+  __g.pas(.05);t+=.05}
+ function champB(c){const i=ci(c.x,c.z);const fd=champ([i<0||D.bl[i]?ci(cl(c.x,-15,15),cl(c.z,-11,15)):i],()=>1);const s=ci(m0&&moi().x,moi().z);if(s<0)return c;const j=suite(fd,s);return j==s?c:{x:cx(j),z:cz(j)}}
+ return JSON.stringify({ok:!!G.gagne,t:Math.round(t),maison:Math.round(G.maison),tues:G.tues,toits:G.toits,morts:G.gens.filter(p=>p.mort).length,relais:G.moi!=G.gens[0]?1:0,ch:CH.filter(c=>c.pv>0).length,bal:G.bal,T0:Math.round(T0)})})()`)};
