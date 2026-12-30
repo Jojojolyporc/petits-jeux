@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Grand Fond</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Grand Fond">
+<meta name="theme-color" content="#17616b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+@font-face{font-family:Brico;font-weight:500;src:url(fonts/bricolage-grotesque-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Brico;font-weight:500;src:url(fonts/bricolage-grotesque-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:Brico;font-weight:800;src:url(fonts/bricolage-grotesque-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Brico;font-weight:800;src:url(fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2212}
+:root{--encre:#0b1b2b;--creme:#f6eed9;--corail:#ff7d5c;--laiton:#eebb4d;--brume:#a9cdd0;--carte:#12313f}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#0b1b2b}
+body{font:500 17px/1.35 Brico,system-ui,sans-serif;color:var(--creme);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#app{position:relative;height:100dvh;max-width:500px;margin:0 auto;overflow:hidden;background:linear-gradient(#2b8a90 0,#17616b 18%,#12405a 45%,#0e2540 72%,#0a1428 100%)}
+h1,h2,b,.gros{font-weight:800}
+button{font:800 18px/1.15 Brico,system-ui,sans-serif;color:inherit;border:0;background:none;min-height:48px;touch-action:manipulation;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--laiton);outline-offset:2px}
+.b{border-radius:14px;padding:12px 16px;background:#24505f;color:var(--creme)}
+.b.p{background:var(--corail);color:#2a0d06}
+.b:active{transform:translateY(2px)}
+.b:disabled{opacity:.4}
+.ecran{position:absolute;inset:0;display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 14px)}
+.ecran.on{display:flex}
+/* jeu */
+#jeu{padding-left:0;padding-right:0;touch-action:none}
+#tete{display:flex;align-items:center;gap:12px;padding:0 12px 0 16px}
+#air{flex:1;display:flex;align-items:center;gap:10px}
+#airN{font-size:34px;font-weight:800;line-height:1;min-width:44px;font-variant-numeric:tabular-nums}
+#jauge{position:relative;flex:1;height:18px;border-radius:9px;background:#0b1b2b80;overflow:hidden}
+#jauge i{position:absolute;inset:0;transform-origin:left;background:#d9f4ee;transition:transform .35s}
+#air.bas #airN{color:#ffb39e}#air.bas #jauge i{background:var(--corail)}
+#plg{font-weight:800;white-space:nowrap}
+.ic{width:48px;min-width:48px;padding:0;display:grid;place-items:center}
+#equipe{display:flex;gap:4px;padding:4px 10px 0}
+#equipe button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;border-radius:12px;padding:0 2px;font-size:18px;border:2px solid transparent}
+#equipe button.on{background:#0b1b2b8c;border-color:var(--c)}
+#equipe svg{width:30px;height:30px;flex:none}
+#mer{position:relative;flex:1;min-height:0}
+#fond,#couche{position:absolute;inset:0;width:100%;height:100%}
+.pl{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;transition:transform .17s ease-in-out;pointer-events:none}
+.pl svg{width:100%;height:100%;overflow:visible}
+.pl .nb{position:absolute;right:-6px;bottom:-5px;min-width:20px;height:20px;border-radius:10px;background:var(--creme);color:var(--encre);font:800 15px/20px Brico;text-align:center;padding:0 4px}
+.pl .nb:empty{display:none}
+.pl.actif::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--creme);animation:pouls 1.1s infinite alternate}
+@keyframes pouls{to{transform:scale(1.13);opacity:.45}}
+.cible{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:4px solid var(--laiton);background:#eebb4d3d;padding:0;min-height:0}
+.cible span{position:absolute;left:50%;top:-15px;transform:translateX(-50%);background:var(--laiton);color:var(--encre);border-radius:10px;padding:1px 8px;font-size:16px;line-height:22px}
+.bulle{position:absolute;width:9px;height:9px;border-radius:50%;border:2px solid #d9f4eecc;pointer-events:none;animation:monte .9s ease-out forwards}
+@keyframes monte{to{transform:translate(var(--dx),-70px);opacity:0}}
+.vole{position:absolute;pointer-events:none;transition:transform .3s,opacity .3s}
+#panneau{background:var(--encre);border-radius:22px 22px 0 0;padding:14px 14px calc(env(safe-area-inset-bottom) + 12px);margin-bottom:calc(-14px - env(safe-area-inset-bottom));height:calc(230px + env(safe-area-inset-bottom));flex:none;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--c,#24505f)}
+#panneau h2{font-size:21px;line-height:1.15}
+#panneau p{color:var(--brume);min-height:23px}
+.rang{display:flex;gap:8px;margin-top:auto}
+.rang>*{flex:1;min-width:0}
+.bascule{display:flex;background:#1b3c4b;border-radius:14px;padding:4px}
+.bascule button{flex:1;border-radius:11px;padding:4px 6px;font-size:17px;min-height:46px;color:var(--brume)}
+.bascule button.on{background:var(--creme);color:var(--encre)}
+.des{display:flex;gap:12px;justify-content:center;margin:auto}
+.de{display:block}
+.des .de{width:56px;height:56px}
+.roule .de{animation:roule .16s infinite linear}
+@keyframes roule{50%{transform:rotate(14deg) translateY(-5px)}}
+.opt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px}
+.opt .d{display:flex;gap:4px}.opt .de{width:30px;height:30px}
+.opt .v{display:flex;align-items:center;gap:4px;font-size:17px;min-height:26px}.opt .v svg{width:26px;height:26px}
+.but{display:flex;align-items:center;justify-content:center;gap:8px}.but svg{width:34px;height:34px;flex:none}
+.alarme{animation:al .5s 3}@keyframes al{50%{box-shadow:inset 0 0 90px #ff5a3c}}
+/* menus */
+#titre{align-items:center;text-align:center;justify-content:flex-end;gap:10px}
+#titre h1{font-size:66px;line-height:.86;letter-spacing:-.035em}
+#titre .b{width:100%;max-width:340px}
+#titre .sm{flex:1;width:100%;min-height:0}
+#titre p{color:var(--brume)}
+.deux{display:flex;gap:10px;width:100%;max-width:340px}
+.defile{flex:1;overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch}
+#config{gap:12px}#config h2,.volet h2{font-size:28px;line-height:1.1}
+.lig{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #ffffff24}
+.lig>svg{width:38px;height:38px;flex:none}
+.lig input,.lig .nm{flex:1;min-width:0;font:800 18px Brico;color:var(--creme);background:#0b1b2b66;border:0;border-radius:10px;padding:12px 10px;-webkit-user-select:text;user-select:text}
+.lig .nm{background:none}
+.lig .bascule{flex:none}.lig .bascule button{padding:4px 11px}
+.voile{position:absolute;inset:0;background:#06101ccc;display:none;align-items:flex-end;z-index:5}
+.voile.on{display:flex}
+.volet{width:100%;max-height:92%;display:flex;flex-direction:column;gap:12px;background:var(--carte);border-radius:24px 24px 0 0;padding:20px 16px calc(env(safe-area-inset-bottom) + 16px)}
+.volet .defile p,.volet .defile li{margin-bottom:8px}.volet ul{padding-left:20px}
+.res{padding:10px 0;border-bottom:1px solid #ffffff24}
+.res .h{display:flex;align-items:center;gap:10px}.res .h svg{width:38px;height:38px;flex:none}
+.res .h b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:19px}
+.res .h .s{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.res small{font-size:16px;color:var(--brume)}
+.lot{display:flex;flex-wrap:wrap;gap:4px 10px;padding:6px 0 0 48px}
+.lot span{display:flex;align-items:center;gap:2px;font-weight:800}.lot svg{width:28px;height:28px}
+.lot.perdu{opacity:.45;text-decoration:line-through}
+textarea{width:100%;height:110px;border-radius:12px;border:0;padding:10px;font:16px/1.3 ui-monospace,monospace;background:var(--encre);color:var(--creme);-webkit-user-select:text;user-select:text;resize:none}
+#tourne{display:none;position:fixed;inset:0;z-index:20;background:var(--encre);place-items:center;text-align:center;font-size:24px;font-weight:800;padding:20px}
+@media (orientation:landscape) and (max-height:500px){#tourne{display:grid}}
+.algue{transform-box:fill-box;transform-origin:50% 100%;animation:algue 5s infinite alternate ease-in-out}
+@keyframes algue{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+.banc{animation:banc 26s infinite linear}@keyframes banc{from{transform:translateX(-90px)}to{transform:translateX(560px)}}
+@media (prefers-reduced-motion:reduce){.algue,.banc,.pl.actif::before{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <section class="ecran on" id="titre">
+    <div class="sm" id="affiche"></div>
+    <h1>Grand Fond</h1>
+    <p>Une seule réserve d’air pour tout l’équipage.</p>
+    <button class="b p" id="bReprendre" hidden>Reprendre la partie</button>
+    <button class="b p" id="bNouvelle">Nouvelle partie</button>
+    <div class="deux"><button class="b" id="bRegles" style="flex:1">Règles</button><button class="b" id="bSauve" style="flex:1">Sauvegarde</button></div>
+    <p id="version"></p>
+  </section>
+  <section class="ecran" id="config">
+    <h2>Équipage</h2>
+    <p style="color:var(--brume)">2 à 6 plongeurs. Le caractère de chaque IA est tiré au hasard.</p>
+    <div class="defile" id="liste"></div>
+    <button class="b" id="bAjout">Ajouter un plongeur</button>
+    <div class="rang" style="margin:0"><button class="b" id="bRetour">Retour</button><button class="b p" id="bPlonger" style="flex:2">Plonger</button></div>
+  </section>
+  <section class="ecran" id="jeu">
+    <div id="tete"><div id="air"><span id="airN"></span><span>air</span><div id="jauge"><i></i></div></div><span id="plg"></span>
+      <button class="ic" id="bMenu" aria-label="Menu"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M4 8h20M4 14h20M4 20h20" stroke="#f6eed9" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+    <div id="equipe"></div>
+    <div id="mer"><svg id="fond"></svg><div id="couche"></div></div>
+    <div id="panneau"></div>
+  </section>
+  <div class="voile" id="voile"><div class="volet" id="volet"></div></div>
+</div>
+<div id="tourne">Tourne ton téléphone<br>Grand Fond se joue en portrait.</div>
+<script id="moteur">
+/* Grand Fond — moteur (sans affichage). agir(etat, action) renvoie la liste des événements à animer. */
+const CFG = {
+  plongees: 3,
+  air: { 2: 18, 3: 21, 4: 24, 5: 26, 6: 28 },
+  de: [1, 1, 2, 2, 3, 3],
+  ballot: 3,
+  zones: [
+    { nom: 'Récif', butin: 'Perle', valeurs: [1, 1, 1, 2, 2, 2, 3, 3] },
+    { nom: 'Épave', butin: 'Amphore', valeurs: [4, 4, 5, 5, 5, 6, 6, 7] },
+    { nom: 'Grotte', butin: 'Cristal', valeurs: [7, 8, 8, 9, 9, 10, 10] },
+    { nom: 'Abysses', butin: 'Idole', valeurs: [11, 12, 12, 13, 14, 15, 16] }
+  ]
+};
+const TEMPERAMENTS = {
+  prudent:    { nom: 'Prudent',     marge: 0.85, cible: 3, zmin: 1, boost: 0.6, nuire: 0 },
+  equilibre:  { nom: 'Calculateur', marge: 0.70, cible: 3, zmin: 1, boost: 0.7, nuire: 0 },
+  gourmand:   { nom: 'Gourmand',    marge: 0.62, cible: 5, zmin: 0, boost: 0.7, nuire: 0 },
+  cassecou:   { nom: 'Casse-cou',   marge: 0.76, cible: 2, zmin: 2, boost: 0.6, nuire: 0 },
+  saboteur:   { nom: 'Saboteur',    marge: 0.72, cible: 3, zmin: 1, boost: 0.6, nuire: 1 }
+};
+
+function hasard(s) { // mulberry32, graine conservée dans l'état
+  s.graine = (s.graine + 0x6D2B79F5) | 0;
+  let t = s.graine;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+function melanger(s, a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(hasard(s) * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function nouvellePartie(joueurs, graine) {
+  const s = { v: 1, graine: graine | 0, plongee: 0, chemin: [], joueurs: [], tour: 0, premier: 0, phase: 'bilan', air: 0, airMax: 0, des: [], dernier: false, bilan: null };
+  CFG.zones.forEach((z, i) => melanger(s, z.valeurs.slice()).forEach(v => s.chemin.push({ z: i, v })));
+  const t = melanger(s, Object.keys(TEMPERAMENTS)); let k = 0;
+  s.joueurs = joueurs.map(j => ({ nom: j.nom, coul: j.coul, ia: j.ia ? (typeof j.ia === 'string' ? j.ia : t[k++ % t.length]) : null, pos: -1, dir: 1, charge: [], rentre: false, butin: [], score: 0 }));
+  s.premier = Math.floor(hasard(s) * s.joueurs.length);
+  ouvrirPlongee(s);
+  return s;
+}
+function ouvrirPlongee(s) {
+  s.plongee++; s.airMax = s.air = CFG.air[s.joueurs.length]; s.dernier = false; s.bilan = null; s.retours = [];
+  s.joueurs.forEach(j => { j.pos = -1; j.dir = 1; j.charge = []; j.rentre = false; });
+  s.tour = s.premier; s.phase = 'debut';
+}
+const courant = s => s.joueurs[s.tour];
+const occupe = (s, c) => s.joueurs.some((j, i) => i !== s.tour && !j.rentre && j.pos === c);
+// demi-tour : il faut porter un trésor, ou être bloqué au bout du parcours
+function peutRemonter(s) {
+  const j = courant(s);
+  if (j.dir !== 1 || j.pos < 0) return false;
+  if (j.charge.length) return true;
+  for (let q = j.pos + 1; q < s.chemin.length; q++) if (!occupe(s, q)) return false;
+  return true;
+}
+const elements = o => o.b ? o.b : [o];
+const valeur = o => elements(o).reduce((a, e) => a + e.v, 0);
+
+function trajet(s, n) { // cases traversées pour n crans, -1 = sous-marin
+  const j = courant(s), pas = []; let p = j.pos;
+  for (let k = Math.max(0, n - j.charge.length); k > 0; k--) {
+    let q = p + j.dir;
+    while (q >= 0 && q < s.chemin.length && occupe(s, q)) q += j.dir;
+    if (q >= s.chemin.length) break;
+    if (q < 0) { pas.push(-1); break; }
+    pas.push(q); p = q;
+  }
+  return pas;
+}
+function optionsDes(s) { // une option par paire de dés de total différent
+  const vus = {}, out = [];
+  [[0, 1], [0, 2], [1, 2]].forEach(p => {
+    const n = s.des[p[0]] + s.des[p[1]];
+    if (!vus[n]) { vus[n] = 1; const t = trajet(s, n); out.push({ paire: p, n, trajet: t, arrivee: t.length ? t[t.length - 1] : courant(s).pos }); }
+  });
+  return out.sort((a, b) => b.n - a.n);
+}
+function agir(s, a) {
+  const ev = [], j = courant(s);
+  if (s.phase === 'debut') {
+    const perte = Math.min(s.air, j.charge.length);
+    s.air -= perte;
+    if (s.air <= 0) s.dernier = true;
+    ev.push({ t: 'debut', j: s.tour, perte });
+    s.phase = 'lancer';
+  } else if (s.phase === 'lancer') {
+    if (a.demi && peutRemonter(s)) { j.dir = -1; ev.push({ t: 'demi', j: s.tour }); }
+    const boost = !!a.boost && s.air > 0;
+    if (boost) { s.air--; if (s.air <= 0) s.dernier = true; }
+    s.des = [0, 0, 0].map(() => CFG.de[Math.floor(hasard(s) * CFG.de.length)]);
+    ev.push({ t: 'des', j: s.tour, des: s.des.slice(), boost });
+    if (boost) bouger(s, s.des[0] + s.des[1] + s.des[2], ev);
+    else {
+      const o = optionsDes(s);
+      if (o.every(x => x.arrivee === o[0].arrivee)) bouger(s, o[0].n, ev); else s.phase = 'des';
+    }
+  } else if (s.phase === 'des') {
+    const o = optionsDes(s).find(x => x.n === a.n) || optionsDes(s)[0];
+    bouger(s, o.n, ev);
+  } else if (s.phase === 'case') {
+    const c = s.chemin[j.pos];
+    if (a.prendre && c) { j.charge.push(c); s.chemin[j.pos] = null; ev.push({ t: 'prendre', j: s.tour, c: j.pos, o: c }); }
+    else if (a.poser >= 0 && !c && j.charge[a.poser]) { const o = j.charge.splice(a.poser, 1)[0]; s.chemin[j.pos] = o; ev.push({ t: 'poser', j: s.tour, c: j.pos, o }); }
+    finTour(s, ev);
+  } else if (s.phase === 'bilan') {
+    ouvrirPlongee(s); ev.push({ t: 'plongee' });
+  }
+  return ev;
+}
+function bouger(s, n, ev) {
+  const j = courant(s), t = trajet(s, n), de = j.pos;
+  if (t.length) j.pos = t[t.length - 1];
+  ev.push({ t: 'bouger', j: s.tour, de, trajet: t, n });
+  if (t.length && j.pos === -1) { j.rentre = true; s.retours.push(s.tour); ev.push({ t: 'rentre', j: s.tour }); return finTour(s, ev); }
+  if (j.pos >= 0 && (s.chemin[j.pos] || j.charge.length)) s.phase = 'case'; else finTour(s, ev);
+}
+function finTour(s, ev) {
+  if (s.dernier || s.joueurs.every(j => j.rentre)) return finPlongee(s, ev);
+  do s.tour = (s.tour + 1) % s.joueurs.length; while (s.joueurs[s.tour].rentre);
+  s.phase = 'debut';
+}
+function finPlongee(s, ev) {
+  const perdus = s.joueurs.map((j, i) => i).filter(i => !s.joueurs[i].rentre).sort((a, b) => s.joueurs[b].pos - s.joueurs[a].pos);
+  const bilan = s.joueurs.map(j => ({ rentre: j.rentre, objets: j.charge.flatMap(elements), gain: j.rentre ? j.charge.reduce((a, o) => a + valeur(o), 0) : 0 }));
+  s.joueurs.forEach((j, i) => { if (j.rentre) { j.butin.push(...bilan[i].objets); j.score += bilan[i].gain; } });
+  const coules = perdus.flatMap(i => bilan[i].objets);
+  s.chemin = s.chemin.filter(Boolean);
+  for (let i = 0; i < coules.length; i += CFG.ballot) { const b = coules.slice(i, i + CFG.ballot); s.chemin.push(b.length > 1 ? { b } : b[0]); }
+  s.joueurs.forEach(j => { j.charge = []; });
+  s.premier = perdus.length ? perdus[0] : s.retours[s.retours.length - 1];
+  s.bilan = { joueurs: bilan, asphyxie: s.dernier, coules: coules.length };
+  s.phase = s.plongee >= CFG.plongees ? 'fin' : 'bilan';
+  ev.push({ t: 'finPlongee' });
+}
+function classement(s) { // égalité : le plus beau trésor départage, sinon victoire partagée
+  const top = j => Math.max(0, ...j.butin.map(o => o.v));
+  const r = s.joueurs.map((j, i) => ({ i, score: j.score, top: top(j) })).sort((a, b) => b.score - a.score || b.top - a.top);
+  r.forEach((x, k) => { x.rang = k && r[k - 1].score === x.score && r[k - 1].top === x.top ? r[k - 1].rang : k + 1; });
+  return r;
+}
+
+/* ---- IA ---- */
+const zoneDe = o => o.b ? 3 : o.z;
+const moyenne = o => elements(o).reduce((a, e) => { const v = CFG.zones[e.z].valeurs; return a + v.reduce((x, y) => x + y, 0) / v.length; }, 0);
+function besoinAir(s, pos, L, boost) { // air estimé pour ramener L objets depuis pos
+  if (pos < 0) return 0;
+  const vit = Math.max(0.35, (boost ? 6 : 4.67) - L), T = Math.ceil((pos + 1) / vit);
+  let air = T * (L + (boost ? 1 : 0));
+  s.joueurs.forEach((o, i) => {
+    if (i === s.tour || o.rentre) return;
+    const c = o.charge.length;
+    if (o.dir === -1) air += c * Math.min(T, Math.ceil((o.pos + 1) / Math.max(0.5, 4.67 - c)));
+    else air += T * (c + 0.35 * Math.min(T, 4) / 2);
+  });
+  return air;
+}
+const besoin = (s, pos, L) => Math.min(besoinAir(s, pos, L, false), besoinAir(s, pos, L, true));
+function decider(s) {
+  const j = courant(s), t = TEMPERAMENTS[j.ia] || TEMPERAMENTS.equilibre, L = j.charge.length, fin = s.chemin.length - 1;
+  const mene = Math.max(...s.joueurs.map(x => x.score));
+  const marge = t.marge * (s.plongee === CFG.plongees && j.score < mene ? 0.92 : 1);
+  if (s.phase === 'debut' || s.phase === 'bilan') return {};
+  if (s.phase === 'lancer') {
+    const demi = peutRemonter(s) && (L === 0 || L >= t.cible || j.pos >= fin - 1 || besoin(s, Math.min(fin, j.pos + 4), L + 1) * marge > s.air);
+    const remonte = demi || j.dir === -1;
+    let boost = false;
+    if (s.air > 0) {
+      if (remonte) {
+        const n = besoinAir(s, j.pos, L, false), b = besoinAir(s, j.pos, L, true);
+        boost = L > 0 && b < n && n > s.air * 0.55 * t.boost;
+        if (t.nuire && !boost && j.pos < 9 && besoin(s, j.pos, L) < s.air * 0.6) boost = s.joueurs.some((o, i) => i !== s.tour && !o.rentre && o.charge.length && o.pos > j.pos + 5);
+      } else if (L === 0 && t.zmin === 2 && j.pos < 12) boost = true;
+    }
+    return { demi, boost };
+  }
+  if (s.phase === 'des') {
+    let best = null;
+    optionsDes(s).forEach(o => {
+      const c = o.arrivee >= 0 ? s.chemin[o.arrivee] : null; let q;
+      if (j.dir === 1) {
+        q = o.trajet.length * 0.6;
+        if (c && zoneDe(c) >= t.zmin && besoin(s, o.arrivee, L + 1) * marge <= s.air) q += moyenne(c) * 0.6;
+      } else {
+        q = o.arrivee < 0 ? 100 : o.trajet.length * 2;
+        if (c && besoin(s, o.arrivee, L + 1) * marge * 1.1 <= s.air) q += moyenne(c) * 0.7;
+      }
+      if (!best || q > best.q) best = { q, n: o.n };
+    });
+    return { n: best.n };
+  }
+  if (s.phase === 'case') {
+    const c = s.chemin[j.pos];
+    if (s.dernier) return {};
+    if (c) {
+      const ok = besoin(s, j.pos, L + 1) * marge * (j.dir === -1 ? 1.1 : 1) <= s.air;
+      const vaut = zoneDe(c) >= t.zmin || (j.dir === -1 && j.pos < 6 && L < 2);
+      const tard = L === 0 && j.dir === 1 && (j.pos >= fin - 2 || besoin(s, Math.min(fin, j.pos + 4), 1) * marge > s.air);
+      return { prendre: tard || (ok && vaut && L < 6) };
+    }
+    if (L > 1 && besoin(s, j.pos, L) > s.air * 1.1) {
+      let k = 0; j.charge.forEach((o, i) => { if (moyenne(o) < moyenne(j.charge[k])) k = i; });
+      return { poser: k };
+    }
+    return {};
+  }
+  return {};
+}
+if (typeof module !== 'undefined') module.exports = { CFG, TEMPERAMENTS, nouvellePartie, agir, decider, classement, optionsDes, courant, peutRemonter };
+
+</script>
+<script>
+const APP_VERSION = 1, CLE = 'grand-fond:save', $ = q => document.querySelector(q);
+const COUL = ['#ff7d5c', '#f2c14e', '#7ad6a8', '#c7a2f5', '#8fd0ff', '#ff9fc4'];
+const IA_NOMS = ['Murène', 'Bernique', 'Oursin', 'Poulpe', 'Calmar', 'Turbot'];
+const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const attendre = ms => new Promise(r => setTimeout(r, ms / (D.rapide ? 2 : 1)));
+let D = { v: 1, partie: null, equipe: [{ nom: 'Joueur 1' }, { ia: 1 }, { ia: 1 }, { ia: 1 }], son: true, rapide: false };
+let S = null, course = 0, vue = null, geo = null;
+try { const d = JSON.parse(localStorage.getItem(CLE)); if (d && d.v === 1) D = Object.assign(D, d); } catch (e) {}
+function sauver() { D.partie = S && S.phase !== 'fin' ? S : null; try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) {} }
+
+/* ---- sons ---- */
+let ctx = null;
+document.addEventListener('pointerdown', () => { if (!ctx && window.AudioContext) ctx = new AudioContext(); if (ctx && ctx.state !== 'running') ctx.resume(); });
+function note(f, d, type, vol, vers, quand) {
+  if (!ctx || !D.son) return; const t = ctx.currentTime + (quand || 0), o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (vers) o.frequency.exponentialRampToValueAtTime(vers, t + d);
+  g.gain.setValueAtTime(vol || .12, t); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + d);
+}
+const SON = {
+  air: () => { note(420, .12, 'sine', .08, 900); note(520, .12, 'sine', .06, 1100, .09); },
+  des: () => [0, .07, .13, .22].forEach(t => note(190 + Math.random() * 120, .05, 'square', .05, 90, t)),
+  pas: () => note(300, .08, 'triangle', .09, 220), prendre: () => { note(523, .12, 'triangle', .14); note(784, .2, 'triangle', .14, 0, .09); },
+  poser: () => note(260, .2, 'triangle', .14, 130), demi: () => note(240, .2, 'triangle', .12, 520),
+  rentre: () => [392, 523, 659].forEach((f, i) => note(f, .25, 'triangle', .13, 0, i * .09)), alarme: () => [0, .25, .5].forEach(t => note(620, .2, 'sawtooth', .07, 380, t))
+};
+
+/* ---- dessins ---- */
+const TRESOR = [
+  '<path d="M20 34C8 34 3 25 4 19 9 8 31 8 36 19c1 6-4 15-16 15z" fill="#f3a89b"/><path d="M20 33 9 14M20 33 16 11M20 33l4-22M20 33l11-19" stroke="#c9695f" stroke-width="2" fill="none"/><circle cx="20" cy="26" r="7" fill="#fff8ea"/><circle cx="17.500" cy="23.500" r="2" fill="#fff"/>',
+  '<path d="M14 5h12v4l-2 3c9 5 8 14-1 24h-6C8 26 7 17 16 12l-2-3z" fill="#d98a4a"/><path d="M14 9C6 9 6 16 11 18M26 9c8 0 8 7 3 9" fill="none" stroke="#a75f2c" stroke-width="3"/><path d="M11 21l4 3 5-3 5 3 4-3" fill="none" stroke="#5e2f17" stroke-width="2"/>',
+  '<path d="M20 3l6 10-3 22h-7l-3-22z" fill="#b98bff"/><path d="M20 3l6 10-3 22h-3z" fill="#8c5be0"/><path d="M9 14l5 7 1 14H9L5 23z" fill="#d9bdff"/><path d="M31 17l4 8-3 10h-6l1-12z" fill="#a273f0"/>',
+  '<path d="M8 36V19C8 8 14 4 20 4s12 4 12 15v17z" fill="#f0b93a"/><path d="M8 20 2 14v14zM32 20l6-6v14z" fill="#c98a1e"/><circle cx="15" cy="17" r="4" fill="#0b1b2b"/><circle cx="25" cy="17" r="4" fill="#0b1b2b"/><circle cx="15" cy="17" r="1.500" fill="#7af0df"/><circle cx="25" cy="17" r="1.500" fill="#7af0df"/><path d="M14 27h12M14 31h12" stroke="#8a5a10" stroke-width="2.500"/>'
+];
+const SAC = n => `<path d="M14 9C3 16 2 36 11 37h18c9-1 8-21-3-28z" fill="#8f7a55"/><path d="M12 6h16l-3 5H15z" fill="#c4aa78"/><text x="20" y="30" text-anchor="middle" font-family="Brico" font-weight="800" font-size="17" fill="#f6eed9">${n}</text>`;
+const dessinObjet = o => o.b ? SAC(o.b.length) : TRESOR[o.z];
+const icone = o => `<svg viewBox="0 0 40 40">${dessinObjet(o)}</svg>`;
+const initiale = n => { const m = /^Joueur (\d)$/.exec(n); return m ? m[1] : (n.trim()[0] || '?').toUpperCase(); };
+const casque = (c, n, dir) => `<svg viewBox="0 0 44 44"><path d="M7 44c0-9 6-13 15-13s15 4 15 13z" fill="${c}"/><rect x="2" y="16" width="6" height="12" rx="3" fill="#c08a2c"/><rect x="36" y="16" width="6" height="12" rx="3" fill="#c08a2c"/><circle cx="22" cy="20" r="17" fill="${c}"/><circle cx="22" cy="20" r="12.500" fill="#c08a2c"/><circle cx="22" cy="20" r="10.500" fill="#f6eed9"/><text x="22" y="26" text-anchor="middle" font-family="Brico" font-weight="800" font-size="17" fill="#0b1b2b">${esc(initiale(n))}</text>${dir === -1 ? '<path d="M22-9l8 9H14z" fill="#f6eed9" stroke="#0b1b2b" stroke-width="1.500"/>' : ''}</svg>`;
+const SOUSMARIN = '<g><path d="M-62-6h-14v-14l-8-2v40l8-2V8h14z" fill="#c08a2c"/><path d="M-20-30v-14h26v-8h8v22z" fill="#b9472f"/><ellipse cx="0" cy="0" rx="66" ry="32" fill="#e8623f"/><path d="M-66 2a66 30 0 0 0 132 0z" fill="#b9472f"/><circle cx="-30" cy="-2" r="11" fill="#c08a2c"/><circle cx="-30" cy="-2" r="7.500" fill="#fbe7a6"/><circle cx="0" cy="-2" r="11" fill="#c08a2c"/><circle cx="0" cy="-2" r="7.500" fill="#fbe7a6"/><path d="M34-24c20 4 30 14 31 24-8 6-22 6-31 0z" fill="#bfeae6"/><path d="M-22 31h44l-6 9h-32z" fill="#7d2f20"/></g>';
+const PTS = { 1: [[20, 20]], 2: [[12, 12], [28, 28]], 3: [[10, 10], [20, 20], [30, 30]] };
+const de = n => `<svg class="de" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#f6eed9"/>${PTS[n].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4.500" fill="#0b1b2b"/>`).join('')}</svg>`;
+
+function decor(w, h) { // roches, algues, épave, fumeurs : tout est tracé en code
+  let a = 7; const r = () => (a = (a * 16807) % 2147483647) / 2147483647;
+  const bord = (x0, sens, col, amp) => { let d = `M${x0} ${h * .1}`; for (let y = h * .1; y < h + 30; y += 34) d += `L${x0 + sens * (6 + r() * amp * (0.4 + y / h))} ${y + r() * 20}`; return `<path d="${d}L${x0} ${h + 40}z" fill="${col}"/>`; };
+  let s = `<defs><radialGradient id="lueur"><stop offset="0" stop-color="#ff7d5c" stop-opacity=".4"/><stop offset="1" stop-color="#ff7d5c" stop-opacity="0"/></radialGradient></defs>`;
+  s += [.18, .45, .74].map((x, i) => `<path d="M${w * x} -20l${30 + i * 8} 0 ${40 - i * 34} ${h * .55} -${70 + i * 10} 0z" fill="#d9f4ee" opacity=".06"/>`).join('');
+  s += `<g transform="translate(${w * .56} ${h * .5}) rotate(-9)" fill="#0b2338" opacity=".55"><path d="M-10 0h190l-26 44H24z"/><path d="M40 0v-62h6V0zM104 0v-46h6V0zM46-58l42 34-42 12z"/></g>`;
+  s += bord(0, 1, '#0c2c40', 30) + bord(w, -1, '#0c2c40', 30) + bord(0, 1, '#081b2c', 15) + bord(w, -1, '#081b2c', 15);
+  s += `<ellipse cx="${w * .5}" cy="${h}" rx="${w * .6}" ry="${h * .2}" fill="url(#lueur)"/>`;
+  for (let i = 0; i < 6; i++) { const x = i < 3 ? 4 + i * 9 : w - 4 - (i - 3) * 9, y = h * .3 + r() * 20, l = 40 + r() * 34; s += `<path class="algue" style="animation-delay:-${i}s" d="M${x} ${y}q-9-${l / 3} 0-${l / 2}t0-${l / 2}" stroke="#1f7f6d" stroke-width="6" stroke-linecap="round" fill="none"/>`; }
+  s += `<g class="banc" fill="#d9f4ee" opacity=".22">${[[0, 0], [20, 9], [38, -3], [54, 10]].map(p => `<path transform="translate(${p[0]} ${h * .36 + p[1]})" d="M0 0q8-7 15 0l5-4v8l-5-4q-7 7-15 0z"/>`).join('')}</g>`;
+  return s;
+}
+function calculer() {
+  const w = $('#mer').clientWidth, h = $('#mer').clientHeight, col = 5, sm = Math.min(96, h * .2), n = S.chemin.length, rg = Math.max(5, Math.ceil(n / col)), dy = (h - sm - 14) / rg, dx = (w - 84) / (col - 1);
+  geo = { w, h, taille: Math.min(44, dy * .74), sm: { x: w / 2, y: sm * .52 }, echelle: sm / 104, p: [] };
+  for (let i = 0; i < n; i++) { const l = Math.floor(i / col), c = l % 2 ? col - 1 - i % col : i % col; geo.p.push({ x: 42 + c * dx, y: sm + 4 + dy * (l + .5) + Math.sin(c * 1.9 + l) * dy * .09 }); }
+}
+function plateau() {
+  calculer(); const g = geo, t = g.taille;
+  const f = $('#fond'); f.setAttribute('viewBox', `0 0 ${g.w} ${g.h}`);
+  let c = `M${g.sm.x} ${g.sm.y + 20}`, prec = { x: g.sm.x, y: g.sm.y + 20 };
+  g.p.forEach(p => { const m = (prec.y + p.y) / 2; c += Math.abs(p.x - prec.x) < 2 ? ` Q${p.x + (p.x > g.w / 2 ? 34 : -34)} ${m} ${p.x} ${p.y}` : ` L${p.x} ${p.y}`; prec = p; });
+  f.innerHTML = decor(g.w, g.h) + `<path d="${c}" fill="none" stroke="#f6eed9" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/><g transform="translate(${g.sm.x} ${g.sm.y}) scale(${g.echelle})">${SOUSMARIN}</g>` +
+    g.p.map((p, i) => `<g id="c${i}" transform="translate(${p.x - t / 2} ${p.y - t / 2}) scale(${t / 40})"></g>`).join('');
+  g.p.forEach((_, i) => caseMaj(i, S.chemin[i]));
+  $('#couche').innerHTML = S.joueurs.map((j, i) => `<div class="pl" id="p${i}" style="width:${t}px;height:${t}px;margin:${-t / 2}px 0 0 ${-t / 2}px"></div>`).join('');
+  S.joueurs.forEach((_, i) => placer(i));
+}
+function caseMaj(i, o) { const e = $('#c' + i); if (e) e.innerHTML = o ? dessinObjet(o) : '<circle cx="20" cy="20" r="5" fill="#f6eed9" opacity=".5"/>'; }
+function lieu(i, pos) {
+  if (pos >= 0 && geo.p[pos]) return { x: geo.p[pos].x, y: geo.p[pos].y - geo.taille * .3 };
+  const k = i % 3, a = (i < 3 ? 86 : 68) * geo.echelle + geo.taille * .55, z = geo.w / 2 - geo.taille * .62;
+  return { x: geo.sm.x + (i < 3 ? -1 : 1) * (a + (z - a) * k / 2), y: geo.sm.y + (k % 2 ? 14 : -6) };
+}
+function placer(i) {
+  const v = vue.j[i], q = lieu(i, v.pos), e = $('#p' + i), j = S.joueurs[i];
+  e.style.transform = `translate(${q.x}px,${q.y}px)`; e.style.zIndex = i === vue.tour ? 3 : 2; e.style.opacity = v.rentre ? .75 : 1;
+  const cle = v.dir + '|' + v.n; if (e.dataset.k !== cle) { e.dataset.k = cle; e.innerHTML = casque(j.coul, j.nom, v.dir) + `<span class="nb">${v.n || ''}</span>`; }
+  e.classList.toggle('actif', i === vue.tour && !v.rentre);
+}
+function vueDepuis() {
+  const vide = S.phase === 'bilan' || S.phase === 'fin';
+  vue = { air: S.air, tour: S.tour, j: S.joueurs.map(j => ({ pos: vide ? -1 : j.pos, dir: vide ? 1 : j.dir, n: j.charge.length, rentre: !vide && j.rentre })) };
+}
+function entete() {
+  $('#airN').textContent = vue.air; $('#jauge i').style.transform = `scaleX(${vue.air / S.airMax})`;
+  $('#air').classList.toggle('bas', vue.air <= S.airMax * .3); $('#plg').textContent = `Plongée ${S.plongee}/${CFG.plongees}`;
+  $('#equipe').innerHTML = S.joueurs.map((j, i) => `<button style="--c:${j.coul}" class="${i === vue.tour ? 'on' : ''}" aria-label="${esc(j.nom)}, ${j.score} points">${casque(j.coul, j.nom)}${j.score}</button>`).join('');
+}
+function bulles(i, n) {
+  const q = lieu(i, vue.j[i].pos);
+  for (let k = 0; k < n; k++) { const b = document.createElement('i'); b.className = 'bulle'; b.style.cssText = `left:${q.x + k * 7 - 10}px;top:${q.y - 14}px;--dx:${k * 9 - 12}px;animation-delay:${k * 70}ms`; $('#couche').append(b); setTimeout(() => b.remove(), 1300); }
+}
+function panneau(titre, texte, bas, j) { $('#panneau').style.setProperty('--c', j ? j.coul : '#24505f'); $('#panneau').innerHTML = `<h2>${titre}</h2><p>${texte}</p>${bas || ''}`; }
+
+/* ---- déroulé ---- */
+const humain = () => !S.joueurs[S.tour].ia;
+const qui = i => { const j = S.joueurs[i]; return j.ia ? `${esc(j.nom)}, ${TEMPERAMENTS[j.ia].nom.toLowerCase()}` : `À toi, ${esc(j.nom)}`; };
+const plusDHumain = () => S.joueurs.every(j => j.ia || j.rentre);
+function bas(html) { return html || (plusDHumain() ? '<div class="rang"><button class="b" id="bPasser">Passer à la fin de la plongée</button></div>' : ''); }
+async function animer(ev, id) { try { await derouler(ev, id); } catch (x) { if (x !== STOP) throw x; } }
+const STOP = {};
+async function derouler(ev, id) {
+  const pause = async ms => { await attendre(ms); if (id !== course) throw STOP; }; // déroulé interrompu : on n’y touche plus
+  for (const e of ev) {
+    if (id !== course) return;
+    const v = vue.j[e.j], j = S.joueurs[e.j];
+    if (e.t === 'debut') {
+      vue.tour = e.j; entete(); S.joueurs.forEach((_, i) => placer(i));
+      panneau(qui(e.j), e.perte ? `La charge consomme ${e.perte} air.` : 'Rien à porter, aucun air consommé.', bas(), j);
+      if (e.perte) { SON.air(); bulles(e.j, e.perte); await pause(260); vue.air -= e.perte; entete(); }
+      await pause(j.ia ? 420 : 120);
+    } else if (e.t === 'demi') { v.dir = -1; placer(e.j); SON.demi(); panneau(qui(e.j), 'Demi-tour vers le sous-marin.', bas(), j); await pause(450); }
+    else if (e.t === 'des') {
+      if (e.boost) { vue.air--; entete(); bulles(e.j, 3); }
+      const txt = e.boost ? 'Coup de palmes : les trois dés comptent.' : 'Trois dés, deux à garder.';
+      panneau(qui(e.j), txt, '<div class="des roule">' + e.des.map(de).join('') + '</div>', j); SON.des(); await pause(430);
+      if (id !== course) return; const z = $('#panneau .des'); if (z) z.classList.remove('roule'); await pause(j.ia || e.boost ? 380 : 60);
+    } else if (e.t === 'bouger') {
+      if (!e.trajet.length) { panneau(qui(e.j), 'Trop chargé pour avancer ce tour-ci.', bas(), j); await pause(650); }
+      for (const c of e.trajet) { if (id !== course) return; v.pos = c; if (c === -1) v.rentre = true; placer(e.j); SON.pas(); await pause(185); }
+    } else if (e.t === 'prendre' || e.t === 'poser') {
+      v.n += e.t === 'prendre' ? 1 : -1; caseMaj(e.c, e.t === 'prendre' ? null : e.o); placer(e.j); SON[e.t]();
+      panneau(qui(e.j), (e.t === 'prendre' ? 'Ramasse : ' : 'Repose : ') + nomObjet(e.o) + '.', bas(), j); await pause(j.ia ? 520 : 260);
+    } else if (e.t === 'rentre') { SON.rentre(); panneau(esc(j.nom) + (j.ia ? ' est à bord' : ', tu es à bord'), 'Sa cargaison est à l’abri.', bas(), j); await pause(700); }
+    else if (e.t === 'finPlongee' && S.bilan.asphyxie) { SON.alarme(); $('#mer').classList.add('alarme'); panneau('Plus d’air', 'Tout le monde remonte en urgence.'); await pause(1500); $('#mer').classList.remove('alarme'); }
+    else if (e.t === 'plongee') { vueDepuis(); plateau(); entete(); }
+  }
+}
+const nomObjet = o => o.b ? `ballot de ${o.b.length} trésors` : `${CFG.zones[o.z].butin.toLowerCase()} (${CFG.zones[o.z].valeurs[0]} à ${CFG.zones[o.z].valeurs.slice(-1)[0]} points)`;
+async function boucle() {
+  const id = ++course;
+  while (id === course) {
+    if (S.phase === 'bilan' || S.phase === 'fin') return bilan();
+    if (S.phase !== 'debut' && humain()) return demander();
+    const ev = agir(S, decider(S)); sauver(); await animer(ev, id);
+  }
+}
+let occupeUI = false;
+async function jouer(a) {
+  if (occupeUI) return; occupeUI = true; $('#couche').querySelectorAll('.cible').forEach(e => e.remove());
+  const id = ++course, ev = agir(S, a); sauver(); await animer(ev, id); if (id === course) { occupeUI = false; boucle(); }
+}
+function passer() { course++; while (S.phase !== 'bilan' && S.phase !== 'fin') agir(S, decider(S)); sauver(); bilan(); }
+const demanderVide = () => panneau('', ''); // hauteur du panneau fixée avant de mesurer le plateau
+let choix = {};
+function demander() {
+  const j = courant(S), L = j.charge.length;
+  if (S.phase === 'lancer') {
+    choix = { demi: false, boost: false };
+    const etat = L ? `Charge ${L} : ${L} air par tour et ${L} case${L > 1 ? 's' : ''} de moins.` : 'Mains vides : tu ne consommes pas d’air.';
+    const sens = peutRemonter(S) ? '<div class="bascule" id="sens"><button class="on" data-d="0">Descendre</button><button data-d="1">Remonter</button></div>' : `<div class="bascule"><button class="on" disabled>${j.dir === 1 ? 'Descendre' : 'Remonter'}</button></div>`;
+    panneau(qui(S.tour), S.dernier ? 'Dernier tour : l’air est épuisé.' : etat, sens + `<div class="rang"><button class="b" id="bBoost" ${S.air > 0 ? '' : 'disabled'} aria-pressed="false">Palmes : 3 dés, −1 air</button><button class="b p" id="bLancer">Lancer</button></div>`, j);
+  } else if (S.phase === 'des') {
+    const o = optionsDes(S);
+    panneau(qui(S.tour), 'Garde deux dés' + (L ? `, moins ${L} pour ta charge.` : '.'), '<div class="rang">' + o.map(x => {
+      const c = x.arrivee >= 0 ? S.chemin[x.arrivee] : null, n = x.trajet.length;
+      return `<button class="b opt" data-n="${x.n}"><span class="d">${x.paire.map(i => de(S.des[i])).join('')}</span><span class="v">${x.arrivee < 0 ? 'À bord' : n + ' case' + (n > 1 ? 's' : '') + (c ? icone(c) : '')}</span></button>`;
+    }).join('') + '</div>', j);
+    o.forEach(x => { const q = x.arrivee < 0 ? geo.sm : geo.p[x.arrivee], b = document.createElement('button'); b.className = 'cible'; b.dataset.n = x.n; b.style.left = q.x + 'px'; b.style.top = q.y + 'px'; b.innerHTML = `<span>${x.trajet.length}</span>`; b.setAttribute('aria-label', 'Aller ici'); $('#couche').append(b); });
+  } else if (S.phase === 'case') {
+    const c = S.chemin[j.pos];
+    if (c) panneau(qui(S.tour), nomObjet(c)[0].toUpperCase() + nomObjet(c).slice(1), `<div class="rang"><button class="b" data-case="non">Laisser</button><button class="b p but" data-case="prendre">${icone(c)}Ramasser</button></div>`, j);
+    else panneau(qui(S.tour), 'Case vide. Reposer un trésor pour t’alléger ?', `<div class="rang" style="flex-wrap:wrap">${j.charge.map((o, i) => `<button class="b but" style="flex:0 0 56px;padding:6px" data-poser="${i}" aria-label="Reposer ${nomObjet(o)}">${icone(o)}</button>`).join('')}<button class="b p" style="flex:1 0 130px" data-case="non">Tout garder</button></div>`, j);
+  }
+}
+$('#panneau').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.id === 'bPasser') return passer();
+  if (!S || !humain() || occupeUI) return;
+  if (b.dataset.d) { choix.demi = b.dataset.d === '1'; $('#sens').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }
+  else if (b.id === 'bBoost') { choix.boost = !choix.boost; b.setAttribute('aria-pressed', choix.boost); b.style.background = choix.boost ? '#f6eed9' : ''; b.style.color = choix.boost ? '#0b1b2b' : ''; }
+  else if (b.id === 'bLancer') jouer(choix);
+  else if (b.dataset.n) jouer({ n: +b.dataset.n });
+  else if (b.dataset.poser) jouer({ poser: +b.dataset.poser });
+  else if (b.dataset.case) jouer({ prendre: b.dataset.case === 'prendre' });
+});
+$('#couche').addEventListener('click', e => { const b = e.target.closest('.cible'); if (b) jouer({ n: +b.dataset.n }); });
+
+/* ---- volets ---- */
+function volet(html) { $('#volet').innerHTML = html; $('#voile').classList.add('on'); }
+const fermer = () => $('#voile').classList.remove('on');
+function bilan() {
+  occupeUI = false; const fin = S.phase === 'fin', cl = classement(S);
+  const lig = (i, tete) => { const j = S.joueurs[i], b = S.bilan.joueurs[i], o = b.objets;
+    return `<div class="res"><div class="h">${casque(j.coul, j.nom)}<b>${tete}${esc(j.nom)}</b><span class="s">${j.score}</span></div><div class="lot" style="padding-bottom:0"><small>${b.rentre ? (o.length ? `+${b.gain} cette plongée` : 'À bord, les mains vides') : (o.length ? 'Pas rentré : cargaison perdue' : 'Pas rentré, rien à perdre')}</small></div>${o.length ? `<div class="lot ${b.rentre ? '' : 'perdu'}">${o.map(x => `<span>${icone(x)}${b.rentre ? x.v : ''}</span>`).join('')}</div>` : ''}</div>`; };
+  const g = cl.filter(x => x.rang === 1).map(x => esc(S.joueurs[x.i].nom));
+  const lignes = cl.map(x => lig(x.i, fin ? x.rang + '. ' : '')).join('');
+  if (fin) volet(`<h2>${g.length > 1 ? 'Victoire partagée : ' : 'Victoire : '}${g.join(' et ')}</h2><div class="defile">${lignes}</div><div class="rang"><button class="b" data-a="accueil">Accueil</button><button class="b p" data-a="rejouer" style="flex:2">Rejouer</button></div>`);
+  else volet(`<h2>Fin de la plongée ${S.plongee}</h2>${S.bilan.coules ? `<p>${S.bilan.coules} trésor${S.bilan.coules > 1 ? 's perdus ont' : ' perdu a'} coulé au bout du parcours.</p>` : ''}<div class="defile">${lignes}</div><button class="b p" data-a="suite">Plongée ${S.plongee + 1}</button>`);
+}
+const REGLES = () => `<h2>Règles</h2><div class="defile"><ul>
+<li>Trois plongées. Le plus gros total de trésors rapportés à bord gagne.</li>
+<li>L’air est commun. Au début de ton tour, tu en consommes autant que tu portes de trésors.</li>
+<li>Lance trois dés et gardes-en deux. Tu avances d’autant, moins ta charge. Les cases occupées par un autre plongeur se sautent.</li>
+<li><b>Palmes :</b> avant de lancer, paie 1 air et les trois dés comptent.</li>
+<li>Sur un trésor, ramasse-le ou laisse-le. Sur une case vide, tu peux en reposer un.</li>
+<li><b>Remonter :</b> un seul demi-tour par plongée, et seulement avec un trésor (ou au bout du parcours).</li>
+<li>Quand l’air tombe à zéro, le tour en cours est le dernier. Pas à bord ? Ta cargaison coule au bout du parcours, en ballots de trois qui pèsent comme un seul trésor.</li>
+<li>Les points exacts ne se découvrent qu’une fois à bord.</li></ul>
+<div class="lot" style="padding:4px 0">${CFG.zones.map((z, i) => `<span>${icone({ z: i })}${z.butin} ${z.valeurs[0]} à ${z.valeurs.slice(-1)[0]}</span>`).join('')}</div>
+<p style="margin-top:10px">Égalité : le plus beau trésor départage.</p></div><button class="b p" data-a="fermer">Compris</button>`;
+function menu() { volet(`<h2>Menu</h2><button class="b" data-a="fermer">Reprendre</button><button class="b" data-a="regles">Règles</button><button class="b" data-a="son">Son : ${D.son ? 'activé' : 'coupé'}</button><button class="b" data-a="vitesse">Vitesse : ${D.rapide ? 'rapide' : 'normale'}</button><button class="b" data-a="sauvegarde">Sauvegarde</button><button class="b" data-a="accueil">Quitter vers l’accueil</button><p style="color:var(--brume)">Version ${APP_VERSION}. La partie est enregistrée à chaque action.</p>`); }
+function equipage() { volet(`<h2>Équipage</h2><div class="defile">${S.joueurs.map((j, i) => `<div class="res"><div class="h">${casque(j.coul, j.nom)}<b>${esc(j.nom)}</b><span class="s">${j.score}</span></div><div class="lot"><small>${j.ia ? TEMPERAMENTS[j.ia].nom : 'Humain'} · ${j.rentre ? 'à bord' : j.pos < 0 ? 'pas encore à l’eau' : j.dir < 0 ? 'remonte' : 'descend'}</small></div>${j.charge.length ? `<div class="lot">${j.charge.map(o => `<span>${icone(o)}</span>`).join('')}</div>` : ''}</div>`).join('')}</div><button class="b p" data-a="fermer">Fermer</button>`); }
+
+/* ---- code de sauvegarde ---- */
+const PREF = 'GRANDFOND1-';
+async function passe(flux, data) { return new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(flux)).arrayBuffer()); }
+async function exporter() { const u = await passe(new CompressionStream('gzip'), JSON.stringify(D)); let b = ''; u.forEach(x => b += String.fromCharCode(x)); return PREF + btoa(b); }
+async function importer(t) {
+  t = t.replace(/\s/g, ''); if (!t.startsWith(PREF)) throw Error('prefixe');
+  const d = JSON.parse(new TextDecoder().decode(await passe(new DecompressionStream('gzip'), Uint8Array.from(atob(t.slice(PREF.length)), c => c.charCodeAt(0)))));
+  if (d.v !== 1 || !Array.isArray(d.equipe) || (d.partie && !Array.isArray(d.partie.joueurs))) throw Error('format');
+  course++; S = null; localStorage.setItem(CLE, JSON.stringify(d)); location.reload();
+}
+async function ecranSauvegarde() {
+  sauver2(); volet(`<h2>Sauvegarde</h2><p>Garde ce code dans tes notes, ou colle un code à restaurer.</p><textarea id="code" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Code de sauvegarde"></textarea><p id="msg" style="min-height:24px;color:var(--laiton)"></p><div class="rang"><button class="b" id="bCopier">Copier</button><button class="b" id="bImport">Restaurer</button></div><button class="b p" data-a="fermer">Fermer</button>`);
+  $('#code').value = await exporter();
+  $('#bCopier').addEventListener('click', () => { const z = $('#code'); const rate = () => { z.focus(); z.select(); $('#msg').textContent = 'Copie refusée : le texte est sélectionné, copie-le à la main.'; }; try { navigator.clipboard.writeText(z.value).then(() => $('#msg').textContent = 'Code copié.', rate); } catch (e) { rate(); } });
+  $('#bImport').addEventListener('click', () => importer($('#code').value).catch(() => $('#msg').textContent = 'Ce code n’est pas une sauvegarde de Grand Fond.'));
+}
+function sauver2() { if (S) sauver(); }
+
+/* ---- écrans ---- */
+function ecran(id) { document.querySelectorAll('.ecran').forEach(e => e.classList.toggle('on', e.id === id)); }
+function accueil() { course++; occupeUI = false; if (S) sauver(); S = null; fermer(); $('#bReprendre').hidden = !D.partie; $('#bNouvelle').classList.toggle('p', !D.partie); ecran('titre'); }
+function lancerPartie() { S.v = 1; ecran('jeu'); fermer(); occupeUI = false; vueDepuis(); entete(); demanderVide(); plateau(); boucle(); }
+function nouvelle() {
+  let k = 0, h = 0; const eq = D.equipe.map((j, i) => { if (!j.ia) h++; return { nom: j.ia ? IA_NOMS[k++] : (j.nom || '').trim() || 'Joueur ' + (i + 1), coul: COUL[i], ia: !!j.ia }; });
+  S = nouvellePartie(eq, (Date.now() ^ (Math.random() * 2 ** 31)) | 0); sauver(); lancerPartie();
+}
+function config() {
+  ecran('config'); let k = 0; const hum = D.equipe.filter(j => !j.ia).length;
+  $('#liste').innerHTML = D.equipe.map((j, i) => { const n = j.ia ? IA_NOMS[k++] : j.nom;
+    return `<div class="lig" data-i="${i}">${casque(COUL[i], n || '?')}${j.ia ? `<span class="nm">${n}</span>` : `<input maxlength="12" value="${esc(n)}" aria-label="Nom du plongeur ${i + 1}">`}<div class="bascule"><button data-t="h" class="${j.ia ? '' : 'on'}">Humain</button><button data-t="ia" class="${j.ia ? 'on' : ''}" ${!j.ia && hum < 2 ? 'disabled style="opacity:.4"' : ''}>IA</button></div><button class="ic" data-t="x" aria-label="Retirer" ${D.equipe.length < 3 || (!j.ia && hum < 2) ? 'disabled style="opacity:.25"' : ''}><svg width="22" height="22" viewBox="0 0 22 22"><path d="M4 4l14 14M18 4 4 18" stroke="#f6eed9" stroke-width="3" stroke-linecap="round"/></svg></button></div>`; }).join('');
+  $('#bAjout').disabled = D.equipe.length >= 6;
+}
+$('#liste').addEventListener('input', e => { const l = e.target.closest('.lig'); const i = +l.dataset.i; D.equipe[i].nom = e.target.value; l.querySelector('svg').outerHTML = casque(COUL[i], e.target.value || '?'); });
+$('#liste').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return; const i = +b.closest('.lig').dataset.i, t = b.dataset.t;
+  if (t === 'x') D.equipe.splice(i, 1); else if (t === 'ia') D.equipe[i] = { ia: 1 }; else if (D.equipe[i].ia) D.equipe[i] = { nom: 'Joueur ' + (i + 1) };
+  sauver3(); config();
+});
+function sauver3() { try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) {} }
+$('#bAjout').onclick = () => { D.equipe.push({ ia: 1 }); sauver3(); config(); };
+$('#bRetour').onclick = () => { sauver3(); accueil(); };
+$('#bPlonger').onclick = nouvelle;
+$('#bNouvelle').onclick = config;
+$('#bReprendre').onclick = () => { S = D.partie; lancerPartie(); };
+$('#bRegles').onclick = () => volet(REGLES()); $('#bSauve').onclick = ecranSauvegarde; $('#bMenu').onclick = menu; $('#equipe').onclick = equipage;
+$('#volet').addEventListener('click', e => {
+  const a = (e.target.closest('[data-a]') || { dataset: {} }).dataset.a; if (!a) return;
+  if (a === 'fermer') { if (S && (S.phase === 'bilan' || S.phase === 'fin')) bilan(); else fermer(); }
+  else if (a === 'regles') volet(REGLES()); else if (a === 'sauvegarde') ecranSauvegarde();
+  else if (a === 'son') { D.son = !D.son; sauver(); menu(); } else if (a === 'vitesse') { D.rapide = !D.rapide; sauver(); menu(); }
+  else if (a === 'accueil') accueil(); else if (a === 'rejouer') nouvelle();
+  else if (a === 'suite') { fermer(); const ev = agir(S, {}); sauver(); animer(ev, course); boucle(); }
+});
+let retaille; addEventListener('resize', () => { clearTimeout(retaille); retaille = setTimeout(() => { if (S && $('#jeu').classList.contains('on') && innerHeight > innerWidth) { plateau(); if (S.phase === 'des' && humain() && !occupeUI) demander(); } }, 150); });
+$('#affiche').innerHTML = `<svg width="100%" height="100%" viewBox="0 0 340 330" preserveAspectRatio="xMidYMid meet"><path d="M120-30h40l70 330H60z" fill="#d9f4ee" opacity=".08"/><g transform="translate(176 78) rotate(-5) scale(1.35)">${SOUSMARIN}</g><path d="M176 126C176 190 96 170 100 222S230 240 236 290" fill="none" stroke="#f6eed9" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".6"/>${[[78, 200, 0], [136, 236, 1], [196, 240, 2], [212, 278, 3]].map(p => `<g transform="translate(${p[0]} ${p[1]}) scale(1.15)">${TRESOR[p[2]]}</g>`).join('')}</svg>`;
+$('#version').textContent = 'Version ' + APP_VERSION;
+accueil();
+window.__game = { get etat() { return S; }, set etat(x) { S = x; }, CFG, TEMPERAMENTS, nouvellePartie, agir, decider, classement, optionsDes, lancerPartie, D };
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
