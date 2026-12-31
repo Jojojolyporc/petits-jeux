@@ -39,7 +39,7 @@ b,h1,h2,h3{font-weight:800}.zh{font-family:ZH,'Songti SC',serif;font-weight:900}
 #titre{display:flex;align-items:center;justify-content:center;gap:6vw}
 #titre .nom{font-size:min(17vh,66px);line-height:1;letter-spacing:.02em}#titre h1{font-size:min(8.5vh,31px);line-height:1.1;margin-top:8px}
 #titre .rang{display:flex;gap:6px;margin-top:18px;--w:min(11vh,42px)}
-#titre .col{width:260px;display:flex;flex-direction:column;gap:9px}
+#titre .col{width:276px;display:flex;flex-direction:column;gap:9px}
 .ver{font-size:14px;color:var(--brume);text-align:center}
 /* table */
 #jeu{display:grid;grid-template-columns:126px 1fr 126px;grid-template-rows:auto 1fr auto;gap:4px 8px}
@@ -84,6 +84,20 @@ textarea{width:100%;height:84px;border-radius:10px;border:0;padding:8px;font:500
 .lb{display:grid;grid-template-columns:104px 1fr auto;gap:2px 10px;align-items:center;padding:5px 0;border-top:1px solid #ffffff24}.lb .m{display:flex;flex-wrap:wrap;gap:1px;align-items:center;--w:19px}.lb .g{margin-left:7px;display:flex;gap:1px}.lb .n{font-size:21px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}.lb small{grid-column:2/4;grid-row:2;font-size:15px;line-height:1.25;color:var(--brume)}.lb small b{color:var(--bambou)}.lb .qui{grid-row:1/3;font-size:15px;line-height:1.3;color:var(--brume)}.lb .qui b{font-size:18px;color:var(--craie)}.tete{display:flex;align-items:center;gap:9px;margin-bottom:5px}.tete h2{flex:1;margin:0!important}.tete .b{min-height:44px}
 .choix{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.choix button{border-radius:12px;padding:9px 12px;background:#ffffff14;text-align:left;border:3px solid transparent;font-size:16px;min-height:56px}.choix button.on{border-color:var(--bambou);background:#ffffff24}.choix .zh{font-size:21px;display:block}
 .pied{display:flex;gap:10px;justify-content:flex-end;margin-top:10px;position:sticky;bottom:-14px;background:var(--nuit);padding:6px 0 14px}
+/* conseils */
+#jeu.guide #centre{--w:21px;padding-bottom:50px}#jeu.guide .def .t{margin-bottom:2px}#jeu.guide #dire span{max-width:100%;line-height:1.2;font-weight:500}#jeu.guide #dire{left:132px;right:150px}
+#main .t.conseil,.act.conseil,#que button.conseil{outline:4px solid #5fd6a0;outline-offset:0}#main .t.conseil::before{content:'';position:absolute;left:50%;top:-11px;margin-left:-8px;border:8px solid transparent;border-top-color:#5fd6a0;border-bottom:0}
+/* leçons */
+#lecon{display:flex;flex-direction:column;gap:7px;touch-action:none}#lecon .haut{display:flex;align-items:center;gap:12px}#lecon .haut .b{min-height:44px}#lecon .haut b{font-size:20px;flex:1}#lecon .haut span{color:var(--brume);font-size:16px}
+#lDis{font-size:19px;line-height:1.28;max-width:700px}#lVue{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:7px;--w:36px}#lVue.serre{--w:30px;gap:4px}
+.rg{display:flex;align-items:center;justify-content:center;gap:12px}.jette{justify-content:center}.rg em{font-style:normal;width:118px;color:var(--brume)}.rg .grp{gap:2px}.rg .egal{font-size:26px;font-weight:800;color:var(--bambou)}#lVue ul{padding-left:20px;width:fit-content;margin:0 auto;font-size:18px;line-height:1.35}#lVue li{margin-bottom:3px}.jette{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+#lMain{display:flex;justify-content:center;gap:1px;padding-top:12px;--w:min(50px,calc((100vw - var(--sl) - var(--sr) - 30px)/14))}#lMain.gros{--w:52px;gap:7px}#lMain .t{transition:transform .1s;margin-bottom:calc(var(--w)*.13 + 1px)}#lMain .t.leve{transform:translateY(-12px);outline:3px solid var(--bambou)}
+#lBas{display:flex;align-items:center;gap:10px;min-height:60px}#lMsg{flex:1;font-size:18px;line-height:1.22;font-weight:800}#lMsg.oui{color:#8be3bb}#lMsg.non{color:#ffc0b1}#lBas .act{flex:none}#lBas .b{flex:none;min-height:52px}
+.liste{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.liste button{min-height:46px;border-radius:9px;background:#ffffff17;padding:4px 9px;text-align:left;font-size:16px;line-height:1.1;display:flex;align-items:center;gap:6px}.liste button i{font-style:normal;font-weight:800;color:var(--bambou);min-width:18px}.liste button.fait{background:#1d6b4b8c}.liste h3{grid-column:1/5;margin:5px 0 0!important}
+/* liaison */
+.lien{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}.qr{background:#fff;padding:12px;border-radius:12px;width:min(58vh,250px);height:min(58vh,250px)}.qr svg{display:block;width:100%;height:100%}.lien .cote{display:flex;flex-direction:column;gap:9px}.lien video{width:min(74vh,320px);height:min(60vh,250px);object-fit:cover;border-radius:12px;background:#000}
+#coupe{display:none;position:absolute;inset:0;z-index:30;background:#0b1626e0;align-items:center;justify-content:center;text-align:center}#coupe.on{display:flex}#coupe div{max-width:460px;background:var(--nuit);border-radius:16px;padding:20px}#coupe p{font-size:18px;margin-bottom:14px}#coupe .rangb{display:flex;gap:10px;justify-content:center}
+#titre .paire{display:grid;grid-template-columns:1fr 1fr;gap:9px}#titre .paire .b{padding:0 6px}
 #tourne{display:none;position:absolute;inset:0;z-index:50;background:var(--nuit);flex-direction:column;align-items:center;justify-content:center;gap:18px;font-size:22px;font-weight:800;text-align:center}
 @media (max-height:380px){#centre{--w:21px;padding-bottom:28px}.def .t{margin-bottom:2px}}
 @media (orientation:portrait){#tourne{display:flex}}
@@ -95,8 +109,9 @@ textarea{width:100%;height:84px;border-radius:10px;border:0;padding:8px;font:500
 <svg id="teinture" preserveAspectRatio="xMidYMid slice" viewBox="0 0 844 390" aria-hidden="true"></svg>
 <main id="titre" class="ecran">
   <div><div class="nom zh">四川麻将</div><h1>Mah-jong du Sichuan</h1><div class="rang" id="rang"></div></div>
-  <div class="col"><button class="b p" id="bReprendre">Reprendre</button><button class="b" id="bNouvelle">Nouvelle partie</button><button class="b" data-a="regles">Règles</button><button class="b" data-a="sauvegarde">Sauvegarde</button><div class="ver" id="ver"></div></div>
+  <div class="col"><button class="b p" id="bReprendre">Reprendre</button><button class="b" id="bNouvelle">Nouvelle partie</button><button class="b" data-a="duo">À deux, deux téléphones</button><button class="b" data-a="tuto">Apprendre à jouer</button><div class="paire"><button class="b" data-a="regles">Règles</button><button class="b" data-a="sauvegarde">Sauvegarde</button></div><div class="ver" id="ver"></div></div>
 </main>
+<main id="lecon" class="ecran" hidden><div class="haut"><button class="b" id="lQuitter">Leçons</button><b id="lTitre"></b><span id="lPas"></span></div><div id="lDis"></div><div id="lVue"></div><div id="lMain"></div><div id="lBas"></div></main>
 <main id="jeu" class="ecran" hidden>
   <div class="siege" id="s3"></div><div id="haut"><div class="siege" id="s2"></div></div><div class="siege" id="s1"></div>
   <button id="bMenu">Menu</button>
@@ -105,21 +120,27 @@ textarea{width:100%;height:84px;border-radius:10px;border:0;padding:8px;font:500
   <div id="bas"><div class="siege" id="s0"></div><div id="dire"></div><div id="actions"></div><div id="main"></div></div>
 </main>
 <div id="voile"><div id="volet" role="dialog"></div></div>
+<div id="coupe"><div><p id="coupeTxt"></p><p class="rangb"><button class="b p" id="bRelier">Relier à nouveau</button><button class="b" id="bLaisser">Quitter la partie</button></p></div></div>
 <div id="tourne"><svg width="110" height="110" viewBox="0 0 110 110" fill="none" stroke="#eabf55" stroke-width="6" stroke-linecap="round"><rect x="38" y="16" width="34" height="62" rx="7"/><path d="M20 70a42 42 0 0 0 40 28m0 0-10-9m10 9-11 7"/></svg>Tourne ton téléphone</div>
 <script>
 'use strict';
-const APP_VERSION = 1, CLE = 'mahjong-sichuan:save', PREF = 'MJS1.';
+const APP_VERSION = 2, CLE = 'mahjong-sichuan:save', PREF = 'MJS1.';
 /*MOTEUR*/
 /* ---- affichage ---- */
-const $ = s => document.querySelector(s), NOMS = ['Toi', 'Wang', 'Li', 'Zhao'], ZQ = ['万', '条', '筒'], FQ = ['caractères', 'bambous', 'cercles'], ZN = '一二三四五六七八九';
+const $ = s => document.querySelector(s), SOLO = ['Toi', 'Wang', 'Li', 'Zhao'];
+let NOMS = SOLO;
 const MODES = { zhan: ['血战到底', 'Bataille jusqu’au bout', 'Le gagnant quitte la manche ; elle s’arrête au troisième gagnant.'], liu: ['血流成河', 'Rivière de sang', 'On gagne autant de fois qu’on peut, jusqu’à la dernière tuile.'] };
 const DELAI = { defausse: 430, pioche: 200, pong: 850, kong: 950, hu: 1150, echange: 500, que: 350, rendu: 0, fin: 500 };
 let D = { v: 1, partie: null, son: true, reperes: true, opt: { mode: 'zhan', echange: true } };
 try { const x = JSON.parse(localStorage.getItem(CLE)); if (x && x.v === 1) D = Object.assign(D, x); } catch (e) {}
-let S = null, course = 0, sel = [], attend = false;
-const sauver = () => { D.partie = S || D.partie; try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) {} };
+let S = null, course = 0, sel = [], attend = false, libre = false;
+let casier = 'partie';   // où la partie est rangée : partie (seul), duo (hôte), guide (manches guidées)
+let duo = null;          // { hote, file, cle } pendant une partie à deux téléphones
+let conseilVu = false, note = '';
+D.tuto = D.tuto || { lecons: [], guide: 0 };
+const invite = () => duo && !duo.hote;
+const sauver = () => { if (S && !invite()) D[casier] = S; try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) {} };
 const pause = ms => new Promise(r => setTimeout(r, ms));
-const nomT = t => `${t % 9 + 1} de ${FQ[coul(t)]}`;
 const tuile = (t, cl = '', rep) => `<span class="t ${cl}"><svg viewBox="0 0 60 80"><use href="#t${t}"/></svg>${rep ? `<i>${t % 9 + 1}</i>` : ''}</span>`;
 const dos = '<span class="t dos"></span>';
 const groupe = e => `<span class="grp">${e.k === 'an' ? dos + tuile(e.t) + tuile(e.t) + dos : tuile(e.t).repeat(e.k === 'pong' ? 3 : 4)}</span>`;
@@ -157,12 +178,13 @@ function dessiner() {
   $('#main').innerHTML = (j.expo.length ? `<div class="expo">${j.expo.map(groupe).join('')}</div>` : '') + l.map(([t, i]) => { const r = recu.indexOf(t); if (r >= 0) recu.splice(r, 1);
     return `<button class="t ${bloque(t) || (j.fige && !(neuf != null && i === m.length)) ? 'non' : ''} ${sel.includes(i) ? 'leve' : ''} ${neuf != null && i === m.length ? 'neuf' : ''} ${r >= 0 ? 'recu' : ''} ${D.reperes ? 'rep' : ''}" data-i="${i}" data-t="${t}" aria-label="${nomT(t)}"><svg viewBox="0 0 60 80"><use href="#t${t}"/></svg>${D.reperes ? `<i>${t % 9 + 1}</i>` : ''}</button>`; }).join('');
   // consigne et actions
+  const G = invite() ? 0 : S.guide || 0, k = attend && (G === 1 || (G === 2 && conseilVu)) ? conseil(S) : null; $('#jeu').classList.toggle('guide', G > 0 && G < 4);
   let dire = '', act = ''; const A = (a, zh, fr, cl = '', x = '') => `<button class="act ${cl}" data-act="${a}" ${x}><span class="zh">${zh}</span>${fr}</button>`;
   $('#que').hidden = true;
   if (S.phase === 'echange' && attend) { dire = 'Choisis 3 tuiles d’une même couleur à donner'; act = `<button class="act" data-act="donner" ${sel.length === 3 ? '' : 'disabled style="opacity:.45"'}><span class="zh">换</span>Donner</button>`; }
   else if (S.phase === 'que' && attend) {
     const c = [0, 1, 2].map(s => j.main.filter(t => coul(t) === s).length), de = S.sens ? (4 - S.sens) % 4 : null;
-    $('#que').hidden = false; $('#que').innerHTML = `<p>${de ? `Tu as reçu 3 tuiles de ${NOMS[de]}.<br>` : ''}Quelle couleur abandonnes-tu ?</p><div>${[0, 1, 2].map(s => `<button data-q="${s}"><span class="zh q${s}">${ZQ[s]}</span>${c[s]} tuile${c[s] > 1 ? 's' : ''}</button>`).join('')}</div>`;
+    $('#que').hidden = false; $('#que').innerHTML = `<p>${de ? `Tu as reçu 3 tuiles de ${NOMS[de]}.<br>` : ''}${k ? k.txt : 'Quelle couleur abandonnes-tu ?'}</p><div>${[0, 1, 2].map(s => `<button data-q="${s}"><span class="zh q${s}">${ZQ[s]}</span>${c[s]} tuile${c[s] > 1 ? 's' : ''}</button>`).join('')}</div>`;
   } else if (o) {
     if (o.hu) act += A('hu', '胡', 'Hu', 'hu'); o.kongs.forEach(k => act += `<button class="act" data-act="kong" data-t="${k.t}"><span class="duo"><span class="zh">杠</span>${tuile(k.t)}</span>Kong</button>`);
     if (j.fige && o.kongs.length) act += A('jeter', '过', 'Passer', 'non', `data-t="${S.pioche}"`);
@@ -170,8 +192,17 @@ function dessiner() {
   } else if (S.phase === 'reponse' && attend) {
     const r = S.rep.opts[0]; if (r.hu) act += A('hu', '胡', 'Hu', 'hu'); if (r.kong) act += A('kong', '杠', 'Kong'); if (r.pong) act += A('pong', '碰', 'Pong'); act += A('passer', '过', 'Passer', 'non');
     dire = S.rep.vol ? `${NOMS[S.rep.de]} ajoute à son pong : ${nomT(S.rep.t)}` : `${NOMS[S.rep.de]} jette : ${nomT(S.rep.t)}`;
-  } else if ((j.sorti || j.fige) && S.phase !== 'fin') act = A('finir', '快', 'Finir', 'non');
+  } else if ((j.sorti || j.fige) && S.phase !== 'fin' && (!duo || S.j[2].sorti || S.j[2].fige)) act = A('finir', '快', 'Finir', 'non');
+  if (duo && !attend && (S.phase === 'echange' || S.phase === 'que') && S.choix[0] != null) dire = `${NOMS[2]} choisit`;
+  if (k && S.phase !== 'que' && !(S.phase === 'tour' && sel.length)) dire = k.txt;
+  if (G === 2 && attend && !conseilVu) act = `<button class="act" data-act="conseil"><span class="zh" style="font-family:AS">?</span>Conseil</button>` + act;
+  if (!dire && note) dire = note;
+  if (!dire && G && G < 4 && !j.sorti && j.que != null && j.main.length % 3 === 1 && S.phase !== 'fin') { const w = attentes(j.main, j.expo, j.que); if (w.length) dire = `Main prête. Tu attends : ${listeT(w.map(x => x.t))}.`; }
   $('#dire').innerHTML = dire ? `<span>${dire}</span>` : ''; $('#actions').innerHTML = act;
+  if (k) {
+    const a = k.a, marquer = q => { const l = [...document.querySelectorAll(q)].filter(x => !x.classList.contains('conseil')); if (l.length) l[l.length - 1].classList.add('conseil'); };
+    if (S.phase === 'echange') a.t.forEach(t => marquer(`#main [data-t="${t}"]`)); else if (S.phase === 'que') marquer(`#que [data-q="${a.que}"]`); else if (a.a === 'jeter') marquer(`#main [data-t="${a.t}"]`); else marquer(`#actions [data-act="${a.a}"]` + (a.t != null ? `[data-t="${a.t}"]` : ''));
+  }
 }
 const LIEU = [['50%', '66%'], ['84%', '42%'], ['50%', '20%'], ['16%', '42%']];
 function bulle(p, zh, fr, k) { const d = document.createElement('div'); d.className = 'bulle ' + (k ? 'k' : ''); d.style.left = LIEU[p][0]; d.style.top = LIEU[p][1]; d.innerHTML = `<span class="zh">${zh}</span>${fr}`; $('#jeu').append(d); setTimeout(() => d.remove(), 1200); }
@@ -186,22 +217,28 @@ function son(n) {
 addEventListener('pointerup', () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume(); } catch (e) {} }, { passive: true });
 
 /* ---- déroulement ---- */
-function besoinMoi() { // faut-il attendre le joueur ?
-  const j = S.j[0]; if (S.phase === 'reponse') { const o = S.rep.opts[0]; return !(j.fige && o.hu); }
-  if (S.phase === 'tour' && j.fige) { const o = options(S, 0); return !o.hu && o.kongs.length > 0; }
+const humain = p => p === 0 || (duo && p === 2);
+function besoin(p) { // faut-il attendre ce joueur ?
+  const j = S.j[p]; if (S.phase === 'reponse') { const o = S.rep.opts[p]; return !(j.fige && o.hu); }
+  if (S.phase === 'tour' && j.fige) { const o = options(S, p); return !o.hu && o.kongs.length > 0; }
   return true;
 }
 async function boucle() {
-  const id = ++course; attend = false;
+  const id = ++course; attend = false; libre = false;
   while (id === course) {
+    if (duo && duo.file.length) { const m = duo.file.shift(); if (m.a.a === 'finir') { if (peutFinir()) return finirVite(); continue; } const ev = coupInvite(m); if (ev) { sauver(); await montrer(ev, id); } continue; }
     if (S.phase === 'fin') { dessiner(); await pause(DELAI.fin); if (id === course) bilan(); return; }
-    const ps = attendus(S), p = ps.find(x => x) ?? 0;
-    if (p === 0 && besoinMoi()) { attend = true; dessiner(); return; }
+    const ps = attendus(S), p = ps.find(x => x && !(humain(x) && besoin(x))) ?? ps.find(x => !(humain(x) && besoin(x)));
+    if (p == null) { attend = ps.includes(0); if (attend) note = ''; dessiner(); if (duo) envoyerEtat([], ps.includes(2)); libre = true; return; }
     dessiner(); await pause(S.phase === 'tour' ? (p === 0 ? 420 : 260) : 0); if (id !== course) return;
     const ev = agir(S, p, decider(S, p)); sauver(); await montrer(ev, id);
   }
 }
+/* coup reçu de l'autre téléphone : refusé s'il ne correspond plus à l'état ou s'il est illégal */
+function coupInvite(m) { if (S.phase === 'fin' || m.cle !== cleCoup(S) || !attendus(S).includes(2) || !besoin(2)) return null; try { return agir(S, 2, m.a); } catch (e) { return null; } }
+const peutFinir = () => S.phase !== 'fin' && (S.j[0].sorti || S.j[0].fige) && (!duo || S.j[2].sorti || S.j[2].fige);
 async function montrer(ev, id) {
+  if (duo && duo.hote) envoyerEtat(ev, false);
   dessiner(); let n = 0; const hu = ev.filter(e => e.e === 'hu').length;
   for (const e of ev) {
     n = Math.max(n, DELAI[e.e] || 0);
@@ -211,8 +248,13 @@ async function montrer(ev, id) {
   }
   await pause(n);
 }
-async function jouer(a) { if (!attend) return; attend = false; sel = []; const id = ++course, ev = agir(S, 0, a); sauver(); await montrer(ev, id); if (id === course) boucle(); }
-function finirVite() { course++; attend = false; while (S.phase !== 'fin') { const p = attendus(S)[0]; agir(S, p, decider(S, p)); } sauver(); dessiner(); bilan(); }
+async function jouer(a) {
+  if (!attend) return; attend = false; libre = false; sel = [];
+  if (invite()) { lien.envoyer({ t: 'coup', a, cle: duo.cle }); if (S.choix && (S.phase === 'echange' || S.phase === 'que')) S.choix[0] = 'x'; dessiner(); return; }
+  if (S.guide === 2 && a.a === 'jeter') note = remarque(S, a.t) || ''; conseilVu = false;
+  const id = ++course, ev = agir(S, 0, a); sauver(); await montrer(ev, id); if (id === course) boucle();
+}
+function finirVite() { course++; attend = false; libre = false; note = ''; while (S.phase !== 'fin') { const p = attendus(S)[0]; agir(S, p, decider(S, p)); } sauver(); if (duo) envoyerEtat([], false); dessiner(); bilan(); }
 $('#main').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || !attend) return; const i = +b.dataset.i, t = +b.dataset.t;
   if (S.phase === 'echange') { const vals = sel.map(k => +$(`#main [data-i="${k}"]`).dataset.t); if (sel.includes(i)) sel = sel.filter(x => x !== i); else { if (vals.length && coul(vals[0]) !== coul(t)) sel = []; if (sel.length < 3) sel.push(i); } dessiner(); return; }
@@ -223,14 +265,17 @@ $('#main').addEventListener('click', e => {
 $('#centre').addEventListener('click', () => { if (sel.length && S.phase === 'tour') { sel = []; dessiner(); } });
 $('#actions').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return; const a = b.dataset.act;
-  if (a === 'finir') return finirVite(); if (!attend) return;
+  if (a === 'finir') return invite() ? lien.envoyer({ t: 'coup', a: { a: 'finir' } }) : peutFinir() && finirVite(); if (!attend) return;
+  if (a === 'conseil') { conseilVu = true; sel = []; return dessiner(); }
   if (a === 'donner') jouer({ t: sel.map(k => +$(`#main [data-i="${k}"]`).dataset.t) });
   else jouer(b.dataset.t != null ? { a, t: +b.dataset.t } : { a });
 });
 $('#que').addEventListener('click', e => { const b = e.target.closest('button'); if (b && attend) jouer({ que: +b.dataset.q }); });
 
 /* ---- volets ---- */
-const volet = h => { $('#volet').innerHTML = h; $('#volet').scrollTop = 0; $('#voile').classList.add('on'); }, fermer = () => $('#voile').classList.remove('on');
+let bilanVu = false;
+const volet = h => { bilanVu = false; jeton++; $('#volet').innerHTML = h; $('#volet').scrollTop = 0; $('#voile').classList.add('on'); }, fermer = () => { jeton++; bilanVu = false; $('#voile').classList.remove('on'); };
+let jeton = 0;
 function bilan() {
   const delta = [0, 0, 0, 0], motifs = [{}, {}, {}, {}];
   for (const f of S.flux) { delta[f.de] -= f.n; delta[f.a] += f.n; motifs[f.de][f.motif] = (motifs[f.de][f.motif] || 0) - f.n; motifs[f.a][f.motif] = (motifs[f.a][f.motif] || 0) + f.n; }
@@ -242,11 +287,12 @@ function bilan() {
     const mo = Object.entries(motifs[p]).filter(x => x[1]).map(([k, n]) => `${L[k]} ${signe(n)}`).join(', ');
     return `<div class="lb"><div class="qui"><b>${NOMS[p]}</b><br>total ${nb(S.scores[p])}</div><div class="m">${j.main.map(t => tuile(t)).join('')}${j.expo.map(e => `<span class="g">${groupe(e)}</span>`).join('')}${dh && S.opt.mode === 'zhan' ? `<span class="g">${tuile(dh.t, 'der')}</span>` : ''}</div><div class="n ${delta[p] < 0 ? 'moins' : ''}">${signe(delta[p])}</div><small>${txt}${mo ? ' — ' + mo : ''}</small></div>`;
   }).join('');
-  volet(`<div class="tete"><h2>Manche ${S.manche} : ${S.murVide ? 'mur épuisé' : 'trois gagnants'}</h2><button class="b" data-a="accueil">Accueil</button><button class="b p" data-a="suite">Manche suivante</button></div>${lignes}`);
+  volet(`<div class="tete"><h2>${S.guide ? `Manche guidée ${S.guide} sur 4` : `Manche ${S.manche}`} : ${S.murVide ? 'mur épuisé' : 'trois gagnants'}</h2><button class="b" data-a="${S.guide ? 'tuto' : 'accueil'}">${S.guide ? 'Leçons' : 'Accueil'}</button>${invite() ? `<span>${NOMS[2]} lance la suite</span>` : `<button class="b p" data-a="suite">${S.guide === 4 ? 'Terminer' : 'Manche suivante'}</button>`}</div>${lignes}`);
+  bilanVu = true; if (S.guide) { D.tuto.guide = Math.max(D.tuto.guide, S.guide); sauver(); }
 }
-function menu() { volet(`<h2>Menu</h2><div class="grille"><button class="b p" data-a="fermer">Reprendre</button><button class="b" data-a="regles">Règles</button><button class="b" data-a="son">Son : ${D.son ? 'activé' : 'coupé'}</button><button class="b" data-a="reperes">Chiffres sur les tuiles : ${D.reperes ? 'oui' : 'non'}</button><button class="b" data-a="sauvegarde">Sauvegarde</button><button class="b" data-a="accueil">Quitter vers l’accueil</button></div><p style="color:var(--brume);margin-top:10px">Manche ${S.manche}, ${MODES[S.opt.mode][1].toLowerCase()} ${MODES[S.opt.mode][0]}. Version ${APP_VERSION}. La partie est enregistrée à chaque coup.</p>`); }
-function reglage() {
-  volet(`<h2>Nouvelle partie</h2><div class="choix">${Object.entries(MODES).map(([k, m]) => `<button data-mode="${k}" class="${D.opt.mode === k ? 'on' : ''}"><span class="zh">${m[0]}</span><b>${m[1]}</b><br>${m[2]}</button>`).join('')}<button data-ech="1" class="${D.opt.echange ? 'on' : ''}"><b>Avec échange <span class="zh" style="display:inline;font-size:18px">换三张</span></b><br>Trois tuiles changent de main au départ.</button><button data-ech="0" class="${D.opt.echange ? '' : 'on'}"><b>Sans échange</b><br>On garde la main distribuée.</button></div>${D.partie ? '<p>La partie en cours et ses scores seront effacés.</p>' : ''}<div class="pied"><button class="b" data-a="fermer">Retour</button><button class="b p" data-a="commencer">Commencer</button></div>`);
+function menu() { volet(`<h2>Menu</h2><div class="grille"><button class="b p" data-a="fermer">Reprendre</button><button class="b" data-a="regles">Règles</button><button class="b" data-a="son">Son : ${D.son ? 'activé' : 'coupé'}</button><button class="b" data-a="reperes">Chiffres sur les tuiles : ${D.reperes ? 'oui' : 'non'}</button>${duo ? '' : '<button class="b" data-a="sauvegarde">Sauvegarde</button>'}<button class="b" data-a="accueil">Quitter vers l’accueil</button></div><p style="color:var(--brume);margin-top:10px">Manche ${S.manche}, ${MODES[S.opt.mode][1].toLowerCase()} ${MODES[S.opt.mode][0]}. Version ${APP_VERSION}. ${duo ? 'Partie à deux, enregistrée sur le téléphone de Joueur 1. Elle continue pendant que ce menu est ouvert.' : 'La partie est enregistrée à chaque coup.'}</p>`); }
+function reglage(pour = 'partie') {
+  reglage.pour = pour; volet(`<h2>${pour === 'duo' ? 'Partie à deux' : 'Nouvelle partie'}</h2><div class="choix">${Object.entries(MODES).map(([k, m]) => `<button data-mode="${k}" class="${D.opt.mode === k ? 'on' : ''}"><span class="zh">${m[0]}</span><b>${m[1]}</b><br>${m[2]}</button>`).join('')}<button data-ech="1" class="${D.opt.echange ? 'on' : ''}"><b>Avec échange <span class="zh" style="display:inline;font-size:18px">换三张</span></b><br>Trois tuiles changent de main au départ.</button><button data-ech="0" class="${D.opt.echange ? '' : 'on'}"><b>Sans échange</b><br>On garde la main distribuée.</button></div>${D[pour] ? `<p>La partie ${pour === 'duo' ? 'à deux ' : ''}en cours et ses scores seront effacés.</p>` : ''}<div class="pied"><button class="b" data-a="fermer">Retour</button><button class="b p" data-a="commencer">Commencer</button></div>`);
 }
 const REGLES = () => `<h2>Règles</h2>
 <p>108 tuiles, trois couleurs : caractères 万, bambous 条, cercles 筒. 13 tuiles en main, on en pioche une et on en jette une.</p>
@@ -271,23 +317,142 @@ async function ecranSauvegarde() {
   $('#bCopier').addEventListener('click', () => { const z = $('#code'), rate = () => { z.focus(); z.select(); $('#msg').textContent = 'Copie refusée : le texte est sélectionné, copie-le à la main.'; }; try { navigator.clipboard.writeText(z.value).then(() => $('#msg').textContent = 'Code copié.', rate); } catch (e) { rate(); } });
   $('#bImport').addEventListener('click', () => importer($('#code').value).catch(() => $('#msg').textContent = 'Ce code n’est pas une sauvegarde de Mah-jong.'));
 }
-function accueil() { course++; attend = false; if (S) sauver(); S = null; fermer(); $('#jeu').hidden = true; $('#titre').hidden = false; $('#bReprendre').hidden = !D.partie; $('#bNouvelle').classList.toggle('p', !D.partie); }
-function ouvrir(s) { S = s; sel = []; fermer(); $('#titre').hidden = true; $('#jeu').hidden = false; boucle(); }
-$('#bReprendre').onclick = () => ouvrir(D.partie); $('#bNouvelle').onclick = reglage;
-$('#bMenu').onclick = () => { if (S.phase === 'fin') return; course++; attend = false; menu(); };
+function accueil() { course++; attend = false; libre = false; if (S) sauver(); if (duo) { lien.fermer(true); duo = null; } S = null; casier = 'partie'; NOMS = SOLO; note = ''; couperCamera(); $('#coupe').classList.remove('on'); fermer(); $('#jeu').hidden = true; $('#lecon').hidden = true; $('#titre').hidden = false; $('#bReprendre').hidden = !D.partie; $('#bNouvelle').classList.toggle('p', !D.partie); }
+function ouvrir(s, c = 'partie') { S = s; casier = c; NOMS = duo ? ['Toi', 'Wang', 'Joueur 2', 'Zhao'] : SOLO; conseilVu = false; note = ''; $('#lecon').hidden = true; sel = []; fermer(); $('#titre').hidden = true; $('#jeu').hidden = false; boucle(); }
+$('#bReprendre').onclick = () => ouvrir(D.partie); $('#bNouvelle').onclick = () => reglage();
+$('#bMenu').onclick = () => { if (S.phase === 'fin') return; if (!duo) { course++; attend = false; } menu(); };
 $('#voile').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
-  if (b.dataset.mode) { D.opt.mode = b.dataset.mode; reglage(); } else if (b.dataset.ech) { D.opt.echange = b.dataset.ech === '1'; reglage(); }
-  else if (a === 'fermer') { fermer(); if (S) boucle(); } else if (a === 'menu') menu(); else if (a === 'accueil') accueil(); else if (a === 'regles') volet(REGLES()); else if (a === 'sauvegarde') ecranSauvegarde();
+  if (b.dataset.mode) { D.opt.mode = b.dataset.mode; reglage(reglage.pour); } else if (b.dataset.ech) { D.opt.echange = b.dataset.ech === '1'; reglage(reglage.pour); }
+  else if (b.dataset.lecon) ouvrirLecon(+b.dataset.lecon); else if (b.dataset.guide) presenterGuide(+b.dataset.guide); else if (a === 'guider') lancerGuide(+b.dataset.n);
+  else if (a === 'tuto') { if (S) accueil(); tuto(); } else if (a && a.startsWith('duo')) actionDuo(a);
+  else if (a === 'fermer') { couperCamera(); fermer(); if (S) duo ? dessiner() : boucle(); } else if (a === 'menu') menu(); else if (a === 'accueil') accueil(); else if (a === 'regles') volet(REGLES()); else if (a === 'sauvegarde') ecranSauvegarde();
   else if (a === 'son') { D.son = !D.son; sauver(); menu(); } else if (a === 'reperes') { D.reperes = !D.reperes; sauver(); dessiner(); menu(); }
+  else if (a === 'commencer' && reglage.pour === 'duo') { D.duo = nouvellePartie(D.opt, (Date.now() ^ (Math.random() * 2 ** 31)) | 0); sauver(); inviter(); }
   else if (a === 'commencer') { const s = nouvellePartie(D.opt, (Date.now() ^ (Math.random() * 2 ** 31)) | 0); D.partie = s; ouvrir(s); sauver(); }
-  else if (a === 'suite') { nouvelleManche(S); sauver(); ouvrir(S); }
+  else if (a === 'suite') { if (S.guide === 4) { const n = S; accueil(); D.guide = null; sauver(); finTuto(n); } else if (S.guide) { const n = S.guide + 1; presenterGuide(n); } else { nouvelleManche(S); sauver(); ouvrir(S, casier); } }
 });
-$('#titre').addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'regles') volet(REGLES()); else if (a === 'sauvegarde') ecranSauvegarde(); });
+$('#titre').addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'regles') volet(REGLES()); else if (a === 'sauvegarde') ecranSauvegarde(); else if (a === 'tuto') tuto(); else if (a === 'duo') ecranDuo(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (S) sauver(); } });
 document.addEventListener('gesturestart', e => e.preventDefault());
+
+/* ---- tutoriel ---- */
+function tuto() {
+  const T = D.tuto, n = LECONS.findIndex((l, i) => !T.lecons.includes(i)), g = Math.min(T.guide + 1, 4), fini = n < 0 && T.guide >= 4;
+  const suite = D.guide ? `<button class="b p" data-a="guider" data-n="0">Reprendre la manche guidée</button>` : fini ? '' : n >= 0 ? `<button class="b p" data-lecon="${n}">${n || T.lecons.length ? 'Continuer' : 'Commencer'}</button>` : `<button class="b p" data-guide="${g}">Manche guidée ${g}</button>`;
+  volet(`<div class="tete"><h2>Apprendre à jouer</h2><button class="b" data-a="fermer">Fermer</button>${suite}</div><div class="liste">${LECONS.map((l, i) => `<button data-lecon="${i}" class="${T.lecons.includes(i) ? 'fait' : ''}"><i>${i + 1}</i>${l.titre}</button>`).join('')}<h3>Manches guidées</h3>${GUIDES.map((x, i) => `<button data-guide="${i + 1}" class="${T.guide > i ? 'fait' : ''}"><i>${i + 1}</i>${x.titre}</button>`).join('')}</div>`);
+}
+let LE = null;
+function ouvrirLecon(i) { fermer(); LE = { i, k: 0 }; $('#titre').hidden = true; $('#lecon').hidden = false; etape(); }
+function etape() { LE.sel = []; LE.ok = false; LE.msg = ''; LE.faux = false; LE.main = (LECONS[LE.i].pas[LE.k].main ? lireT(LECONS[LE.i].pas[LE.k].main) : []); dessinerLecon(); }
+function dessinerLecon() {
+  const l = LECONS[LE.i], e = l.pas[LE.k], q = LE.ok && e.puis, rang = (q && e.puis.rang) || e.rang || [], main = q && e.puis.main ? lireT(e.puis.main) : LE.main;
+  $('#lTitre').textContent = `${LE.i + 1}. ${l.titre}`; $('#lPas').textContent = `${LE.k + 1} sur ${l.pas.length}`; $('#lDis').textContent = e.dis;
+  $('#lVue').className = rang.length > 2 || (e.liste && rang.length) || (main.length && rang.length) ? 'serre' : '';
+  $('#lVue').innerHTML = (e.jette && !q ? `<div class="jette">Tuile jetée ${tuile(lireT(e.jette)[0], 'der')}</div>` : '') + rang.map((g, i) => `<div class="rg">${e.leg ? `<em>${e.leg[i]}</em>` : ''}${g.map(x => x === '=' ? '<span class="egal">→</span>' : `<span class="grp">${lireT(x).map(t => tuile(t, '', e.chiffres)).join('')}</span>`).join('')}</div>`).join('') + (e.liste ? `<ul>${e.liste.map(x => `<li>${x}</li>`).join('')}</ul>` : '');
+  $('#lMain').className = main.length < 10 ? 'gros' : ''; $('#lMain').hidden = !main.length;
+  $('#lMain').innerHTML = main.map((t, i) => `<button class="t ${LE.sel.includes(i) ? 'leve' : ''}" data-i="${i}" data-t="${t}" aria-label="${nomT(t)}"><svg viewBox="0 0 60 80"><use href="#t${t}"/></svg></button>`).join('');
+  const agit = e.choisir || e.jeter || e.opts, fin = LE.k === l.pas.length - 1;
+  $('#lBas').innerHTML = `<div id="lMsg" class="${LE.ok ? 'oui' : LE.faux ? 'non' : ''}">${LE.msg || (e.choisir > 1 && LE.sel.length ? `${LE.sel.length} sur ${e.choisir}` : e.jeter && LE.sel.length ? 'Touche-la encore pour la jeter.' : '')}</div>` + (LE.ok || !agit ? `<button class="b p" id="lSuite">${fin ? (LE.i === LECONS.length - 1 ? 'Vers les manches guidées' : 'Leçon suivante') : 'Continuer'}</button>` : e.opts ? e.opts.map((o, i) => Array.isArray(o) ? `<button class="act ${o[2] || ''}" data-o="${i}"><span class="zh">${o[0]}</span>${o[1]}</button>` : `<button class="b" data-o="${i}">${o}</button>`).join('') : '');
+}
+function juger(bien, msg) { LE.ok = bien; LE.faux = !bien; LE.msg = msg; if (bien) son('pong'); }
+$('#lecon').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b || !LE) return; const e = LECONS[LE.i].pas[LE.k];
+  if (b.id === 'lQuitter') { accueil(); return tuto(); }
+  if (b.id === 'lSuite') { if (LE.k < LECONS[LE.i].pas.length - 1) { LE.k++; return etape(); } if (!D.tuto.lecons.includes(LE.i)) D.tuto.lecons.push(LE.i); sauver(); if (LE.i < LECONS.length - 1) return ouvrirLecon(LE.i + 1); accueil(); return presenterGuide(Math.min(D.tuto.guide + 1, 4)); }
+  if (LE.ok) return;
+  if (b.dataset.o != null) { juger(+b.dataset.o === e.juste, +b.dataset.o === e.juste ? e.bon : e.non); return dessinerLecon(); }
+  const i = +b.dataset.i; if (LE.faux) { LE.faux = false; LE.msg = ''; }
+  if (e.jeter) { if (LE.sel[0] !== i) LE.sel = [i]; else { const t = LE.main[i], ok = e.ok([t]); LE.sel = []; if (ok) { LE.main.splice(i, 1); son('clac'); } juger(ok, ok ? e.bon : e.non); } }
+  else if (e.choisir) { LE.sel = LE.sel.includes(i) ? LE.sel.filter(x => x !== i) : [...LE.sel, i]; if (LE.sel.length === e.choisir) { const ok = e.ok(LE.sel.map(x => LE.main[x])); juger(ok, ok ? e.bon : e.non); if (!ok) LE.sel = []; } }
+  dessinerLecon();
+});
+function presenterGuide(n) { const g = GUIDES[n - 1]; volet(`<h2>Manche guidée ${n} sur 4 : ${g.titre.toLowerCase()}</h2><p>${g.dis}</p>${D.guide && !S ? '<p>La manche guidée en cours sera remplacée.</p>' : ''}<div class="pied"><button class="b" data-a="tuto">Leçons</button><button class="b p" data-a="guider" data-n="${n}">Jouer</button></div>`); }
+function lancerGuide(n) { let s = D.guide; if (n) { const avant = S && S.guide ? S.scores : null; s = nouvellePartie({ mode: 'zhan', echange: GUIDES[n - 1].echange }, (Date.now() ^ (Math.random() * 2 ** 31)) | 0); s.guide = n; if (avant) s.scores = avant; } ouvrir(s, 'guide'); sauver(); }
+function finTuto() { volet(`<h2>Tutoriel terminé</h2><p>Tu as joué une manche sans aide. Les leçons et les manches guidées restent disponibles dans « Apprendre à jouer ».</p><p>Une nouvelle partie propose aussi 血流成河, où l’on peut gagner plusieurs fois dans la même manche.</p><div class="pied"><button class="b p" data-a="fermer">Fermer</button></div>`); }
+
+/* ---- liaison directe entre deux téléphones (WebRTC, sans serveur) ---- */
+let flux = null, veille = null;
+async function camera() { if (!flux || !flux.active) flux = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } } }); return flux; }
+function couperCamera() { if (flux) { flux.getTracks().forEach(t => t.stop()); flux = null; } }
+const biblio = {}; const charger = f => biblio[f] = biblio[f] || new Promise((ok, non) => { const x = document.createElement('script'); x.src = 'lib/' + f; x.onload = ok; x.onerror = () => { delete biblio[f]; non(); }; document.head.append(x); });
+async function eveiller() { try { if (navigator.wakeLock && !document.hidden) veille = await navigator.wakeLock.request('screen'); } catch (e) {} }
+const lien = {
+  pc: null, dc: null, vu: 0, minuteur: 0,
+  nouveau() { this.fermer(); this.pc = new RTCPeerConnection({ iceServers: [] }); return this.pc; },
+  recolte(pc) { return new Promise(r => { const f = () => pc.iceGatheringState === 'complete' && r(); pc.addEventListener('icegatheringstatechange', f); f(); setTimeout(r, 3000); }); },
+  async inviter() { const pc = this.nouveau(); this.brancher(pc.createDataChannel('mahjong')); await pc.setLocalDescription(await pc.createOffer()); await this.recolte(pc); return coderLien(pc.localDescription); },
+  async repondre(code) { const pc = this.nouveau(); pc.ondatachannel = e => this.brancher(e.channel); await pc.setRemoteDescription(decoderLien(code)); await pc.setLocalDescription(await pc.createAnswer()); await this.recolte(pc); return coderLien(pc.localDescription); },
+  accepter(code) { return this.pc.setRemoteDescription(decoderLien(code)); },
+  brancher(dc) {
+    this.dc = dc; dc.onopen = () => { this.vu = Date.now(); this.envoyer({ t: 'salut', v: APP_VERSION }); clearInterval(this.minuteur); this.minuteur = setInterval(() => this.pouls(), 2500); eveiller(); };
+    dc.onmessage = e => { if (dc !== this.dc) return; this.vu = Date.now(); $('#coupe').classList.remove('on'); let m; try { m = JSON.parse(e.data); } catch (x) { return; } recevoir(m); };
+    dc.onclose = () => { if (dc === this.dc) coupure(true); };
+  },
+  envoyer(m) { if (this.dc && this.dc.readyState === 'open') try { this.dc.send(JSON.stringify(m)); } catch (e) {} },
+  pouls() { this.envoyer({ t: 'pouls' }); if (Date.now() - this.vu > 11000) coupure(false); },
+  fermer(adieu) { clearInterval(this.minuteur); if (adieu) this.envoyer({ t: 'adieu' }); const pc = this.pc; if (this.dc) this.dc.onclose = null; this.pc = this.dc = null; if (veille) { try { veille.release(); } catch (e) {} veille = null; } if (pc) setTimeout(() => pc.close(), adieu ? 400 : 0); },
+};
+function coupure(net, txt) { if (!duo) return; $('#coupeTxt').textContent = txt || (net ? 'La liaison avec l’autre téléphone est coupée. La partie est gardée sur le téléphone de Joueur 1.' : 'L’autre téléphone ne répond plus. S’il s’est mis en veille, la partie reprend dès qu’il est rallumé.'); $('#coupe').classList.add('on'); }
+$('#bRelier').onclick = () => { const h = duo.hote; accueil(); h ? inviter() : rejoindre(); };
+$('#bLaisser').onclick = accueil;
+function envoyerEtat(ev, at) { lien.envoyer({ t: 'etat', v: vue(S, 2), ev: vueEv(ev, 2), at, cle: cleCoup(S) }); }
+function recevoir(m) {
+  if (!m || typeof m !== 'object') return;
+  if (m.t === 'salut') { if (m.v !== APP_VERSION) { volet('<h2>Versions différentes</h2><p>Les deux téléphones n’ont pas la même version du jeu. Ferme et relance l’appli sur les deux, puis recommence.</p><div class="pied"><button class="b p" data-a="accueil">Accueil</button></div>'); lien.fermer(); return; } couperCamera(); if (duo.hote) ouvrir(D.duo, 'duo'); else volet('<h2>Téléphones reliés</h2><p>La partie arrive.</p>'); return; }
+  if (!duo) return;
+  if (m.t === 'adieu') return coupure(true, 'L’autre joueur a quitté la partie. Elle est gardée sur le téléphone de Joueur 1.');
+  if (m.t === 'coup' && duo.hote && S && m.a && typeof m.a === 'object') { duo.file.push(m); if (libre) boucle(); return; }
+  if (m.t === 'etat' && !duo.hote) {
+    if ($('#jeu').hidden) { $('#titre').hidden = true; $('#jeu').hidden = false; fermer(); NOMS = ['Toi', 'Zhao', 'Joueur 1', 'Wang']; }
+    if (duo.cle !== m.cle) sel = []; const neuf = !S || S.manche !== m.v.manche; S = m.v; duo.cle = m.cle; attend = m.at; if (bilanVu && S.phase !== 'fin') fermer(); if (neuf) sel = [];
+    const id = ++course; montrer(m.ev, id); if (S.phase === 'fin' && !bilanVu) setTimeout(() => { if (S && S.phase === 'fin' && !bilanVu) bilan(); }, DELAI.fin + 300);
+  }
+}
+/* écrans de liaison */
+function ecranDuo() {
+  volet(`<div class="tete"><h2>À deux, deux téléphones</h2><button class="b" data-a="fermer">Fermer</button></div><p>Deux joueurs et deux adversaires du jeu, chacun sa main sur son téléphone. Les deux téléphones doivent être sur le même Wi-Fi, ou l’un sur le partage de connexion de l’autre. Rien ne passe par un serveur.</p><p>La liaison se fait en deux scans : Joueur 2 scanne le code de Joueur 1, puis Joueur 1 scanne la réponse. La caméra ne sert qu’à ça.</p><div class="grille">${D.duo ? '<button class="b p" data-a="duo-reprendre">Joueur 1 : reprendre la partie</button>' : ''}<button class="b ${D.duo ? '' : 'p'}" data-a="duo-inviter">Joueur 1 : ${D.duo ? 'nouvelle partie' : 'j’invite'}</button><button class="b" data-a="duo-rejoindre">Joueur 2 : je rejoins</button></div>`);
+}
+function actionDuo(a) { ({ 'duo-reprendre': () => inviter(), 'duo-inviter': () => reglage('duo'), 'duo-rejoindre': () => rejoindre(), 'duo-scan': () => scanner('a'), 'duo-texte': () => texteLien() })[a]?.(); }
+const attenteLien = t => volet(`<h2>Liaison</h2><p>${t}</p><div class="pied"><button class="b" data-a="accueil">Annuler</button></div>`);
+async function dessinerQR(txt) { await charger('qrcode.js'); const q = qrcode(0, 'M'); q.addData(txt); q.make(); const n = q.getModuleCount(); let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x} ${y}h1v1h-1z`; return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" aria-label="QR code"><path d="${d}"/></svg>`; }
+async function inviter() {
+  duo = { hote: true, file: [] }; attenteLien('Autorise la caméra : elle servira à lire la réponse de Joueur 2.');
+  try { await camera(); } catch (e) {} if (!duo) return couperCamera();
+  try { duo.code = location.origin + location.pathname + '#j=' + encodeURIComponent(await lien.inviter()); duo.qr = await dessinerQR(duo.code); } catch (e) { return echecLien(); }
+  montrerInvitation();
+}
+function montrerInvitation() { volet(`<div class="lien"><div class="qr">${duo.qr}</div><div class="cote"><h2>1. Joueur 2 scanne ce code</h2><p>Sur l’autre téléphone : À deux, puis « Je rejoins ». Garde cet écran ouvert.</p><button class="b p" data-a="duo-scan">2. Scanner sa réponse</button><button class="b" data-a="duo-texte">Sans caméra</button><button class="b" data-a="accueil">Annuler</button></div></div>`); }
+function rejoindre() { duo = { hote: false, file: [] }; scanner('o'); }
+async function scanner(type) {
+  volet(`<div class="lien"><video playsinline muted autoplay></video><div class="cote"><h2>${type === 'o' ? 'Vise le code de Joueur 1' : 'Vise la réponse de Joueur 2'}</h2><p id="scan">Ouverture de la caméra.</p><button class="b" data-a="duo-texte">Sans caméra</button><button class="b" data-a="accueil">Annuler</button></div></div>`);
+  const moi = jeton, v = $('#volet video');
+  try { await charger('jsqr.js'); v.srcObject = await camera(); await v.play(); } catch (e) { if (moi === jeton) $('#scan').textContent = 'La caméra n’est pas disponible. Autorise-la dans les Réglages de l’iPhone, ou passe par « Sans caméra ».'; return; }
+  if (moi !== jeton) return; $('#scan').textContent = 'Le code doit tenir en entier dans l’image.';
+  const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
+  while (moi === jeton) {
+    if (v.videoWidth) { const e = Math.min(1, 800 / Math.max(v.videoWidth, v.videoHeight)); c.width = v.videoWidth * e | 0; c.height = v.videoHeight * e | 0; x.drawImage(v, 0, 0, c.width, c.height); const i = x.getImageData(0, 0, c.width, c.height), q = jsQR(i.data, c.width, c.height, { inversionAttempts: 'dontInvert' });
+      if (q && q.data) { const l = lireLien(q.data, type); if (l) return relier(l, type); if (moi === jeton) $('#scan').textContent = lireLien(q.data, type === 'o' ? 'a' : 'o') ? 'C’est l’autre code : vérifie qui invite et qui rejoint.' : 'Ce code ne vient pas du jeu.'; } }
+    await pause(140);
+  }
+}
+async function relier(l, type) {
+  try {
+    if (type === 'a') { attenteLien('Réponse lue. Connexion des deux téléphones.'); const moi = jeton; await lien.accepter(l); setTimeout(() => { if (moi === jeton && duo && !S) echecLien(); }, 20000); }
+    else { attenteLien('Code lu. Préparation de la réponse.'); duo.code = await lien.repondre(l); couperCamera(); duo.qr = await dessinerQR(duo.code); volet(`<div class="lien"><div class="qr">${duo.qr}</div><div class="cote"><h2>Montre ce code à Joueur 1</h2><p>Il le scanne avec « Scanner sa réponse ». La partie s’ouvre ensuite toute seule. Garde cet écran ouvert.</p><button class="b" data-a="duo-texte">Sans caméra</button><button class="b" data-a="accueil">Annuler</button></div></div>`); }
+  } catch (e) { echecLien(); }
+}
+function echecLien() { volet(`<h2>Liaison impossible</h2><p>Les deux téléphones ne se trouvent pas. Vérifie qu’ils sont sur le même Wi-Fi. Certains réseaux publics ou d’hôtel empêchent les appareils de se parler : dans ce cas, utilise le partage de connexion d’un des deux.</p><div class="pied"><button class="b" data-a="accueil">Accueil</button><button class="b p" data-a="${duo && duo.hote ? 'duo-reprendre' : 'duo-rejoindre'}">Recommencer</button></div>`); }
+function texteLien() { // secours : code envoyé par message ou AirDrop
+  const h = duo.hote, pret = duo.code; couperCamera();
+  volet(`<h2>Sans caméra</h2>${pret ? `<p>Envoie ce texte à l’autre joueur, par message par exemple.</p><textarea id="code" readonly style="height:62px">${pret}</textarea>` : ''}${h || !pret ? `<p>Colle ici le texte ${h ? 'de sa réponse' : 'reçu de Joueur 1'}.</p><textarea id="recu" style="height:62px" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Texte reçu"></textarea>` : ''}<p id="msg" style="min-height:20px;color:var(--bambou)"></p><div class="pied"><button class="b" data-a="accueil">Annuler</button>${pret ? '<button class="b" id="bCopier">Copier</button>' : ''}${h || !pret ? '<button class="b p" id="bValider">Valider</button>' : ''}</div>`);
+  $('#bCopier')?.addEventListener('click', () => { const z = $('#code'), rate = () => { z.focus(); z.select(); $('#msg').textContent = 'Copie refusée : le texte est sélectionné, copie-le à la main.'; }; try { navigator.clipboard.writeText(z.value).then(() => $('#msg').textContent = 'Texte copié. Garde cet écran ouvert.', rate); } catch (e) { rate(); } });
+  $('#bValider')?.addEventListener('click', () => { const l = lireLien($('#recu').value, h ? 'a' : 'o'); if (l) relier(l, h ? 'a' : 'o'); else $('#msg').textContent = 'Ce texte n’est pas le bon code.'; });
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && duo && lien.dc) { eveiller(); lien.vu = Date.now(); lien.envoyer({ t: 'pouls' }); } });
 accueil();
-window.__game = { get etat() { return S; }, get attend() { return attend; }, decider, attendus, agir, options, attentes, verifier, nouvellePartie, nouvelleManche, charger(s) { D.partie = s; ouvrir(s); }, DELAI, CFG, IA };
+if (location.hash.startsWith('#j=')) { const l = lireLien(location.hash, 'o'); history.replaceState(null, '', location.pathname); if (l) { duo = { hote: false, file: [] }; relier(l, 'o'); } }
+window.__game = { get etat() { return S; }, get attend() { return attend; }, decider, attendus, agir, options, attentes, verifier, nouvellePartie, nouvelleManche, conseil, get duo() { return duo; }, get invitation() { return duo && duo.code; }, relier, get lecon() { return LE && LECONS[LE.i].pas[LE.k]; }, coul, charger(s) { D.partie = s; ouvrir(s); }, DELAI, CFG, IA };
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 </body>

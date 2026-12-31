@@ -1,6 +1,16 @@
 # Mah-jong du Sichuan — conception
 ## Intention
 Jouer au mah-jong sichuanais sur téléphone, seul contre trois adversaires, sans fin de partie imposée.
+## Modes
+| Mode | Contenu |
+|---|---|
+| Seul | contre trois IA, partie sans fin |
+| À deux, deux téléphones | 2 humains face à face + 2 IA, mêmes règles et mêmes scores. Joueur 1 tient la partie et l'enregistre ; Joueur 2 ne reçoit jamais les mains cachées. Liaison directe (WebRTC, réseau local, aucun serveur) par deux scans de QR code, ou par texte sans caméra |
+| Apprendre à jouer | 10 leçons (40 étapes) pour quelqu'un qui n'a jamais joué, puis 4 manches guidées en 血战到底 |
+
+Manches guidées : 1. conseil expliqué à chaque coup, sans échange ; 2. conseil sur demande et remarque après une défausse qui éloigne d'une main prête, avec échange ; 3. seulement les tuiles attendues ; 4. aucune aide.
+Le conseil vise la main prête la plus rapide, pas la main la plus chère : c'est un choix pour débuter, pas une stratégie gagnante (−0,52 pt par manche contre les trois IA si on le suit toujours).
+
 ## Prise en main
 Paysage, à deux mains. Un tap lève la tuile, un second la jette. Pong, kong, hu et passer : boutons au-dessus de la main.
 ## Boucle de jeu
@@ -37,7 +47,8 @@ Base : règles de compétition publiées par la Mahjong International League («
 Les adversaires n'utilisent que ce qu'un joueur voit. Une seule force pour les trois.
 ## Décisions
 31/12/2026 — les deux variantes au choix, échange réglable, 13 tuiles, paysage, partie sans fin, défausse en deux taps.
+01/01/2027 — ajout du mode à deux (chacun son téléphone, 2 humains + 2 IA) et du tutoriel (leçons puis manches guidées, niveau « jamais joué »).
 ## Questions ouvertes
 - Règles maison à ajouter ou corriger (tableau des écarts).
 - Force des adversaires, à juger en jouant.
-- Aide affichant les tuiles attendues : proposée, pas faite.
+- Aide affichant les tuiles attendues en partie normale : proposée, pas faite (elle n'existe que dans les manches guidées).

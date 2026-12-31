@@ -183,6 +183,7 @@ function agir(S, p, a) {
       S.choix = [null, null, null, null]; S.phase = 'que'; ev.push({ e: 'echange', sens: S.sens });
     }
   } else if (S.phase === 'que') {
+    if (![0, 1, 2].includes(a.que)) throw new Error('couleur invalide');
     S.choix[p] = a.que;
     if (S.choix.every(x => x != null)) { S.choix.forEach((q, i) => { S.j[i].que = q; S.j[i].recu = null; }); S.phase = 'tour'; S.tour = S.donneur; ev.push({ e: 'que' }); }
   } else if (S.phase === 'tour') {

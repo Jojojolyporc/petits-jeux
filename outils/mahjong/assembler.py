@@ -5,7 +5,7 @@ import sys, re, glob, shutil, subprocess
 from pathlib import Path
 ici = Path(__file__).parent; out = ici.parent.parent / 'mahjong'
 for d in ('fonts', 'icons'): (out / d).mkdir(parents=True, exist_ok=True)
-page = (ici / 'page.src.html').read_text(); mot = (ici / 'moteur.js').read_text() + (ici / 'ia.js').read_text()
+page = (ici / 'page.src.html').read_text(); mot = ''.join((ici / f).read_text() for f in ('moteur.js', 'ia.js', 'coach.js', 'lecons.js', 'duo.js'))
 assert page.count('/*MOTEUR*/') == 1 and page.count('/*TUILES*/') == 1
 v = re.search(r'APP_VERSION = (\d+)', page)[1]
 html = page.replace('/*MOTEUR*/', mot)
@@ -27,7 +27,7 @@ else:
     from fontTools.ttLib import TTFont
     m = {chr(u) for u in TTFont(out / 'fonts/zh-900.woff2').getBestCmap()}; assert set(zh) <= m, set(zh) - m
 (out / 'index.html').write_text(html.replace('/*TUILES*/', (ici / 'tuiles.svg.txt').read_text()))
-f = ['./', './index.html', './manifest.webmanifest'] + ['./' + str(x.relative_to(out)) for d in ('icons', 'fonts') for x in sorted((out / d).iterdir())]
+f = ['./', './index.html', './manifest.webmanifest'] + ['./' + str(x.relative_to(out)) for d in ('icons', 'fonts', 'lib') for x in sorted((out / d).iterdir())]
 sw = (ici.parent.parent / 'grand-fond/sw.js').read_text()
 sw = re.sub(r"const CACHE = .*?;", f"const CACHE = 'mahjong-v{v}';", sw); sw = re.sub(r"const FILES = \[.*?\];", 'const FILES = [\n' + ''.join(f"  '{x}',\n" for x in f) + '];', sw, flags=re.S)
 sw = sw.replace('Grand Fond', 'Mah-jong du Sichuan').replace("'grand-fond-'", "'mahjong-'"); assert 'grand' not in sw.lower()

@@ -1,5 +1,5 @@
 /* Mah-jong du Sichuan — service worker. Incrémenter CACHE à chaque déploiement (même numéro que APP_VERSION). */
-const CACHE = 'mahjong-v1';
+const CACHE = 'mahjong-v2';
 const FILES = [
   './',
   './index.html',
@@ -10,6 +10,8 @@ const FILES = [
   './fonts/alegreya-sans-latin-500-normal.woff2',
   './fonts/alegreya-sans-latin-800-normal.woff2',
   './fonts/zh-900.woff2',
+  './lib/jsqr.js',
+  './lib/qrcode.js',
 ];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));

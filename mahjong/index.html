@@ -39,7 +39,7 @@ b,h1,h2,h3{font-weight:800}.zh{font-family:ZH,'Songti SC',serif;font-weight:900}
 #titre{display:flex;align-items:center;justify-content:center;gap:6vw}
 #titre .nom{font-size:min(17vh,66px);line-height:1;letter-spacing:.02em}#titre h1{font-size:min(8.5vh,31px);line-height:1.1;margin-top:8px}
 #titre .rang{display:flex;gap:6px;margin-top:18px;--w:min(11vh,42px)}
-#titre .col{width:260px;display:flex;flex-direction:column;gap:9px}
+#titre .col{width:276px;display:flex;flex-direction:column;gap:9px}
 .ver{font-size:14px;color:var(--brume);text-align:center}
 /* table */
 #jeu{display:grid;grid-template-columns:126px 1fr 126px;grid-template-rows:auto 1fr auto;gap:4px 8px}
@@ -84,6 +84,20 @@ textarea{width:100%;height:84px;border-radius:10px;border:0;padding:8px;font:500
 .lb{display:grid;grid-template-columns:104px 1fr auto;gap:2px 10px;align-items:center;padding:5px 0;border-top:1px solid #ffffff24}.lb .m{display:flex;flex-wrap:wrap;gap:1px;align-items:center;--w:19px}.lb .g{margin-left:7px;display:flex;gap:1px}.lb .n{font-size:21px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}.lb small{grid-column:2/4;grid-row:2;font-size:15px;line-height:1.25;color:var(--brume)}.lb small b{color:var(--bambou)}.lb .qui{grid-row:1/3;font-size:15px;line-height:1.3;color:var(--brume)}.lb .qui b{font-size:18px;color:var(--craie)}.tete{display:flex;align-items:center;gap:9px;margin-bottom:5px}.tete h2{flex:1;margin:0!important}.tete .b{min-height:44px}
 .choix{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.choix button{border-radius:12px;padding:9px 12px;background:#ffffff14;text-align:left;border:3px solid transparent;font-size:16px;min-height:56px}.choix button.on{border-color:var(--bambou);background:#ffffff24}.choix .zh{font-size:21px;display:block}
 .pied{display:flex;gap:10px;justify-content:flex-end;margin-top:10px;position:sticky;bottom:-14px;background:var(--nuit);padding:6px 0 14px}
+/* conseils */
+#jeu.guide #centre{--w:21px;padding-bottom:50px}#jeu.guide .def .t{margin-bottom:2px}#jeu.guide #dire span{max-width:100%;line-height:1.2;font-weight:500}#jeu.guide #dire{left:132px;right:150px}
+#main .t.conseil,.act.conseil,#que button.conseil{outline:4px solid #5fd6a0;outline-offset:0}#main .t.conseil::before{content:'';position:absolute;left:50%;top:-11px;margin-left:-8px;border:8px solid transparent;border-top-color:#5fd6a0;border-bottom:0}
+/* leçons */
+#lecon{display:flex;flex-direction:column;gap:7px;touch-action:none}#lecon .haut{display:flex;align-items:center;gap:12px}#lecon .haut .b{min-height:44px}#lecon .haut b{font-size:20px;flex:1}#lecon .haut span{color:var(--brume);font-size:16px}
+#lDis{font-size:19px;line-height:1.28;max-width:700px}#lVue{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:7px;--w:36px}#lVue.serre{--w:30px;gap:4px}
+.rg{display:flex;align-items:center;justify-content:center;gap:12px}.jette{justify-content:center}.rg em{font-style:normal;width:118px;color:var(--brume)}.rg .grp{gap:2px}.rg .egal{font-size:26px;font-weight:800;color:var(--bambou)}#lVue ul{padding-left:20px;width:fit-content;margin:0 auto;font-size:18px;line-height:1.35}#lVue li{margin-bottom:3px}.jette{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+#lMain{display:flex;justify-content:center;gap:1px;padding-top:12px;--w:min(50px,calc((100vw - var(--sl) - var(--sr) - 30px)/14))}#lMain.gros{--w:52px;gap:7px}#lMain .t{transition:transform .1s;margin-bottom:calc(var(--w)*.13 + 1px)}#lMain .t.leve{transform:translateY(-12px);outline:3px solid var(--bambou)}
+#lBas{display:flex;align-items:center;gap:10px;min-height:60px}#lMsg{flex:1;font-size:18px;line-height:1.22;font-weight:800}#lMsg.oui{color:#8be3bb}#lMsg.non{color:#ffc0b1}#lBas .act{flex:none}#lBas .b{flex:none;min-height:52px}
+.liste{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.liste button{min-height:46px;border-radius:9px;background:#ffffff17;padding:4px 9px;text-align:left;font-size:16px;line-height:1.1;display:flex;align-items:center;gap:6px}.liste button i{font-style:normal;font-weight:800;color:var(--bambou);min-width:18px}.liste button.fait{background:#1d6b4b8c}.liste h3{grid-column:1/5;margin:5px 0 0!important}
+/* liaison */
+.lien{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}.qr{background:#fff;padding:12px;border-radius:12px;width:min(58vh,250px);height:min(58vh,250px)}.qr svg{display:block;width:100%;height:100%}.lien .cote{display:flex;flex-direction:column;gap:9px}.lien video{width:min(74vh,320px);height:min(60vh,250px);object-fit:cover;border-radius:12px;background:#000}
+#coupe{display:none;position:absolute;inset:0;z-index:30;background:#0b1626e0;align-items:center;justify-content:center;text-align:center}#coupe.on{display:flex}#coupe div{max-width:460px;background:var(--nuit);border-radius:16px;padding:20px}#coupe p{font-size:18px;margin-bottom:14px}#coupe .rangb{display:flex;gap:10px;justify-content:center}
+#titre .paire{display:grid;grid-template-columns:1fr 1fr;gap:9px}#titre .paire .b{padding:0 6px}
 #tourne{display:none;position:absolute;inset:0;z-index:50;background:var(--nuit);flex-direction:column;align-items:center;justify-content:center;gap:18px;font-size:22px;font-weight:800;text-align:center}
 @media (max-height:380px){#centre{--w:21px;padding-bottom:28px}.def .t{margin-bottom:2px}}
 @media (orientation:portrait){#tourne{display:flex}}
@@ -95,8 +109,9 @@ textarea{width:100%;height:84px;border-radius:10px;border:0;padding:8px;font:500
 <svg id="teinture" preserveAspectRatio="xMidYMid slice" viewBox="0 0 844 390" aria-hidden="true"></svg>
 <main id="titre" class="ecran">
   <div><div class="nom zh">四川麻将</div><h1>Mah-jong du Sichuan</h1><div class="rang" id="rang"></div></div>
-  <div class="col"><button class="b p" id="bReprendre">Reprendre</button><button class="b" id="bNouvelle">Nouvelle partie</button><button class="b" data-a="regles">Règles</button><button class="b" data-a="sauvegarde">Sauvegarde</button><div class="ver" id="ver"></div></div>
+  <div class="col"><button class="b p" id="bReprendre">Reprendre</button><button class="b" id="bNouvelle">Nouvelle partie</button><button class="b" data-a="duo">À deux, deux téléphones</button><button class="b" data-a="tuto">Apprendre à jouer</button><div class="paire"><button class="b" data-a="regles">Règles</button><button class="b" data-a="sauvegarde">Sauvegarde</button></div><div class="ver" id="ver"></div></div>
 </main>
+<main id="lecon" class="ecran" hidden><div class="haut"><button class="b" id="lQuitter">Leçons</button><b id="lTitre"></b><span id="lPas"></span></div><div id="lDis"></div><div id="lVue"></div><div id="lMain"></div><div id="lBas"></div></main>
 <main id="jeu" class="ecran" hidden>
   <div class="siege" id="s3"></div><div id="haut"><div class="siege" id="s2"></div></div><div class="siege" id="s1"></div>
   <button id="bMenu">Menu</button>
@@ -105,10 +120,11 @@ textarea{width:100%;height:84px;border-radius:10px;border:0;padding:8px;font:500
   <div id="bas"><div class="siege" id="s0"></div><div id="dire"></div><div id="actions"></div><div id="main"></div></div>
 </main>
 <div id="voile"><div id="volet" role="dialog"></div></div>
+<div id="coupe"><div><p id="coupeTxt"></p><p class="rangb"><button class="b p" id="bRelier">Relier à nouveau</button><button class="b" id="bLaisser">Quitter la partie</button></p></div></div>
 <div id="tourne"><svg width="110" height="110" viewBox="0 0 110 110" fill="none" stroke="#eabf55" stroke-width="6" stroke-linecap="round"><rect x="38" y="16" width="34" height="62" rx="7"/><path d="M20 70a42 42 0 0 0 40 28m0 0-10-9m10 9-11 7"/></svg>Tourne ton téléphone</div>
 <script>
 'use strict';
-const APP_VERSION = 1, CLE = 'mahjong-sichuan:save', PREF = 'MJS1.';
+const APP_VERSION = 2, CLE = 'mahjong-sichuan:save', PREF = 'MJS1.';
 /* Mah-jong du Sichuan : moteur sans affichage. L'état S est un objet JSON simple.
    Tuiles 0..26 : 0-8 caractères (万), 9-17 bambous (条), 18-26 cercles (筒). Joueur suivant = p+1. */
 const CFG = {
@@ -294,6 +310,7 @@ function agir(S, p, a) {
       S.choix = [null, null, null, null]; S.phase = 'que'; ev.push({ e: 'echange', sens: S.sens });
     }
   } else if (S.phase === 'que') {
+    if (![0, 1, 2].includes(a.que)) throw new Error('couleur invalide');
     S.choix[p] = a.que;
     if (S.choix.every(x => x != null)) { S.choix.forEach((q, i) => { S.j[i].que = q; S.j[i].recu = null; }); S.phase = 'tour'; S.tour = S.donneur; ev.push({ e: 'que' }); }
   } else if (S.phase === 'tour') {
@@ -440,17 +457,162 @@ function decider(S, p, niveau) {
   if (o.pong) { c[t] -= 2; const reste = []; for (let i = 0; i < 27; i++) if (c[i]) reste.push(i); const q = reste.filter(i => coul(i) === j.que), d = jeter(c, [...j.expo, { k: 'pong', t }], q.length ? q : reste); c[t] += 2; if (d.g > base * IA.pong) return { a: 'pong' }; }
   return { a: 'passer' };
 }
+/* Conseils des manches guidées. Chaque phrase est tirée d'un calcul sur la main, rien n'est deviné. */
+const ZQ = ['万', '条', '筒'], FQ = ['caractères', 'bambous', 'cercles'];
+const nomT = t => `${t % 9 + 1} de ${FQ[coul(t)]}`;
+const listeT = ts => [0, 1, 2].map(s => ts.filter(t => coul(t) === s)).filter(l => l.length).map(l => { const n = l.map(t => t % 9 + 1); return (n.length > 1 ? n.slice(0, -1).join(', ') + ' et ' + n[n.length - 1] : n[0]) + ' de ' + FQ[coul(l[0])]; }).join(', ');
+/* distance à la main prête et nombre de tuiles cachées qui en rapprochent */
+function mesurer(c, expo, que, inv) {
+  const cs = autres(que), b = 4 - expo.length, f = x => Math.min(distance(x, b, cs), expo.length ? 99 : distPaires(x, cs)), d = f(c); let u = 0;
+  for (const s of cs) for (let t = s * 9; t < s * 9 + 9; t++) if (inv[t] && c[t] < 4) { c[t]++; if (f(c) < d) u += inv[t]; c[t]--; }
+  return { d, u };
+}
+function meilleure(c, expo, que, inv, choix) { let b = null; for (const t of choix) { c[t]--; const m = mesurer(c, expo, que, inv); c[t]++; if (!b || m.d < b.d || (m.d === b.d && m.u > b.u)) b = { t, d: m.d, u: m.u }; } return b; }
+const seul = (c, t) => c[t] === 1 && ![-2, -1, 1, 2].some(k => { const x = t + k; return x >= 0 && x < 27 && coul(x) === coul(t) && c[x]; });
+/* conseil pour le joueur 0 : { a: action, txt } */
+function conseil(S) {
+  const j = S.j[0], c = compter(j.main);
+  if (S.phase === 'echange') { const a = decider(S, 0); return { a, txt: `Donne ces trois ${FQ[coul(a.t[0])]} : ce sont celles qui se combinent le moins.` }; }
+  if (S.phase === 'que') { const n = [0, 1, 2].map(s => j.main.filter(t => coul(t) === s).length), m = Math.min(...n), d = decider(S, 0).que, q = n[d] === m ? d : n.indexOf(m); return { a: { que: q }, txt: n[q] ? `Abandonne les ${FQ[q]} : c’est la couleur où tu as le moins à jeter (${n[q]}).` : `Abandonne les ${FQ[q]} : tu n’en as aucun, rien à jeter.` }; }
+  const inv = invisibles(S, 0);
+  if (S.phase === 'tour') {
+    const o = options(S, 0); if (o.hu) return { a: { a: 'hu' }, txt: 'Ta main est complète : annonce hu.' };
+    const b = meilleure(c, j.expo, j.que, inv, o.def);
+    for (const k of o.kongs) {
+      const e = k.k === 'an' ? [...j.expo, { k: 'an', t: k.t }] : j.expo.map(x => x.t === k.t ? { k: 'bu', t: k.t } : x), nb = k.k === 'an' ? 4 : 1; c[k.t] -= nb; const m = mesurer(c, e, j.que, inv); c[k.t] += nb;
+      const n = (actifs(S).length - 1) * (k.k === 'an' ? CFG.kong.an : S.pioche === k.t ? CFG.kong.bu : 0);
+      if (m.d <= b.d) return { a: { a: 'kong', t: k.t }, txt: `Annonce kong : ${n ? `il rapporte ${n} points et ` : ''}tu pioches une tuile de plus.`, b };
+    }
+    const t = b.t, a = { a: 'jeter', t }; let txt;
+    if (coul(t) === j.que) txt = `Jette le ${nomT(t)} : ta couleur abandonnée part en premier.`;
+    else if (b.d === 0) { const m = j.main.slice(); oter(m, t); const w = attentes(m, j.expo, j.que).map(x => x.t); txt = w.length ? `Jette le ${nomT(t)} : ta main est alors prête. Tu attends : ${listeT(w)}.` : `Jette le ${nomT(t)}.`; }
+    else if (seul(c, t)) txt = `Jette le ${nomT(t)} : il est seul, sans jumeau ni voisin proche.`;
+    else txt = `Jette le ${nomT(t)} : aucune autre défausse ne garde plus de chances d’avancer (${b.u} tuiles utiles encore cachées).`;
+    return { a, txt, b };
+  }
+  const o = S.rep.opts[0], t = S.rep.t; if (o.hu) return { a: { a: 'hu' }, txt: 'Cette tuile complète ta main : annonce hu.' };
+  const m0 = mesurer(c, j.expo, j.que, inv);
+  if (o.kong) { c[t] -= 3; const m = mesurer(c, [...j.expo, { k: 'ming', t }], j.que, inv); c[t] += 3; if (m.d <= m0.d) return { a: { a: 'kong' }, txt: `Annonce kong : il rapporte ${CFG.kong.ming} points et tu pioches une tuile de plus.` }; }
+  if (o.pong) {
+    c[t] -= 2; const r = []; for (let i = 0; i < 27; i++) if (c[i]) r.push(i); const q = r.filter(i => coul(i) === j.que), m = meilleure(c, [...j.expo, { k: 'pong', t }], j.que, inv, q.length ? q : r); c[t] += 2;
+    if (m.d < m0.d) return { a: { a: 'pong' }, txt: 'Annonce pong : ' + (m.d ? 'il te rapproche d’une main prête.' : q.length > 1 || (q.length && c[q[0]] > 1) ? 'il fait avancer ta main.' : 'ta main peut alors être prête.') };
+  }
+  return { a: { a: 'passer' }, txt: 'Passe : prendre cette tuile ne te rapproche pas d’une main prête.' };
+}
+/* après une défausse nettement moins bonne : ce qu'elle a coûté, sinon null */
+function remarque(S, t) {
+  const j = S.j[0], o = options(S, 0), c = compter(j.main), inv = invisibles(S, 0), b = meilleure(c, j.expo, j.que, inv, o.def), a = meilleure(c, j.expo, j.que, inv, [t]);
+  return a.d > b.d ? `Le ${nomT(t)} te servait : il te rapprochait d’une main prête. Mieux valait jeter le ${nomT(b.t)}.` : null;
+}
+/* Leçons du tutoriel. Notation : 123w caractères, 123t bambous, 123b cercles.
+   Étape : dis (texte), rang (rangées de groupes), leg (légendes), main (tuiles à toucher), choisir n | jeter | opts + juste ; ok(tuiles) ; bon ; non ; puis {rang, main} après réussite. */
+const lireT = s => { const r = []; for (const [, d, c] of s.matchAll(/(\d+)([wtb])/g)) for (const x of d) r.push('wtb'.indexOf(c) * 9 + +x - 1); return r; };
+const memes = (a, s) => a.slice().sort((x, y) => x - y).join() === lireT(s).sort((x, y) => x - y).join();
+const PASSER = ['过', 'Passer', 'non'];
+const LECONS = [
+  { titre: 'Les tuiles', pas: [
+    { dis: 'Trois couleurs, numérotées de 1 à 9. Chaque tuile existe en quatre exemplaires : 108 tuiles en tout.', rang: [['123456789w'], ['123456789t'], ['123456789b']], leg: ['Caractères 万', 'Bambous 条', 'Cercles 筒'] },
+    { dis: 'Touche les trois bambous. Attention : le 1 de bambous est un oiseau.', main: '5w1t3b8w4t9b2w7t6b', choisir: 3, ok: a => memes(a, '147t'), bon: 'Oui, les trois bambous.', non: 'Les bambous sont les bâtonnets verts, et l’oiseau.' },
+    { dis: 'Sur les caractères, le chiffre est écrit en chinois, au-dessus de 萬.', rang: [['123456789w']], chiffres: true },
+    { dis: 'Trouve le 4 de caractères.', main: '7w1w4w9w6w', choisir: 1, ok: a => memes(a, '4w'), bon: 'Oui : 四, le 4.', non: 'Cherche le caractère qui ressemble à une fenêtre à rideaux.' },
+    { dis: 'Trouve le 7 de caractères.', main: '9w6w8w7w5w', choisir: 1, ok: a => memes(a, '7w'), bon: 'Oui : 七, le 7.', non: 'Cherche une croix dont le pied tourne à droite.' },
+    { dis: 'Et le 9 de caractères. Pendant le jeu, un petit chiffre peut s’afficher sur tes tuiles : il se règle dans le menu.', main: '8w6w9w7w4w', choisir: 1, ok: a => memes(a, '9w'), bon: 'Oui : 九, le 9.', non: 'Essaie encore : 八 est le 8, 六 le 6, 七 le 7, 四 le 4.' }] },
+  { titre: 'Les combinaisons', pas: [
+    { dis: 'Une suite : trois tuiles qui se suivent, dans la même couleur.', rang: [['345b', '123w', '789t']] },
+    { dis: 'Touche trois tuiles qui forment une suite.', main: '2w9b3t3w6b4w8t', choisir: 3, ok: a => memes(a, '234w'), bon: '2, 3 et 4 de caractères : une suite.', non: 'Trois numéros qui se suivent, et une seule couleur.' },
+    { dis: 'Trois tuiles identiques forment aussi une combinaison. Touche-les.', main: '5t5b7t5t5w5t6b', choisir: 3, ok: a => memes(a, '555t'), bon: 'Trois 5 de bambous.', non: 'Même numéro et même couleur, trois fois.' },
+    { dis: 'Il faut aussi une paire : deux tuiles identiques. Touche-la.', main: '8b7b8t9b7b8w', choisir: 2, ok: a => memes(a, '77b'), bon: 'La paire de 7 de cercles.', non: 'Deux fois exactement la même tuile.' }] },
+  { titre: 'La main complète', pas: [
+    { dis: 'Pour gagner : quatre combinaisons et une paire, soit 14 tuiles. On annonce alors hu 胡.', rang: [['123w', '456w', '777t', '234t', '99t']] },
+    { dis: 'Il manque une tuile à cette main. Laquelle la complète ?', rang: [['123w', '678w', '222t', '99t', '45t']], main: '1w6t9w8t', choisir: 1, ok: a => memes(a, '6t'), bon: '4, 5 et 6 : la quatrième combinaison est faite.', non: 'Regarde le groupe inachevé : 4 et 5 de bambous.', id: 'manque' },
+    { dis: 'Souvent, plusieurs tuiles conviennent. Touche les deux qui complètent la même main.', rang: [['123w', '678w', '222t', '99t', '45t']], main: '4t3t7t6t', choisir: 2, ok: a => memes(a, '36t'), bon: '3-4-5 ou 4-5-6 : les deux marchent.', non: '4 et 5 se prolongent d’un côté ou de l’autre.', id: 'manque2' },
+    { dis: 'Une exception : sept paires gagnent aussi. Quelle tuile manque ici ?', rang: [['11t', '33t', '55w', '66w', '88w', '99w', '4t']], main: '5t4t3t4w', choisir: 1, ok: a => memes(a, '4t'), bon: 'Septième paire : la main est complète.', non: 'Une seule tuile est encore sans jumelle.', id: 'paires' }] },
+  { titre: 'Piocher et jeter', pas: [
+    { dis: 'Tu as 13 tuiles. À ton tour, tu en pioches une et tu en jettes une : tu améliores ta main petit à petit.', rang: [['123w', '456w', '88w', '345t', '78t']] },
+    { dis: 'Tu viens de piocher. Une tuile ne sert à rien : jette-la. Un tap la lève, un second la jette.', main: '123w456w88w1t345t78t', jeter: true, ok: a => memes(a, '1t'), bon: 'Oui. Il ne manque plus qu’une tuile : ta main est prête (听).', non: 'Celle-ci sert à une combinaison ou à la paire. Cherche la tuile isolée.', id: 'inutile' },
+    { dis: 'Ta main est prête. Touche les deux tuiles qui te feraient gagner.', rang: [['123w', '456w', '88w', '345t', '78t']], main: '5t6t2t9t', choisir: 2, ok: a => memes(a, '69t'), bon: '6-7-8 ou 7-8-9. Tu attends le 6 et le 9 de bambous.', non: 'Le groupe inachevé est 7 et 8 de bambous.', id: 'attend' }] },
+  { titre: 'La couleur abandonnée', pas: [
+    { dis: 'Au Sichuan, on gagne avec deux couleurs au plus. Avant de jouer, chacun annonce celle qu’il abandonne : c’est 定缺.', rang: [['123w', '456w', '777w', '234t', '99t']] },
+    { dis: 'Voici ta main. Quelle couleur abandonnes-tu ?', rang: [['2345668w', '49t', '3457b']], opts: [['万', 'Caractères'], ['条', 'Bambous'], ['筒', 'Cercles']], juste: 1, bon: 'Deux tuiles à jeter seulement : c’est le moins coûteux.', non: 'C’est permis, mais tu aurais plus de tuiles à jeter. Choisis la couleur où tu en as le moins.', id: 'defaut' },
+    { dis: 'Tant qu’il t’en reste, tu dois jeter ces tuiles avant toutes les autres. Jette un bambou.', main: '2345668w49t3457b9b', jeter: true, ok: a => a.length === 1 && coul(a[0]) === 1, bon: 'Il en reste un : il partira au tour suivant.', non: 'Pas encore : les bambous d’abord.' }] },
+  { titre: 'Pong et kong', pas: [
+    { dis: 'Si un autre jette une tuile dont tu as déjà la paire, tu peux la prendre : pong 碰. Le groupe est posé devant toi, puis tu jettes une tuile.', rang: [['88b', '8b', '=', '888b']] },
+    { dis: 'Wang jette le 8 de cercles. Que fais-tu ?', jette: '8b', main: '123w45w88b99b2345t', opts: [['碰', 'Pong'], PASSER], juste: 0, bon: 'Pong : une combinaison de plus, sans attendre ton tour. À toi de jeter.', non: 'C’est permis, mais prends-la ici : elle te donne une combinaison.', puis: { main: '123w45w99b2345t', rang: [['888b']] }, id: 'pong' },
+    { dis: 'On ne prend jamais la tuile d’un autre pour faire une suite. Wang jette le 6 de caractères et tu as 4 et 5. Peux-tu la prendre ?', jette: '6w', rang: [['45w']], opts: ['Oui', 'Seulement pour un hu', 'Jamais'], juste: 1, bon: 'Oui, si elle complète toute ta main. Sinon, il faut la piocher toi-même.', non: 'Presque : il y a un seul cas où c’est permis, quand elle termine ta main.' },
+    { dis: 'Quatre identiques : kong 杠. Tu es payé tout de suite, et tu pioches une tuile de plus.', rang: [['5555t']], liste: ['Un autre jette la quatrième : il te paie 2 points.', 'Tu as pioché les quatre : chaque adversaire paie 2 points.', 'Tu pioches la quatrième d’un pong déjà posé : chaque adversaire paie 1 point.'] },
+    { dis: 'Tu pioches le quatrième 5 de bambous, les trois autres sont dans ta main. Trois adversaires jouent encore. Combien gagnes-tu ?', rang: [['555t', '5t']], opts: ['2 points', '3 points', '6 points'], juste: 2, bon: '3 adversaires × 2 points = 6.', non: 'Tu as pioché les quatre : chaque adversaire paie 2 points.', id: 'kong' }] },
+  { titre: 'Gagner : hu', pas: [
+    { dis: 'Zhao jette le 6 de bambous. Que fais-tu ?', jette: '6t', main: '123w678w222t99t45t', opts: [['胡', 'Hu', 'hu'], PASSER], juste: 0, bon: 'Hu. Ta main est complète.', non: 'Regarde : 4, 5 et 6 de bambous. Ta main est complète.', id: 'hu' },
+    { dis: 'Qui paie ?', liste: ['Un autre a jeté la tuile : lui seul te paie.', 'Tu l’as piochée : chaque adversaire encore en jeu paie, avec 1 point de plus.'] },
+    { dis: 'Ta main vaut 1 point. Tu la complètes sur ta pioche, contre trois adversaires. Combien reçois-tu ?', opts: ['1 point', '3 points', '6 points'], juste: 2, bon: '(1 + 1) × 3 = 6. La même main sur une tuile jetée rapporte 1.', non: 'Chacun des trois paie 1 point, plus 1 parce que tu l’as piochée.', id: 'pioche' },
+    { dis: 'Tu peux refuser un hu en espérant mieux. Mais jusqu’à ta prochaine pioche, seul un hu de valeur supérieure te sera permis.' }] },
+  { titre: 'Les points', pas: [
+    { dis: 'Une main simple vaut 1 point. Chaque fan la double : 1, 2, 4, puis 8 points au plus.', liste: ['Tout en pongs 对对胡 : 1 fan.', 'Quatre tuiles identiques, posées ou non 根 : 1 fan.', 'Une seule couleur 清一色 : 2 fan.', 'Sept paires 七对 : 2 fan.'] },
+    { dis: 'Quelle main vaut le plus ?', rang: [['123w', '456w', '789w', '234t', '55t'], ['111w', '444w', '777t', '999t', '55t']], leg: ['A', 'B'], opts: ['Main A', 'Main B'], juste: 1, bon: 'B est toute en pongs : 1 fan, donc 2 points. A vaut 1 point.', non: 'Regarde les groupes de trois identiques.', id: 'plus' },
+    { dis: 'Combien vaut cette main ?', rang: [['123w', '345w', '678w', '999w', '22w']], opts: ['2 points', '4 points', '8 points'], juste: 1, bon: 'Une seule couleur : 2 fan, donc 4 points.', non: 'Une seule couleur vaut 2 fan. On double deux fois.', id: 'v4' },
+    { dis: 'Et celle-ci ?', rang: [['111w', '333w', '666w', '888w', '55w']], opts: ['2 points', '4 points', '8 points'], juste: 2, bon: 'Une seule couleur, 2 fan, et tout en pongs, 1 fan : 8 points.', non: 'Les fan s’ajoutent : une seule couleur, et tout en pongs.', id: 'v8' },
+    { dis: 'Il existe d’autres fan, plus rares, comme gagner juste après un kong. La liste complète est dans les Règles.' }] },
+  { titre: 'Après le premier hu', pas: [
+    { dis: 'La manche ne s’arrête pas au premier hu. Il y a deux variantes.', liste: ['血战到底 : le gagnant sort, les autres continuent jusqu’au troisième gagnant.', '血流成河 : personne ne sort. Ta main se fige après ton premier hu, et tu peux gagner encore.'] },
+    { dis: 'S’il n’y a plus de tuiles à piocher, on compare les mains de ceux qui n’ont pas gagné.', liste: ['Une main pas prête paie à chaque main prête son meilleur hu possible, et rend les points de ses kongs.', 'Une main qui a encore trois couleurs paie 16 points à chacun des autres.'] },
+    { dis: 'Il reste six tuiles à piocher et tu n’as pas gagné. Quelle est la priorité ?', opts: ['Avoir une main prête, même petite', 'Viser la main la plus chère'], juste: 0, bon: 'Prête, tu ne paies rien à la fin, et tu peux être payé.', non: 'Si le mur se vide avant, une main pas prête paie toutes les mains prêtes.' }] },
+  { titre: 'L’échange de départ', pas: [
+    { dis: 'En option, avant de choisir la couleur abandonnée, chacun donne trois tuiles d’une même couleur à un autre joueur : 换三张. Le sens est tiré au hasard.' },
+    { dis: 'Donne trois tuiles de ta couleur la plus faible.', main: '234668w3457b159t', choisir: 3, ok: a => memes(a, '159t'), bon: 'Ces trois bambous ne se combinaient pas. Tu n’en as plus un seul : la couleur à abandonner est toute trouvée.', non: 'Trois tuiles d’une seule couleur, celle qui se combine le moins.' },
+    { dis: 'Tu connais les règles. Place aux manches guidées : de vraies manches, avec de moins en moins d’aide.' }] },
+];
+const GUIDES = [
+  { titre: 'Conseil à chaque coup', dis: 'Avant chaque décision, le conseil et sa raison s’affichent, et la tuile ou le bouton conseillé est signalé. Tu restes libre de jouer autre chose.', echange: false },
+  { titre: 'Conseil sur demande', dis: 'Un bouton Conseil apparaît à ton tour. Si ta défausse t’éloigne nettement d’une main prête, une remarque te le dit après coup. L’échange de trois tuiles s’ajoute.', echange: true },
+  { titre: 'Seulement tes attentes', dis: 'Plus de conseil. Quand ta main est prête, le jeu affiche seulement les tuiles que tu attends.', echange: true },
+  { titre: 'Sans aide', dis: 'Une manche normale, sans aucune aide.', echange: true },
+];
+/* Partie à deux téléphones. L'hôte (place 0) tient la partie ; l'invité (place 2) ne reçoit que ce qu'il a le droit de voir. */
+function vue(S, p) {
+  const V = JSON.parse(JSON.stringify(S)), r = q => q == null ? q : (q - p + 4) % 4, tourner = l => [0, 1, 2, 3].map(i => l[(i + p) % 4]);
+  V.graine = 0; V.mur = V.mur.map(() => -1); V.scores = tourner(V.scores); V.j = tourner(V.j); V.tour = r(V.tour); V.donneur = r(V.donneur); V.suivant = r(V.suivant);
+  V.j.forEach((j, i) => { if (i && V.phase !== 'fin') { j.main = j.main.map(() => -1); j.recu = null; } if (i) { j.passe = 0; j.surs = []; } j.hu.forEach(h => { h.de = r(h.de); delete h.main; delete h.expo; }); j.expo.forEach(e => { if (e.de != null) e.de = r(e.de); }); });
+  if (V.tour !== 0) V.pioche = null;
+  V.choix = tourner(V.choix).map((x, i) => x == null ? null : i ? 'x' : x);
+  if (V.der) V.der.p = r(V.der.p);
+  if (V.rep) { const o = S.rep.opts[p], c = S.rep.choix[p]; V.rep = { t: S.rep.t, de: r(S.rep.de), vol: S.rep.vol, opts: o ? { 0: V.rep.opts[p] } : {}, choix: c == null ? {} : { 0: c } }; }
+  V.kongs.forEach(k => { k.p = r(k.p); k.pays.forEach(x => x[0] = r(x[0])); }); V.flux.forEach(f => { f.de = r(f.de); f.a = r(f.a); });
+  if (V.etats) V.etats = Object.fromEntries(Object.entries(V.etats).map(([q, e]) => [r(+q), e]));
+  return V;
+}
+const vueEv = (ev, p) => ev.map(e => { const x = { ...e }; for (const k of ['p', 'de']) if (x[k] != null) x[k] = (x[k] - p + 4) % 4; delete x.v; return x; });
+/* repère une décision : un coup joué sur un état dépassé est refusé */
+const cleCoup = S => [S.manche, S.phase, S.tour, S.mur.length, S.der ? S.der.p + '.' + S.der.t : '', S.j.reduce((a, j) => a + j.def.length + j.expo.length * 40, 0)].join('/');
+/* description WebRTC réduite à l'indispensable, pour tenir dans un petit QR code */
+function coderLien(d) {
+  const l = d.sdp.split(/\r?\n/), v = k => (l.find(x => x.startsWith('a=' + k + ':')) || '').slice(k.length + 3);
+  const c = l.filter(x => x.startsWith('a=candidate:')).map(x => x.split(' ')).filter(x => x[2].toLowerCase() === 'udp' && x[7] === 'host').map(x => x[4] + '_' + x[5]).slice(0, 4);
+  return [d.type[0], v('ice-ufrag'), v('ice-pwd'), btoa(String.fromCharCode(...v('fingerprint').split(' ')[1].split(':').map(h => parseInt(h, 16)))), c.join(',')].join('~');
+}
+function decoderLien(s) {
+  const [t, u, p, f, c] = s.split('~'), fp = [...atob(f)].map(x => x.charCodeAt(0).toString(16).padStart(2, '0').toUpperCase()).join(':');
+  return { type: t === 'o' ? 'offer' : 'answer', sdp: ['v=0', 'o=- 4611731400430051336 2 IN IP4 127.0.0.1', 's=-', 't=0 0', 'a=group:BUNDLE 0', 'm=application 9 UDP/DTLS/SCTP webrtc-datachannel', 'c=IN IP4 0.0.0.0',
+    ...c.split(',').filter(Boolean).map((x, i) => { const k = x.lastIndexOf('_'); return `a=candidate:${i + 1} 1 udp ${2122260223 - i * 256} ${x.slice(0, k)} ${x.slice(k + 1)} typ host generation 0`; }),
+    'a=ice-ufrag:' + u, 'a=ice-pwd:' + p, 'a=fingerprint:sha-256 ' + fp, 'a=setup:' + (t === 'o' ? 'actpass' : 'active'), 'a=mid:0', 'a=sctp-port:5000', 'a=max-message-size:262144', ''].join('\r\n') };
+}
+/* texte lu dans un QR code ou collé : rend le code s'il est du type attendu ('o' invitation, 'a' réponse) */
+function lireLien(txt, type) { let s = String(txt).trim(); const i = s.indexOf('#j='); if (i >= 0) { try { s = decodeURIComponent(s.slice(i + 3)); } catch (e) { return null; } } const m = /^([oa])~[A-Za-z0-9+/]+~[A-Za-z0-9+/]+~[A-Za-z0-9+/]{43}=~[^~]+$/.exec(s); return m && m[1] === type ? s : null; }
 
 /* ---- affichage ---- */
-const $ = s => document.querySelector(s), NOMS = ['Toi', 'Wang', 'Li', 'Zhao'], ZQ = ['万', '条', '筒'], FQ = ['caractères', 'bambous', 'cercles'], ZN = '一二三四五六七八九';
+const $ = s => document.querySelector(s), SOLO = ['Toi', 'Wang', 'Li', 'Zhao'];
+let NOMS = SOLO;
 const MODES = { zhan: ['血战到底', 'Bataille jusqu’au bout', 'Le gagnant quitte la manche ; elle s’arrête au troisième gagnant.'], liu: ['血流成河', 'Rivière de sang', 'On gagne autant de fois qu’on peut, jusqu’à la dernière tuile.'] };
 const DELAI = { defausse: 430, pioche: 200, pong: 850, kong: 950, hu: 1150, echange: 500, que: 350, rendu: 0, fin: 500 };
 let D = { v: 1, partie: null, son: true, reperes: true, opt: { mode: 'zhan', echange: true } };
 try { const x = JSON.parse(localStorage.getItem(CLE)); if (x && x.v === 1) D = Object.assign(D, x); } catch (e) {}
-let S = null, course = 0, sel = [], attend = false;
-const sauver = () => { D.partie = S || D.partie; try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) {} };
+let S = null, course = 0, sel = [], attend = false, libre = false;
+let casier = 'partie';   // où la partie est rangée : partie (seul), duo (hôte), guide (manches guidées)
+let duo = null;          // { hote, file, cle } pendant une partie à deux téléphones
+let conseilVu = false, note = '';
+D.tuto = D.tuto || { lecons: [], guide: 0 };
+const invite = () => duo && !duo.hote;
+const sauver = () => { if (S && !invite()) D[casier] = S; try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) {} };
 const pause = ms => new Promise(r => setTimeout(r, ms));
-const nomT = t => `${t % 9 + 1} de ${FQ[coul(t)]}`;
 const tuile = (t, cl = '', rep) => `<span class="t ${cl}"><svg viewBox="0 0 60 80"><use href="#t${t}"/></svg>${rep ? `<i>${t % 9 + 1}</i>` : ''}</span>`;
 const dos = '<span class="t dos"></span>';
 const groupe = e => `<span class="grp">${e.k === 'an' ? dos + tuile(e.t) + tuile(e.t) + dos : tuile(e.t).repeat(e.k === 'pong' ? 3 : 4)}</span>`;
@@ -488,12 +650,13 @@ function dessiner() {
   $('#main').innerHTML = (j.expo.length ? `<div class="expo">${j.expo.map(groupe).join('')}</div>` : '') + l.map(([t, i]) => { const r = recu.indexOf(t); if (r >= 0) recu.splice(r, 1);
     return `<button class="t ${bloque(t) || (j.fige && !(neuf != null && i === m.length)) ? 'non' : ''} ${sel.includes(i) ? 'leve' : ''} ${neuf != null && i === m.length ? 'neuf' : ''} ${r >= 0 ? 'recu' : ''} ${D.reperes ? 'rep' : ''}" data-i="${i}" data-t="${t}" aria-label="${nomT(t)}"><svg viewBox="0 0 60 80"><use href="#t${t}"/></svg>${D.reperes ? `<i>${t % 9 + 1}</i>` : ''}</button>`; }).join('');
   // consigne et actions
+  const G = invite() ? 0 : S.guide || 0, k = attend && (G === 1 || (G === 2 && conseilVu)) ? conseil(S) : null; $('#jeu').classList.toggle('guide', G > 0 && G < 4);
   let dire = '', act = ''; const A = (a, zh, fr, cl = '', x = '') => `<button class="act ${cl}" data-act="${a}" ${x}><span class="zh">${zh}</span>${fr}</button>`;
   $('#que').hidden = true;
   if (S.phase === 'echange' && attend) { dire = 'Choisis 3 tuiles d’une même couleur à donner'; act = `<button class="act" data-act="donner" ${sel.length === 3 ? '' : 'disabled style="opacity:.45"'}><span class="zh">换</span>Donner</button>`; }
   else if (S.phase === 'que' && attend) {
     const c = [0, 1, 2].map(s => j.main.filter(t => coul(t) === s).length), de = S.sens ? (4 - S.sens) % 4 : null;
-    $('#que').hidden = false; $('#que').innerHTML = `<p>${de ? `Tu as reçu 3 tuiles de ${NOMS[de]}.<br>` : ''}Quelle couleur abandonnes-tu ?</p><div>${[0, 1, 2].map(s => `<button data-q="${s}"><span class="zh q${s}">${ZQ[s]}</span>${c[s]} tuile${c[s] > 1 ? 's' : ''}</button>`).join('')}</div>`;
+    $('#que').hidden = false; $('#que').innerHTML = `<p>${de ? `Tu as reçu 3 tuiles de ${NOMS[de]}.<br>` : ''}${k ? k.txt : 'Quelle couleur abandonnes-tu ?'}</p><div>${[0, 1, 2].map(s => `<button data-q="${s}"><span class="zh q${s}">${ZQ[s]}</span>${c[s]} tuile${c[s] > 1 ? 's' : ''}</button>`).join('')}</div>`;
   } else if (o) {
     if (o.hu) act += A('hu', '胡', 'Hu', 'hu'); o.kongs.forEach(k => act += `<button class="act" data-act="kong" data-t="${k.t}"><span class="duo"><span class="zh">杠</span>${tuile(k.t)}</span>Kong</button>`);
     if (j.fige && o.kongs.length) act += A('jeter', '过', 'Passer', 'non', `data-t="${S.pioche}"`);
@@ -501,8 +664,17 @@ function dessiner() {
   } else if (S.phase === 'reponse' && attend) {
     const r = S.rep.opts[0]; if (r.hu) act += A('hu', '胡', 'Hu', 'hu'); if (r.kong) act += A('kong', '杠', 'Kong'); if (r.pong) act += A('pong', '碰', 'Pong'); act += A('passer', '过', 'Passer', 'non');
     dire = S.rep.vol ? `${NOMS[S.rep.de]} ajoute à son pong : ${nomT(S.rep.t)}` : `${NOMS[S.rep.de]} jette : ${nomT(S.rep.t)}`;
-  } else if ((j.sorti || j.fige) && S.phase !== 'fin') act = A('finir', '快', 'Finir', 'non');
+  } else if ((j.sorti || j.fige) && S.phase !== 'fin' && (!duo || S.j[2].sorti || S.j[2].fige)) act = A('finir', '快', 'Finir', 'non');
+  if (duo && !attend && (S.phase === 'echange' || S.phase === 'que') && S.choix[0] != null) dire = `${NOMS[2]} choisit`;
+  if (k && S.phase !== 'que' && !(S.phase === 'tour' && sel.length)) dire = k.txt;
+  if (G === 2 && attend && !conseilVu) act = `<button class="act" data-act="conseil"><span class="zh" style="font-family:AS">?</span>Conseil</button>` + act;
+  if (!dire && note) dire = note;
+  if (!dire && G && G < 4 && !j.sorti && j.que != null && j.main.length % 3 === 1 && S.phase !== 'fin') { const w = attentes(j.main, j.expo, j.que); if (w.length) dire = `Main prête. Tu attends : ${listeT(w.map(x => x.t))}.`; }
   $('#dire').innerHTML = dire ? `<span>${dire}</span>` : ''; $('#actions').innerHTML = act;
+  if (k) {
+    const a = k.a, marquer = q => { const l = [...document.querySelectorAll(q)].filter(x => !x.classList.contains('conseil')); if (l.length) l[l.length - 1].classList.add('conseil'); };
+    if (S.phase === 'echange') a.t.forEach(t => marquer(`#main [data-t="${t}"]`)); else if (S.phase === 'que') marquer(`#que [data-q="${a.que}"]`); else if (a.a === 'jeter') marquer(`#main [data-t="${a.t}"]`); else marquer(`#actions [data-act="${a.a}"]` + (a.t != null ? `[data-t="${a.t}"]` : ''));
+  }
 }
 const LIEU = [['50%', '66%'], ['84%', '42%'], ['50%', '20%'], ['16%', '42%']];
 function bulle(p, zh, fr, k) { const d = document.createElement('div'); d.className = 'bulle ' + (k ? 'k' : ''); d.style.left = LIEU[p][0]; d.style.top = LIEU[p][1]; d.innerHTML = `<span class="zh">${zh}</span>${fr}`; $('#jeu').append(d); setTimeout(() => d.remove(), 1200); }
@@ -517,22 +689,28 @@ function son(n) {
 addEventListener('pointerup', () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume(); } catch (e) {} }, { passive: true });
 
 /* ---- déroulement ---- */
-function besoinMoi() { // faut-il attendre le joueur ?
-  const j = S.j[0]; if (S.phase === 'reponse') { const o = S.rep.opts[0]; return !(j.fige && o.hu); }
-  if (S.phase === 'tour' && j.fige) { const o = options(S, 0); return !o.hu && o.kongs.length > 0; }
+const humain = p => p === 0 || (duo && p === 2);
+function besoin(p) { // faut-il attendre ce joueur ?
+  const j = S.j[p]; if (S.phase === 'reponse') { const o = S.rep.opts[p]; return !(j.fige && o.hu); }
+  if (S.phase === 'tour' && j.fige) { const o = options(S, p); return !o.hu && o.kongs.length > 0; }
   return true;
 }
 async function boucle() {
-  const id = ++course; attend = false;
+  const id = ++course; attend = false; libre = false;
   while (id === course) {
+    if (duo && duo.file.length) { const m = duo.file.shift(); if (m.a.a === 'finir') { if (peutFinir()) return finirVite(); continue; } const ev = coupInvite(m); if (ev) { sauver(); await montrer(ev, id); } continue; }
     if (S.phase === 'fin') { dessiner(); await pause(DELAI.fin); if (id === course) bilan(); return; }
-    const ps = attendus(S), p = ps.find(x => x) ?? 0;
-    if (p === 0 && besoinMoi()) { attend = true; dessiner(); return; }
+    const ps = attendus(S), p = ps.find(x => x && !(humain(x) && besoin(x))) ?? ps.find(x => !(humain(x) && besoin(x)));
+    if (p == null) { attend = ps.includes(0); if (attend) note = ''; dessiner(); if (duo) envoyerEtat([], ps.includes(2)); libre = true; return; }
     dessiner(); await pause(S.phase === 'tour' ? (p === 0 ? 420 : 260) : 0); if (id !== course) return;
     const ev = agir(S, p, decider(S, p)); sauver(); await montrer(ev, id);
   }
 }
+/* coup reçu de l'autre téléphone : refusé s'il ne correspond plus à l'état ou s'il est illégal */
+function coupInvite(m) { if (S.phase === 'fin' || m.cle !== cleCoup(S) || !attendus(S).includes(2) || !besoin(2)) return null; try { return agir(S, 2, m.a); } catch (e) { return null; } }
+const peutFinir = () => S.phase !== 'fin' && (S.j[0].sorti || S.j[0].fige) && (!duo || S.j[2].sorti || S.j[2].fige);
 async function montrer(ev, id) {
+  if (duo && duo.hote) envoyerEtat(ev, false);
   dessiner(); let n = 0; const hu = ev.filter(e => e.e === 'hu').length;
   for (const e of ev) {
     n = Math.max(n, DELAI[e.e] || 0);
@@ -542,8 +720,13 @@ async function montrer(ev, id) {
   }
   await pause(n);
 }
-async function jouer(a) { if (!attend) return; attend = false; sel = []; const id = ++course, ev = agir(S, 0, a); sauver(); await montrer(ev, id); if (id === course) boucle(); }
-function finirVite() { course++; attend = false; while (S.phase !== 'fin') { const p = attendus(S)[0]; agir(S, p, decider(S, p)); } sauver(); dessiner(); bilan(); }
+async function jouer(a) {
+  if (!attend) return; attend = false; libre = false; sel = [];
+  if (invite()) { lien.envoyer({ t: 'coup', a, cle: duo.cle }); if (S.choix && (S.phase === 'echange' || S.phase === 'que')) S.choix[0] = 'x'; dessiner(); return; }
+  if (S.guide === 2 && a.a === 'jeter') note = remarque(S, a.t) || ''; conseilVu = false;
+  const id = ++course, ev = agir(S, 0, a); sauver(); await montrer(ev, id); if (id === course) boucle();
+}
+function finirVite() { course++; attend = false; libre = false; note = ''; while (S.phase !== 'fin') { const p = attendus(S)[0]; agir(S, p, decider(S, p)); } sauver(); if (duo) envoyerEtat([], false); dessiner(); bilan(); }
 $('#main').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || !attend) return; const i = +b.dataset.i, t = +b.dataset.t;
   if (S.phase === 'echange') { const vals = sel.map(k => +$(`#main [data-i="${k}"]`).dataset.t); if (sel.includes(i)) sel = sel.filter(x => x !== i); else { if (vals.length && coul(vals[0]) !== coul(t)) sel = []; if (sel.length < 3) sel.push(i); } dessiner(); return; }
@@ -554,14 +737,17 @@ $('#main').addEventListener('click', e => {
 $('#centre').addEventListener('click', () => { if (sel.length && S.phase === 'tour') { sel = []; dessiner(); } });
 $('#actions').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return; const a = b.dataset.act;
-  if (a === 'finir') return finirVite(); if (!attend) return;
+  if (a === 'finir') return invite() ? lien.envoyer({ t: 'coup', a: { a: 'finir' } }) : peutFinir() && finirVite(); if (!attend) return;
+  if (a === 'conseil') { conseilVu = true; sel = []; return dessiner(); }
   if (a === 'donner') jouer({ t: sel.map(k => +$(`#main [data-i="${k}"]`).dataset.t) });
   else jouer(b.dataset.t != null ? { a, t: +b.dataset.t } : { a });
 });
 $('#que').addEventListener('click', e => { const b = e.target.closest('button'); if (b && attend) jouer({ que: +b.dataset.q }); });
 
 /* ---- volets ---- */
-const volet = h => { $('#volet').innerHTML = h; $('#volet').scrollTop = 0; $('#voile').classList.add('on'); }, fermer = () => $('#voile').classList.remove('on');
+let bilanVu = false;
+const volet = h => { bilanVu = false; jeton++; $('#volet').innerHTML = h; $('#volet').scrollTop = 0; $('#voile').classList.add('on'); }, fermer = () => { jeton++; bilanVu = false; $('#voile').classList.remove('on'); };
+let jeton = 0;
 function bilan() {
   const delta = [0, 0, 0, 0], motifs = [{}, {}, {}, {}];
   for (const f of S.flux) { delta[f.de] -= f.n; delta[f.a] += f.n; motifs[f.de][f.motif] = (motifs[f.de][f.motif] || 0) - f.n; motifs[f.a][f.motif] = (motifs[f.a][f.motif] || 0) + f.n; }
@@ -573,11 +759,12 @@ function bilan() {
     const mo = Object.entries(motifs[p]).filter(x => x[1]).map(([k, n]) => `${L[k]} ${signe(n)}`).join(', ');
     return `<div class="lb"><div class="qui"><b>${NOMS[p]}</b><br>total ${nb(S.scores[p])}</div><div class="m">${j.main.map(t => tuile(t)).join('')}${j.expo.map(e => `<span class="g">${groupe(e)}</span>`).join('')}${dh && S.opt.mode === 'zhan' ? `<span class="g">${tuile(dh.t, 'der')}</span>` : ''}</div><div class="n ${delta[p] < 0 ? 'moins' : ''}">${signe(delta[p])}</div><small>${txt}${mo ? ' — ' + mo : ''}</small></div>`;
   }).join('');
-  volet(`<div class="tete"><h2>Manche ${S.manche} : ${S.murVide ? 'mur épuisé' : 'trois gagnants'}</h2><button class="b" data-a="accueil">Accueil</button><button class="b p" data-a="suite">Manche suivante</button></div>${lignes}`);
+  volet(`<div class="tete"><h2>${S.guide ? `Manche guidée ${S.guide} sur 4` : `Manche ${S.manche}`} : ${S.murVide ? 'mur épuisé' : 'trois gagnants'}</h2><button class="b" data-a="${S.guide ? 'tuto' : 'accueil'}">${S.guide ? 'Leçons' : 'Accueil'}</button>${invite() ? `<span>${NOMS[2]} lance la suite</span>` : `<button class="b p" data-a="suite">${S.guide === 4 ? 'Terminer' : 'Manche suivante'}</button>`}</div>${lignes}`);
+  bilanVu = true; if (S.guide) { D.tuto.guide = Math.max(D.tuto.guide, S.guide); sauver(); }
 }
-function menu() { volet(`<h2>Menu</h2><div class="grille"><button class="b p" data-a="fermer">Reprendre</button><button class="b" data-a="regles">Règles</button><button class="b" data-a="son">Son : ${D.son ? 'activé' : 'coupé'}</button><button class="b" data-a="reperes">Chiffres sur les tuiles : ${D.reperes ? 'oui' : 'non'}</button><button class="b" data-a="sauvegarde">Sauvegarde</button><button class="b" data-a="accueil">Quitter vers l’accueil</button></div><p style="color:var(--brume);margin-top:10px">Manche ${S.manche}, ${MODES[S.opt.mode][1].toLowerCase()} ${MODES[S.opt.mode][0]}. Version ${APP_VERSION}. La partie est enregistrée à chaque coup.</p>`); }
-function reglage() {
-  volet(`<h2>Nouvelle partie</h2><div class="choix">${Object.entries(MODES).map(([k, m]) => `<button data-mode="${k}" class="${D.opt.mode === k ? 'on' : ''}"><span class="zh">${m[0]}</span><b>${m[1]}</b><br>${m[2]}</button>`).join('')}<button data-ech="1" class="${D.opt.echange ? 'on' : ''}"><b>Avec échange <span class="zh" style="display:inline;font-size:18px">换三张</span></b><br>Trois tuiles changent de main au départ.</button><button data-ech="0" class="${D.opt.echange ? '' : 'on'}"><b>Sans échange</b><br>On garde la main distribuée.</button></div>${D.partie ? '<p>La partie en cours et ses scores seront effacés.</p>' : ''}<div class="pied"><button class="b" data-a="fermer">Retour</button><button class="b p" data-a="commencer">Commencer</button></div>`);
+function menu() { volet(`<h2>Menu</h2><div class="grille"><button class="b p" data-a="fermer">Reprendre</button><button class="b" data-a="regles">Règles</button><button class="b" data-a="son">Son : ${D.son ? 'activé' : 'coupé'}</button><button class="b" data-a="reperes">Chiffres sur les tuiles : ${D.reperes ? 'oui' : 'non'}</button>${duo ? '' : '<button class="b" data-a="sauvegarde">Sauvegarde</button>'}<button class="b" data-a="accueil">Quitter vers l’accueil</button></div><p style="color:var(--brume);margin-top:10px">Manche ${S.manche}, ${MODES[S.opt.mode][1].toLowerCase()} ${MODES[S.opt.mode][0]}. Version ${APP_VERSION}. ${duo ? 'Partie à deux, enregistrée sur le téléphone de Joueur 1. Elle continue pendant que ce menu est ouvert.' : 'La partie est enregistrée à chaque coup.'}</p>`); }
+function reglage(pour = 'partie') {
+  reglage.pour = pour; volet(`<h2>${pour === 'duo' ? 'Partie à deux' : 'Nouvelle partie'}</h2><div class="choix">${Object.entries(MODES).map(([k, m]) => `<button data-mode="${k}" class="${D.opt.mode === k ? 'on' : ''}"><span class="zh">${m[0]}</span><b>${m[1]}</b><br>${m[2]}</button>`).join('')}<button data-ech="1" class="${D.opt.echange ? 'on' : ''}"><b>Avec échange <span class="zh" style="display:inline;font-size:18px">换三张</span></b><br>Trois tuiles changent de main au départ.</button><button data-ech="0" class="${D.opt.echange ? '' : 'on'}"><b>Sans échange</b><br>On garde la main distribuée.</button></div>${D[pour] ? `<p>La partie ${pour === 'duo' ? 'à deux ' : ''}en cours et ses scores seront effacés.</p>` : ''}<div class="pied"><button class="b" data-a="fermer">Retour</button><button class="b p" data-a="commencer">Commencer</button></div>`);
 }
 const REGLES = () => `<h2>Règles</h2>
 <p>108 tuiles, trois couleurs : caractères 万, bambous 条, cercles 筒. 13 tuiles en main, on en pioche une et on en jette une.</p>
@@ -602,23 +789,142 @@ async function ecranSauvegarde() {
   $('#bCopier').addEventListener('click', () => { const z = $('#code'), rate = () => { z.focus(); z.select(); $('#msg').textContent = 'Copie refusée : le texte est sélectionné, copie-le à la main.'; }; try { navigator.clipboard.writeText(z.value).then(() => $('#msg').textContent = 'Code copié.', rate); } catch (e) { rate(); } });
   $('#bImport').addEventListener('click', () => importer($('#code').value).catch(() => $('#msg').textContent = 'Ce code n’est pas une sauvegarde de Mah-jong.'));
 }
-function accueil() { course++; attend = false; if (S) sauver(); S = null; fermer(); $('#jeu').hidden = true; $('#titre').hidden = false; $('#bReprendre').hidden = !D.partie; $('#bNouvelle').classList.toggle('p', !D.partie); }
-function ouvrir(s) { S = s; sel = []; fermer(); $('#titre').hidden = true; $('#jeu').hidden = false; boucle(); }
-$('#bReprendre').onclick = () => ouvrir(D.partie); $('#bNouvelle').onclick = reglage;
-$('#bMenu').onclick = () => { if (S.phase === 'fin') return; course++; attend = false; menu(); };
+function accueil() { course++; attend = false; libre = false; if (S) sauver(); if (duo) { lien.fermer(true); duo = null; } S = null; casier = 'partie'; NOMS = SOLO; note = ''; couperCamera(); $('#coupe').classList.remove('on'); fermer(); $('#jeu').hidden = true; $('#lecon').hidden = true; $('#titre').hidden = false; $('#bReprendre').hidden = !D.partie; $('#bNouvelle').classList.toggle('p', !D.partie); }
+function ouvrir(s, c = 'partie') { S = s; casier = c; NOMS = duo ? ['Toi', 'Wang', 'Joueur 2', 'Zhao'] : SOLO; conseilVu = false; note = ''; $('#lecon').hidden = true; sel = []; fermer(); $('#titre').hidden = true; $('#jeu').hidden = false; boucle(); }
+$('#bReprendre').onclick = () => ouvrir(D.partie); $('#bNouvelle').onclick = () => reglage();
+$('#bMenu').onclick = () => { if (S.phase === 'fin') return; if (!duo) { course++; attend = false; } menu(); };
 $('#voile').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
-  if (b.dataset.mode) { D.opt.mode = b.dataset.mode; reglage(); } else if (b.dataset.ech) { D.opt.echange = b.dataset.ech === '1'; reglage(); }
-  else if (a === 'fermer') { fermer(); if (S) boucle(); } else if (a === 'menu') menu(); else if (a === 'accueil') accueil(); else if (a === 'regles') volet(REGLES()); else if (a === 'sauvegarde') ecranSauvegarde();
+  if (b.dataset.mode) { D.opt.mode = b.dataset.mode; reglage(reglage.pour); } else if (b.dataset.ech) { D.opt.echange = b.dataset.ech === '1'; reglage(reglage.pour); }
+  else if (b.dataset.lecon) ouvrirLecon(+b.dataset.lecon); else if (b.dataset.guide) presenterGuide(+b.dataset.guide); else if (a === 'guider') lancerGuide(+b.dataset.n);
+  else if (a === 'tuto') { if (S) accueil(); tuto(); } else if (a && a.startsWith('duo')) actionDuo(a);
+  else if (a === 'fermer') { couperCamera(); fermer(); if (S) duo ? dessiner() : boucle(); } else if (a === 'menu') menu(); else if (a === 'accueil') accueil(); else if (a === 'regles') volet(REGLES()); else if (a === 'sauvegarde') ecranSauvegarde();
   else if (a === 'son') { D.son = !D.son; sauver(); menu(); } else if (a === 'reperes') { D.reperes = !D.reperes; sauver(); dessiner(); menu(); }
+  else if (a === 'commencer' && reglage.pour === 'duo') { D.duo = nouvellePartie(D.opt, (Date.now() ^ (Math.random() * 2 ** 31)) | 0); sauver(); inviter(); }
   else if (a === 'commencer') { const s = nouvellePartie(D.opt, (Date.now() ^ (Math.random() * 2 ** 31)) | 0); D.partie = s; ouvrir(s); sauver(); }
-  else if (a === 'suite') { nouvelleManche(S); sauver(); ouvrir(S); }
+  else if (a === 'suite') { if (S.guide === 4) { const n = S; accueil(); D.guide = null; sauver(); finTuto(n); } else if (S.guide) { const n = S.guide + 1; presenterGuide(n); } else { nouvelleManche(S); sauver(); ouvrir(S, casier); } }
 });
-$('#titre').addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'regles') volet(REGLES()); else if (a === 'sauvegarde') ecranSauvegarde(); });
+$('#titre').addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'regles') volet(REGLES()); else if (a === 'sauvegarde') ecranSauvegarde(); else if (a === 'tuto') tuto(); else if (a === 'duo') ecranDuo(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (S) sauver(); } });
 document.addEventListener('gesturestart', e => e.preventDefault());
+
+/* ---- tutoriel ---- */
+function tuto() {
+  const T = D.tuto, n = LECONS.findIndex((l, i) => !T.lecons.includes(i)), g = Math.min(T.guide + 1, 4), fini = n < 0 && T.guide >= 4;
+  const suite = D.guide ? `<button class="b p" data-a="guider" data-n="0">Reprendre la manche guidée</button>` : fini ? '' : n >= 0 ? `<button class="b p" data-lecon="${n}">${n || T.lecons.length ? 'Continuer' : 'Commencer'}</button>` : `<button class="b p" data-guide="${g}">Manche guidée ${g}</button>`;
+  volet(`<div class="tete"><h2>Apprendre à jouer</h2><button class="b" data-a="fermer">Fermer</button>${suite}</div><div class="liste">${LECONS.map((l, i) => `<button data-lecon="${i}" class="${T.lecons.includes(i) ? 'fait' : ''}"><i>${i + 1}</i>${l.titre}</button>`).join('')}<h3>Manches guidées</h3>${GUIDES.map((x, i) => `<button data-guide="${i + 1}" class="${T.guide > i ? 'fait' : ''}"><i>${i + 1}</i>${x.titre}</button>`).join('')}</div>`);
+}
+let LE = null;
+function ouvrirLecon(i) { fermer(); LE = { i, k: 0 }; $('#titre').hidden = true; $('#lecon').hidden = false; etape(); }
+function etape() { LE.sel = []; LE.ok = false; LE.msg = ''; LE.faux = false; LE.main = (LECONS[LE.i].pas[LE.k].main ? lireT(LECONS[LE.i].pas[LE.k].main) : []); dessinerLecon(); }
+function dessinerLecon() {
+  const l = LECONS[LE.i], e = l.pas[LE.k], q = LE.ok && e.puis, rang = (q && e.puis.rang) || e.rang || [], main = q && e.puis.main ? lireT(e.puis.main) : LE.main;
+  $('#lTitre').textContent = `${LE.i + 1}. ${l.titre}`; $('#lPas').textContent = `${LE.k + 1} sur ${l.pas.length}`; $('#lDis').textContent = e.dis;
+  $('#lVue').className = rang.length > 2 || (e.liste && rang.length) || (main.length && rang.length) ? 'serre' : '';
+  $('#lVue').innerHTML = (e.jette && !q ? `<div class="jette">Tuile jetée ${tuile(lireT(e.jette)[0], 'der')}</div>` : '') + rang.map((g, i) => `<div class="rg">${e.leg ? `<em>${e.leg[i]}</em>` : ''}${g.map(x => x === '=' ? '<span class="egal">→</span>' : `<span class="grp">${lireT(x).map(t => tuile(t, '', e.chiffres)).join('')}</span>`).join('')}</div>`).join('') + (e.liste ? `<ul>${e.liste.map(x => `<li>${x}</li>`).join('')}</ul>` : '');
+  $('#lMain').className = main.length < 10 ? 'gros' : ''; $('#lMain').hidden = !main.length;
+  $('#lMain').innerHTML = main.map((t, i) => `<button class="t ${LE.sel.includes(i) ? 'leve' : ''}" data-i="${i}" data-t="${t}" aria-label="${nomT(t)}"><svg viewBox="0 0 60 80"><use href="#t${t}"/></svg></button>`).join('');
+  const agit = e.choisir || e.jeter || e.opts, fin = LE.k === l.pas.length - 1;
+  $('#lBas').innerHTML = `<div id="lMsg" class="${LE.ok ? 'oui' : LE.faux ? 'non' : ''}">${LE.msg || (e.choisir > 1 && LE.sel.length ? `${LE.sel.length} sur ${e.choisir}` : e.jeter && LE.sel.length ? 'Touche-la encore pour la jeter.' : '')}</div>` + (LE.ok || !agit ? `<button class="b p" id="lSuite">${fin ? (LE.i === LECONS.length - 1 ? 'Vers les manches guidées' : 'Leçon suivante') : 'Continuer'}</button>` : e.opts ? e.opts.map((o, i) => Array.isArray(o) ? `<button class="act ${o[2] || ''}" data-o="${i}"><span class="zh">${o[0]}</span>${o[1]}</button>` : `<button class="b" data-o="${i}">${o}</button>`).join('') : '');
+}
+function juger(bien, msg) { LE.ok = bien; LE.faux = !bien; LE.msg = msg; if (bien) son('pong'); }
+$('#lecon').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b || !LE) return; const e = LECONS[LE.i].pas[LE.k];
+  if (b.id === 'lQuitter') { accueil(); return tuto(); }
+  if (b.id === 'lSuite') { if (LE.k < LECONS[LE.i].pas.length - 1) { LE.k++; return etape(); } if (!D.tuto.lecons.includes(LE.i)) D.tuto.lecons.push(LE.i); sauver(); if (LE.i < LECONS.length - 1) return ouvrirLecon(LE.i + 1); accueil(); return presenterGuide(Math.min(D.tuto.guide + 1, 4)); }
+  if (LE.ok) return;
+  if (b.dataset.o != null) { juger(+b.dataset.o === e.juste, +b.dataset.o === e.juste ? e.bon : e.non); return dessinerLecon(); }
+  const i = +b.dataset.i; if (LE.faux) { LE.faux = false; LE.msg = ''; }
+  if (e.jeter) { if (LE.sel[0] !== i) LE.sel = [i]; else { const t = LE.main[i], ok = e.ok([t]); LE.sel = []; if (ok) { LE.main.splice(i, 1); son('clac'); } juger(ok, ok ? e.bon : e.non); } }
+  else if (e.choisir) { LE.sel = LE.sel.includes(i) ? LE.sel.filter(x => x !== i) : [...LE.sel, i]; if (LE.sel.length === e.choisir) { const ok = e.ok(LE.sel.map(x => LE.main[x])); juger(ok, ok ? e.bon : e.non); if (!ok) LE.sel = []; } }
+  dessinerLecon();
+});
+function presenterGuide(n) { const g = GUIDES[n - 1]; volet(`<h2>Manche guidée ${n} sur 4 : ${g.titre.toLowerCase()}</h2><p>${g.dis}</p>${D.guide && !S ? '<p>La manche guidée en cours sera remplacée.</p>' : ''}<div class="pied"><button class="b" data-a="tuto">Leçons</button><button class="b p" data-a="guider" data-n="${n}">Jouer</button></div>`); }
+function lancerGuide(n) { let s = D.guide; if (n) { const avant = S && S.guide ? S.scores : null; s = nouvellePartie({ mode: 'zhan', echange: GUIDES[n - 1].echange }, (Date.now() ^ (Math.random() * 2 ** 31)) | 0); s.guide = n; if (avant) s.scores = avant; } ouvrir(s, 'guide'); sauver(); }
+function finTuto() { volet(`<h2>Tutoriel terminé</h2><p>Tu as joué une manche sans aide. Les leçons et les manches guidées restent disponibles dans « Apprendre à jouer ».</p><p>Une nouvelle partie propose aussi 血流成河, où l’on peut gagner plusieurs fois dans la même manche.</p><div class="pied"><button class="b p" data-a="fermer">Fermer</button></div>`); }
+
+/* ---- liaison directe entre deux téléphones (WebRTC, sans serveur) ---- */
+let flux = null, veille = null;
+async function camera() { if (!flux || !flux.active) flux = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } } }); return flux; }
+function couperCamera() { if (flux) { flux.getTracks().forEach(t => t.stop()); flux = null; } }
+const biblio = {}; const charger = f => biblio[f] = biblio[f] || new Promise((ok, non) => { const x = document.createElement('script'); x.src = 'lib/' + f; x.onload = ok; x.onerror = () => { delete biblio[f]; non(); }; document.head.append(x); });
+async function eveiller() { try { if (navigator.wakeLock && !document.hidden) veille = await navigator.wakeLock.request('screen'); } catch (e) {} }
+const lien = {
+  pc: null, dc: null, vu: 0, minuteur: 0,
+  nouveau() { this.fermer(); this.pc = new RTCPeerConnection({ iceServers: [] }); return this.pc; },
+  recolte(pc) { return new Promise(r => { const f = () => pc.iceGatheringState === 'complete' && r(); pc.addEventListener('icegatheringstatechange', f); f(); setTimeout(r, 3000); }); },
+  async inviter() { const pc = this.nouveau(); this.brancher(pc.createDataChannel('mahjong')); await pc.setLocalDescription(await pc.createOffer()); await this.recolte(pc); return coderLien(pc.localDescription); },
+  async repondre(code) { const pc = this.nouveau(); pc.ondatachannel = e => this.brancher(e.channel); await pc.setRemoteDescription(decoderLien(code)); await pc.setLocalDescription(await pc.createAnswer()); await this.recolte(pc); return coderLien(pc.localDescription); },
+  accepter(code) { return this.pc.setRemoteDescription(decoderLien(code)); },
+  brancher(dc) {
+    this.dc = dc; dc.onopen = () => { this.vu = Date.now(); this.envoyer({ t: 'salut', v: APP_VERSION }); clearInterval(this.minuteur); this.minuteur = setInterval(() => this.pouls(), 2500); eveiller(); };
+    dc.onmessage = e => { if (dc !== this.dc) return; this.vu = Date.now(); $('#coupe').classList.remove('on'); let m; try { m = JSON.parse(e.data); } catch (x) { return; } recevoir(m); };
+    dc.onclose = () => { if (dc === this.dc) coupure(true); };
+  },
+  envoyer(m) { if (this.dc && this.dc.readyState === 'open') try { this.dc.send(JSON.stringify(m)); } catch (e) {} },
+  pouls() { this.envoyer({ t: 'pouls' }); if (Date.now() - this.vu > 11000) coupure(false); },
+  fermer(adieu) { clearInterval(this.minuteur); if (adieu) this.envoyer({ t: 'adieu' }); const pc = this.pc; if (this.dc) this.dc.onclose = null; this.pc = this.dc = null; if (veille) { try { veille.release(); } catch (e) {} veille = null; } if (pc) setTimeout(() => pc.close(), adieu ? 400 : 0); },
+};
+function coupure(net, txt) { if (!duo) return; $('#coupeTxt').textContent = txt || (net ? 'La liaison avec l’autre téléphone est coupée. La partie est gardée sur le téléphone de Joueur 1.' : 'L’autre téléphone ne répond plus. S’il s’est mis en veille, la partie reprend dès qu’il est rallumé.'); $('#coupe').classList.add('on'); }
+$('#bRelier').onclick = () => { const h = duo.hote; accueil(); h ? inviter() : rejoindre(); };
+$('#bLaisser').onclick = accueil;
+function envoyerEtat(ev, at) { lien.envoyer({ t: 'etat', v: vue(S, 2), ev: vueEv(ev, 2), at, cle: cleCoup(S) }); }
+function recevoir(m) {
+  if (!m || typeof m !== 'object') return;
+  if (m.t === 'salut') { if (m.v !== APP_VERSION) { volet('<h2>Versions différentes</h2><p>Les deux téléphones n’ont pas la même version du jeu. Ferme et relance l’appli sur les deux, puis recommence.</p><div class="pied"><button class="b p" data-a="accueil">Accueil</button></div>'); lien.fermer(); return; } couperCamera(); if (duo.hote) ouvrir(D.duo, 'duo'); else volet('<h2>Téléphones reliés</h2><p>La partie arrive.</p>'); return; }
+  if (!duo) return;
+  if (m.t === 'adieu') return coupure(true, 'L’autre joueur a quitté la partie. Elle est gardée sur le téléphone de Joueur 1.');
+  if (m.t === 'coup' && duo.hote && S && m.a && typeof m.a === 'object') { duo.file.push(m); if (libre) boucle(); return; }
+  if (m.t === 'etat' && !duo.hote) {
+    if ($('#jeu').hidden) { $('#titre').hidden = true; $('#jeu').hidden = false; fermer(); NOMS = ['Toi', 'Zhao', 'Joueur 1', 'Wang']; }
+    if (duo.cle !== m.cle) sel = []; const neuf = !S || S.manche !== m.v.manche; S = m.v; duo.cle = m.cle; attend = m.at; if (bilanVu && S.phase !== 'fin') fermer(); if (neuf) sel = [];
+    const id = ++course; montrer(m.ev, id); if (S.phase === 'fin' && !bilanVu) setTimeout(() => { if (S && S.phase === 'fin' && !bilanVu) bilan(); }, DELAI.fin + 300);
+  }
+}
+/* écrans de liaison */
+function ecranDuo() {
+  volet(`<div class="tete"><h2>À deux, deux téléphones</h2><button class="b" data-a="fermer">Fermer</button></div><p>Deux joueurs et deux adversaires du jeu, chacun sa main sur son téléphone. Les deux téléphones doivent être sur le même Wi-Fi, ou l’un sur le partage de connexion de l’autre. Rien ne passe par un serveur.</p><p>La liaison se fait en deux scans : Joueur 2 scanne le code de Joueur 1, puis Joueur 1 scanne la réponse. La caméra ne sert qu’à ça.</p><div class="grille">${D.duo ? '<button class="b p" data-a="duo-reprendre">Joueur 1 : reprendre la partie</button>' : ''}<button class="b ${D.duo ? '' : 'p'}" data-a="duo-inviter">Joueur 1 : ${D.duo ? 'nouvelle partie' : 'j’invite'}</button><button class="b" data-a="duo-rejoindre">Joueur 2 : je rejoins</button></div>`);
+}
+function actionDuo(a) { ({ 'duo-reprendre': () => inviter(), 'duo-inviter': () => reglage('duo'), 'duo-rejoindre': () => rejoindre(), 'duo-scan': () => scanner('a'), 'duo-texte': () => texteLien() })[a]?.(); }
+const attenteLien = t => volet(`<h2>Liaison</h2><p>${t}</p><div class="pied"><button class="b" data-a="accueil">Annuler</button></div>`);
+async function dessinerQR(txt) { await charger('qrcode.js'); const q = qrcode(0, 'M'); q.addData(txt); q.make(); const n = q.getModuleCount(); let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x} ${y}h1v1h-1z`; return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" aria-label="QR code"><path d="${d}"/></svg>`; }
+async function inviter() {
+  duo = { hote: true, file: [] }; attenteLien('Autorise la caméra : elle servira à lire la réponse de Joueur 2.');
+  try { await camera(); } catch (e) {} if (!duo) return couperCamera();
+  try { duo.code = location.origin + location.pathname + '#j=' + encodeURIComponent(await lien.inviter()); duo.qr = await dessinerQR(duo.code); } catch (e) { return echecLien(); }
+  montrerInvitation();
+}
+function montrerInvitation() { volet(`<div class="lien"><div class="qr">${duo.qr}</div><div class="cote"><h2>1. Joueur 2 scanne ce code</h2><p>Sur l’autre téléphone : À deux, puis « Je rejoins ». Garde cet écran ouvert.</p><button class="b p" data-a="duo-scan">2. Scanner sa réponse</button><button class="b" data-a="duo-texte">Sans caméra</button><button class="b" data-a="accueil">Annuler</button></div></div>`); }
+function rejoindre() { duo = { hote: false, file: [] }; scanner('o'); }
+async function scanner(type) {
+  volet(`<div class="lien"><video playsinline muted autoplay></video><div class="cote"><h2>${type === 'o' ? 'Vise le code de Joueur 1' : 'Vise la réponse de Joueur 2'}</h2><p id="scan">Ouverture de la caméra.</p><button class="b" data-a="duo-texte">Sans caméra</button><button class="b" data-a="accueil">Annuler</button></div></div>`);
+  const moi = jeton, v = $('#volet video');
+  try { await charger('jsqr.js'); v.srcObject = await camera(); await v.play(); } catch (e) { if (moi === jeton) $('#scan').textContent = 'La caméra n’est pas disponible. Autorise-la dans les Réglages de l’iPhone, ou passe par « Sans caméra ».'; return; }
+  if (moi !== jeton) return; $('#scan').textContent = 'Le code doit tenir en entier dans l’image.';
+  const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
+  while (moi === jeton) {
+    if (v.videoWidth) { const e = Math.min(1, 800 / Math.max(v.videoWidth, v.videoHeight)); c.width = v.videoWidth * e | 0; c.height = v.videoHeight * e | 0; x.drawImage(v, 0, 0, c.width, c.height); const i = x.getImageData(0, 0, c.width, c.height), q = jsQR(i.data, c.width, c.height, { inversionAttempts: 'dontInvert' });
+      if (q && q.data) { const l = lireLien(q.data, type); if (l) return relier(l, type); if (moi === jeton) $('#scan').textContent = lireLien(q.data, type === 'o' ? 'a' : 'o') ? 'C’est l’autre code : vérifie qui invite et qui rejoint.' : 'Ce code ne vient pas du jeu.'; } }
+    await pause(140);
+  }
+}
+async function relier(l, type) {
+  try {
+    if (type === 'a') { attenteLien('Réponse lue. Connexion des deux téléphones.'); const moi = jeton; await lien.accepter(l); setTimeout(() => { if (moi === jeton && duo && !S) echecLien(); }, 20000); }
+    else { attenteLien('Code lu. Préparation de la réponse.'); duo.code = await lien.repondre(l); couperCamera(); duo.qr = await dessinerQR(duo.code); volet(`<div class="lien"><div class="qr">${duo.qr}</div><div class="cote"><h2>Montre ce code à Joueur 1</h2><p>Il le scanne avec « Scanner sa réponse ». La partie s’ouvre ensuite toute seule. Garde cet écran ouvert.</p><button class="b" data-a="duo-texte">Sans caméra</button><button class="b" data-a="accueil">Annuler</button></div></div>`); }
+  } catch (e) { echecLien(); }
+}
+function echecLien() { volet(`<h2>Liaison impossible</h2><p>Les deux téléphones ne se trouvent pas. Vérifie qu’ils sont sur le même Wi-Fi. Certains réseaux publics ou d’hôtel empêchent les appareils de se parler : dans ce cas, utilise le partage de connexion d’un des deux.</p><div class="pied"><button class="b" data-a="accueil">Accueil</button><button class="b p" data-a="${duo && duo.hote ? 'duo-reprendre' : 'duo-rejoindre'}">Recommencer</button></div>`); }
+function texteLien() { // secours : code envoyé par message ou AirDrop
+  const h = duo.hote, pret = duo.code; couperCamera();
+  volet(`<h2>Sans caméra</h2>${pret ? `<p>Envoie ce texte à l’autre joueur, par message par exemple.</p><textarea id="code" readonly style="height:62px">${pret}</textarea>` : ''}${h || !pret ? `<p>Colle ici le texte ${h ? 'de sa réponse' : 'reçu de Joueur 1'}.</p><textarea id="recu" style="height:62px" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Texte reçu"></textarea>` : ''}<p id="msg" style="min-height:20px;color:var(--bambou)"></p><div class="pied"><button class="b" data-a="accueil">Annuler</button>${pret ? '<button class="b" id="bCopier">Copier</button>' : ''}${h || !pret ? '<button class="b p" id="bValider">Valider</button>' : ''}</div>`);
+  $('#bCopier')?.addEventListener('click', () => { const z = $('#code'), rate = () => { z.focus(); z.select(); $('#msg').textContent = 'Copie refusée : le texte est sélectionné, copie-le à la main.'; }; try { navigator.clipboard.writeText(z.value).then(() => $('#msg').textContent = 'Texte copié. Garde cet écran ouvert.', rate); } catch (e) { rate(); } });
+  $('#bValider')?.addEventListener('click', () => { const l = lireLien($('#recu').value, h ? 'a' : 'o'); if (l) relier(l, h ? 'a' : 'o'); else $('#msg').textContent = 'Ce texte n’est pas le bon code.'; });
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && duo && lien.dc) { eveiller(); lien.vu = Date.now(); lien.envoyer({ t: 'pouls' }); } });
 accueil();
-window.__game = { get etat() { return S; }, get attend() { return attend; }, decider, attendus, agir, options, attentes, verifier, nouvellePartie, nouvelleManche, charger(s) { D.partie = s; ouvrir(s); }, DELAI, CFG, IA };
+if (location.hash.startsWith('#j=')) { const l = lireLien(location.hash, 'o'); history.replaceState(null, '', location.pathname); if (l) { duo = { hote: false, file: [] }; relier(l, 'o'); } }
+window.__game = { get etat() { return S; }, get attend() { return attend; }, decider, attendus, agir, options, attentes, verifier, nouvellePartie, nouvelleManche, conseil, get duo() { return duo; }, get invitation() { return duo && duo.code; }, relier, get lecon() { return LE && LECONS[LE.i].pas[LE.k]; }, coul, charger(s) { D.partie = s; ouvrir(s); }, DELAI, CFG, IA };
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 </body>
