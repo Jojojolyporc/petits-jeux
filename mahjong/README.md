@@ -14,5 +14,5 @@ Sources dans `outils/mahjong/` : `moteur.js` (règles), `ia.js` (adversaires), `
 - jsQR (Cosmo Wolfe), lecture des QR codes : licence Apache 2.0, minifié. qrcode-generator (Kazuhiko Arase), dessin des QR codes : licence MIT, minifié.
 
 ## Versions
-- 2 (01/01/2027) : partie à deux sur deux téléphones, tutoriel (10 leçons, 4 manches guidées).
+- 2 (31/12/2026) : partie à deux sur deux téléphones, tutoriel (10 leçons, 4 manches guidées).
 - 1 (31/12/2026) : première version.

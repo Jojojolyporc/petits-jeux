@@ -47,7 +47,7 @@ Base : règles de compétition publiées par la Mahjong International League («
 Les adversaires n'utilisent que ce qu'un joueur voit. Une seule force pour les trois.
 ## Décisions
 31/12/2026 — les deux variantes au choix, échange réglable, 13 tuiles, paysage, partie sans fin, défausse en deux taps.
-01/01/2027 — ajout du mode à deux (chacun son téléphone, 2 humains + 2 IA) et du tutoriel (leçons puis manches guidées, niveau « jamais joué »).
+31/12/2026 — ajout du mode à deux (chacun son téléphone, 2 humains + 2 IA) et du tutoriel (leçons puis manches guidées, niveau « jamais joué »).
 ## Questions ouvertes
 - Règles maison à ajouter ou corriger (tableau des écarts).
 - Force des adversaires, à juger en jouant.
