@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mah-jong du Sichuan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mah-jong">
+<meta name="theme-color" content="#1c3352">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+@font-face{font-family:AS;font-weight:500;src:url(fonts/alegreya-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:AS;font-weight:800;src:url(fonts/alegreya-sans-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:ZH;font-weight:900;src:url(fonts/zh-900.woff2) format('woff2')}
+:root{--nuit:#14263e;--indigo:#1f3d63;--toile:#2b5180;--craie:#f1f0e4;--brume:#b4c4d6;--bambou:#eabf55;--piment:#d6402b;--jade:#1d6b4b;--os:#fbf7e9;--encre:#1b2333;
+--sl:max(env(safe-area-inset-left),10px);--sr:max(env(safe-area-inset-right),10px);--sb:max(env(safe-area-inset-bottom),8px);--st:max(env(safe-area-inset-top),6px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--indigo)}
+body{font:500 16px/1.3 AS,sans-serif;color:var(--craie);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;position:fixed;inset:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;touch-action:manipulation}
+b,h1,h2,h3{font-weight:800}.zh{font-family:ZH,'Songti SC',serif;font-weight:900}
+[hidden]{display:none!important}
+#teinture{position:absolute;inset:0;width:100%;height:100%}
+.ecran{position:absolute;inset:0;padding:var(--st) var(--sr) var(--sb) var(--sl)}
+/* tuiles */
+.t{display:inline-block;position:relative;flex:none;width:var(--w);height:calc(var(--w)*1.33);border-radius:calc(var(--w)*.13);background:var(--os);box-shadow:0 calc(var(--w)*.06) 0 #cdc194,0 calc(var(--w)*.13) 0 var(--jade),0 calc(var(--w)*.2) calc(var(--w)*.16) #0007;margin-bottom:calc(var(--w)*.13)}
+.t svg{position:absolute;inset:0;width:100%;height:100%}
+.t.rep svg{left:15%;top:13%;width:83%;height:85%}
+.t.dos{background:linear-gradient(#2a8a62,var(--jade));box-shadow:0 calc(var(--w)*.06) 0 #cdc194,0 calc(var(--w)*.13) 0 var(--os)}
+.t i{position:absolute;left:0;top:0;min-width:17px;height:17px;border-radius:calc(var(--w)*.13) 0 7px 0;background:#e6dcb9;color:var(--encre);font:800 15px/17px AS,sans-serif;text-align:center}
+/* boutons */
+.b{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:10px;background:#ffffff1f;font-weight:800;font-size:18px}
+.b.p{background:var(--bambou);color:var(--encre)}.b:active{transform:translateY(2px)}.b:disabled{opacity:.4}
+/* titre */
+#titre{display:flex;align-items:center;justify-content:center;gap:6vw}
+#titre .nom{font-size:min(17vh,66px);line-height:1;letter-spacing:.02em}#titre h1{font-size:min(8.5vh,31px);line-height:1.1;margin-top:8px}
+#titre .rang{display:flex;gap:6px;margin-top:18px;--w:min(11vh,42px)}
+#titre .col{width:260px;display:flex;flex-direction:column;gap:9px}
+.ver{font-size:14px;color:var(--brume);text-align:center}
+/* table */
+#jeu{display:grid;grid-template-columns:126px 1fr 126px;grid-template-rows:auto 1fr auto;gap:4px 8px}
+.siege{position:relative;border-radius:10px;padding:5px 7px;background:#14263e8c;border:2px solid transparent;min-width:0}
+.siege.tour{border-color:var(--bambou)}.siege.sorti{opacity:.75}
+.siege .id{display:flex;align-items:center;gap:6px;font-size:16px;line-height:20px;white-space:nowrap}.siege .id b{overflow:hidden;text-overflow:ellipsis}
+.siege .pts{font-weight:800;font-size:18px;line-height:20px;font-variant-numeric:tabular-nums}.moins{color:#ffa28f}
+.que{width:20px;height:20px;border-radius:5px;font-size:14px;line-height:20px;text-align:center;background:var(--os);flex:none}.q0{color:#c8321f}.q1{color:#1f7a4d}.q2{color:#1f4e96}
+.don{color:var(--bambou);font-size:16px}
+.expo{display:flex;flex-wrap:wrap;gap:4px 5px;--w:17px;margin-top:4px}.grp{display:flex;gap:1px;position:relative}
+.hus{display:flex;flex-wrap:wrap;align-items:center;gap:2px;--w:19px;margin-top:4px}.hus .zh{color:var(--bambou);font-size:18px;line-height:22px;margin-right:3px}
+#s3{grid-area:1/1/3/2;align-self:start}#s1{grid-area:1/3/3/4;align-self:start;margin-top:48px}
+#haut{grid-area:1/2/2/3;display:flex;justify-content:center;min-height:36px}#s2{display:flex;align-items:center;gap:10px;padding:3px 12px}#s2 .expo,#s2 .hus{margin-top:0;flex-wrap:nowrap}
+#bMenu{position:absolute;right:var(--sr);top:var(--st);width:126px;height:44px;border-radius:10px;background:#ffffff1a;font-weight:800;font-size:16px}
+#centre{grid-area:2/2/3/3;position:relative;display:grid;grid-template-columns:1fr 66px 1fr;grid-template-rows:auto 1fr auto;gap:4px;min-height:0;--w:24px;padding-bottom:30px}
+.def{display:flex;flex-wrap:wrap;gap:2px;align-content:flex-start}.def .t{margin-bottom:3px}
+#d2{grid-area:1/1/2/4;justify-content:center;min-height:32px}#d0{grid-area:3/1/4/4;justify-content:center;min-height:32px;align-content:flex-end}#d3{grid-area:2/1/3/2}#d1{grid-area:2/3/3/4;justify-content:flex-end}
+.def .der{outline:3px solid var(--bambou);outline-offset:1px;z-index:2;animation:pose .22s ease-out}
+@keyframes pose{from{transform:translateY(-8px) scale(1.5)}}
+#mur{grid-area:2/2/3/3;align-self:center;text-align:center;font-size:14px;line-height:1.1;color:var(--brume)}#mur b{display:block;font-size:27px;color:var(--craie);font-variant-numeric:tabular-nums}
+#bas{grid-area:3/1/4/4;position:relative}
+#s0{position:absolute;left:0;bottom:calc(100% + 5px);width:126px;padding:3px 7px}
+#dire{position:absolute;left:134px;right:134px;bottom:calc(100% + 2px);text-align:center;font-size:16px;font-weight:800;pointer-events:none}#dire span{background:#14263ee6;border-radius:8px;padding:3px 12px;display:inline-block}
+#actions{position:absolute;right:0;bottom:calc(100% + 7px);display:flex;gap:9px;align-items:flex-end;z-index:5}
+.act{min-width:68px;height:60px;padding:0 9px;border-radius:12px;background:var(--os);color:var(--encre);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 0 #cdc194,0 5px 14px #000a;font-weight:800;font-size:16px;line-height:18px}
+.act .zh{font-size:27px;line-height:30px}.act.hu{background:var(--piment);color:#fff;box-shadow:0 3px 0 #92220f,0 5px 14px #000a}.act.non{background:var(--nuit);color:var(--craie);box-shadow:0 3px 0 #0b1626,0 5px 14px #000a}
+.act .duo{display:flex;align-items:center;gap:5px;--w:20px}
+#main{display:flex;justify-content:center;align-items:flex-end;gap:1px;padding-top:12px;--w:min(54px,calc((100vw - var(--sl) - var(--sr) - 30px)/14))}
+#main .t{transition:transform .1s;margin-bottom:calc(var(--w)*.13 + 1px)}#main .t.non{filter:brightness(.62)}#main .t.leve{transform:translateY(-12px);outline:3px solid var(--bambou)}#main .t.neuf{margin-left:10px}#main .t.recu::after{content:'';position:absolute;left:30%;right:30%;top:-7px;height:4px;border-radius:2px;background:var(--bambou)}
+#main .expo{--w:25px;margin:0 12px 0 0;flex-wrap:nowrap;gap:7px}
+.bulle{position:absolute;z-index:8;pointer-events:none;color:#fff;background:var(--piment);border-radius:14px;padding:2px 14px 5px;text-align:center;font-weight:800;box-shadow:0 6px 18px #0009;animation:bulle 1.15s ease-out both}.bulle .zh{display:block;font-size:42px;line-height:48px}.bulle.k{background:var(--jade)}
+@keyframes bulle{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}18%{transform:translate(-50%,-50%) scale(1.1);opacity:1}30%,80%{transform:translate(-50%,-50%);opacity:1}100%{transform:translate(-50%,-50%);opacity:0}}
+/* choix de la couleur écartée */
+#que{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:4}#que p{font-weight:800;font-size:18px;text-align:center}#que div{display:flex;gap:14px}
+#que button{width:92px;height:92px;border-radius:14px;background:var(--os);box-shadow:0 4px 0 #cdc194,0 7px 0 var(--jade);font-size:16px;color:var(--encre);font-weight:500}#que button .zh{display:block;font-size:42px;line-height:48px}
+/* volet */
+#voile{position:absolute;inset:0;z-index:20;background:#0b1626c9;display:none;align-items:center;justify-content:center;padding:var(--st) var(--sr) var(--sb) var(--sl)}#voile.on{display:flex}
+#volet{background:var(--nuit);border-radius:16px;padding:14px 18px;max-height:100%;width:min(100%,720px);overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#volet h2{font-size:23px;line-height:1.15;margin-bottom:8px}#volet h3{font-size:18px;margin:12px 0 3px;color:var(--bambou)}#volet p,#volet li{font-size:16px;margin-bottom:5px}#volet ul{padding-left:20px}
+#volet .grille{display:grid;grid-template-columns:1fr 1fr;gap:9px}#volet table{border-collapse:collapse;width:100%;font-size:16px}#volet td{padding:4px 8px 4px 0;border-top:1px solid #ffffff1f;vertical-align:top}
+textarea{width:100%;height:84px;border-radius:10px;border:0;padding:8px;font:500 16px/1.3 monospace;user-select:text;-webkit-user-select:text;touch-action:auto}
+.lb{display:grid;grid-template-columns:104px 1fr auto;gap:2px 10px;align-items:center;padding:5px 0;border-top:1px solid #ffffff24}.lb .m{display:flex;flex-wrap:wrap;gap:1px;align-items:center;--w:19px}.lb .g{margin-left:7px;display:flex;gap:1px}.lb .n{font-size:21px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}.lb small{grid-column:2/4;grid-row:2;font-size:15px;line-height:1.25;color:var(--brume)}.lb small b{color:var(--bambou)}.lb .qui{grid-row:1/3;font-size:15px;line-height:1.3;color:var(--brume)}.lb .qui b{font-size:18px;color:var(--craie)}.tete{display:flex;align-items:center;gap:9px;margin-bottom:5px}.tete h2{flex:1;margin:0!important}.tete .b{min-height:44px}
+.choix{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.choix button{border-radius:12px;padding:9px 12px;background:#ffffff14;text-align:left;border:3px solid transparent;font-size:16px;min-height:56px}.choix button.on{border-color:var(--bambou);background:#ffffff24}.choix .zh{font-size:21px;display:block}
+.pied{display:flex;gap:10px;justify-content:flex-end;margin-top:10px;position:sticky;bottom:-14px;background:var(--nuit);padding:6px 0 14px}
+#tourne{display:none;position:absolute;inset:0;z-index:50;background:var(--nuit);flex-direction:column;align-items:center;justify-content:center;gap:18px;font-size:22px;font-weight:800;text-align:center}
+@media (max-height:380px){#centre{--w:21px;padding-bottom:28px}.def .t{margin-bottom:2px}}
+@media (orientation:portrait){#tourne{display:flex}}
+@media (prefers-reduced-motion:reduce){.def .der{animation:none}.bulle{animation:none;transform:translate(-50%,-50%)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="t0" viewBox="0 0 60 80"><path fill="#1b2333" d="M41.1 18.1Q41.1 18.1 41.7 18.6Q42.4 19.1 43.3 20Q44.2 20.8 45.2 21.7Q46.2 22.6 47 23.4Q46.9 23.6 46.6 23.8Q46.3 23.9 45.9 23.9H13.3L13 22.8H37.8Z"/><path fill="#c8321f" d="M21.5 52.4H38.5V53.3H21.5ZM21.5 56.3H38.5V57.3H21.5ZM36.7 48.5H36.3L38.6 46.2L43.3 49.4Q43.2 49.6 42.8 49.8Q42.5 50 42 50.1V57.3Q42 57.5 41.3 57.8Q40.5 58.2 39.5 58.4Q38.5 58.7 37.6 58.7H36.7ZM18.1 48.5V46.6L23.6 48.5H38.2V49.4H23.3V57.9Q23.3 58.1 22.7 58.4Q22 58.8 21 59Q19.9 59.3 18.8 59.3H18.1ZM15.3 60.6V58.6L20.9 60.6H42.4V61.5H20.5V71.5Q20.5 71.7 19.9 72Q19.2 72.4 18.2 72.7Q17.1 73 16.1 73H15.3ZM12 43.8H21.8V40L28.3 40.5Q28.3 40.8 28.1 41.1Q27.8 41.3 27.1 41.4V43.8H32.6V40L39.3 40.5Q39.2 40.8 39 41.1Q38.7 41.3 37.9 41.4V43.8H41.3L43.7 40.9Q43.7 40.9 44.5 41.5Q45.2 42 46.2 42.8Q47.2 43.5 48 44.2Q47.8 44.8 46.9 44.8H37.9V46.5Q37.9 46.8 36.6 47.1Q35.3 47.4 33.4 47.4H32.6V44.8H27.1V46.7Q27.1 46.9 25.8 47.3Q24.5 47.6 22.7 47.6H21.8V44.8H12.3ZM27.4 48.5H32.5V65.9L27.4 66.1ZM21.1 64.4Q22.6 64.5 25.3 64.5Q28 64.5 31.4 64.4Q34.9 64.4 38.5 64.3V64.8Q36.3 65.5 32.8 66.5Q29.3 67.5 24.2 68.8Q23.7 69.4 23 69.5ZM33.8 62.1Q36.3 62.3 37.6 63Q39 63.7 39.5 64.5Q40.1 65.3 39.9 66.1Q39.8 66.9 39.2 67.4Q38.6 67.9 37.7 67.9Q36.8 67.9 35.8 67.3Q35.8 66.4 35.5 65.4Q35.2 64.5 34.6 63.7Q34.1 62.9 33.5 62.3ZM39.8 60.6H39.4L41.7 58.2L46.7 61.6Q46.5 61.8 46.1 62Q45.8 62.2 45.1 62.3V68.3Q45.1 69.6 44.7 70.6Q44.3 71.6 42.9 72.2Q41.5 72.8 38.6 73Q38.6 72 38.4 71.3Q38.2 70.5 37.8 70.1Q37.3 69.6 36.6 69.3Q35.9 68.9 34.5 68.7V68.3Q34.5 68.3 35 68.3Q35.6 68.3 36.4 68.4Q37.2 68.4 38 68.4Q38.8 68.5 39.1 68.5Q39.5 68.5 39.7 68.3Q39.8 68.1 39.8 67.8Z"/></symbol><symbol id="t1" viewBox="0 0 60 80"><path fill="#1b2333" d="M13 33H38.3L41.4 28.7Q41.4 28.7 42 29.2Q42.6 29.7 43.4 30.4Q44.3 31.1 45.3 31.9Q46.2 32.7 47 33.4Q46.9 34 45.9 34H13.3ZM16.6 12.1H34.8L37.8 8Q37.8 8 38.4 8.4Q38.9 8.9 39.8 9.6Q40.6 10.3 41.6 11.1Q42.5 11.9 43.2 12.6Q43.1 13.1 42.2 13.1H16.9Z"/><path fill="#c8321f" d="M21.5 52.4H38.5V53.3H21.5ZM21.5 56.3H38.5V57.3H21.5ZM36.7 48.5H36.3L38.6 46.2L43.3 49.4Q43.2 49.6 42.8 49.8Q42.5 50 42 50.1V57.3Q42 57.5 41.3 57.8Q40.5 58.2 39.5 58.4Q38.5 58.7 37.6 58.7H36.7ZM18.1 48.5V46.6L23.6 48.5H38.2V49.4H23.3V57.9Q23.3 58.1 22.7 58.4Q22 58.8 21 59Q19.9 59.3 18.8 59.3H18.1ZM15.3 60.6V58.6L20.9 60.6H42.4V61.5H20.5V71.5Q20.5 71.7 19.9 72Q19.2 72.4 18.2 72.7Q17.1 73 16.1 73H15.3ZM12 43.8H21.8V40L28.3 40.5Q28.3 40.8 28.1 41.1Q27.8 41.3 27.1 41.4V43.8H32.6V40L39.3 40.5Q39.2 40.8 39 41.1Q38.7 41.3 37.9 41.4V43.8H41.3L43.7 40.9Q43.7 40.9 44.5 41.5Q45.2 42 46.2 42.8Q47.2 43.5 48 44.2Q47.8 44.8 46.9 44.8H37.9V46.5Q37.9 46.8 36.6 47.1Q35.3 47.4 33.4 47.4H32.6V44.8H27.1V46.7Q27.1 46.9 25.8 47.3Q24.5 47.6 22.7 47.6H21.8V44.8H12.3ZM27.4 48.5H32.5V65.9L27.4 66.1ZM21.1 64.4Q22.6 64.5 25.3 64.5Q28 64.5 31.4 64.4Q34.9 64.4 38.5 64.3V64.8Q36.3 65.5 32.8 66.5Q29.3 67.5 24.2 68.8Q23.7 69.4 23 69.5ZM33.8 62.1Q36.3 62.3 37.6 63Q39 63.7 39.5 64.5Q40.1 65.3 39.9 66.1Q39.8 66.9 39.2 67.4Q38.6 67.9 37.7 67.9Q36.8 67.9 35.8 67.3Q35.8 66.4 35.5 65.4Q35.2 64.5 34.6 63.7Q34.1 62.9 33.5 62.3ZM39.8 60.6H39.4L41.7 58.2L46.7 61.6Q46.5 61.8 46.1 62Q45.8 62.2 45.1 62.3V68.3Q45.1 69.6 44.7 70.6Q44.3 71.6 42.9 72.2Q41.5 72.8 38.6 73Q38.6 72 38.4 71.3Q38.2 70.5 37.8 70.1Q37.3 69.6 36.6 69.3Q35.9 68.9 34.5 68.7V68.3Q34.5 68.3 35 68.3Q35.6 68.3 36.4 68.4Q37.2 68.4 38 68.4Q38.8 68.5 39.1 68.5Q39.5 68.5 39.7 68.3Q39.8 68.1 39.8 67.8Z"/></symbol><symbol id="t2" viewBox="0 0 60 80"><path fill="#1b2333" d="M39.8 8Q39.8 8 40.3 8.4Q40.9 8.7 41.7 9.3Q42.5 9.8 43.4 10.5Q44.3 11.1 45 11.6Q44.9 12.1 44 12.1H15.1L14.9 11.2H36.9ZM37.4 18.6Q37.4 18.6 37.9 18.9Q38.4 19.3 39.2 19.8Q40 20.3 40.9 20.9Q41.7 21.5 42.4 22.1Q42.3 22.6 41.4 22.6H17.5L17.2 21.7H34.6ZM41.7 29.8Q41.7 29.8 42.2 30.2Q42.8 30.5 43.6 31.1Q44.4 31.7 45.3 32.3Q46.3 32.9 47 33.5Q46.9 34 45.9 34H13.3L13 33.1H38.7Z"/><path fill="#c8321f" d="M21.5 52.4H38.5V53.3H21.5ZM21.5 56.3H38.5V57.3H21.5ZM36.7 48.5H36.3L38.6 46.2L43.3 49.4Q43.2 49.6 42.8 49.8Q42.5 50 42 50.1V57.3Q42 57.5 41.3 57.8Q40.5 58.2 39.5 58.4Q38.5 58.7 37.6 58.7H36.7ZM18.1 48.5V46.6L23.6 48.5H38.2V49.4H23.3V57.9Q23.3 58.1 22.7 58.4Q22 58.8 21 59Q19.9 59.3 18.8 59.3H18.1ZM15.3 60.6V58.6L20.9 60.6H42.4V61.5H20.5V71.5Q20.5 71.7 19.9 72Q19.2 72.4 18.2 72.7Q17.1 73 16.1 73H15.3ZM12 43.8H21.8V40L28.3 40.5Q28.3 40.8 28.1 41.1Q27.8 41.3 27.1 41.4V43.8H32.6V40L39.3 40.5Q39.2 40.8 39 41.1Q38.7 41.3 37.9 41.4V43.8H41.3L43.7 40.9Q43.7 40.9 44.5 41.5Q45.2 42 46.2 42.8Q47.2 43.5 48 44.2Q47.8 44.8 46.9 44.8H37.9V46.5Q37.9 46.8 36.6 47.1Q35.3 47.4 33.4 47.4H32.6V44.8H27.1V46.7Q27.1 46.9 25.8 47.3Q24.5 47.6 22.7 47.6H21.8V44.8H12.3ZM27.4 48.5H32.5V65.9L27.4 66.1ZM21.1 64.4Q22.6 64.5 25.3 64.5Q28 64.5 31.4 64.4Q34.9 64.4 38.5 64.3V64.8Q36.3 65.5 32.8 66.5Q29.3 67.5 24.2 68.8Q23.7 69.4 23 69.5ZM33.8 62.1Q36.3 62.3 37.6 63Q39 63.7 39.5 64.5Q40.1 65.3 39.9 66.1Q39.8 66.9 39.2 67.4Q38.6 67.9 37.7 67.9Q36.8 67.9 35.8 67.3Q35.8 66.4 35.5 65.4Q35.2 64.5 34.6 63.7Q34.1 62.9 33.5 62.3ZM39.8 60.6H39.4L41.7 58.2L46.7 61.6Q46.5 61.8 46.1 62Q45.8 62.2 45.1 62.3V68.3Q45.1 69.6 44.7 70.6Q44.3 71.6 42.9 72.2Q41.5 72.8 38.6 73Q38.6 72 38.4 71.3Q38.2 70.5 37.8 70.1Q37.3 69.6 36.6 69.3Q35.9 68.9 34.5 68.7V68.3Q34.5 68.3 35 68.3Q35.6 68.3 36.4 68.4Q37.2 68.4 38 68.4Q38.8 68.5 39.1 68.5Q39.5 68.5 39.7 68.3Q39.8 68.1 39.8 67.8Z"/></symbol><symbol id="t3" viewBox="0 0 60 80"><path fill="#1b2333" d="M35.7 10.1Q35.7 10.4 35.7 10.6Q35.7 10.9 35.7 11.1V20.7Q35.7 20.9 35.9 21Q36 21.2 36.3 21.2H37.2Q37.4 21.2 37.6 21.2Q37.9 21.2 38.1 21.1Q38.2 21.1 38.5 21.1Q38.8 21.1 39 21.1Q39.2 21.1 39.5 21Q39.8 21 40 21H40.3L40.5 21Q41.4 21.3 41.7 21.7Q42.1 22.1 42.1 22.6Q42.1 23.3 41.5 23.8Q41 24.2 39.8 24.4Q38.5 24.7 36.5 24.7H34.6Q33 24.7 32.2 24.4Q31.4 24.1 31.1 23.5Q30.9 22.8 30.9 21.7V10.1ZM27.9 10.1Q27.8 12.9 27.6 15.4Q27.4 17.9 26.6 19.9Q25.8 22 24 23.7Q22.2 25.4 19.1 26.8L18.6 26.4Q20.3 24.8 21.1 23Q21.9 21.3 22.2 19.3Q22.5 17.2 22.6 15Q22.6 12.7 22.6 10.1ZM42.4 29V29.8H16V29ZM18.5 32.5Q18.5 32.8 17.9 33.1Q17.2 33.5 16.2 33.7Q15.1 34 13.9 34H13V10.1V8.4L18.9 10.1H42.4V10.9H18.5ZM39.4 10.1 42 8 47 10.9Q46.8 11.1 46.4 11.3Q46.1 11.4 45.4 11.5V32.3Q45.4 32.4 44.7 32.7Q43.9 33 42.8 33.2Q41.8 33.5 40.7 33.5H39.8V10.1Z"/><path fill="#c8321f" d="M21.5 52.4H38.5V53.3H21.5ZM21.5 56.3H38.5V57.3H21.5ZM36.7 48.5H36.3L38.6 46.2L43.3 49.4Q43.2 49.6 42.8 49.8Q42.5 50 42 50.1V57.3Q42 57.5 41.3 57.8Q40.5 58.2 39.5 58.4Q38.5 58.7 37.6 58.7H36.7ZM18.1 48.5V46.6L23.6 48.5H38.2V49.4H23.3V57.9Q23.3 58.1 22.7 58.4Q22 58.8 21 59Q19.9 59.3 18.8 59.3H18.1ZM15.3 60.6V58.6L20.9 60.6H42.4V61.5H20.5V71.5Q20.5 71.7 19.9 72Q19.2 72.4 18.2 72.7Q17.1 73 16.1 73H15.3ZM12 43.8H21.8V40L28.3 40.5Q28.3 40.8 28.1 41.1Q27.8 41.3 27.1 41.4V43.8H32.6V40L39.3 40.5Q39.2 40.8 39 41.1Q38.7 41.3 37.9 41.4V43.8H41.3L43.7 40.9Q43.7 40.9 44.5 41.5Q45.2 42 46.2 42.8Q47.2 43.5 48 44.2Q47.8 44.8 46.9 44.8H37.9V46.5Q37.9 46.8 36.6 47.1Q35.3 47.4 33.4 47.4H32.6V44.8H27.1V46.7Q27.1 46.9 25.8 47.3Q24.5 47.6 22.7 47.6H21.8V44.8H12.3ZM27.4 48.5H32.5V65.9L27.4 66.1ZM21.1 64.4Q22.6 64.5 25.3 64.5Q28 64.5 31.4 64.4Q34.9 64.4 38.5 64.3V64.8Q36.3 65.5 32.8 66.5Q29.3 67.5 24.2 68.8Q23.7 69.4 23 69.5ZM33.8 62.1Q36.3 62.3 37.6 63Q39 63.7 39.5 64.5Q40.1 65.3 39.9 66.1Q39.8 66.9 39.2 67.4Q38.6 67.9 37.7 67.9Q36.8 67.9 35.8 67.3Q35.8 66.4 35.5 65.4Q35.2 64.5 34.6 63.7Q34.1 62.9 33.5 62.3ZM39.8 60.6H39.4L41.7 58.2L46.7 61.6Q46.5 61.8 46.1 62Q45.8 62.2 45.1 62.3V68.3Q45.1 69.6 44.7 70.6Q44.3 71.6 42.9 72.2Q41.5 72.8 38.6 73Q38.6 72 38.4 71.3Q38.2 70.5 37.8 70.1Q37.3 69.6 36.6 69.3Q35.9 68.9 34.5 68.7V68.3Q34.5 68.3 35 68.3Q35.6 68.3 36.4 68.4Q37.2 68.4 38 68.4Q38.8 68.5 39.1 68.5Q39.5 68.5 39.7 68.3Q39.8 68.1 39.8 67.8Z"/></symbol><symbol id="t4" viewBox="0 0 60 80"><path fill="#1b2333" d="M15.1 11.2H37.3L40 8Q40 8 40.5 8.3Q41 8.7 41.8 9.3Q42.5 9.8 43.4 10.4Q44.2 11 44.9 11.6Q44.8 12.1 43.8 12.1H15.4ZM13 33.2H39.8L42.4 29.8Q42.4 29.8 42.9 30.1Q43.3 30.5 44.1 31.1Q44.8 31.7 45.6 32.3Q46.4 33 47 33.5Q46.9 34 46 34H13.3ZM25.7 11.2H31Q30.7 13.1 30.1 15.4Q29.6 17.6 29 20.1Q28.4 22.6 27.8 25Q27.2 27.4 26.6 29.6Q26 31.8 25.4 33.5H20.1Q20.6 31.7 21.2 29.5Q21.8 27.3 22.5 24.9Q23.1 22.4 23.7 20Q24.3 17.6 24.8 15.3Q25.3 13 25.7 11.2ZM16.9 20.3H37.1V21.2H17.2ZM34.1 20.3H33.7L36.2 18.1L40.7 21.2Q40.6 21.3 40.2 21.5Q39.9 21.7 39.3 21.8V33.6H34.1Z"/><path fill="#c8321f" d="M21.5 52.4H38.5V53.3H21.5ZM21.5 56.3H38.5V57.3H21.5ZM36.7 48.5H36.3L38.6 46.2L43.3 49.4Q43.2 49.6 42.8 49.8Q42.5 50 42 50.1V57.3Q42 57.5 41.3 57.8Q40.5 58.2 39.5 58.4Q38.5 58.7 37.6 58.7H36.7ZM18.1 48.5V46.6L23.6 48.5H38.2V49.4H23.3V57.9Q23.3 58.1 22.7 58.4Q22 58.8 21 59Q19.9 59.3 18.8 59.3H18.1ZM15.3 60.6V58.6L20.9 60.6H42.4V61.5H20.5V71.5Q20.5 71.7 19.9 72Q19.2 72.4 18.2 72.7Q17.1 73 16.1 73H15.3ZM12 43.8H21.8V40L28.3 40.5Q28.3 40.8 28.1 41.1Q27.8 41.3 27.1 41.4V43.8H32.6V40L39.3 40.5Q39.2 40.8 39 41.1Q38.7 41.3 37.9 41.4V43.8H41.3L43.7 40.9Q43.7 40.9 44.5 41.5Q45.2 42 46.2 42.8Q47.2 43.5 48 44.2Q47.8 44.8 46.9 44.8H37.9V46.5Q37.9 46.8 36.6 47.1Q35.3 47.4 33.4 47.4H32.6V44.8H27.1V46.7Q27.1 46.9 25.8 47.3Q24.5 47.6 22.7 47.6H21.8V44.8H12.3ZM27.4 48.5H32.5V65.9L27.4 66.1ZM21.1 64.4Q22.6 64.5 25.3 64.5Q28 64.5 31.4 64.4Q34.9 64.4 38.5 64.3V64.8Q36.3 65.5 32.8 66.5Q29.3 67.5 24.2 68.8Q23.7 69.4 23 69.5ZM33.8 62.1Q36.3 62.3 37.6 63Q39 63.7 39.5 64.5Q40.1 65.3 39.9 66.1Q39.8 66.9 39.2 67.4Q38.6 67.9 37.7 67.9Q36.8 67.9 35.8 67.3Q35.8 66.4 35.5 65.4Q35.2 64.5 34.6 63.7Q34.1 62.9 33.5 62.3ZM39.8 60.6H39.4L41.7 58.2L46.7 61.6Q46.5 61.8 46.1 62Q45.8 62.2 45.1 62.3V68.3Q45.1 69.6 44.7 70.6Q44.3 71.6 42.9 72.2Q41.5 72.8 38.6 73Q38.6 72 38.4 71.3Q38.2 70.5 37.8 70.1Q37.3 69.6 36.6 69.3Q35.9 68.9 34.5 68.7V68.3Q34.5 68.3 35 68.3Q35.6 68.3 36.4 68.4Q37.2 68.4 38 68.4Q38.8 68.5 39.1 68.5Q39.5 68.5 39.7 68.3Q39.8 68.1 39.8 67.8Z"/></symbol><symbol id="t5" viewBox="0 0 60 80"><path fill="#1b2333" d="M33.4 18.6Q37.3 20.1 40 21.8Q42.6 23.5 44.1 25.2Q45.6 26.9 46.2 28.4Q46.8 29.9 46.6 31.1Q46.5 32.3 45.7 33Q45 33.6 43.9 33.6Q42.7 33.6 41.4 32.7Q41 30.9 40.1 29.1Q39.3 27.3 38.1 25.5Q37 23.7 35.7 22Q34.4 20.3 33 18.8ZM30.1 20.3Q30 20.6 29.7 20.7Q29.4 20.8 28.6 20.7Q27.5 22.7 25.9 24.6Q24.3 26.5 22.4 28.2Q20.4 30 18.1 31.5Q15.8 32.9 13.2 34L13 33.8Q14.6 32.5 16 30.7Q17.4 28.9 18.7 26.8Q19.9 24.7 20.8 22.5Q21.7 20.3 22.2 18.3ZM24.6 8Q27.6 8.1 29.6 8.6Q31.5 9.2 32.5 10Q33.5 10.7 33.7 11.6Q33.9 12.5 33.5 13.3Q33.1 14 32.3 14.5Q31.4 14.9 30.3 14.9Q29.2 14.9 28 14.1Q27.9 13 27.4 11.9Q27 10.8 26.2 9.8Q25.5 8.8 24.4 8.1ZM41.5 12Q41.5 12 42.1 12.4Q42.6 12.8 43.5 13.3Q44.4 13.9 45.3 14.6Q46.2 15.2 47 15.8Q46.9 16.2 45.9 16.2H13.5L13.3 15.4H38.4Z"/><path fill="#c8321f" d="M21.5 52.4H38.5V53.3H21.5ZM21.5 56.3H38.5V57.3H21.5ZM36.7 48.5H36.3L38.6 46.2L43.3 49.4Q43.2 49.6 42.8 49.8Q42.5 50 42 50.1V57.3Q42 57.5 41.3 57.8Q40.5 58.2 39.5 58.4Q38.5 58.7 37.6 58.7H36.7ZM18.1 48.5V46.6L23.6 48.5H38.2V49.4H23.3V57.9Q23.3 58.1 22.7 58.4Q22 58.8 21 59Q19.9 59.3 18.8 59.3H18.1ZM15.3 60.6V58.6L20.9 60.6H42.4V61.5H20.5V71.5Q20.5 71.7 19.9 72Q19.2 72.4 18.2 72.7Q17.1 73 16.1 73H15.3ZM12 43.8H21.8V40L28.3 40.5Q28.3 40.8 28.1 41.1Q27.8 41.3 27.1 41.4V43.8H32.6V40L39.3 40.5Q39.2 40.8 39 41.1Q38.7 41.3 37.9 41.4V43.8H41.3L43.7 40.9Q43.7 40.9 44.5 41.5Q45.2 42 46.2 42.8Q47.2 43.5 48 44.2Q47.8 44.8 46.9 44.8H37.9V46.5Q37.9 46.8 36.6 47.1Q35.3 47.4 33.4 47.4H32.6V44.8H27.1V46.7Q27.1 46.9 25.8 47.3Q24.5 47.6 22.7 47.6H21.8V44.8H12.3ZM27.4 48.5H32.5V65.9L27.4 66.1ZM21.1 64.4Q22.6 64.5 25.3 64.5Q28 64.5 31.4 64.4Q34.9 64.4 38.5 64.3V64.8Q36.3 65.5 32.8 66.5Q29.3 67.5 24.2 68.8Q23.7 69.4 23 69.5ZM33.8 62.1Q36.3 62.3 37.6 63Q39 63.7 39.5 64.5Q40.1 65.3 39.9 66.1Q39.8 66.9 39.2 67.4Q38.6 67.9 37.7 67.9Q36.8 67.9 35.8 67.3Q35.8 66.4 35.5 65.4Q35.2 64.5 34.6 63.7Q34.1 62.9 33.5 62.3ZM39.8 60.6H39.4L41.7 58.2L46.7 61.6Q46.5 61.8 46.1 62Q45.8 62.2 45.1 62.3V68.3Q45.1 69.6 44.7 70.6Q44.3 71.6 42.9 72.2Q41.5 72.8 38.6 73Q38.6 72 38.4 71.3Q38.2 70.5 37.8 70.1Q37.3 69.6 36.6 69.3Q35.9 68.9 34.5 68.7V68.3Q34.5 68.3 35 68.3Q35.6 68.3 36.4 68.4Q37.2 68.4 38 68.4Q38.8 68.5 39.1 68.5Q39.5 68.5 39.7 68.3Q39.8 68.1 39.8 67.8Z"/></symbol><symbol id="t6" viewBox="0 0 60 80"><path fill="#1b2333" d="M23.2 8 29.8 8.6Q29.8 8.9 29.5 9.1Q29.3 9.3 28.6 9.4V28.5Q28.6 29.2 29.1 29.4Q29.6 29.7 30.8 29.7H35.2Q36.2 29.7 37 29.7Q37.8 29.7 38.4 29.6Q38.9 29.6 39.2 29.5Q39.6 29.4 39.9 29.1Q40.4 28.5 41 27.2Q41.6 26 42.4 24.1H42.7L42.9 29.2Q44.2 29.7 44.6 30.1Q45 30.5 45 31.1Q45 31.9 44.6 32.5Q44.1 33 42.9 33.3Q41.8 33.7 39.8 33.8Q37.7 34 34.7 34H30.2Q27.7 34 26.2 33.7Q24.6 33.4 23.9 32.5Q23.2 31.6 23.2 29.8ZM13 20.7 38.4 16.7 40.9 12.8Q40.9 12.8 41.5 13.1Q42.1 13.3 43 13.8Q44 14.2 45 14.7Q46.1 15.2 47 15.6Q47 15.9 46.7 16Q46.5 16.2 46.1 16.3L13.5 21.5Z"/><path fill="#c8321f" d="M21.5 52.4H38.5V53.3H21.5ZM21.5 56.3H38.5V57.3H21.5ZM36.7 48.5H36.3L38.6 46.2L43.3 49.4Q43.2 49.6 42.8 49.8Q42.5 50 42 50.1V57.3Q42 57.5 41.3 57.8Q40.5 58.2 39.5 58.4Q38.5 58.7 37.6 58.7H36.7ZM18.1 48.5V46.6L23.6 48.5H38.2V49.4H23.3V57.9Q23.3 58.1 22.7 58.4Q22 58.8 21 59Q19.9 59.3 18.8 59.3H18.1ZM15.3 60.6V58.6L20.9 60.6H42.4V61.5H20.5V71.5Q20.5 71.7 19.9 72Q19.2 72.4 18.2 72.7Q17.1 73 16.1 73H15.3ZM12 43.8H21.8V40L28.3 40.5Q28.3 40.8 28.1 41.1Q27.8 41.3 27.1 41.4V43.8H32.6V40L39.3 40.5Q39.2 40.8 39 41.1Q38.7 41.3 37.9 41.4V43.8H41.3L43.7 40.9Q43.7 40.9 44.5 41.5Q45.2 42 46.2 42.8Q47.2 43.5 48 44.2Q47.8 44.8 46.9 44.8H37.9V46.5Q37.9 46.8 36.6 47.1Q35.3 47.4 33.4 47.4H32.6V44.8H27.1V46.7Q27.1 46.9 25.8 47.3Q24.5 47.6 22.7 47.6H21.8V44.8H12.3ZM27.4 48.5H32.5V65.9L27.4 66.1ZM21.1 64.4Q22.6 64.5 25.3 64.5Q28 64.5 31.4 64.4Q34.9 64.4 38.5 64.3V64.8Q36.3 65.5 32.8 66.5Q29.3 67.5 24.2 68.8Q23.7 69.4 23 69.5ZM33.8 62.1Q36.3 62.3 37.6 63Q39 63.7 39.5 64.5Q40.1 65.3 39.9 66.1Q39.8 66.9 39.2 67.4Q38.6 67.9 37.7 67.9Q36.8 67.9 35.8 67.3Q35.8 66.4 35.5 65.4Q35.2 64.5 34.6 63.7Q34.1 62.9 33.5 62.3ZM39.8 60.6H39.4L41.7 58.2L46.7 61.6Q46.5 61.8 46.1 62Q45.8 62.2 45.1 62.3V68.3Q45.1 69.6 44.7 70.6Q44.3 71.6 42.9 72.2Q41.5 72.8 38.6 73Q38.6 72 38.4 71.3Q38.2 70.5 37.8 70.1Q37.3 69.6 36.6 69.3Q35.9 68.9 34.5 68.7V68.3Q34.5 68.3 35 68.3Q35.6 68.3 36.4 68.4Q37.2 68.4 38 68.4Q38.8 68.5 39.1 68.5Q39.5 68.5 39.7 68.3Q39.8 68.1 39.8 67.8Z"/></symbol><symbol id="t7" viewBox="0 0 60 80"><path fill="#1b2333" d="M29.5 10.3Q29.4 10.6 29.1 10.7Q28.9 10.9 28 10.9Q27.3 16 25.7 20.3Q24.1 24.6 21.1 28Q18.1 31.4 13.2 34L13 33.8Q15.4 31.8 17.2 29.1Q18.9 26.4 20.1 23.2Q21.2 20 21.9 16.5Q22.5 13 22.6 9.4ZM36.8 9.8Q36.4 10.2 35.6 10.6Q34.9 11 33.9 11.5L34.1 10.1Q34.7 13.4 35.7 16.4Q36.7 19.3 38.3 21.8Q39.9 24.4 42 26.5Q44.1 28.6 47 30.4L46.8 30.7Q45.1 30.9 43.6 31.8Q42 32.7 41.2 34Q39.1 31.9 37.6 29.4Q36.1 26.9 35.2 23.8Q34.3 20.7 33.7 16.8Q33.2 12.9 32.9 8.1L33.3 8Z"/><path fill="#c8321f" d="M21.5 52.4H38.5V53.3H21.5ZM21.5 56.3H38.5V57.3H21.5ZM36.7 48.5H36.3L38.6 46.2L43.3 49.4Q43.2 49.6 42.8 49.8Q42.5 50 42 50.1V57.3Q42 57.5 41.3 57.8Q40.5 58.2 39.5 58.4Q38.5 58.7 37.6 58.7H36.7ZM18.1 48.5V46.6L23.6 48.5H38.2V49.4H23.3V57.9Q23.3 58.1 22.7 58.4Q22 58.8 21 59Q19.9 59.3 18.8 59.3H18.1ZM15.3 60.6V58.6L20.9 60.6H42.4V61.5H20.5V71.5Q20.5 71.7 19.9 72Q19.2 72.4 18.2 72.7Q17.1 73 16.1 73H15.3ZM12 43.8H21.8V40L28.3 40.5Q28.3 40.8 28.1 41.1Q27.8 41.3 27.1 41.4V43.8H32.6V40L39.3 40.5Q39.2 40.8 39 41.1Q38.7 41.3 37.9 41.4V43.8H41.3L43.7 40.9Q43.7 40.9 44.5 41.5Q45.2 42 46.2 42.8Q47.2 43.5 48 44.2Q47.8 44.8 46.9 44.8H37.9V46.5Q37.9 46.8 36.6 47.1Q35.3 47.4 33.4 47.4H32.6V44.8H27.1V46.7Q27.1 46.9 25.8 47.3Q24.5 47.6 22.7 47.6H21.8V44.8H12.3ZM27.4 48.5H32.5V65.9L27.4 66.1ZM21.1 64.4Q22.6 64.5 25.3 64.5Q28 64.5 31.4 64.4Q34.9 64.4 38.5 64.3V64.8Q36.3 65.5 32.8 66.5Q29.3 67.5 24.2 68.8Q23.7 69.4 23 69.5ZM33.8 62.1Q36.3 62.3 37.6 63Q39 63.7 39.5 64.5Q40.1 65.3 39.9 66.1Q39.8 66.9 39.2 67.4Q38.6 67.9 37.7 67.9Q36.8 67.9 35.8 67.3Q35.8 66.4 35.5 65.4Q35.2 64.5 34.6 63.7Q34.1 62.9 33.5 62.3ZM39.8 60.6H39.4L41.7 58.2L46.7 61.6Q46.5 61.8 46.1 62Q45.8 62.2 45.1 62.3V68.3Q45.1 69.6 44.7 70.6Q44.3 71.6 42.9 72.2Q41.5 72.8 38.6 73Q38.6 72 38.4 71.3Q38.2 70.5 37.8 70.1Q37.3 69.6 36.6 69.3Q35.9 68.9 34.5 68.7V68.3Q34.5 68.3 35 68.3Q35.6 68.3 36.4 68.4Q37.2 68.4 38 68.4Q38.8 68.5 39.1 68.5Q39.5 68.5 39.7 68.3Q39.8 68.1 39.8 67.8Z"/></symbol><symbol id="t8" viewBox="0 0 60 80"><path fill="#1b2333" d="M33.4 15.1H33L35.4 13L39.8 15.8Q39.6 15.9 39.3 16.1Q39 16.2 38.5 16.2V28.4Q38.5 28.8 38.7 28.9Q38.8 29 39.4 29H41Q41.4 29 41.8 29Q42.2 29 42.4 29Q42.6 29 42.8 28.9Q43 28.8 43.2 28.6Q43.4 28.3 43.7 27.6Q44 27 44.4 26.1Q44.7 25.2 45.1 24.3H45.4L45.5 28.8Q46.5 29.2 46.7 29.5Q47 29.9 47 30.4Q47 31.2 46.4 31.7Q45.7 32.3 44.3 32.5Q42.8 32.8 40.4 32.8H37.9Q36.1 32.8 35.1 32.5Q34.2 32.2 33.8 31.5Q33.4 30.8 33.4 29.5ZM23 8 29.8 8.5Q29.8 8.8 29.5 9Q29.1 9.2 28.5 9.3Q28.4 12.6 28.3 15.7Q28.2 18.7 27.6 21.4Q26.9 24 25.4 26.3Q23.8 28.6 20.9 30.6Q18 32.5 13.3 34L13 33.6Q16.3 31.7 18.3 29.5Q20.3 27.4 21.3 25Q22.3 22.6 22.6 20Q23 17.3 23 14.3Q23 11.3 23 8ZM14.5 15.1H35.9V15.9H14.8Z"/><path fill="#c8321f" d="M21.5 52.4H38.5V53.3H21.5ZM21.5 56.3H38.5V57.3H21.5ZM36.7 48.5H36.3L38.6 46.2L43.3 49.4Q43.2 49.6 42.8 49.8Q42.5 50 42 50.1V57.3Q42 57.5 41.3 57.8Q40.5 58.2 39.5 58.4Q38.5 58.7 37.6 58.7H36.7ZM18.1 48.5V46.6L23.6 48.5H38.2V49.4H23.3V57.9Q23.3 58.1 22.7 58.4Q22 58.8 21 59Q19.9 59.3 18.8 59.3H18.1ZM15.3 60.6V58.6L20.9 60.6H42.4V61.5H20.5V71.5Q20.5 71.7 19.9 72Q19.2 72.4 18.2 72.7Q17.1 73 16.1 73H15.3ZM12 43.8H21.8V40L28.3 40.5Q28.3 40.8 28.1 41.1Q27.8 41.3 27.1 41.4V43.8H32.6V40L39.3 40.5Q39.2 40.8 39 41.1Q38.7 41.3 37.9 41.4V43.8H41.3L43.7 40.9Q43.7 40.9 44.5 41.5Q45.2 42 46.2 42.8Q47.2 43.5 48 44.2Q47.8 44.8 46.9 44.8H37.9V46.5Q37.9 46.8 36.6 47.1Q35.3 47.4 33.4 47.4H32.6V44.8H27.1V46.7Q27.1 46.9 25.8 47.3Q24.5 47.6 22.7 47.6H21.8V44.8H12.3ZM27.4 48.5H32.5V65.9L27.4 66.1ZM21.1 64.4Q22.6 64.5 25.3 64.5Q28 64.5 31.4 64.4Q34.9 64.4 38.5 64.3V64.8Q36.3 65.5 32.8 66.5Q29.3 67.5 24.2 68.8Q23.7 69.4 23 69.5ZM33.8 62.1Q36.3 62.3 37.6 63Q39 63.7 39.5 64.5Q40.1 65.3 39.9 66.1Q39.8 66.9 39.2 67.4Q38.6 67.9 37.7 67.9Q36.8 67.9 35.8 67.3Q35.8 66.4 35.5 65.4Q35.2 64.5 34.6 63.7Q34.1 62.9 33.5 62.3ZM39.8 60.6H39.4L41.7 58.2L46.7 61.6Q46.5 61.8 46.1 62Q45.8 62.2 45.1 62.3V68.3Q45.1 69.6 44.7 70.6Q44.3 71.6 42.9 72.2Q41.5 72.8 38.6 73Q38.6 72 38.4 71.3Q38.2 70.5 37.8 70.1Q37.3 69.6 36.6 69.3Q35.9 68.9 34.5 68.7V68.3Q34.5 68.3 35 68.3Q35.6 68.3 36.4 68.4Q37.2 68.4 38 68.4Q38.8 68.5 39.1 68.5Q39.5 68.5 39.7 68.3Q39.8 68.1 39.8 67.8Z"/></symbol><symbol id="t9" viewBox="0 0 60 80"><path d="M30 20c9 1 15 9 14 19-1 11-8 18-16 19-7 0-12-5-12-12 0-8 5-11 6-17 1-5 3-9 8-9z" fill="#1f7a4d"/><path d="M20 45c-2 9-7 17-13 23 8 0 14-3 18-8 0 5-1 9-3 13 6-3 10-9 11-17z" fill="#1f4e96"/><path d="M30 33c8 0 12 5 11 12-1 7-7 11-13 10-4-6-3-17 2-22z" fill="#c8321f"/><path d="M31 38c5 0 7 3 7 7M29 43c4 0 6 3 6 7" stroke="#fbf7e9" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="31" cy="17" r="9" fill="#1f7a4d"/><path d="M39 14l10 3-10 4z" fill="#c8321f"/><circle cx="33.500" cy="15" r="2.200" fill="#fbf7e9"/><path d="M27 9c-1-4-4-5-7-5 1 4 3 6 6 7z" fill="#c8321f"/><path d="M32 57v12M37 55v14M28 71h14" stroke="#c8321f" stroke-width="2.200" stroke-linecap="round" fill="none"/></symbol><symbol id="t10" viewBox="0 0 60 80"><g><rect x="26.0" y="11.0" width="8" height="26" rx="3.6" fill="#1f7a4d"/><rect x="24.2" y="22.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M30 14.0V21.0M30 27.0V34.0" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="26.0" y="43.0" width="8" height="26" rx="3.6" fill="#1f7a4d"/><rect x="24.2" y="54.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M30 46.0V53.0M30 59.0V66.0" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g></symbol><symbol id="t11" viewBox="0 0 60 80"><g><rect x="26.0" y="11.0" width="8" height="26" rx="3.6" fill="#1f7a4d"/><rect x="24.2" y="22.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M30 14.0V21.0M30 27.0V34.0" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="15.0" y="43.0" width="8" height="26" rx="3.6" fill="#1f7a4d"/><rect x="13.2" y="54.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M19 46.0V53.0M19 59.0V66.0" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="37.0" y="43.0" width="8" height="26" rx="3.6" fill="#1f7a4d"/><rect x="35.2" y="54.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M41 46.0V53.0M41 59.0V66.0" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g></symbol><symbol id="t12" viewBox="0 0 60 80"><g><rect x="15.0" y="11.0" width="8" height="26" rx="3.6" fill="#1f7a4d"/><rect x="13.2" y="22.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M19 14.0V21.0M19 27.0V34.0" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="37.0" y="11.0" width="8" height="26" rx="3.6" fill="#1f7a4d"/><rect x="35.2" y="22.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M41 14.0V21.0M41 27.0V34.0" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="15.0" y="43.0" width="8" height="26" rx="3.6" fill="#1f7a4d"/><rect x="13.2" y="54.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M19 46.0V53.0M19 59.0V66.0" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="37.0" y="43.0" width="8" height="26" rx="3.6" fill="#1f7a4d"/><rect x="35.2" y="54.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M41 46.0V53.0M41 59.0V66.0" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g></symbol><symbol id="t13" viewBox="0 0 60 80"><g><rect x="12.0" y="12.0" width="8" height="24" rx="3.6" fill="#1f7a4d"/><rect x="10.2" y="22.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M16 15.0V21.0M16 27.0V33.0" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="40.0" y="12.0" width="8" height="24" rx="3.6" fill="#1f7a4d"/><rect x="38.2" y="22.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M44 15.0V21.0M44 27.0V33.0" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="26.0" y="28.0" width="8" height="24" rx="3.6" fill="#c8321f"/><rect x="24.2" y="38.3" width="11.5" height="3.4" rx="1.6" fill="#c8321f"/><path d="M30 31.0V37.0M30 43.0V49.0" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="12.0" y="44.0" width="8" height="24" rx="3.6" fill="#1f7a4d"/><rect x="10.2" y="54.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M16 47.0V53.0M16 59.0V65.0" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="40.0" y="44.0" width="8" height="24" rx="3.6" fill="#1f7a4d"/><rect x="38.2" y="54.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M44 47.0V53.0M44 59.0V65.0" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g></symbol><symbol id="t14" viewBox="0 0 60 80"><g><rect x="11.0" y="11.0" width="8" height="26" rx="3.6" fill="#1f7a4d"/><rect x="9.2" y="22.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M15 14.0V21.0M15 27.0V34.0" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="26.0" y="11.0" width="8" height="26" rx="3.6" fill="#1f7a4d"/><rect x="24.2" y="22.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M30 14.0V21.0M30 27.0V34.0" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="41.0" y="11.0" width="8" height="26" rx="3.6" fill="#1f7a4d"/><rect x="39.2" y="22.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M45 14.0V21.0M45 27.0V34.0" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="11.0" y="43.0" width="8" height="26" rx="3.6" fill="#1f7a4d"/><rect x="9.2" y="54.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M15 46.0V53.0M15 59.0V66.0" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="26.0" y="43.0" width="8" height="26" rx="3.6" fill="#1f7a4d"/><rect x="24.2" y="54.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M30 46.0V53.0M30 59.0V66.0" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="41.0" y="43.0" width="8" height="26" rx="3.6" fill="#1f7a4d"/><rect x="39.2" y="54.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M45 46.0V53.0M45 59.0V66.0" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g></symbol><symbol id="t15" viewBox="0 0 60 80"><g><rect x="26.0" y="4.5" width="8" height="21" rx="3.6" fill="#c8321f"/><rect x="24.2" y="13.3" width="11.5" height="3.4" rx="1.6" fill="#c8321f"/><path d="M30 7.5V12.0M30 18.0V22.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="11.0" y="29.5" width="8" height="21" rx="3.6" fill="#1f7a4d"/><rect x="9.2" y="38.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M15 32.5V37.0M15 43.0V47.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="26.0" y="29.5" width="8" height="21" rx="3.6" fill="#1f7a4d"/><rect x="24.2" y="38.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M30 32.5V37.0M30 43.0V47.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="41.0" y="29.5" width="8" height="21" rx="3.6" fill="#1f7a4d"/><rect x="39.2" y="38.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M45 32.5V37.0M45 43.0V47.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="11.0" y="54.5" width="8" height="21" rx="3.6" fill="#1f7a4d"/><rect x="9.2" y="63.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M15 57.5V62.0M15 68.0V72.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="26.0" y="54.5" width="8" height="21" rx="3.6" fill="#1f7a4d"/><rect x="24.2" y="63.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M30 57.5V62.0M30 68.0V72.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="41.0" y="54.5" width="8" height="21" rx="3.6" fill="#1f7a4d"/><rect x="39.2" y="63.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M45 57.5V62.0M45 68.0V72.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g></symbol><symbol id="t16" viewBox="0 0 60 80"><g><rect x="8.7" y="10.5" width="6.6" height="25" rx="3.0" fill="#1f7a4d"/><rect x="7.2" y="21.3" width="9.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M12 13.5V20.0M12 26.0V32.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="44.7" y="10.5" width="6.6" height="25" rx="3.0" fill="#1f7a4d"/><rect x="43.2" y="21.3" width="9.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M48 13.5V20.0M48 26.0V32.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g transform="rotate(28 24 23)"><rect x="20.7" y="10.5" width="6.6" height="25" rx="3.0" fill="#1f7a4d"/><rect x="19.2" y="21.3" width="9.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M24 13.5V20.0M24 26.0V32.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g transform="rotate(-28 36 23)"><rect x="32.7" y="10.5" width="6.6" height="25" rx="3.0" fill="#1f7a4d"/><rect x="31.2" y="21.3" width="9.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M36 13.5V20.0M36 26.0V32.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="8.7" y="44.5" width="6.6" height="25" rx="3.0" fill="#1f7a4d"/><rect x="7.2" y="55.3" width="9.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M12 47.5V54.0M12 60.0V66.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="44.7" y="44.5" width="6.6" height="25" rx="3.0" fill="#1f7a4d"/><rect x="43.2" y="55.3" width="9.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M48 47.5V54.0M48 60.0V66.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g transform="rotate(-28 24 57)"><rect x="20.7" y="44.5" width="6.6" height="25" rx="3.0" fill="#1f7a4d"/><rect x="19.2" y="55.3" width="9.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M24 47.5V54.0M24 60.0V66.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g transform="rotate(28 36 57)"><rect x="32.7" y="44.5" width="6.6" height="25" rx="3.0" fill="#1f7a4d"/><rect x="31.2" y="55.3" width="9.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M36 47.5V54.0M36 60.0V66.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g></symbol><symbol id="t17" viewBox="0 0 60 80"><g><rect x="11.0" y="4.5" width="8" height="21" rx="3.6" fill="#1f7a4d"/><rect x="9.2" y="13.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M15 7.5V12.0M15 18.0V22.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="26.0" y="4.5" width="8" height="21" rx="3.6" fill="#c8321f"/><rect x="24.2" y="13.3" width="11.5" height="3.4" rx="1.6" fill="#c8321f"/><path d="M30 7.5V12.0M30 18.0V22.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="41.0" y="4.5" width="8" height="21" rx="3.6" fill="#1f7a4d"/><rect x="39.2" y="13.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M45 7.5V12.0M45 18.0V22.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="11.0" y="29.5" width="8" height="21" rx="3.6" fill="#1f7a4d"/><rect x="9.2" y="38.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M15 32.5V37.0M15 43.0V47.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="26.0" y="29.5" width="8" height="21" rx="3.6" fill="#c8321f"/><rect x="24.2" y="38.3" width="11.5" height="3.4" rx="1.6" fill="#c8321f"/><path d="M30 32.5V37.0M30 43.0V47.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="41.0" y="29.5" width="8" height="21" rx="3.6" fill="#1f7a4d"/><rect x="39.2" y="38.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M45 32.5V37.0M45 43.0V47.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="11.0" y="54.5" width="8" height="21" rx="3.6" fill="#1f7a4d"/><rect x="9.2" y="63.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M15 57.5V62.0M15 68.0V72.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="26.0" y="54.5" width="8" height="21" rx="3.6" fill="#c8321f"/><rect x="24.2" y="63.3" width="11.5" height="3.4" rx="1.6" fill="#c8321f"/><path d="M30 57.5V62.0M30 68.0V72.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g><g><rect x="41.0" y="54.5" width="8" height="21" rx="3.6" fill="#1f7a4d"/><rect x="39.2" y="63.3" width="11.5" height="3.4" rx="1.6" fill="#1f7a4d"/><path d="M45 57.5V62.0M45 68.0V72.5" stroke="#fbf7e9" stroke-width="1.5" stroke-linecap="round"/></g></symbol><symbol id="t18" viewBox="0 0 60 80"><circle cx="30" cy="40" r="22" fill="#1f4e96"/><circle cx="30" cy="40" r="17.500" fill="#fbf7e9"/><ellipse cx="30" cy="28.500" rx="3.600" ry="5.500" fill="#1f7a4d" transform="rotate(0 30 40)"/><ellipse cx="30" cy="28.500" rx="3.600" ry="5.500" fill="#1f7a4d" transform="rotate(45 30 40)"/><ellipse cx="30" cy="28.500" rx="3.600" ry="5.500" fill="#1f7a4d" transform="rotate(90 30 40)"/><ellipse cx="30" cy="28.500" rx="3.600" ry="5.500" fill="#1f7a4d" transform="rotate(135 30 40)"/><ellipse cx="30" cy="28.500" rx="3.600" ry="5.500" fill="#1f7a4d" transform="rotate(180 30 40)"/><ellipse cx="30" cy="28.500" rx="3.600" ry="5.500" fill="#1f7a4d" transform="rotate(225 30 40)"/><ellipse cx="30" cy="28.500" rx="3.600" ry="5.500" fill="#1f7a4d" transform="rotate(270 30 40)"/><ellipse cx="30" cy="28.500" rx="3.600" ry="5.500" fill="#1f7a4d" transform="rotate(315 30 40)"/><circle cx="30" cy="40" r="6.500" fill="#c8321f"/><circle cx="30" cy="40" r="2" fill="#fbf7e9"/></symbol><symbol id="t19" viewBox="0 0 60 80"><circle cx="30" cy="22" r="12" fill="#1f7a4d"/><circle cx="30" cy="22" r="8.2" fill="none" stroke="#fbf7e9" stroke-width="2.0"/><circle cx="30" cy="22" r="2.4" fill="#fbf7e9"/><circle cx="30" cy="58" r="12" fill="#1f4e96"/><circle cx="30" cy="58" r="8.2" fill="none" stroke="#fbf7e9" stroke-width="2.0"/><circle cx="30" cy="58" r="2.4" fill="#fbf7e9"/></symbol><symbol id="t20" viewBox="0 0 60 80"><circle cx="15" cy="17" r="9.5" fill="#1f4e96"/><circle cx="15" cy="17" r="6.5" fill="none" stroke="#fbf7e9" stroke-width="1.6"/><circle cx="15" cy="17" r="1.9" fill="#fbf7e9"/><circle cx="30" cy="40" r="9.5" fill="#c8321f"/><circle cx="30" cy="40" r="6.5" fill="none" stroke="#fbf7e9" stroke-width="1.6"/><circle cx="30" cy="40" r="1.9" fill="#fbf7e9"/><circle cx="45" cy="63" r="9.5" fill="#1f7a4d"/><circle cx="45" cy="63" r="6.5" fill="none" stroke="#fbf7e9" stroke-width="1.6"/><circle cx="45" cy="63" r="1.9" fill="#fbf7e9"/></symbol><symbol id="t21" viewBox="0 0 60 80"><circle cx="17" cy="22" r="10.5" fill="#1f4e96"/><circle cx="17" cy="22" r="7.1" fill="none" stroke="#fbf7e9" stroke-width="1.8"/><circle cx="17" cy="22" r="2.1" fill="#fbf7e9"/><circle cx="43" cy="22" r="10.5" fill="#1f7a4d"/><circle cx="43" cy="22" r="7.1" fill="none" stroke="#fbf7e9" stroke-width="1.8"/><circle cx="43" cy="22" r="2.1" fill="#fbf7e9"/><circle cx="17" cy="58" r="10.5" fill="#1f7a4d"/><circle cx="17" cy="58" r="7.1" fill="none" stroke="#fbf7e9" stroke-width="1.8"/><circle cx="17" cy="58" r="2.1" fill="#fbf7e9"/><circle cx="43" cy="58" r="10.5" fill="#1f4e96"/><circle cx="43" cy="58" r="7.1" fill="none" stroke="#fbf7e9" stroke-width="1.8"/><circle cx="43" cy="58" r="2.1" fill="#fbf7e9"/></symbol><symbol id="t22" viewBox="0 0 60 80"><circle cx="15" cy="18" r="9.2" fill="#1f4e96"/><circle cx="15" cy="18" r="6.3" fill="none" stroke="#fbf7e9" stroke-width="1.6"/><circle cx="15" cy="18" r="1.8" fill="#fbf7e9"/><circle cx="45" cy="18" r="9.2" fill="#1f7a4d"/><circle cx="45" cy="18" r="6.3" fill="none" stroke="#fbf7e9" stroke-width="1.6"/><circle cx="45" cy="18" r="1.8" fill="#fbf7e9"/><circle cx="30" cy="40" r="9.2" fill="#c8321f"/><circle cx="30" cy="40" r="6.3" fill="none" stroke="#fbf7e9" stroke-width="1.6"/><circle cx="30" cy="40" r="1.8" fill="#fbf7e9"/><circle cx="15" cy="62" r="9.2" fill="#1f7a4d"/><circle cx="15" cy="62" r="6.3" fill="none" stroke="#fbf7e9" stroke-width="1.6"/><circle cx="15" cy="62" r="1.8" fill="#fbf7e9"/><circle cx="45" cy="62" r="9.2" fill="#1f4e96"/><circle cx="45" cy="62" r="6.3" fill="none" stroke="#fbf7e9" stroke-width="1.6"/><circle cx="45" cy="62" r="1.8" fill="#fbf7e9"/></symbol><symbol id="t23" viewBox="0 0 60 80"><circle cx="18" cy="16" r="9" fill="#1f7a4d"/><circle cx="18" cy="16" r="6.1" fill="none" stroke="#fbf7e9" stroke-width="1.5"/><circle cx="18" cy="16" r="1.8" fill="#fbf7e9"/><circle cx="42" cy="16" r="9" fill="#1f7a4d"/><circle cx="42" cy="16" r="6.1" fill="none" stroke="#fbf7e9" stroke-width="1.5"/><circle cx="42" cy="16" r="1.8" fill="#fbf7e9"/><circle cx="18" cy="42" r="9" fill="#c8321f"/><circle cx="18" cy="42" r="6.1" fill="none" stroke="#fbf7e9" stroke-width="1.5"/><circle cx="18" cy="42" r="1.8" fill="#fbf7e9"/><circle cx="42" cy="42" r="9" fill="#c8321f"/><circle cx="42" cy="42" r="6.1" fill="none" stroke="#fbf7e9" stroke-width="1.5"/><circle cx="42" cy="42" r="1.8" fill="#fbf7e9"/><circle cx="18" cy="64" r="9" fill="#c8321f"/><circle cx="18" cy="64" r="6.1" fill="none" stroke="#fbf7e9" stroke-width="1.5"/><circle cx="18" cy="64" r="1.8" fill="#fbf7e9"/><circle cx="42" cy="64" r="9" fill="#c8321f"/><circle cx="42" cy="64" r="6.1" fill="none" stroke="#fbf7e9" stroke-width="1.5"/><circle cx="42" cy="64" r="1.8" fill="#fbf7e9"/></symbol><symbol id="t24" viewBox="0 0 60 80"><circle cx="13" cy="11" r="7.2" fill="#1f7a4d"/><circle cx="13" cy="11" r="4.9" fill="none" stroke="#fbf7e9" stroke-width="1.2"/><circle cx="13" cy="11" r="1.4" fill="#fbf7e9"/><circle cx="30" cy="19" r="7.2" fill="#1f7a4d"/><circle cx="30" cy="19" r="4.9" fill="none" stroke="#fbf7e9" stroke-width="1.2"/><circle cx="30" cy="19" r="1.4" fill="#fbf7e9"/><circle cx="47" cy="27" r="7.2" fill="#1f7a4d"/><circle cx="47" cy="27" r="4.9" fill="none" stroke="#fbf7e9" stroke-width="1.2"/><circle cx="47" cy="27" r="1.4" fill="#fbf7e9"/><circle cx="18" cy="47" r="8" fill="#c8321f"/><circle cx="18" cy="47" r="5.4" fill="none" stroke="#fbf7e9" stroke-width="1.4"/><circle cx="18" cy="47" r="1.6" fill="#fbf7e9"/><circle cx="42" cy="47" r="8" fill="#c8321f"/><circle cx="42" cy="47" r="5.4" fill="none" stroke="#fbf7e9" stroke-width="1.4"/><circle cx="42" cy="47" r="1.6" fill="#fbf7e9"/><circle cx="18" cy="67" r="8" fill="#c8321f"/><circle cx="18" cy="67" r="5.4" fill="none" stroke="#fbf7e9" stroke-width="1.4"/><circle cx="18" cy="67" r="1.6" fill="#fbf7e9"/><circle cx="42" cy="67" r="8" fill="#c8321f"/><circle cx="42" cy="67" r="5.4" fill="none" stroke="#fbf7e9" stroke-width="1.4"/><circle cx="42" cy="67" r="1.6" fill="#fbf7e9"/></symbol><symbol id="t25" viewBox="0 0 60 80"><circle cx="18" cy="13" r="8" fill="#1f4e96"/><circle cx="18" cy="13" r="5.4" fill="none" stroke="#fbf7e9" stroke-width="1.4"/><circle cx="18" cy="13" r="1.6" fill="#fbf7e9"/><circle cx="42" cy="13" r="8" fill="#1f4e96"/><circle cx="42" cy="13" r="5.4" fill="none" stroke="#fbf7e9" stroke-width="1.4"/><circle cx="42" cy="13" r="1.6" fill="#fbf7e9"/><circle cx="18" cy="31" r="8" fill="#1f4e96"/><circle cx="18" cy="31" r="5.4" fill="none" stroke="#fbf7e9" stroke-width="1.4"/><circle cx="18" cy="31" r="1.6" fill="#fbf7e9"/><circle cx="42" cy="31" r="8" fill="#1f4e96"/><circle cx="42" cy="31" r="5.4" fill="none" stroke="#fbf7e9" stroke-width="1.4"/><circle cx="42" cy="31" r="1.6" fill="#fbf7e9"/><circle cx="18" cy="49" r="8" fill="#1f4e96"/><circle cx="18" cy="49" r="5.4" fill="none" stroke="#fbf7e9" stroke-width="1.4"/><circle cx="18" cy="49" r="1.6" fill="#fbf7e9"/><circle cx="42" cy="49" r="8" fill="#1f4e96"/><circle cx="42" cy="49" r="5.4" fill="none" stroke="#fbf7e9" stroke-width="1.4"/><circle cx="42" cy="49" r="1.6" fill="#fbf7e9"/><circle cx="18" cy="67" r="8" fill="#1f4e96"/><circle cx="18" cy="67" r="5.4" fill="none" stroke="#fbf7e9" stroke-width="1.4"/><circle cx="18" cy="67" r="1.6" fill="#fbf7e9"/><circle cx="42" cy="67" r="8" fill="#1f4e96"/><circle cx="42" cy="67" r="5.4" fill="none" stroke="#fbf7e9" stroke-width="1.4"/><circle cx="42" cy="67" r="1.6" fill="#fbf7e9"/></symbol><symbol id="t26" viewBox="0 0 60 80"><circle cx="12" cy="15" r="7.6" fill="#1f7a4d"/><circle cx="12" cy="15" r="5.2" fill="none" stroke="#fbf7e9" stroke-width="1.3"/><circle cx="12" cy="15" r="1.5" fill="#fbf7e9"/><circle cx="30" cy="15" r="7.6" fill="#1f7a4d"/><circle cx="30" cy="15" r="5.2" fill="none" stroke="#fbf7e9" stroke-width="1.3"/><circle cx="30" cy="15" r="1.5" fill="#fbf7e9"/><circle cx="48" cy="15" r="7.6" fill="#1f7a4d"/><circle cx="48" cy="15" r="5.2" fill="none" stroke="#fbf7e9" stroke-width="1.3"/><circle cx="48" cy="15" r="1.5" fill="#fbf7e9"/><circle cx="12" cy="40" r="7.6" fill="#c8321f"/><circle cx="12" cy="40" r="5.2" fill="none" stroke="#fbf7e9" stroke-width="1.3"/><circle cx="12" cy="40" r="1.5" fill="#fbf7e9"/><circle cx="30" cy="40" r="7.6" fill="#c8321f"/><circle cx="30" cy="40" r="5.2" fill="none" stroke="#fbf7e9" stroke-width="1.3"/><circle cx="30" cy="40" r="1.5" fill="#fbf7e9"/><circle cx="48" cy="40" r="7.6" fill="#c8321f"/><circle cx="48" cy="40" r="5.2" fill="none" stroke="#fbf7e9" stroke-width="1.3"/><circle cx="48" cy="40" r="1.5" fill="#fbf7e9"/><circle cx="12" cy="65" r="7.6" fill="#1f4e96"/><circle cx="12" cy="65" r="5.2" fill="none" stroke="#fbf7e9" stroke-width="1.3"/><circle cx="12" cy="65" r="1.5" fill="#fbf7e9"/><circle cx="30" cy="65" r="7.6" fill="#1f4e96"/><circle cx="30" cy="65" r="5.2" fill="none" stroke="#fbf7e9" stroke-width="1.3"/><circle cx="30" cy="65" r="1.5" fill="#fbf7e9"/><circle cx="48" cy="65" r="7.6" fill="#1f4e96"/><circle cx="48" cy="65" r="5.2" fill="none" stroke="#fbf7e9" stroke-width="1.3"/><circle cx="48" cy="65" r="1.5" fill="#fbf7e9"/></symbol></svg>
+<svg id="teinture" preserveAspectRatio="xMidYMid slice" viewBox="0 0 844 390" aria-hidden="true"></svg>
+<main id="titre" class="ecran">
+  <div><div class="nom zh">四川麻将</div><h1>Mah-jong du Sichuan</h1><div class="rang" id="rang"></div></div>
+  <div class="col"><button class="b p" id="bReprendre">Reprendre</button><button class="b" id="bNouvelle">Nouvelle partie</button><button class="b" data-a="regles">Règles</button><button class="b" data-a="sauvegarde">Sauvegarde</button><div class="ver" id="ver"></div></div>
+</main>
+<main id="jeu" class="ecran" hidden>
+  <div class="siege" id="s3"></div><div id="haut"><div class="siege" id="s2"></div></div><div class="siege" id="s1"></div>
+  <button id="bMenu">Menu</button>
+  <div id="centre"><div class="def" id="d2"></div><div class="def" id="d3"></div><div id="mur"></div><div class="def" id="d1"></div><div class="def" id="d0"></div></div>
+  <div id="que" hidden></div>
+  <div id="bas"><div class="siege" id="s0"></div><div id="dire"></div><div id="actions"></div><div id="main"></div></div>
+</main>
+<div id="voile"><div id="volet" role="dialog"></div></div>
+<div id="tourne"><svg width="110" height="110" viewBox="0 0 110 110" fill="none" stroke="#eabf55" stroke-width="6" stroke-linecap="round"><rect x="38" y="16" width="34" height="62" rx="7"/><path d="M20 70a42 42 0 0 0 40 28m0 0-10-9m10 9-11 7"/></svg>Tourne ton téléphone</div>
+<script>
+'use strict';
+const APP_VERSION = 1, CLE = 'mahjong-sichuan:save', PREF = 'MJS1.';
+/* Mah-jong du Sichuan : moteur sans affichage. L'état S est un objet JSON simple.
+   Tuiles 0..26 : 0-8 caractères (万), 9-17 bambous (条), 18-26 cercles (筒). Joueur suivant = p+1. */
+const CFG = {
+  plafondFan: 3,            // 2^3 = 8 points au plus
+  bonusPioche: 1,           // hu sur sa propre pioche : base + 1 par adversaire
+  kong: { ming: 2, bu: 1, an: 2 },
+  cochon: 16,               // 花猪 : payé à chaque autre joueur qui n'est pas dans ce cas
+};
+const FANS = { pongs: ['Tout en pongs', '对对胡', 1], crochet: ['Attente dorée', '金钩钓', 1], couleur: ['Une seule couleur', '清一色', 2], paires: ['Sept paires', '七对', 2],
+  racine: ['Racine', '根', 1], fleur: ['Hu après kong', '杠上花', 1], tir: ['Tir après kong', '杠上炮', 1], vol: ['Vol de kong', '抢杠胡', 1], fond: ['Dernière tuile', '海底捞月', 1] };
+const coul = t => (t / 9) | 0;
+const compter = m => { const c = new Array(27).fill(0); for (const t of m) c[t]++; return c; };
+const oter = (m, t, n = 1) => { while (n--) { const i = m.indexOf(t); if (i < 0) throw new Error('tuile absente ' + t); m.splice(i, 1); } };
+function alea(S) { let a = S.graine = (S.graine + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+
+/* ---- décomposition d'une couleur : meilleur nombre de blocs partiels pour chaque (paire de tête, combinaisons) ---- */
+const MEMO = new Map();
+function couleurMax(c, d) {
+  let k = 0; for (let i = 0; i < 9; i++) k = k * 5 + c[d + i];
+  let r = MEMO.get(k); if (r) return r;
+  r = new Int8Array(10).fill(-1); const a = c.slice(d, d + 9);
+  (function rec(i, p, m, t) {
+    while (i < 9 && !a[i]) i++;
+    if (i === 9) { const j = p * 5 + Math.min(m, 4); if (t > r[j]) r[j] = t; return; }
+    if (a[i] >= 3) { a[i] -= 3; rec(i, p, m + 1, t); a[i] += 3; }
+    if (i < 7 && a[i + 1] && a[i + 2]) { a[i]--; a[i + 1]--; a[i + 2]--; rec(i, p, m + 1, t); a[i]++; a[i + 1]++; a[i + 2]++; }
+    if (a[i] >= 2) { a[i] -= 2; if (!p) rec(i, 1, m, t); rec(i, p, m, t + 1); a[i] += 2; }
+    if (i < 8 && a[i + 1]) { a[i]--; a[i + 1]--; rec(i, p, m, t + 1); a[i]++; a[i + 1]++; }
+    if (i < 7 && a[i + 2]) { a[i]--; a[i + 2]--; rec(i, p, m, t + 1); a[i]++; a[i + 2]++; }
+    a[i]--; rec(i, p, m, t); a[i]++;
+  })(0, 0, 0, 0);
+  MEMO.set(k, r); return r;
+}
+/* distance à la main prête (0 = prête, -1 = complète) ; besoin = combinaisons encore à faire ; couls = couleurs utilisables */
+function distance(c, besoin, couls) {
+  let f = new Int8Array(10).fill(-1); f[0] = 0;
+  for (const s of couls) {
+    const r = couleurMax(c, s * 9), g = new Int8Array(10).fill(-1);
+    for (let i = 0; i < 10; i++) if (f[i] >= 0) for (let j = 0; j < 10; j++) if (r[j] >= 0) {
+      const p = (i > 4) + (j > 4); if (p > 1) continue;
+      const m = Math.min(4, i % 5 + j % 5), x = p * 5 + m, t = f[i] + r[j]; if (t > g[x]) g[x] = t;
+    }
+    f = g;
+  }
+  let best = 99;
+  for (let i = 0; i < 10; i++) if (f[i] >= 0) { const m = Math.min(besoin, i % 5), d = 2 * besoin - 2 * m - Math.min(f[i], besoin - m) - (i > 4 ? 1 : 0); if (d < best) best = d; }
+  return best;
+}
+function distPaires(c, couls) { let n = 0; for (const s of couls) for (let i = s * 9; i < s * 9 + 9; i++) n += c[i] >> 1; return 6 - Math.min(7, n); }
+function distPongs(c, besoin, couls) { let b = 0, p = 0; for (const s of couls) for (let i = s * 9; i < s * 9 + 9; i++) { if (c[i] >= 3) b++; else if (c[i] === 2) p++; } b = Math.min(b, besoin); return 2 * besoin - 2 * b - Math.min(p, besoin - b + 1); }
+const autres = q => q == null || q < 0 ? [0, 1, 2] : [0, 1, 2].filter(s => s !== q);
+
+/* ---- main gagnante et valeur ---- */
+function complete(c, expo) {
+  let n = 0; for (const x of c) n += x;
+  if (n % 3 !== 2 || n / 3 + expo.length < 4) return false;
+  if (!expo.length && c.every(x => x % 2 === 0)) return true;
+  return distance(c, 4 - expo.length, [0, 1, 2]) === -1;
+}
+/* c : tuiles en main, gagnante comprise. ctx : {fleur,tir,vol,fond}. Rend null si la main n'est pas gagnante. */
+function valeur(c, expo, que, ctx = {}) {
+  for (let i = que * 9; i < que * 9 + 9; i++) if (c[i]) return null;
+  if (expo.some(e => coul(e.t) === que) || !complete(c, expo)) return null;
+  const l = [], paires = !expo.length && c.every(x => x % 2 === 0);
+  if (paires) l.push('paires');
+  else { let trois = 0, deux = 0, autre = 0; for (const x of c) if (x) x === 3 ? trois++ : x === 2 ? deux++ : autre++; if (!autre && deux === 1) l.push('pongs'); if (expo.length === 4) l.push('crochet'); }
+  const s = new Set(expo.map(e => coul(e.t))); c.forEach((x, i) => x && s.add(coul(i))); if (s.size === 1) l.push('couleur');
+  const tot = c.slice(); for (const e of expo) tot[e.t] += e.k === 'pong' ? 3 : 4;
+  for (const x of tot) if (x === 4) l.push('racine');
+  for (const k of ['fleur', 'tir', 'vol', 'fond']) if (ctx[k]) l.push(k);
+  const n = l.reduce((a, k) => a + FANS[k][2], 0);
+  return { l, n, pts: 2 ** Math.min(n, CFG.plafondFan) };
+}
+/* tuiles qui complètent la main (hors celles dont on tient déjà les quatre) */
+function attentes(main, expo, que) {
+  const c = compter(main), r = [];
+  for (const t of main) if (coul(t) === que) return r;
+  for (const s of autres(que)) for (let t = s * 9; t < s * 9 + 9; t++) {
+    if (c[t] + expo.reduce((a, e) => a + (e.t === t ? (e.k === 'pong' ? 3 : 4) : 0), 0) >= 4) continue;
+    c[t]++; const v = valeur(c, expo, que); c[t]--; if (v) r.push({ t, pts: v.pts });
+  }
+  return r;
+}
+const memesAttentes = (a, b) => a.length === b.length && a.every((x, i) => x.t === b[i].t);
+
+/* ---- déroulement ---- */
+function nouvellePartie(opt, graine) { const S = { v: 1, opt: { mode: opt.mode, echange: !!opt.echange }, graine: graine | 0, manche: 0, donneur: 0, scores: [0, 0, 0, 0] }; S.donneur = (alea(S) * 4) | 0; nouvelleManche(S); return S; }
+function nouvelleManche(S) {
+  if (S.suivant != null) S.donneur = S.suivant;
+  S.manche++; S.suivant = null; S.debut = true; S.nHu = 0; S.flux = []; S.kongs = []; S.tour = S.donneur; S.pioche = null; S.apresKong = false; S.der = null; S.rep = null; S.sens = null; S.choix = [null, null, null, null];
+  const m = []; for (let t = 0; t < 27; t++) m.push(t, t, t, t);
+  for (let i = m.length - 1; i > 0; i--) { const j = (alea(S) * (i + 1)) | 0; [m[i], m[j]] = [m[j], m[i]]; }
+  S.j = [0, 1, 2, 3].map(() => ({ main: m.splice(0, 13).sort((a, b) => a - b), expo: [], def: [], que: null, hu: [], sorti: false, fige: false, passe: 0, surs: [], recu: null }));
+  S.j[S.donneur].main.push(m.pop()); S.j[S.donneur].main.sort((a, b) => a - b);
+  S.mur = m; S.phase = S.opt.echange ? 'echange' : 'que';
+}
+const actifs = S => [0, 1, 2, 3].filter(p => !S.j[p].sorti);
+const apres = (S, p) => { for (let i = 1; i < 5; i++) { const q = (p + i) % 4; if (!S.j[q].sorti) return q; } };
+function payer(S, de, a, n, motif) { S.scores[de] -= n; S.scores[a] += n; S.flux.push({ de, a, n, motif }); }
+/* qui doit décider maintenant */
+function attendus(S) {
+  if (S.phase === 'echange' || S.phase === 'que') return [0, 1, 2, 3].filter(p => S.choix[p] == null);
+  if (S.phase === 'tour') return [S.tour];
+  if (S.phase === 'reponse') return Object.keys(S.rep.opts).map(Number).filter(p => S.rep.choix[p] == null);
+  return [];
+}
+/* ce que p peut faire à son tour */
+function options(S, p) {
+  const j = S.j[p], c = compter(j.main), o = { hu: null, kongs: [], def: [] };
+  const libre = S.pioche != null || S.debut; // juste après un pong, on ne peut que jeter
+  const v = libre && valeur(c, j.expo, j.que, { fleur: S.apresKong, fond: !S.mur.length });
+  if (v) o.hu = v;
+  if (S.mur.length && libre) {
+    const ref = j.fige ? attentesFigees(S, p) : null;
+    for (let t = 0; t < 27; t++) if (coul(t) !== j.que) {
+      if (c[t] === 4 && kongPermis(j, t, 'an', ref)) o.kongs.push({ t, k: 'an' });
+      if (c[t] && j.expo.some(e => e.k === 'pong' && e.t === t) && (!j.fige || t === S.pioche)) o.kongs.push({ t, k: 'bu' });
+    }
+  }
+  if (j.fige) o.def = [S.pioche];
+  else { const q = j.main.filter(t => coul(t) === j.que); o.def = [...new Set(q.length ? q : j.main)]; }
+  return o;
+}
+function attentesFigees(S, p) { const j = S.j[p], m = j.main.slice(); if (S.phase === 'tour' && S.tour === p && S.pioche != null) oter(m, S.pioche); return attentes(m, j.expo, j.que); }
+/* main figée (血流) : kong permis seulement si les attentes ne changent pas */
+function kongPermis(j, t, k, ref) { if (!j.fige) return true; const m = j.main.filter(x => x !== t); return memesAttentes(ref, attentes(m, [...j.expo, { k, t }], j.que)); }
+/* réponses possibles à une tuile jetée (ou ajoutée à un pong : vol) */
+function proposer(S, de, t, vol) {
+  const opts = {};
+  for (const p of actifs(S)) {
+    if (p === de) continue; const j = S.j[p]; if (coul(t) === j.que) continue;
+    const c = compter(j.main); c[t]++;
+    const v = valeur(c, j.expo, j.que, { tir: !vol && S.der.apresKong, vol, fond: !vol && !S.mur.length }), o = {};
+    if (v && v.pts > j.passe) o.hu = v;
+    if (!vol && S.mur.length) {
+      if (c[t] === 4 && kongPermis(j, t, 'ming', j.fige ? attentes(j.main, j.expo, j.que) : null)) o.kong = true;
+      if (c[t] >= 3 && !j.fige) o.pong = true;
+    }
+    if (o.hu || o.kong || o.pong) opts[p] = o;
+  }
+  if (!Object.keys(opts).length) return false;
+  S.phase = 'reponse'; S.rep = { t, de, vol: !!vol, opts, choix: {} }; return true;
+}
+function piocher(S, p, ev, kong) {
+  if (!S.mur.length) { epuise(S, ev); return; }
+  const t = kong ? S.mur.shift() : S.mur.pop(), j = S.j[p];
+  j.main.push(t); j.main.sort((a, b) => a - b); j.passe = 0; S.tour = p; S.debut = false; S.pioche = t; S.apresKong = !!kong; S.phase = 'tour'; S.rep = null; ev.push({ e: 'pioche', p });
+}
+function gagner(S, p, t, v, de, ev, vol) {
+  const j = S.j[p];
+  if (de === p) for (const q of actifs(S)) { if (q !== p) payer(S, q, p, v.pts + CFG.bonusPioche, 'hu'); }
+  else payer(S, de, p, v.pts, 'hu');
+  j.hu.push({ t, de, n: S.nHu, pts: v.pts + (de === p ? CFG.bonusPioche : 0), l: v.l, main: j.main.slice(), expo: j.expo.slice() });
+  ev.push({ e: 'hu', p, t, de, v, vol: !!vol });
+}
+function apresHu(S, gagnants, de, ev) {
+  S.nHu++; if (S.suivant == null) S.suivant = gagnants.length > 1 ? de : gagnants[0];
+  for (const p of gagnants) if (S.opt.mode === 'zhan') S.j[p].sorti = true; else S.j[p].fige = true;
+  S.pioche = null; S.apresKong = false;
+  if (actifs(S).length < 2) return finir(S, ev);
+  let der = gagnants[0]; if (de !== der) der = gagnants.reduce((a, p) => ((p - de + 4) % 4 > (a - de + 4) % 4 ? p : a));
+  piocher(S, apres(S, der), ev);
+}
+function payerKong(S, p, t, k, de, ev, frais) {
+  const r = { p, t, k, pays: [], rendu: false };
+  if (k === 'ming') r.pays.push([de, CFG.kong.ming]);
+  else if (k === 'an' || frais) for (const q of actifs(S)) if (q !== p) r.pays.push([q, CFG.kong[k]]);
+  for (const [q, n] of r.pays) payer(S, q, p, n, 'kong');
+  S.kongs.push(r); ev.push({ e: 'kong', p, t, k, n: r.pays.reduce((a, x) => a + x[1], 0) });
+}
+function rendreKong(S, r, motif) { if (r.rendu) return; r.rendu = true; for (const [q, n] of r.pays) payer(S, r.p, q, n, motif); }
+/* applique la décision a du joueur p ; rend la liste d'événements */
+function agir(S, p, a) {
+  const ev = [], j = S.j[p];
+  if (!attendus(S).includes(p)) throw new Error('pas à ' + p);
+  if (S.phase === 'echange') {
+    if (a.t.length !== 3 || new Set(a.t.map(coul)).size !== 1) throw new Error('échange invalide');
+    const m = j.main.slice(); a.t.forEach(t => oter(m, t)); S.choix[p] = a.t.slice();
+    if (S.choix.every(Boolean)) {
+      S.sens = 1 + ((alea(S) * 3) | 0);
+      S.choix.forEach((l, q) => l.forEach(t => oter(S.j[q].main, t)));
+      S.choix.forEach((l, q) => { const d = S.j[(q + S.sens) % 4]; d.main.push(...l); d.main.sort((x, y) => x - y); d.recu = l.slice(); });
+      S.choix = [null, null, null, null]; S.phase = 'que'; ev.push({ e: 'echange', sens: S.sens });
+    }
+  } else if (S.phase === 'que') {
+    S.choix[p] = a.que;
+    if (S.choix.every(x => x != null)) { S.choix.forEach((q, i) => { S.j[i].que = q; S.j[i].recu = null; }); S.phase = 'tour'; S.tour = S.donneur; ev.push({ e: 'que' }); }
+  } else if (S.phase === 'tour') {
+    const o = options(S, p);
+    if (a.a === 'hu') { if (!o.hu) throw new Error('hu impossible'); const t = S.pioche != null ? S.pioche : j.main[j.main.length - 1]; oter(j.main, t); gagner(S, p, t, o.hu, p, ev); apresHu(S, [p], p, ev); }
+    else if (a.a === 'kong') {
+      const k = o.kongs.find(x => x.t === a.t); if (!k) throw new Error('kong impossible');
+      if (k.k === 'an') { oter(j.main, a.t, 4); j.expo.push({ k: 'an', t: a.t }); j.surs = []; payerKong(S, p, a.t, 'an', null, ev); piocher(S, p, ev, true); }
+      else { oter(j.main, a.t); S.der = { p, t: a.t, frais: S.pioche === a.t }; S.pioche = null; if (!proposer(S, p, a.t, true)) finirBu(S, ev); }
+    } else {
+      if (!o.def.includes(a.t)) throw new Error('défausse interdite ' + a.t);
+      oter(j.main, a.t); S.debut = false; j.def.push(a.t); if (!j.fige && a.t !== S.pioche) j.surs = []; for (const q of [0, 1, 2, 3]) S.j[q].surs.push(a.t);
+      S.der = { p, t: a.t, apresKong: S.apresKong }; S.pioche = null; S.apresKong = false; ev.push({ e: 'defausse', p, t: a.t });
+      if (!proposer(S, p, a.t, false)) piocher(S, apres(S, p), ev);
+    }
+  } else if (S.phase === 'reponse') {
+    const o = S.rep.opts[p]; if (a.a !== 'passer' && !o[a.a]) throw new Error('réponse impossible');
+    S.rep.choix[p] = a.a; resoudre(S, ev);
+  }
+  return ev;
+}
+function finirBu(S, ev) { const { p, t, frais } = S.der; const e = S.j[p].expo.find(x => x.k === 'pong' && x.t === t); e.k = 'bu'; payerKong(S, p, t, 'bu', null, ev, frais); piocher(S, p, ev, true); }
+function resoudre(S, ev) {
+  const R = S.rep, ps = Object.keys(R.opts).map(Number), hu = ps.filter(p => R.choix[p] === 'hu');
+  if (ps.some(p => R.choix[p] == null && (R.opts[p].hu || !hu.length))) return;
+  for (const p of ps) if (R.opts[p].hu && R.choix[p] !== 'hu') S.j[p].passe = Math.max(S.j[p].passe, R.opts[p].hu.pts);
+  const de = R.de, t = R.t; S.rep = null;
+  if (hu.length) {
+    if (!R.vol) S.j[de].def.pop();
+    if (!R.vol && S.der.apresKong) { const k = S.kongs.filter(x => x.p === de).pop(); if (k && !k.rendu) { rendreKong(S, k, 'kong rendu'); ev.push({ e: 'rendu', p: de }); } }
+    hu.sort((a, b) => (a - de + 4) % 4 - (b - de + 4) % 4);
+    for (const p of hu) gagner(S, p, t, R.opts[p].hu, de, ev, R.vol);
+    return apresHu(S, hu, de, ev);
+  }
+  if (R.vol) return finirBu(S, ev);
+  const q = ps.find(p => R.choix[p] === 'kong' || R.choix[p] === 'pong');
+  if (q == null) return piocher(S, apres(S, de), ev);
+  const j = S.j[q]; S.j[de].def.pop();
+  if (R.choix[q] === 'kong') { oter(j.main, t, 3); j.expo.push({ k: 'ming', t, de }); payerKong(S, q, t, 'ming', de, ev); piocher(S, q, ev, true); }
+  else { oter(j.main, t, 2); j.expo.push({ k: 'pong', t, de }); S.phase = 'tour'; S.tour = q; S.pioche = null; S.apresKong = false; ev.push({ e: 'pong', p: q, t, de }); }
+}
+/* mur épuisé : 查花猪, 查大叫, remboursement des kongs */
+function epuise(S, ev) {
+  const reste = [0, 1, 2, 3].filter(p => !S.j[p].hu.length), etat = {}, max = {};
+  for (const p of reste) {
+    const j = S.j[p], cs = new Set([...j.main.map(coul), ...j.expo.map(e => coul(e.t))]);
+    if (cs.size === 3) { etat[p] = 'cochon'; continue; }
+    const a = attentes(j.main, j.expo, j.que); etat[p] = a.length ? 'pret' : 'pasPret'; max[p] = Math.max(0, ...a.map(x => x.pts));
+  }
+  for (const p of reste) if (etat[p] === 'cochon') for (let q = 0; q < 4; q++) if (etat[q] !== 'cochon') payer(S, p, q, CFG.cochon, 'cochon');
+  for (const p of reste) if (etat[p] === 'pasPret') for (const q of reste) if (etat[q] === 'pret') payer(S, p, q, max[q], 'pas prêt');
+  for (const k of S.kongs) if (etat[k.p] && etat[k.p] !== 'pret') rendreKong(S, k, 'kong rendu');
+  S.etats = etat; if (S.suivant == null) S.suivant = S.donneur; finir(S, ev, true);
+}
+function finir(S, ev, mur) { if (!mur) S.etats = {}; S.phase = 'fin'; S.murVide = !!mur; S.pioche = null; ev.push({ e: 'fin' }); }
+/* vérifie que les 108 tuiles sont là et que les scores s'annulent */
+function verifier(S) {
+  const c = new Array(27).fill(0), aj = t => c[t]++; S.mur.forEach(aj);
+  const vus = new Set();
+  for (const j of S.j) { j.main.forEach(aj); j.def.forEach(aj); for (const e of j.expo) c[e.t] += e.k === 'pong' ? 3 : 4; for (const h of j.hu) if (!vus.has(h.n)) { vus.add(h.n); c[h.t]++; } }
+  return { ok: c.every(x => x === 4), c, somme: S.scores.reduce((a, b) => a + b, 0) };
+}
+/* Adversaires : n'utilisent que ce qu'un joueur voit (sa main, les défausses, les combinaisons posées, les tuiles gagnantes). */
+const IA = { cadence: [0.30, 0.16, 0.26, 0.38, 0.5, 0.55, 0.6], reponsePongs: 2.2, danger: 0.2, pong: 0.9, kCoul: 0.6, kPongs: 0.5, kPaires: 0.3, melange: 0.5, ecart: 3, fin: 0.25, tirs: 2.6, plus: 0.8, seuil2: 0.9 };
+function invisibles(S, p) {
+  const r = new Array(27).fill(4), m = t => r[t]--;
+  S.j[p].main.forEach(m);
+  S.j.forEach((j, q) => { j.def.forEach(m); for (const e of j.expo) r[e.t] -= e.k === 'pong' ? 3 : 4; });
+  const vus = new Set(); for (const j of S.j) for (const h of j.hu) if (!vus.has(h.n)) { vus.add(h.n); r[h.t]--; }
+  return r.map(x => Math.max(0, x));
+}
+/* probabilité de franchir toutes les étapes en n pioches */
+function chance(etapes, n) { let f = [1, ...etapes.map(() => 0)]; for (let i = 0; i < n; i++) for (let k = etapes.length; k > 0; k--) { const g = f[k - 1] * etapes[k - 1]; f[k] += g; f[k - 1] -= g; } return f[etapes.length]; }
+/* à une tuile de la main prête : qualité moyenne de la meilleure attente obtenue */
+function deuxieme(c, f, zone, inv, tot) {
+  const ts = []; for (const s of zone) for (let t = s * 9; t < s * 9 + 9; t++) ts.push(t);
+  let som = 0, poids = 0;
+  for (const t of ts) if (inv[t] && c[t] < 4) {
+    c[t]++; if (f(c) < 1) { let b = 0; inv[t]--;
+      for (let x = 0; x < 27; x++) if (c[x]) { c[x]--; if (f(c) === 0) { let u = 0; for (const y of ts) if (inv[y] && c[y] < 4) { c[y]++; if (f(c) < 0) u += inv[y]; c[y]--; } if (u > b) b = u; } c[x]++; }
+      inv[t]++; som += b * inv[t]; poids += inv[t]; } c[t]--;
+  }
+  return poids ? Math.min(0.9, som / poids / tot * IA.tirs) : 0.01;
+}
+/* intérêt d'une main au repos (13, 10, 7… tuiles) */
+function interet(c, expo, que, inv, n, simple) {
+  const besoin = 4 - expo.length, couls = autres(que); let tot = 0; for (const x of inv) tot += x; tot = Math.max(tot, 1);
+  let rac = 0; for (let t = 0; t < 27; t++) { if (coul(t) === que) continue; const e = expo.find(x => x.t === t); if ((e ? (e.k === 'pong' ? 3 : 4) : 0) + c[t] === 4) rac++; }
+  const cs = new Set(expo.map(e => coul(e.t))), buts = [[x => distance(x, besoin, couls), couls, rac, 1, 1]];
+  if (!simple) {
+    if (cs.size < 2) for (const s of couls) if (!cs.size || cs.has(s)) buts.push([x => distance(x, besoin, [s]), [s], rac + 2, 1, IA.kCoul]);
+    buts.push([x => distPongs(x, besoin, couls), couls, rac + 1, IA.reponsePongs, IA.kPongs]);
+    if (!expo.length) buts.push([x => distPaires(x, couls), couls, rac + 2, 1, IA.kPaires]);
+  }
+  let best = 0, somme = 0, dBase = 9;
+  for (const [f, zone, fan, rep, kk] of buts) {
+    const d = f(c); if (fan === rac) dBase = d; else if (d > dBase + IA.ecart) continue;
+    let u = 0; for (const s of zone) for (let t = s * 9; t < s * 9 + 9; t++) if (inv[t] && c[t] < 4) { c[t]++; if (f(c) < d) u += inv[t]; c[t]--; }
+    const q = Math.min(0.9, u / tot * (d <= 0 ? IA.tirs : rep)), et = [q]; for (let k = d - 1; k >= 0; k--) et.push(k === 0 ? IA.fin * kk : Math.min(0.6, IA.cadence[Math.min(k, 6)] * kk));
+    if (d === 1 && rep === 1 && kk > IA.seuil2) et[1] = deuxieme(c, f, zone, inv, tot);
+    const g = chance(et, n) * (2 ** Math.min(fan, CFG.plafondFan) + IA.plus) + u * 1e-4; somme += g; if (g > best) best = g;
+  }
+  return best + IA.melange * (somme - best);
+}
+function risque(S, p, t, inv) {
+  let r = 0;
+  for (const q of actifs(S)) if (q !== p) {
+    const j = S.j[q]; if (coul(t) === j.que || (j.surs.includes(t) && !j.fige)) continue;
+    const pret = j.fige ? 1 : Math.min(0.85, 0.045 * j.def.length + 0.13 * j.expo.length), r9 = t % 9, centre = r9 === 0 || r9 === 8 ? 0.6 : r9 === 1 || r9 === 7 ? 0.85 : 1.1;
+    let v = 2.2; const cs = new Set(j.expo.map(e => coul(e.t))); if (j.expo.length > 1 && cs.size === 1) v = cs.has(coul(t)) ? 5 : 1;
+    r += pret * 0.11 * centre * (0.4 + 0.25 * inv[t]) * v;
+  }
+  return r * IA.danger;
+}
+function decider(S, p, niveau) {
+  const j = S.j[p], simple = niveau === 'simple';
+  if (S.phase === 'echange') {
+    const c = compter(j.main); let best = null;
+    for (let s = 0; s < 3; s++) {
+      const l = j.main.filter(t => coul(t) === s); if (l.length < 3) continue;
+      const lien = t => (c[t] - 1) * 3 + (t % 9 > 0 ? Math.min(2, c[t - 1]) * 2 : 0) + (t % 9 < 8 ? Math.min(2, c[t + 1]) * 2 : 0) + (t % 9 > 1 ? c[t - 2] : 0) * 0.8 + (t % 9 < 7 ? c[t + 2] : 0) * 0.8;
+      const x = l.map(t => [lien(t), t]).sort((a, b) => a[0] - b[0]).slice(0, 3), n = x.reduce((a, b) => a + b[0], 0) + l.length * 2.5;
+      if (!best || n < best.n) best = { n, t: x.map(y => y[1]) };
+    }
+    return { t: best.t };
+  }
+  const inv = invisibles(S, p), n = Math.max(1, Math.round(S.mur.length / Math.max(1, actifs(S).length)));
+  if (S.phase === 'que') { const c = compter(j.main); let b = null; for (let s = 0; s < 3; s++) { let k = 0; for (let i = s * 9; i < s * 9 + 9; i++) k += c[i]; const g = interet(c, [], s, inv, 13) - 0.02 * k; if (!b || g > b.g) b = { g, s }; } return { que: b.s }; }
+  const jeter = (c, expo, choix) => { let b = null; for (const t of choix) { c[t]--; const g = interet(c, expo, j.que, inv, n, simple) - (simple ? 0 : risque(S, p, t, inv)); c[t]++; if (!b || g > b.g) b = { g, t }; } return b; };
+  if (S.phase === 'tour') {
+    const o = options(S, p); if (o.hu) return { a: 'hu' };
+    const c = compter(j.main), d = o.def.length === 1 && !o.kongs.length ? { g: 0, t: o.def[0] } : jeter(c, j.expo, o.def);
+    for (const k of o.kongs) {
+      if (j.fige) return { a: 'kong', t: k.t };
+      const e = k.k === 'an' ? [...j.expo, { k: 'an', t: k.t }] : j.expo.map(x => x.t === k.t ? { k: 'bu', t: k.t } : x), nb = k.k === 'an' ? 4 : 1; c[k.t] -= nb; const g = interet(c, e, j.que, inv, n, simple); c[k.t] += nb;
+      if (g > d.g * 0.8) return { a: 'kong', t: k.t };
+    }
+    return { a: 'jeter', t: d.t };
+  }
+  const o = S.rep.opts[p], t = S.rep.t; if (o.hu) return { a: 'hu' };
+  if (j.fige) return { a: o.kong ? 'kong' : 'passer' };
+  const c = compter(j.main), base = interet(c, j.expo, j.que, inv, n, simple);
+  if (o.kong) { c[t] -= 3; const g = interet(c, [...j.expo, { k: 'ming', t }], j.que, inv, n, simple); c[t] += 3; if (g > base * 0.8) return { a: 'kong' }; }
+  if (o.pong) { c[t] -= 2; const reste = []; for (let i = 0; i < 27; i++) if (c[i]) reste.push(i); const q = reste.filter(i => coul(i) === j.que), d = jeter(c, [...j.expo, { k: 'pong', t }], q.length ? q : reste); c[t] += 2; if (d.g > base * IA.pong) return { a: 'pong' }; }
+  return { a: 'passer' };
+}
+
+/* ---- affichage ---- */
+const $ = s => document.querySelector(s), NOMS = ['Toi', 'Wang', 'Li', 'Zhao'], ZQ = ['万', '条', '筒'], FQ = ['caractères', 'bambous', 'cercles'], ZN = '一二三四五六七八九';
+const MODES = { zhan: ['血战到底', 'Bataille jusqu’au bout', 'Le gagnant quitte la manche ; elle s’arrête au troisième gagnant.'], liu: ['血流成河', 'Rivière de sang', 'On gagne autant de fois qu’on peut, jusqu’à la dernière tuile.'] };
+const DELAI = { defausse: 430, pioche: 200, pong: 850, kong: 950, hu: 1150, echange: 500, que: 350, rendu: 0, fin: 500 };
+let D = { v: 1, partie: null, son: true, reperes: true, opt: { mode: 'zhan', echange: true } };
+try { const x = JSON.parse(localStorage.getItem(CLE)); if (x && x.v === 1) D = Object.assign(D, x); } catch (e) {}
+let S = null, course = 0, sel = [], attend = false;
+const sauver = () => { D.partie = S || D.partie; try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) {} };
+const pause = ms => new Promise(r => setTimeout(r, ms));
+const nomT = t => `${t % 9 + 1} de ${FQ[coul(t)]}`;
+const tuile = (t, cl = '', rep) => `<span class="t ${cl}"><svg viewBox="0 0 60 80"><use href="#t${t}"/></svg>${rep ? `<i>${t % 9 + 1}</i>` : ''}</span>`;
+const dos = '<span class="t dos"></span>';
+const groupe = e => `<span class="grp">${e.k === 'an' ? dos + tuile(e.t) + tuile(e.t) + dos : tuile(e.t).repeat(e.k === 'pong' ? 3 : 4)}</span>`;
+const signe = n => n > 0 ? '+' + n : n < 0 ? '−' + -n : '0';
+const nb = n => n < 0 ? '−' + -n : '' + n;
+(function teindre() { // nouage-teinture de Zigong : anneaux pointillés à la craie
+  let o = ''; const an = (x, y, l) => l.forEach(([r, w, d, a]) => o += `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#dfe7ee" stroke-opacity="${a}" stroke-width="${w}" stroke-dasharray="${d}"/>`);
+  an(422, 175, [[70, 5, '5 6', .07], [92, 11, '15 9', .09], [116, 5, '5 7', .06], [150, 14, '22 13', .08], [182, 6, '7 9', .06], [226, 16, '28 16', .07], [270, 7, '9 11', .05], [325, 18, '34 20', .06], [385, 8, '11 13', .05], [450, 20, '40 24', .05]]);
+  $('#teinture').innerHTML = `<defs><radialGradient id="g" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#2f5a8c"/><stop offset="1" stop-color="#1a3252"/></radialGradient></defs><rect width="844" height="390" fill="url(#g)"/>${o}`;
+})();
+$('#rang').innerHTML = [0, 9, 18, 4, 16, 26].map(t => tuile(t)).join(''); $('#ver').textContent = 'Version ' + APP_VERSION;
+
+function siege(p) {
+  const j = S.j[p], el = $('#s' + p), tour = S.phase === 'tour' && S.tour === p;
+  el.className = 'siege' + (tour ? ' tour' : '') + (j.sorti ? ' sorti' : '');
+  const hus = j.hu.length ? `<div class="hus"><span class="zh">胡</span>${S.opt.mode === 'liu' ? `<b>×${j.hu.length}</b>` : ''}${j.hu.slice(-(p === 2 || p === 0 ? 2 : 4)).map(h => tuile(h.t)).join('')}</div>` : '';
+  const q = j.que != null ? `<span class="que zh q${j.que}" aria-label="sans ${FQ[j.que]}">${ZQ[j.que]}</span>` : '';
+  const id = `<div class="id">${q}<b>${NOMS[p]}</b>${S.donneur === p ? '<span class="don zh" aria-label="donneur">庄</span>' : ''}</div>`, pts = `<div class="pts ${S.scores[p] < 0 ? 'moins' : ''}">${nb(S.scores[p])}</div>`;
+  el.innerHTML = p === 0 ? `<div class="id">${q}${S.donneur === 0 ? '<span class="don zh">庄</span>' : ''}<span class="pts ${S.scores[0] < 0 ? 'moins' : ''}">${nb(S.scores[0])}</span></div>${hus}` : id + pts + (j.expo.length ? `<div class="expo">${j.expo.map(groupe).join('')}</div>` : '') + hus;
+}
+function monTour() { return S.phase === 'tour' && S.tour === 0 && attend; }
+function dessiner() {
+  for (let p = 0; p < 4; p++) {
+    siege(p); const l = S.j[p].def, der = S.der && S.der.p === p && S.der.t === l[l.length - 1] && (S.phase === 'reponse' && !S.rep.vol || S.phase === 'tour') && S.der.apresKong !== undefined;
+    $('#d' + p).innerHTML = l.map((t, i) => tuile(t, der && i === l.length - 1 ? 'der' : '')).join('');
+  }
+  $('#mur').hidden = S.phase === 'que'; $('#mur').innerHTML = `<b>${S.mur.length}</b>tuiles`;
+  // ma main
+  const j = S.j[0], m = j.main.slice(), jeu = S.phase === 'tour' && S.tour === 0; let neuf = null;
+  if (jeu && S.pioche != null) { oter(m, S.pioche); neuf = S.pioche; }
+  if (j.que != null) m.sort((a, b) => (coul(a) === j.que) - (coul(b) === j.que) || a - b);
+  const l = m.map((t, i) => [t, i]); if (neuf != null) l.push([neuf, m.length]);
+  const o = monTour() ? options(S, 0) : null, bloque = o ? t => !o.def.includes(t) : S.phase === 'echange' || S.phase === 'que' ? () => false : j.sorti || j.fige ? () => true : () => false;
+  const recu = (j.recu || []).slice();
+  $('#main').innerHTML = (j.expo.length ? `<div class="expo">${j.expo.map(groupe).join('')}</div>` : '') + l.map(([t, i]) => { const r = recu.indexOf(t); if (r >= 0) recu.splice(r, 1);
+    return `<button class="t ${bloque(t) || (j.fige && !(neuf != null && i === m.length)) ? 'non' : ''} ${sel.includes(i) ? 'leve' : ''} ${neuf != null && i === m.length ? 'neuf' : ''} ${r >= 0 ? 'recu' : ''} ${D.reperes ? 'rep' : ''}" data-i="${i}" data-t="${t}" aria-label="${nomT(t)}"><svg viewBox="0 0 60 80"><use href="#t${t}"/></svg>${D.reperes ? `<i>${t % 9 + 1}</i>` : ''}</button>`; }).join('');
+  // consigne et actions
+  let dire = '', act = ''; const A = (a, zh, fr, cl = '', x = '') => `<button class="act ${cl}" data-act="${a}" ${x}><span class="zh">${zh}</span>${fr}</button>`;
+  $('#que').hidden = true;
+  if (S.phase === 'echange' && attend) { dire = 'Choisis 3 tuiles d’une même couleur à donner'; act = `<button class="act" data-act="donner" ${sel.length === 3 ? '' : 'disabled style="opacity:.45"'}><span class="zh">换</span>Donner</button>`; }
+  else if (S.phase === 'que' && attend) {
+    const c = [0, 1, 2].map(s => j.main.filter(t => coul(t) === s).length), de = S.sens ? (4 - S.sens) % 4 : null;
+    $('#que').hidden = false; $('#que').innerHTML = `<p>${de ? `Tu as reçu 3 tuiles de ${NOMS[de]}.<br>` : ''}Quelle couleur abandonnes-tu ?</p><div>${[0, 1, 2].map(s => `<button data-q="${s}"><span class="zh q${s}">${ZQ[s]}</span>${c[s]} tuile${c[s] > 1 ? 's' : ''}</button>`).join('')}</div>`;
+  } else if (o) {
+    if (o.hu) act += A('hu', '胡', 'Hu', 'hu'); o.kongs.forEach(k => act += `<button class="act" data-act="kong" data-t="${k.t}"><span class="duo"><span class="zh">杠</span>${tuile(k.t)}</span>Kong</button>`);
+    if (j.fige && o.kongs.length) act += A('jeter', '过', 'Passer', 'non', `data-t="${S.pioche}"`);
+    else if (sel.length) dire = 'Touche-la encore pour la jeter'; else if (o.def.every(t => coul(t) === j.que)) dire = `Jette d’abord tes ${FQ[j.que]}`; else if (S.manche === 1 && j.def.length < 2) dire = 'À toi : touche une tuile';
+  } else if (S.phase === 'reponse' && attend) {
+    const r = S.rep.opts[0]; if (r.hu) act += A('hu', '胡', 'Hu', 'hu'); if (r.kong) act += A('kong', '杠', 'Kong'); if (r.pong) act += A('pong', '碰', 'Pong'); act += A('passer', '过', 'Passer', 'non');
+    dire = S.rep.vol ? `${NOMS[S.rep.de]} ajoute à son pong : ${nomT(S.rep.t)}` : `${NOMS[S.rep.de]} jette : ${nomT(S.rep.t)}`;
+  } else if ((j.sorti || j.fige) && S.phase !== 'fin') act = A('finir', '快', 'Finir', 'non');
+  $('#dire').innerHTML = dire ? `<span>${dire}</span>` : ''; $('#actions').innerHTML = act;
+}
+const LIEU = [['50%', '66%'], ['84%', '42%'], ['50%', '20%'], ['16%', '42%']];
+function bulle(p, zh, fr, k) { const d = document.createElement('div'); d.className = 'bulle ' + (k ? 'k' : ''); d.style.left = LIEU[p][0]; d.style.top = LIEU[p][1]; d.innerHTML = `<span class="zh">${zh}</span>${fr}`; $('#jeu').append(d); setTimeout(() => d.remove(), 1200); }
+
+/* ---- sons ---- */
+let ac = null;
+function son(n) {
+  if (!D.son || !ac) return; const t0 = ac.currentTime;
+  if (n === 'clac') { const L = ac.sampleRate * .05 | 0, b = ac.createBuffer(1, L, ac.sampleRate), x = b.getChannelData(0); for (let i = 0; i < L; i++) x[i] = (Math.random() * 2 - 1) * Math.exp(-i / L * 9); const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; f.type = 'bandpass'; f.frequency.value = 2300; f.Q.value = 1.6; g.gain.value = .5; s.connect(f).connect(g).connect(ac.destination); s.start(); return; }
+  ({ pong: [392, 523], kong: [392, 523, 587], hu: [523, 587, 784, 1047] })[n].forEach((h, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = t0 + i * .09; o.type = 'triangle'; o.frequency.value = h; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.2, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .5); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .55); });
+}
+addEventListener('pointerup', () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume(); } catch (e) {} }, { passive: true });
+
+/* ---- déroulement ---- */
+function besoinMoi() { // faut-il attendre le joueur ?
+  const j = S.j[0]; if (S.phase === 'reponse') { const o = S.rep.opts[0]; return !(j.fige && o.hu); }
+  if (S.phase === 'tour' && j.fige) { const o = options(S, 0); return !o.hu && o.kongs.length > 0; }
+  return true;
+}
+async function boucle() {
+  const id = ++course; attend = false;
+  while (id === course) {
+    if (S.phase === 'fin') { dessiner(); await pause(DELAI.fin); if (id === course) bilan(); return; }
+    const ps = attendus(S), p = ps.find(x => x) ?? 0;
+    if (p === 0 && besoinMoi()) { attend = true; dessiner(); return; }
+    dessiner(); await pause(S.phase === 'tour' ? (p === 0 ? 420 : 260) : 0); if (id !== course) return;
+    const ev = agir(S, p, decider(S, p)); sauver(); await montrer(ev, id);
+  }
+}
+async function montrer(ev, id) {
+  dessiner(); let n = 0; const hu = ev.filter(e => e.e === 'hu').length;
+  for (const e of ev) {
+    n = Math.max(n, DELAI[e.e] || 0);
+    if (e.e === 'defausse') son('clac'); else if (e.e === 'pong') { bulle(e.p, '碰', 'Pong', 1); son('pong'); }
+    else if (e.e === 'kong') { bulle(e.p, '杠', 'Kong' + (e.n ? ' +' + e.n : ''), 1); son('kong'); }
+    else if (e.e === 'hu') { bulle(e.p, '胡', e.de === e.p ? 'Hu sur pioche' : e.vol ? 'Vol de kong' : hu > 1 || e.p === 0 || e.de === 0 ? `Hu sur ${e.de ? NOMS[e.de] : 'toi'}` : 'Hu'); son('hu'); }
+  }
+  await pause(n);
+}
+async function jouer(a) { if (!attend) return; attend = false; sel = []; const id = ++course, ev = agir(S, 0, a); sauver(); await montrer(ev, id); if (id === course) boucle(); }
+function finirVite() { course++; attend = false; while (S.phase !== 'fin') { const p = attendus(S)[0]; agir(S, p, decider(S, p)); } sauver(); dessiner(); bilan(); }
+$('#main').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !attend) return; const i = +b.dataset.i, t = +b.dataset.t;
+  if (S.phase === 'echange') { const vals = sel.map(k => +$(`#main [data-i="${k}"]`).dataset.t); if (sel.includes(i)) sel = sel.filter(x => x !== i); else { if (vals.length && coul(vals[0]) !== coul(t)) sel = []; if (sel.length < 3) sel.push(i); } dessiner(); return; }
+  if (!monTour() || S.j[0].fige) return;
+  if (!options(S, 0).def.includes(t)) { sel = []; dessiner(); return; }
+  if (sel[0] === i) jouer({ a: 'jeter', t }); else { sel = [i]; dessiner(); }
+});
+$('#centre').addEventListener('click', () => { if (sel.length && S.phase === 'tour') { sel = []; dessiner(); } });
+$('#actions').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return; const a = b.dataset.act;
+  if (a === 'finir') return finirVite(); if (!attend) return;
+  if (a === 'donner') jouer({ t: sel.map(k => +$(`#main [data-i="${k}"]`).dataset.t) });
+  else jouer(b.dataset.t != null ? { a, t: +b.dataset.t } : { a });
+});
+$('#que').addEventListener('click', e => { const b = e.target.closest('button'); if (b && attend) jouer({ que: +b.dataset.q }); });
+
+/* ---- volets ---- */
+const volet = h => { $('#volet').innerHTML = h; $('#volet').scrollTop = 0; $('#voile').classList.add('on'); }, fermer = () => $('#voile').classList.remove('on');
+function bilan() {
+  const delta = [0, 0, 0, 0], motifs = [{}, {}, {}, {}];
+  for (const f of S.flux) { delta[f.de] -= f.n; delta[f.a] += f.n; motifs[f.de][f.motif] = (motifs[f.de][f.motif] || 0) - f.n; motifs[f.a][f.motif] = (motifs[f.a][f.motif] || 0) + f.n; }
+  const L = { hu: 'hu', kong: 'kongs', 'kong rendu': 'kongs rendus', 'pas prêt': 'main prête ou non', cochon: 'cochon 花猪' };
+  const ET = { cochon: 'trois couleurs en main (花猪)', pasPret: 'main pas prête', pret: 'main prête, sans hu' };
+  const lignes = [0, 1, 2, 3].sort((a, b) => delta[b] - delta[a]).map(p => {
+    const j = S.j[p], dh = j.hu[j.hu.length - 1]; const hus = {}; j.hu.forEach(h => { const k = (h.l.length ? h.l.map(x => FANS[x][0] + ' ' + FANS[x][1]).join(', ') : 'Main simple 平胡') + '|' + h.pts; hus[k] = (hus[k] || 0) + 1; });
+    const txt = Object.entries(hus).map(([k, n]) => { const [a, b] = k.split('|'); return `${n > 1 ? n + ' × ' : ''}<b>${a}</b> (${b} pt${b > 1 ? 's' : ''}${j.hu.length === 1 ? (dh.de === p ? ' par adversaire, sur pioche' : ' sur ' + (dh.de ? NOMS[dh.de] : 'toi')) : ''})`; }).join(' · ') || ET[S.etats[p]] || 'manche terminée avant son hu';
+    const mo = Object.entries(motifs[p]).filter(x => x[1]).map(([k, n]) => `${L[k]} ${signe(n)}`).join(', ');
+    return `<div class="lb"><div class="qui"><b>${NOMS[p]}</b><br>total ${nb(S.scores[p])}</div><div class="m">${j.main.map(t => tuile(t)).join('')}${j.expo.map(e => `<span class="g">${groupe(e)}</span>`).join('')}${dh && S.opt.mode === 'zhan' ? `<span class="g">${tuile(dh.t, 'der')}</span>` : ''}</div><div class="n ${delta[p] < 0 ? 'moins' : ''}">${signe(delta[p])}</div><small>${txt}${mo ? ' — ' + mo : ''}</small></div>`;
+  }).join('');
+  volet(`<div class="tete"><h2>Manche ${S.manche} : ${S.murVide ? 'mur épuisé' : 'trois gagnants'}</h2><button class="b" data-a="accueil">Accueil</button><button class="b p" data-a="suite">Manche suivante</button></div>${lignes}`);
+}
+function menu() { volet(`<h2>Menu</h2><div class="grille"><button class="b p" data-a="fermer">Reprendre</button><button class="b" data-a="regles">Règles</button><button class="b" data-a="son">Son : ${D.son ? 'activé' : 'coupé'}</button><button class="b" data-a="reperes">Chiffres sur les tuiles : ${D.reperes ? 'oui' : 'non'}</button><button class="b" data-a="sauvegarde">Sauvegarde</button><button class="b" data-a="accueil">Quitter vers l’accueil</button></div><p style="color:var(--brume);margin-top:10px">Manche ${S.manche}, ${MODES[S.opt.mode][1].toLowerCase()} ${MODES[S.opt.mode][0]}. Version ${APP_VERSION}. La partie est enregistrée à chaque coup.</p>`); }
+function reglage() {
+  volet(`<h2>Nouvelle partie</h2><div class="choix">${Object.entries(MODES).map(([k, m]) => `<button data-mode="${k}" class="${D.opt.mode === k ? 'on' : ''}"><span class="zh">${m[0]}</span><b>${m[1]}</b><br>${m[2]}</button>`).join('')}<button data-ech="1" class="${D.opt.echange ? 'on' : ''}"><b>Avec échange <span class="zh" style="display:inline;font-size:18px">换三张</span></b><br>Trois tuiles changent de main au départ.</button><button data-ech="0" class="${D.opt.echange ? '' : 'on'}"><b>Sans échange</b><br>On garde la main distribuée.</button></div>${D.partie ? '<p>La partie en cours et ses scores seront effacés.</p>' : ''}<div class="pied"><button class="b" data-a="fermer">Retour</button><button class="b p" data-a="commencer">Commencer</button></div>`);
+}
+const REGLES = () => `<h2>Règles</h2>
+<p>108 tuiles, trois couleurs : caractères 万, bambous 条, cercles 筒. 13 tuiles en main, on en pioche une et on en jette une.</p>
+<h3>Le but : hu 胡</h3><ul><li>Quatre combinaisons (suite de trois ou trois identiques) et une paire, ou bien sept paires.</li><li>Au départ, chacun abandonne une couleur (定缺). Ces tuiles se jettent en premier, et on ne peut pas gagner avec.</li></ul>
+<h3>Prendre la tuile d’un autre</h3><ul><li><b>Pong 碰</b> : trois identiques. <b>Kong 杠</b> : quatre identiques, et une tuile de plus. Pas de suite avec la tuile d’un autre.</li><li>Si tu refuses un hu, tu ne peux plus en faire un de même valeur ou moins avant ta prochaine pioche.</li></ul>
+<h3>Points</h3><p>Une main simple vaut 1 point. Chaque fan double, jusqu’à 8 points.</p><table>${Object.values(FANS).map(f => `<tr><td>${f[0]}</td><td class="zh">${f[1]}</td><td>${f[2]} fan</td></tr>`).join('')}</table>
+<p style="margin-top:6px">Racine : quatre tuiles identiques, posées ou non. Attente dorée : quatre combinaisons posées, une seule tuile en main ; elle s’ajoute à « Tout en pongs ».</p>
+<ul><li>Hu sur la tuile d’un autre : lui seul paie. Hu sur ta pioche : chaque adversaire encore en jeu paie, avec 1 point de plus.</li><li>Kong sur une tuile jetée : 2 points, payés par celui qui l’a jetée. Kong caché : 2 points par adversaire. Quatrième tuile ajoutée à un pong dès sa pioche : 1 point par adversaire.</li><li>Si tu jettes un hu juste après ton kong, tu rends les points du kong.</li></ul>
+<h3>Fin de manche</h3><ul><li><b>血战到底</b> : le gagnant sort, on s’arrête au troisième gagnant.</li><li><b>血流成河</b> : après ton premier hu, ta main est figée. Tes hu suivants sont automatiques, jusqu’à la dernière tuile.</li><li>Mur épuisé, parmi ceux qui n’ont pas gagné : une main pas prête paie à chaque main prête son meilleur hu possible, et rend ses kongs. Une main à trois couleurs (花猪) paie 16 points à chacun des autres.</li></ul>
+<div class="pied"><button class="b p" data-a="${S ? 'menu' : 'fermer'}">Fermer</button></div>`;
+/* ---- code de sauvegarde ---- */
+const passe = async (f, d) => new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(f)).arrayBuffer());
+async function exporter() { const u = await passe(new CompressionStream('gzip'), JSON.stringify(D)); let b = ''; u.forEach(x => b += String.fromCharCode(x)); return PREF + btoa(b); }
+async function importer(c) {
+  c = c.replace(/\s/g, ''); if (!c.startsWith(PREF)) throw 0;
+  const o = JSON.parse(new TextDecoder().decode(await passe(new DecompressionStream('gzip'), Uint8Array.from(atob(c.slice(PREF.length)), x => x.charCodeAt(0))))); if (o.v !== 1) throw 0;
+  course++; S = null; localStorage.setItem(CLE, JSON.stringify(o)); location.reload();
+}
+async function ecranSauvegarde() {
+  volet(`<h2>Sauvegarde</h2><p>Garde ce code dans tes notes, ou colle un code à restaurer.</p><textarea id="code" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Code de sauvegarde"></textarea><p id="msg" style="min-height:22px;color:var(--bambou)"></p><div class="pied"><button class="b" id="bCopier">Copier</button><button class="b" id="bImport">Restaurer</button><button class="b p" data-a="${S ? 'menu' : 'fermer'}">Fermer</button></div>`);
+  $('#code').value = await exporter();
+  $('#bCopier').addEventListener('click', () => { const z = $('#code'), rate = () => { z.focus(); z.select(); $('#msg').textContent = 'Copie refusée : le texte est sélectionné, copie-le à la main.'; }; try { navigator.clipboard.writeText(z.value).then(() => $('#msg').textContent = 'Code copié.', rate); } catch (e) { rate(); } });
+  $('#bImport').addEventListener('click', () => importer($('#code').value).catch(() => $('#msg').textContent = 'Ce code n’est pas une sauvegarde de Mah-jong.'));
+}
+function accueil() { course++; attend = false; if (S) sauver(); S = null; fermer(); $('#jeu').hidden = true; $('#titre').hidden = false; $('#bReprendre').hidden = !D.partie; $('#bNouvelle').classList.toggle('p', !D.partie); }
+function ouvrir(s) { S = s; sel = []; fermer(); $('#titre').hidden = true; $('#jeu').hidden = false; boucle(); }
+$('#bReprendre').onclick = () => ouvrir(D.partie); $('#bNouvelle').onclick = reglage;
+$('#bMenu').onclick = () => { if (S.phase === 'fin') return; course++; attend = false; menu(); };
+$('#voile').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
+  if (b.dataset.mode) { D.opt.mode = b.dataset.mode; reglage(); } else if (b.dataset.ech) { D.opt.echange = b.dataset.ech === '1'; reglage(); }
+  else if (a === 'fermer') { fermer(); if (S) boucle(); } else if (a === 'menu') menu(); else if (a === 'accueil') accueil(); else if (a === 'regles') volet(REGLES()); else if (a === 'sauvegarde') ecranSauvegarde();
+  else if (a === 'son') { D.son = !D.son; sauver(); menu(); } else if (a === 'reperes') { D.reperes = !D.reperes; sauver(); dessiner(); menu(); }
+  else if (a === 'commencer') { const s = nouvellePartie(D.opt, (Date.now() ^ (Math.random() * 2 ** 31)) | 0); D.partie = s; ouvrir(s); sauver(); }
+  else if (a === 'suite') { nouvelleManche(S); sauver(); ouvrir(S); }
+});
+$('#titre').addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'regles') volet(REGLES()); else if (a === 'sauvegarde') ecranSauvegarde(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (S) sauver(); } });
+document.addEventListener('gesturestart', e => e.preventDefault());
+accueil();
+window.__game = { get etat() { return S; }, get attend() { return attend; }, decider, attendus, agir, options, attentes, verifier, nouvellePartie, nouvelleManche, charger(s) { D.partie = s; ouvrir(s); }, DELAI, CFG, IA };
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
